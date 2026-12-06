@@ -12,9 +12,9 @@ transformers 5.15.1, R1-Distill-Llama-8B BF16, `modal_rd.eval_niah`, `--warm fir
 | B `--mlp-chunk 8192` | **on** | exact; now also chunks RMSNorm (this PR) |
 | In-place RoPE (this PR) | always on (code path) | bit-identical |
 | `--cpu-embed` (this PR) | **on** | bit-identical, −1.05 GB, ~free |
-| Strided kernel output (PR #24) | always on (code path) | exact, −0.41 GB at ~127K (see "Attention-output savers") |
+| Strided kernel output ([derkychen PR #24](https://github.com/derkychen/utmist-bigger-bird/pull/24)) | always on (code path) | exact, −0.41 GB at ~127K (see "Attention-output savers") |
 | `--inplace-residual` | **on** | exact, −1.05 GB at ~127K |
-| `del q` before `o_proj` | always on (code path) | exact, −0.49 GB at ~127K with `--inplace-residual` |
+| `del q, k, v` before `o_proj` | always on (code path) | exact, −0.49 GB at ~127K with `--inplace-residual` |
 | C `kv_evict` | **on**, `evict_pool=8`, `evict_keep=16384` | ~127K: single NIAH 20/20 (same as no eviction), peak 38.1 → 26.3 GB, decode ~2× faster |
 | D `--kv-int8` | **off** (opt-in) | only −1.6 GB once C is on, decode +29%, not lossless |
 
@@ -149,6 +149,11 @@ so every row runs the same source and prompts (`sbatch --partition=debug scripts
 | + `del q` (Q freed before `o_proj`) | 25.422 GB | −0.342 |
 | strided output + `--inplace-residual` | 24.718 GB | −1.046 vs strided |
 | **strided output + `--inplace-residual` + `del q` (new default)** | **24.227 GB** | **−0.491** vs previous row; −1.942 vs first |
+
+**Caveat (found in review after merge):** job 1488851's `pre24` and `main` rows held only Q alive, but the old code
+also held the full-length K and V (about 0.5 GB at 127K once eviction has replaced the cache). Those two rows, and
+the `del q` / total savings, are therefore lower bounds. `mem_ablation.py` now holds Q, K and V; rerun the sbatch to
+get exact numbers.
 
 - All five states generate identical token ids on all 3 prompts (3/3 exact); peaks vary ≤ 0.008 GB across prompts.
 - Before `del q`, `RDAttention.forward` kept Q (`[H, n, d]`, 1.05 GB at 127K) alive while `o_proj` allocated its

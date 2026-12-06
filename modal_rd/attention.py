@@ -162,6 +162,7 @@ class RDAttention(nn.Module):
                 self.window = w0
         # Free Q ([H, t, d], the size of the attention output) before o_proj allocates its [t, H*d] result:
         # with the kernel's strided output, out -> [t, H*d] is a view, so o_proj's peak is out + result, not q + out + result.
+        # After eviction the full-length K and V are held only by these locals, so freeing them saves 2 * Hkv * t * d too.
         del q, k, v
         out = out.transpose(1, 2).reshape(b, t, -1)
         return self.o_proj(out), None
