@@ -1,6 +1,7 @@
 # Budget R&D: how small can Bigger Bird's budget be, and does it hold as context grows?
 
-Status: stages A, A2 (v5 R&D) and B (1M scaling with decode) done 2026-12-05; stage C (Blackwell kernel, 4M on one GPU) in progress.
+Status: stages A, A2 (v5 R&D), B (1M scaling with decode) and C (Blackwell kernel; 4M tokens on one GPU, with dense on
+the same prompts) done 2026-12-05; stage D (per-tile routing for multi-fact reasoning: not adopted) done 2026-12-06.
 Code: `modal_rd/budget_probe.py`. Results: `bb-vol:/vol/results/budget/`.
 
 ## Why
@@ -268,7 +269,7 @@ still grows (n / 2 / keys = 10.7x at 1M, 21.9x at 4M), and decode stays ~9 ms/to
 exponent that keeps it flat is above 0.5 for this model. Cost model: O(n^1.5) prefill attention, O(sqrt n) decode
 cache with eviction.
 
-## Overall verdict (2026-12-05)
+## Overall verdict after stage B (2026-12-05)
 
 * **What holds:** v3 keeps every answer through ~1M (exact = dense, 21 prompts on the B200), with constant ~8 ms/token
   decode and a 33K-token cache (dense: 41 ms/token over a 990K cache), and a 4.2x prefill speedup over single-pass
@@ -338,4 +339,295 @@ v3_evict caches are 32,911 keys as expected; b3 ran only dense and sqrt(n)).
 
 ### C.3 Results: 1M / 2M / 4M
 
-STAGE_C_TABLE
+All runs: B200, UltraLong-4M checkpoint, lean prefill, v6 + TMA kernel (128, 64, 4, 2), KV eviction (pool 8, keep
+16K), RULER-style prompts at needle depth 0.5. Dense = single-pass causal SDPA (cuDNN) without a KV cache through the
+same lean loop. Dense cannot decode at 2M+ on one GPU (its KV cache does not fit), so its answer is read by teacher
+forcing (`--dense-forced`): one dense pass over prompt + answer prefix + gold value + ".", where the prefix is the
+sparse arm's answer text before its first digit (" " if empty). "Dense answer" counts prompts where dense's argmax is
+the gold token at every value position (`value_correct`); where the whole forced text also matches, greedy dense
+provably produces it. Speedup = dense prefill / arm prefill on the same prompts. KL = first-token KL(dense || arm),
+over the prompts with a dense pass. Tags: c5_short, c1_1m_2m, c3_4m_a/b, c4_4m_s2/s5, f3_mk_dense_2..7, g1_4m_8..15,
+g2_1m, g3_2m_a/b (multikey); f1_single_a/b, f2_single_dense_a/b, f4_single_dense_a_sp (single needle).
+
+**niah_multikey_1** (4 needles with distinct keys in an essay haystack, ask for one):
+
+| length | prompts | dense prefill | dense answer | arm | exact | prefill (speedup) | KL | decode ms/tok (cache) | peak GB |
+|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| 128K | 2 | 6 s | 2/2 | fixed v3 | 2/2 | 4 s (1.4x) | 0.016 | 7.7 (32,906) | 25 |
+| | | | | sqrt(n) | 2/2 | 6 s (1.1x) | 0.015 | 7.7 (32,938) | 25 |
+| 256K | 2 | 18 s | 2/2 | fixed v3 | 2/2 | 8 s (2.3x) | 0.042 | 7.7 (32,906) | 28 |
+| | | | | sqrt(n) | 2/2 | 11 s (1.7x) | 0.019 | 7.9 (39,690) | 29 |
+| 512K | 2 | 66 s | 2/2 | fixed v3 | 2/2 | 16 s (4.2x) | 0.045 | 7.7 (32,902) | 35 |
+| | | | | sqrt(n) | 2/2 | 23 s (2.9x) | 0.033 | 8.3 (49,286) | 37 |
+| 1M | 8 | 229 s | 8/8 | fixed v3 | 7/8 | 31 s (7.5x) | 0.168 | 7.7 (32,904) | 49 |
+| | | | | sqrt(n) | 8/8 | 50 s (4.6x) | 0.075 | 8.7 (61,578) | 53 |
+| 2M | 8 | 932 s | 7/8 | fixed v3 | 8/8 | 60 s (15.4x) | 0.226 | 7.6 (32,909) | 79 |
+| | | | | sqrt(n) | 8/8 | 125 s (7.4x) | 0.201 | 9.4 (80,856) | 86 |
+| 4M | 16 | 3,630 s | **3/16** | fixed v3 | **9/16** | 123 s (29.6x) | 0.699 | 7.9 (32,909) | 139 |
+| | | | | sqrt(n) | **8/16** | 326 s (11.1x) | 0.427 | 10.5 (107,494) | 148 |
+
+(Token counts: 128K = 130,886 mean, 1M = 989,581, 2M = 2,019,503, 4M = 4,038,617. `python -m modal_rd.stage_c_report
+<results> <tags>` regenerates this table; runs are merged per prompt.)
+
+**niah_single_2** (one needle, essay haystack) at 4M (4,038,931 tokens): fixed v3 **4/4** (124 s prefill, 7.8 ms/token,
+33K cache), sqrt(n) **4/4** (322 s, 10.4 ms/token, 107K cache). Dense (teacher-forced, idx 0-1): **2/2**, gold value
+log p -0.05 on both (idx0 with the answer prefix " ", which dense opens with; the first pass forced the sparse arm's
+empty prefix and read dense's leading space as a mismatch, `f4_single_dense_a_sp`). One needle at 4M is easy for every
+method; the differences appear when several needles compete.
+
+Decode: dense full-cache decode at 1M is 41 ms/token (stage B, same architecture); at 2M and 4M the dense KV cache
+(262 GB, 537 GB) does not fit on one B200, so dense cannot decode there at all on one GPU. The evicted caches are
+33K keys (fixed v3) or ~107K keys (sqrt(n)) at 4M: 4.3 GB and 14 GB.
+
+### C.4 Why 4M multikey is hard, and dense fails it
+
+Every 4M miss (both arms) answers with the value of *another* needle (e.g. idx0: asked golden-umbra = 8041937,
+answered amber-lantern's 3067362). Diagnosis on the failing prompts (`d1_4m_idx0`, `d2_4m_idx5`, `--sparse-forced`:
+the arm's own prefill with the gold answer teacher-forced, so the answer positions attend over every key with no
+eviction):
+
+* idx0: the sparse prefill itself prefers the distractor (fixed v3: log p 306... = -2.45 vs gold 804... = -4.57;
+  sqrt(n): -1.12 vs -4.49). Eviction variants (keep 64K, pool 16, max-of-queries scoring) all still answer 3067362.
+* idx5: without eviction the gold value narrowly wins (-1.04 vs -1.16), with eviction decode picks the distractor;
+  again no eviction variant fixes it.
+* Routing only the question region (`vertical_scope` 4096, so needle tokens never see the question's routed keys)
+  does not fix it either (idx0 answers a third distractor, 2494667; stopped after 4 rows).
+
+So at 4M the model sits near a tie between needles, and small perturbations flip it. Dense is not better: on these
+two prompts dense's answer is wrong on both (idx0: "The answer magic golden-umbra is: 2491937", gold log p -5.98;
+idx1: 1000892 where gold 6790892 has log p -8.79), while Bigger Bird answers idx1 correctly with both arms. C.5
+extends this to 16 prompts.
+
+The dense baseline was verified before this was believed (`sdpa_check.py`): with a planted strongly-matching key at
+0.85 n, causal SDPA (default = cuDNN, and flash) matches the int64-addressed Triton kernel in exact mode on the last
+256 query rows at 1M, 2M, 2.2M and 4.04M (mean |diff| 2e-5 at 4.04M, planted key at 3.43M). So the 4M dense numbers
+are the model's own behaviour, not an overflow.
+
+**Theory (attention dilution).** For a query whose relevant key has logit s and whose n - 1 other keys have logits
+with E[exp] = mu (roughly length-independent for a fixed haystack type), the dense weight on the relevant key is
+e^s / (e^s + (n - 1) mu), which falls like 1/n once (n - 1) mu >> e^s: at 4M every retrieval head's signal competes
+with ~4x more background mass than at 1M. Bigger Bird's softmax runs over sink + window + routed keys only, a set
+of size B(n) << n, so the background mass is (B - 1) mu and the routed relevant key keeps weight
+e^s / (e^s + (B - 1) mu): bounded below independently of n as long as the key is routed. This is the same
+restriction (renormalized real keys) that A2.1 found stays in distribution; past the length where dense dilution
+dominates, it can be *more* faithful to the trained behaviour than full attention. It predicts (i) dense accuracy
+falls at the longest lengths even for a model trained there, and (ii) the sparse arms' errors there are routing /
+binding errors (wrong needle), not dilution, which is what C.4 shows.
+
+**Refinement (C.5 data).** Background mass scales every needle's weight by the same factor, so dilution alone cannot
+change *which* needle wins; it shrinks the content signal until something else decides. C.5 shows what decides for
+dense at 4M: a positional prior toward the start of the context. Dense's log-prob of the gold value falls from a
+median of -0.04 (1M) and -0.20 (2M) to -4.6 (4M), and 11 of its 13 wrong 4M answers are the value of the needle at
+depth 0, which sits at tokens 30-44, right after the chat header and next to the attention sink. Bigger Bird attends
+to that same needle exactly in every layer (it lies inside the 64-token sink), yet the fixed budget never answers with
+it and sqrt(n) does in 4 of 8 misses: with the softmax restricted to B(n) keys, the content match to the gold needle
+more often outweighs the positional prior. Whether the prior comes from sink proximity or from RoPE at near-maximal
+distance (depth 0 is ~4.04M positions back, close to the 4.29M the checkpoint was trained to) is untested; moving the
+first needle away from the start would separate the two.
+
+### C.5 Accuracy vs context length: dense and Bigger Bird on the same prompts
+
+Dense teacher-forced on every multikey prompt at 1M and 2M (8 each) and 4M (16), with both eviction arms on the same
+prompts (tags f3_mk_dense_2..7, g1_4m_8..15, g2_1m, g3_2m_a/b; `python -m modal_rd.stage_c_errors <results> <work>`
+regenerates the tests and the attribution below; `stage_c_accuracy.py` draws the figure).
+
+| length | prompts | dense | fixed v3 | sqrt(n) | either arm | dense gold-value log p (median) |
+|---|---:|---:|---:|---:|---:|---:|
+| 1M | 8 | 8/8 | 7/8 | 8/8 | 8/8 | -0.04 |
+| 2M | 8 | 7/8 | 8/8 | 8/8 | 8/8 | -0.20 |
+| 4M | 16 | **3/16** | **9/16** | **8/16** | 12/16 | -4.57 |
+
+Paired at 4M: fixed v3 is right where dense is wrong on 7 prompts and the reverse on 1 (exact McNemar, two-sided
+p = 0.070); sqrt(n): 5 and 0 (p = 0.062). Suggestive, not significant at 0.05 with 16 prompts. The comparison with
+fixed v3 scores like with like: dense is teacher-forced with v3's own answer prefix, so "v3 exact" and "dense value
+correct" both ask whether the value after that same prefix is the gold one (sqrt(n)'s prefix can differ in wording).
+
+Which needle each wrong answer names (prompts regenerated locally; needles at depth 0, 1/3, 1/2 = queried, 2/3; a
+dense answer is attributed by its first value token):
+
+| method (wrong answers) | depth 0 | depth 1/3 | depth 2/3 | no needle |
+|---|---:|---:|---:|---:|
+| dense, 4M (13) | 11 | 0 | 2 | 0 |
+| fixed v3, 4M (7) | 0 | 0 | 7 | 0 |
+| sqrt(n), 4M (8) | 4 | 2 | 2 | 0 |
+
+(Shorter lengths: dense's one 2M miss names the 2/3 needle; fixed v3's one 1M miss the 1/3 needle.) No method invents a
+number: every error is a binding error. They differ in direction. Dense at 4M falls back to the first needle in the
+document (primacy; see the refinement in C.4). Fixed v3 always picks the competitor nearest the question (depth 2/3,
+~1.35M tokens back and outside its 16K window, so it is reached by routing): with a small routed set the closer of two
+routed needles wins (recency). sqrt(n), with ~6x the keys, errs in no single direction.
+
+Takeaways: (1) dense attention on this 4M-trained checkpoint is reliable through 2M (15/16) and collapses at 4M
+(3/16); (2) training-free Bigger Bird degrades far less at 4M (9/16 and 8/16; 12/16 answered by at least one arm)
+while running prefill 11-30x faster and decoding from a 4.3-14 GB cache that fits where dense's 529 GB cannot; (3) all
+errors at 4M are wrong-needle errors, with method-specific directions, which points at binding (which needle the
+query attaches to) rather than recall as the thing to improve.
+
+## Verdict after stage C (2026-12-05)
+
+* **What holds, measured on one B200, training-free:** 4M-token prompts with prefill 29.6x (fixed v3, 2.0 min) and
+  11.1x (sqrt(n), 5.4 min) faster than single-pass dense (60.5 min), decode at 7.9 / 10.5 ms per token from a 33K /
+  107K-token cache (4.3 / 14 GB; dense would need 529 GB, which does not fit on one GPU at 2M or beyond). Single
+  needle at 4M: 4/4 for both arms and 2/2 for dense. Multi-needle: on par with dense through 2M (fixed 15/16,
+  sqrt(n) 16/16, dense 15/16 over 1M and 2M) and ahead of it at 4M (9/16 and 8/16 vs 3/16, p ~ 0.06-0.07).
+* **What does not:** 4M multi-needle is far from solved by any method (best single arm 9/16). The 4M advantage over
+  dense comes from dense failing (primacy), not from Bigger Bird being perfect. Samples are small (16 prompts at 4M,
+  one task, one needle depth, one checkpoint).
+* **Fixed vs sqrt(n): fixed is the final model** (C.6). Over 92 paired prompts on three tasks at 1M-4M, fixed
+  scores 55 exact vs 51 for sqrt(n) (paired 9:5, p = 0.42), is 2.6x faster at 4M, and keeps a constant 33K cache and
+  7.9 ms/token decode. Growing the budget does not recover details a fixed budget misses on these tasks: on 4-hop
+  variable tracking fixed is best (15/17 vs 12/17), and growing only the routed keys is worse than fixed (8:0, p = 0.008).
+* **Theory:** dilution (dense weight on the relevant key falls like 1/n, restricted softmax keeps it bounded) explains
+  why the gold signal survives in Bigger Bird and collapses in dense; the direction of the errors (dense: primacy;
+  fixed: recency) is set by positional priors once the content signal is weak.
+
+**Next:** (a) separate sink proximity from RoPE distance as the source of dense's primacy (put filler before the first
+needle) and test other needle depths and tasks (multi-value, multi-query) at 4M; (b) more 4M prompts to settle the
+dense comparison (16 more would make a 7:1 split significant); (c) binding fixes for the sparse arms (C.6: a larger routed set
+adds look-alike distractors and hurts, so the fix must rank routed keys better, not route more); (d) a short adaptation run (router
+distillation or LoRA at a 4K budget) for SubQ-class sparsity; (e) a GQA-packed Blackwell kernel (the v6 kernel reads
+each KV head 4x).
+
+Stage C spend: ~40 B200-hours on Modal (kernel work, 1M-4M runs, dense baselines; ~24 of them for the dense answer
+checks), about $250 at list price; stages A2 + B were ~11 H100-hours and ~5 B200-hours.
+
+### C.6 Final-model study: does the budget need to grow with context? (window x routed keys)
+
+Question: a fixed budget sees a shrinking share of a growing context (17K of 4M keys), so does it miss details that a
+growing budget keeps? Factorial over the two parts of the sqrt(n) budget, every arm on the same prompts:
+fixed (16K window, 512 routed), routes-sqrt (16K window, 512 x sqrt(n / 128K) routed, 2,880 at 4M; same 33K cache),
+window-sqrt (window 16K x sqrt(n / 128K), 96K at 4M; 512 routed), sqrt(n) (both). Tasks: multikey (4 needles, ask for
+one), multi-query (4 keys asked at once, all 4 values needed), 4-hop variable tracking (VAR_B = VAR_A ... the
+question names only VAR_E, so the needed statements are never mentioned by it), multi-value (4 values for one key).
+`python -m modal_rd.budget_factorial <results>`; tags h1_mk_*, h2_*. Exact count (mean partial credit):
+
+| task | length | prompts | fixed | routes-sqrt | window-sqrt | sqrt(n) |
+|---|---|---:|---:|---:|---:|---:|
+| multikey | 1M | 8 | 7/8 | 6/8 | 8/8 | 8/8 |
+| | 2M | 8 | 8/8 | 5/8 | 8/8 | 8/8 |
+| | 4M | 16 | **9/16** | 7/16 | 5/16 | 8/16 |
+| multi-query | 1M | 8 | 7/8 (0.97) | 7/8 (0.97) | 7/8 (0.97) | 5/8 (0.91) |
+| | 2M | 6 | 5/6 | 5/6 | 5/6 | 5/6 |
+| | 4M | 5 | 4/5 (0.95) | 4/5 (0.95) | 5/5 | 5/5 |
+| variable tracking | 1M | 8 | 8/8 | 8/8 | 7/8 | 8/8 |
+| | 2M | 2 | 2/2 | 2/2 | 1/2 | 1/2 |
+| | 4M | 7 | **5/7** | 3/7 | 2/7 | 3/7 |
+| **all three** | | 92 | **55** | 47 | 48 | 51 |
+
+Multi-value is uninformative: every arm answers with a single value at every length (partial 0.25-0.44, exact 0), a
+property of the model and prompt, not the budget. Paired over the 92 prompts, fixed vs routes-sqrt 8:0 (p = 0.008),
+vs window-sqrt 11:4 (p = 0.12), vs sqrt(n) 9:5 (p = 0.42). Cost at 4M: fixed 123 s prefill, 7.9 ms/token, 33K cache;
+routes-sqrt 140 s, 7.9 ms, 33K; window-sqrt 301 s, 10.4 ms, 107K; sqrt(n) 326 s, 10.5 ms, 107K.
+
+Reading: (1) more routed keys alone hurts: routing pulls in more look-alike needles and the model binds to the wrong
+one (C.5's binding errors); (2) a wider window alone helps through 2M and hurts at 4M; (3) together (sqrt(n)) they
+roughly cancel to fixed's accuracy at 2.6x the prefill time and 3.3x the cache. On these tasks the "missing details"
+risk does not materialize: what the answer needs is reached by routing, and extra budget adds distractors as well as
+signal. Verdict: **fixed budget** (sink 64 + window 16K + 512 routed + exact tail 256, KV eviction to 33K) is the final
+model. Limits: these synthetic tasks need a bounded amount of evidence; tasks whose needed evidence grows with the
+context (summaries, counting over the whole document; this builder's cwe / fwe are fixed 210-word bags, so they do
+not test it, and its niah_multikey_2 is ambiguous: 240 keys reused ~22 times each) are untested, and are where a
+growing budget could still win. Some multi-query and variable-tracking prompts are missing because the Modal
+workspace was disabled mid-run (2M variable tracking has 2 prompts).
+
+Stage C.6 spend: ~16 B200-hours (~$100); stage C total ~56 B200-hours (~$350 at list price).
+
+
+### C.7 BABILong (multi-fact reasoning in book text): at the floor beyond 128K, dense included
+
+`modal_rd/babilong.py` builds BABILong-style prompts at any length: bAbI qa1-qa5 facts (RMT-team/babilong 0k,
+pinned) inserted in order at random sentence slots of PG19 test books (pinned), question at the end; scored by the
+first answer-vocabulary word in the reply. Run on the second Modal workspace (tags bl_qa*_short / 2m / 4m_*); 12 of 20 jobs
+were cancelled mid-run (over the workspace's 10-GPU concurrency), so counts are partial. Exact answers:
+
+| task | 128K: dense / fixed / sqrt(n) | 1M | 2M (fixed / sqrt(n)) | 4M (fixed / sqrt(n)) |
+|---|---|---|---|---|
+| qa1 latest location | 3/4 / 3/8 / 3/8 | 1/3 / 0/3 / 0/3 | 1/8 / 1/8 | 1/8 / 1/8 |
+| qa2 two facts | 2/4 / 1/8 / 1/8 | 0/4 / 0/4 / 0/4 | 0/8 / 0/8 | 0/8 / 0/8 |
+| qa3 three facts | 1/4 / 0/8 / 0/8 | 0/1 / 0/1 / 0/1 | 0/7 / 0/7 | 0/4 / 0/4 |
+| qa4 room relations | 2/4 / 4/8 / 4/8 | 0/1 / 0/1 / 1/1 | 0/5 / 0/5 | 0/6 / 0/6 |
+| qa5 who gave what | - | - | 6/8 / 7/8 | 0/1 / 0/1 |
+
+On the same prompts, dense 8/16 vs 4/16 for both sparse settings at 128K (identical there by construction) and 1/9 vs
+0/9 and 1/9 at 1M. Wrong answers name places from the novel ("orchard", "Perth", "the temple") rather than a bAbI room,
+so the scorer is not the cause. Readings: (1) beyond 128K this 8B checkpoint fails BABILong with dense attention too,
+so the benchmark cannot separate fixed from sqrt(n) there (paired over 1M-4M: fixed-only 1, sqrt(n)-only 3); (2) at
+128K the 17K-key budget loses to dense on multi-fact reasoning in natural text (8 vs 4 of 16): facts that look like
+ordinary narrative sentences are not routed as reliably as distinctive needles. This is a limitation of the budget
+itself, not of how it scales. Stopped here rather than finishing the cancelled jobs, since the remaining cells are at
+the floor. (D.1 reruns 128K with 80 prompts: the gap is smaller than these 16 prompts suggested, 34 vs 28 of 80, p = 0.15.)
+
+## Stage D: per-tile routing for multi-fact reasoning (B200, 2026-12-06)
+
+Question: can routing close the multi-fact gap C.7 found at 128K, and does it carry to 4M? Diagnosis first: in every
+BABILong reply the answer word is the first generated token, which comes from the prefill logits of the last prompt
+position. That position is in the exact tail (it attends to every key exactly), so KV eviction cannot cause the gap;
+it comes from the sparse prefill of the haystack, i.e. how the fact sentences' keys and values are built. The fixed
+model routes 512 keys chosen by the question and shares them with every query, so a fact deep in the book reaches
+other far facts only if the question happened to route them.
+
+Change (`RDAttention(route_extra="tile2", route_extra_k=512)`, arm `v3tile_evict`): every 64-query tile also gets 512
+far tokens of its own, chosen by the v5t token router (A2.2: tree search over a key-block pyramid, then the tokens with
+the most estimated attention mass summed over the tile's queries), on top of the 512 shared question routes
+(deduplicated: a key routed twice would count twice in the softmax). Eviction still uses the shared routes, so the
+decode cache and speed are unchanged. CPU check against brute-force attention over the same key set: max error 9e-7.
+Controls at the same +512 keys per query: 1,024 shared routes (`v3v1k_evict`), and a 256-token sink that covers the
+task instruction (`v3s256_evict`).
+
+### D.1 BABILong qa1-qa5 at 128K (80 prompts, every arm on the same prompts)
+
+`python -m modal_rd.stage_d_report <results> d1_`; tags d1_qa*_{0,8}. Exact answers per task (16 prompts each):
+
+| arm | qa1 | qa2 | qa3 | qa4 | qa5 | all | agrees with dense (1st token) | mean / median KL vs dense | prefill |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| dense | 5 | 4 | 3 | 6 | 16 | **34/80** | - | - | 11.7 s |
+| fixed | 5 | 1 | 1 | 5 | 16 | 28/80 | 40/80 | 0.706 / 0.386 | 4.9 s |
+| **fixed + tile routes** | 4 | 2 | 1 | 8 | 16 | **31/80** | **44/80** | **0.553 / 0.252** | 17.8 s |
+| fixed, 1K shared routes | 5 | 1 | 3 | 5 | 16 | 30/80 | 42/80 | 0.591 / 0.364 | 4.9 s |
+| fixed, sink 256 | 5 | 1 | 2 | 5 | 16 | 29/80 | 41/80 | 0.693 / 0.358 | 4.8 s |
+
+Paired: dense vs fixed 9:3 prompts (p = 0.15); dense vs tile routes 7:4 (p = 0.55). Per prompt, tile routes are closer
+to dense (lower first-token KL) than fixed on 55 of 80 (sign test p = 0.001) and than the budget-matched 1K-shared
+control on 50 of 80 (p = 0.03); they have the lowest KL on four of five tasks. The 256-token sink does nothing (41:39).
+
+Reading: (1) with 80 prompts the reasoning gap at 128K is small and not significant (34 vs 28; C.7's 8 vs 4 of 16
+overstated it), and dense itself is near chance on qa1-qa3 (5, 4, 3 of 16; chance is ~1/6), so BABILong at this
+length separates arms mostly through KL, not accuracy; (2) per-tile routing is a real fidelity gain beyond simply
+adding keys (35% lower median KL, significant against the same-budget control) and recovers half the exact-answer gap,
+but the accuracy gain (+3) is not significant; (3) the PyTorch router costs 13 s per 128K prompt (3.6x the fixed
+prefill), launch-bound (128 tiles per step); D.2 batches 512 tiles per step and drops a padded copy of Q (34 GB at 4M).
+
+### D.2 At 4M: per-tile routes hurt (stopped early)
+
+Stage C prompts (`python -m modal_rd.stage_d_4m <results>`; tags d2_vt_4m_*, d2_mk_4m_*, paired with the stage C files):
+4-hop variable tracking (~4.01M tokens) with fixed rerun in the same job, and multikey (~4.04M) against the stored
+stage C fixed / sqrt(n) / dense answers on the identical seeded prompts. The rerun fixed arm reproduces stage C's
+answers exactly on the two prompts both ran. Results when stopped (10 of 32 planned prompts):
+
+| task | prompts | dense | fixed | fixed + tile routes | tile vs fixed |
+|---|---:|---:|---:|---:|---|
+| variable tracking | 6 | - | 4/6 | 1/6 | +0 / -3 |
+| multikey | 4 | 1/3 | 3/4 | 2/4 | +0 / -1 |
+| prefill (mean) | | 3,668 s | 120 s | 519 s | 4.3x slower |
+
+Every prompt where the two differ goes against tile routes (0:4, p = 0.13). Peak memory 150 GB vs 138 GB; decode is
+unchanged (7.8-8.0 ms/token from the same 33K cache). Stopped early: even neutral results on the remaining prompts would
+not justify a 4.3x slower 4M prefill with no accuracy gain, so the sqrt(n) + tile-routes arm was not run either.
+
+Reading: per-tile routing does what it was built to do: each haystack tile reaches the far keys it attends to,
+so the model behaves more like dense (D.1: lower KL). But at 4M dense itself fails (C.3: multikey 3/16), and the far
+keys a tile pulls in are mostly look-alikes (other VAR statements, other needles), the same distractor effect C.6 found
+for more shared routes. Matching dense is the right target only at lengths where dense works; beyond that, the fixed
+budget's restriction is what keeps the answer (C.4).
+
+### Verdict after stage D
+
+* Per-tile routing is not adopted: a small, non-significant gain at 128K (31 vs 28 of 80; significantly closer to
+  dense), a loss at 4M (0:4), and 3.6-4.3x slower prefill with the PyTorch router. It stays in the code as an opt-in
+  (`route_extra="tile2"`, default off).
+* The multi-fact reasoning gap at 128K is smaller than C.7 suggested: 34 vs 28 of 80 (p = 0.15), with dense itself near
+  chance on qa1-qa3, so BABILong cannot measure it well with this checkpoint.
+* **Fixed stays the final model.** With tile routes failing at 4M, the dynamic (sqrt(n)) + tile combination was not
+  tested.
+
+Stage D spend: ~2.5 B200-hours (D.1) + ~4.7 B200-hours (D.2, stopped early), about $50 on the second Modal workspace.

@@ -75,13 +75,14 @@ def tree_route(qt, PK, eb, m, B, scale, beam=None):
 
 
 @torch.inference_mode()
-def tile2_routes(q, k, *, sink, window, vertical, groups, scale, m=62, cand_mult=4, step_bytes=256 * 2 ** 20):
+def tile2_routes(q, k, *, sink, window, vertical, groups, scale, m=62, cand_mult=4, step_bytes=1 << 30):
     """Token routes per 64-query tile, shared by the query heads of each KV head: [H, ceil(n / 64), vertical].
 
     Per tile: e0 = floor((first query - window + 1 - sink) / 64) far base blocks (all routed tokens then lie before
     every query's window); the tree router proposes cand_mult * vertical / 64 blocks using all g * 64 queries of the
     tile, then the `vertical` candidate tokens with the largest estimated mass sum_i exp(q_i . k_j * scale - M_i)
-    are kept. Cost O(n log n * d) for fixed budgets; no n x n score matrix."""
+    are kept. Cost O(n log n * d) for fixed budgets; no n x n score matrix. Queries are read per step (no padded copy
+    of Q: 34 GB at 4M tokens); `step_bytes` sizes the per-step candidate-score buffer (bigger = fewer kernel launches)."""
     H, n, d = q.shape[1], k.shape[-2], k.shape[-1]
     hk = H // groups
     S, W, R = sink, window, vertical
@@ -99,14 +100,15 @@ def tile2_routes(q, k, *, sink, window, vertical, groups, scale, m=62, cand_mult
     B = max(1, cand_mult * R // KB)
     # Tiles per step so the fp32 [tiles, g*64, B*64] candidate-score buffer stays near step_bytes.
     tiles_per_step = max(8, int(step_bytes // (4 * groups * KB * B * KB)))
-    qpad = F.pad(q[0], (0, 0, 0, nt * KB - n))                                       # [H, nt*64, d]
     for h in range(hk):
         kh = k[0, h]
         kbsum = kh[S:S + nbk * KB].reshape(nbk, KB, d).sum(1, dtype=torch.float32)
         PK = F.pad(kbsum.double().cumsum(0), (0, 0, 1, 0))
         for t0 in range(t_lo, nt, tiles_per_step):
             t1 = min(nt, t0 + tiles_per_step)
-            qt = qpad[h * groups:(h + 1) * groups, t0 * KB:t1 * KB].float()
+            qt = q[0, h * groups:(h + 1) * groups, t0 * KB:min(n, t1 * KB)].float()
+            if qt.shape[1] < (t1 - t0) * KB:                                         # last tile: zero-pad to 64
+                qt = F.pad(qt, (0, 0, 0, (t1 - t0) * KB - qt.shape[1]))
             qt = qt.reshape(groups, t1 - t0, KB, d).transpose(0, 1).reshape(1, t1 - t0, groups * KB, d)
             blk = tree_route(qt, PK, eb[t0:t1], m, B, scale)[0]                       # [Tc, B]
             cand = (S + blk.clamp(min=0)[..., None] * KB + torch.arange(KB, device=q.device)).flatten(-2)

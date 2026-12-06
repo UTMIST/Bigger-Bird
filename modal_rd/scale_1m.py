@@ -58,6 +58,15 @@ ARMS["v3_evict_obsmax"] = {**ARMS["v3_evict"], "evict_obs": 64, "evict_obs_max":
 # other needles through the question's routed set (shared-route contamination hypothesis, stage C).
 ARMS["v3_scope"] = {**ARMS["v3_evict"], "vertical_scope": 4096}
 ARMS["v3sqrt_scope"] = {**ARMS["v3sqrt_evict"], "vertical_scope": 4096}
+# Factorial split of the sqrt(n) budget (window x routed keys): only the routed keys grow, or only the window grows.
+ARMS["v3route_evict"] = {**ARMS["v3_evict"], "vertical_sqrt": 512 / 131072 ** 0.5}
+ARMS["v3win_evict"] = {**ARMS["v3_evict"], "window_pow": 0.5, "budget_ref": 131072}
+# Stage D (multi-fact reasoning, BABILong): per-64-query-tile token routes (v5t router) added to the shared question
+# routes, so each haystack tile also reaches the far tokens it attends to itself; eviction is unchanged. Controls at
+# the same +512 keys per query: twice the shared routes; and a 256-token sink that covers the task instruction.
+ARMS["v3tile_evict"] = {**ARMS["v3_evict"], "route_extra": "tile2", "route_extra_k": 512, "block_m": 64}
+ARMS["v3v1k_evict"] = {**ARMS["v3_evict"], "vertical": 1024}
+ARMS["v3s256_evict"] = {**ARMS["v3_evict"], "sink": 256}
 FULL_CACHE_SPARSE = ("v3", "v5t")      # single-pass sparse prefill into the full cache
 TIMING_STEPS = 64
 KERNEL = {}                            # --kernel block_m,block_n,num_warps,num_stages for every sparse arm
@@ -72,7 +81,7 @@ ATTN_DEFAULTS = {k: p.default for k, p in inspect.signature(rd.RDAttention.__ini
 
 def set_arm(model, cfg):
     for layer in model.model.layers:
-        for k, v in {**ATTN_DEFAULTS, **cfg, **KERNEL}.items():
+        for k, v in {**ATTN_DEFAULTS, **KERNEL, **cfg}.items():      # an arm's own block_m (tile routes) wins
             setattr(layer.self_attn, k, v)
 
 
@@ -183,19 +192,23 @@ def run_lean(model, ids, arm, max_new, eos, chunk):
 
 
 @torch.inference_mode()
-def dense_forced(model, tokenizer, ids, chunk, gens, gold, dense=True):
+def dense_forced(model, tokenizer, ids, chunk, gens, gold, dense=True, prefix=None):
     """Dense answer without a KV cache: one single-pass dense prefill over prompt + forced continuation, reading the
     argmax at every forced position (teacher forcing). If every argmax equals the forced token, greedy dense decoding
     produces exactly that continuation. The continuation is the first sparse arm's answer prefix (text before its first
-    digit, e.g. " " or " The answer is: ") followed by the gold value and ".". At the value's first token the log-probs
+    digit, e.g. " " or " The answer is: "; " " when that is empty, as dense opens with a space) followed by the gold
+    value and ".". At the value's first token the log-probs
     of the gold value and of each sparse arm's (different) value show which needle dense retrieves.
     With dense=False the current (eviction) arm prefills instead: the forced positions lie in its exact tail, so they
     attend over every sparse-prefilled key without eviction; that separates prefill errors from eviction errors.
+    `prefix` overrides the answer prefix. "value_correct": the argmax at every value position equals the gold value's
+    tokens given the forced prefix (the needle is retrieved even if dense would word the prefix differently).
     Returns (first-position log-probs for KL, report)."""
     from modal_rd.lean_prefill import lean_prefill
     import re as _re
     first = next((g for g in gens.values() if _re.search(r"\d", g)), " ")
-    prefix = first[:_re.search(r"\d", first).start()] if _re.search(r"\d", first) else " "
+    if prefix is None:
+        prefix = (first[:_re.search(r"\d", first).start()] if _re.search(r"\d", first) else " ") or " "
     forced = tokenizer(prefix + gold + ".", add_special_tokens=False)["input_ids"]
     vpos = len(tokenizer(prefix, add_special_tokens=False)["input_ids"])
     full = torch.cat([ids, torch.tensor([forced[:-1]], device=ids.device)], 1)
@@ -207,7 +220,8 @@ def dense_forced(model, tokenizer, ids, chunk, gens, gold, dense=True):
     rep = {"forced_text": prefix + gold + ".", "forced": forced, "argmax": argmax,
            "argmax_text": tokenizer.decode(argmax), "generates_forced": argmax == forced,
            "first_mismatch": next((i for i, (a, b) in enumerate(zip(argmax, forced)) if a != b), None),
-           "value_pos": vpos, "prefill_s": prefill_s, "peak_gb": torch.cuda.max_memory_allocated() / 1e9}
+           "value_pos": vpos, "value_correct": argmax[vpos:len(forced) - 1] == forced[vpos:len(forced) - 1],
+           "prefill_s": prefill_s, "peak_gb": torch.cuda.max_memory_allocated() / 1e9}
     if vpos < len(forced):
         lp = logp[vpos]
         rep["gold_value_logp"] = float(lp[forced[vpos]])
@@ -279,7 +293,20 @@ def kl_vs_dense(dense_logp, logp):
             "top1_agree": bool(dense_logp.argmax() == logp.argmax())}
 
 
+def prepare_rows(tokenizer, a, size, count, start=0):
+    """RULER-style rows (size = haystack bytes) or BABILong rows (task babilong_qaN; size = target tokens)."""
+    if a.task.startswith("babilong_"):
+        from modal_rd.babilong import prepare_babilong
+        return prepare_babilong(tokenizer, a.task, size, count, start=start), 0
+    from modal_rd.niah import prepare_task
+    return prepare_task(tokenizer, a.task, size, count, depth=a.depth, start=start)
+
+
 def score(gen, answers):
+    if len(answers) == 1 and re.fullmatch(r"\d", answers[0]):     # vt: one digit; substring matching is too lenient
+        m = re.search(r"(?<![\w.])\d(?![\w])", gen)
+        hit = bool(m) and m.group(0) == answers[0]
+        return hit, float(hit)
     flat = re.sub(r"\s", "", gen)
     hits = [a in flat for a in answers]
     return all(hits), sum(hits) / len(hits)
@@ -333,6 +360,7 @@ def main():
     p.add_argument("--kernel-impl", default="v3", choices=["v3", "v6", "v6tma"], help="sparse prefill kernel")
     p.add_argument("--sparse-forced", default="",
                    help="arms (comma list) followed by a teacher-forced pass of that arm (prefill vs eviction diagnosis)")
+    p.add_argument("--forced-prefix", default=None, help="answer prefix for --dense-forced (default: the sparse arm's)")
     p.add_argument("--dense-forced", action="store_true",
                    help="lean dense = teacher-forced pass over the sparse answer prefix + gold value (dense answer check)")
     p.add_argument("--tag", required=True)
@@ -375,7 +403,7 @@ def main():
         if bad:
             raise RuntimeError(f"lean prefill disagrees with the HF path: {bad}")
     # Correctness gate + warm-up (Triton compiles, cuBLAS heuristics) on a short prompt, untimed.
-    rows, _ = prepare_task(tokenizer, a.task, a.check_bytes, 1, depth=a.depth)
+    rows, _ = prepare_rows(tokenizer, a, a.check_bytes // 5 if a.task.startswith("babilong_") else a.check_bytes, 1)
     ids = tokenize_prompt(tokenizer, rows[0]["text"], return_tensors="pt", truncation=False)["input_ids"].cuda()
     if not a.lean:
         report["chunk_check"] = check_chunked(model, tokenizer, ids, max(4096, ids.shape[1] // 4))
@@ -395,7 +423,7 @@ def main():
 
     for part in a.plan.split(","):
         nbytes, count = map(int, part.split(":"))
-        rows, skipped = prepare_task(tokenizer, a.task, nbytes, count, depth=a.depth, start=a.start)
+        rows, skipped = prepare_rows(tokenizer, a, nbytes, count, a.start)
         for j, row in enumerate(rows):
             ids = tokenize_prompt(tokenizer, row["text"], return_tensors="pt", truncation=False)["input_ids"].cuda()
             n = ids.shape[1]
@@ -424,7 +452,8 @@ def main():
                 try:
                     if a.lean and arm == "dense" and a.dense_forced:
                         gens = {k: v["generated"] for k, v in rec["results"].items() if "generated" in v}
-                        logp_first, forced_rep = dense_forced(model, tokenizer, ids, a.lean_chunk, gens, row["answers"][0])
+                        logp_first, forced_rep = dense_forced(model, tokenizer, ids, a.lean_chunk, gens, row["answers"][0],
+                                                              prefix=a.forced_prefix)
                         r = {"ids": [int(logp_first.argmax())], "logp": logp_first, "prefill_s": forced_rep["prefill_s"],
                              "gen_steps": 0, "gen_s": 0.0, "decode_ms_per_token": float("nan"), "decode_cache_len": 0,
                              "prefill_only": True, "peak_gb": forced_rep["peak_gb"], "forced": forced_rep}
@@ -443,7 +472,12 @@ def main():
                     continue
                 gen = tokenizer.decode(r.pop("ids"), skip_special_tokens=True)
                 logp = r.pop("logp")
-                exact, partial = score(gen, row["answers"])
+                if row.get("vocab"):                          # BABILong: first answer-vocabulary word in the reply
+                    from modal_rd.babilong import score_vocab
+                    exact = score_vocab(gen, row["answers"][0], row["vocab"])
+                    partial = float(exact)
+                else:
+                    exact, partial = score(gen, row["answers"])
                 if arm == "dense":
                     dense_logp = logp
                     for other, lp in pending.items():

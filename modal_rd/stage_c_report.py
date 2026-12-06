@@ -4,7 +4,8 @@
 
 Per length bucket (128K ... 4M): prompts, dense single-pass prefill (mean), each eviction arm's prefill (mean and
 speedup over dense on the same prompts), exact answers, mean first-token KL vs dense, decode ms/token, cache keys,
-peak GB, and the dense answer from the teacher-forced pass (prompts where greedy dense produces the gold value).
+peak GB, and the dense answer from the teacher-forced pass (prompts where dense's argmax is the gold value at every
+value position, given the forced answer prefix).
 """
 import json
 import sys
@@ -19,13 +20,36 @@ def bucket(n):
     return min(BUCKETS, key=lambda b: abs(b[0] - n))[1]
 
 
+def value_correct(f):
+    """Teacher-forced dense pass: the argmax at every gold-value position equals the gold token (given the forced
+    answer prefix), i.e. dense retrieves the right needle even where it would word the prefix differently."""
+    if "value_correct" in f:
+        return f["value_correct"]
+    a, fz, v = f["argmax"], f["forced"], f["value_pos"]
+    return a[v:len(fz) - 1] == fz[v:len(fz) - 1]
+
+
 def load(paths):
-    rows = []
+    """Rows from every run, merged per prompt (task, idx, tokens): an arm already measured on a prompt keeps its first
+    result, later runs only add arms (e.g. a dense follow-up on prompts whose sparse arms ran earlier), the first-token
+    KL that such a run measures for an arm it repeats, and a dense teacher-forced answer missing from the first run."""
+    merged = {}
     for p in paths:
         rep = json.loads(Path(p).read_text())
+        task = rep.get("task") or rep.get("args", {}).get("task")
         for row in rep.get("rows", []):
-            rows.append({**row, "tag": Path(p).stem})
-    return rows
+            key = (task, row.get("idx"), row["tokens"])
+            if key not in merged:
+                merged[key] = {**row, "results": dict(row["results"]), "tag": Path(p).stem}
+            else:
+                for arm, res in row["results"].items():
+                    have = merged[key]["results"].setdefault(arm, res)
+                    # a later dense pass adds what the first run lacked: the KL it measures for a repeated sparse arm,
+                    # or dense's teacher-forced answer where the first run only timed the dense prefill
+                    extra = {k: res[k] for k in ("kl_first", "forced") if k in res and k not in have}
+                    if extra:
+                        merged[key]["results"][arm] = {**have, **extra}
+    return list(merged.values())
 
 
 def summarize(rows):
@@ -40,7 +64,7 @@ def summarize(rows):
             s["dense_prefill_s"] = mean(x["prefill_s"] for x in d)
             forced = [x["forced"] for x in d if "forced" in x]
             if forced:
-                s["dense_forced"] = f"{sum(f['generates_forced'] for f in forced)}/{len(forced)}"
+                s["dense_forced"] = f"{sum(value_correct(f) for f in forced)}/{len(forced)}"
         for arm in ARMS:
             a = [r for r in rs if "prefill_s" in r["results"].get(arm, {})]
             if not a:

@@ -85,7 +85,7 @@ class RDAttention(nn.Module):
                  evict_obs_max=False, evict_pool_back=0, evict_window=0, evict_full_layers=0, dense=False, block_m=64, block_n=64,
                  num_warps=4, num_stages=2, route_mode="shared", route_block=256, key_block=64, block_score="quest",
                  summary="none", summary_m=62, window_pow=0.0, budget_ref=131072, kernel_impl="v3",
-                 kernel_tma=False):
+                 kernel_tma=False, route_extra="none", route_extra_k=512):
         super().__init__()
         cfg = base.config
         self.layer_idx = base.layer_idx
@@ -122,6 +122,12 @@ class RDAttention(nn.Module):
         # "v6": kernels/bigger_bird_flash_v6.py (same attention, unmasked window interior) for the sparse prefill
         # and the exact tail.
         self.kernel_impl, self.kernel_tma = kernel_impl, kernel_tma     # kernel_tma: v6 TMA loads (Hopper+)
+        # Per-tile routes on top of the shared (question) routes (stage D): "tile2" adds `route_extra_k` tokens per
+        # 64-query tile from the v5t token router, so haystack tokens (e.g. a fact) can reach the far tokens they
+        # themselves attend to. The shared routes still drive eviction.
+        if route_extra not in ("none", "tile2"):
+            raise ValueError("route_extra must be none or tile2")
+        self.route_extra, self.route_extra_k = route_extra, route_extra_k
         self.last_routes = None
         self.kept = None            # [Hkv, m] absolute positions left in the cache after eviction
         self._col = None
@@ -300,6 +306,23 @@ class RDAttention(nn.Module):
             flash["tma"] = self.kernel_tma
         if self.route_mode in ("chunk", "tile2"):
             chunk, routed = (self.route_block if self.route_mode == "chunk" else 64), idx
+        elif self.route_extra != "none":
+            if self.vertical_scope or self.block_m != 64:
+                raise ValueError("route_extra needs block_m=64 and no vertical_scope")
+            from modal_rd.routing_v5 import tile2_routes
+            extra = tile2_routes(q, k, sink=self.sink, window=self.window, vertical=self.route_extra_k,
+                                 groups=self.groups, scale=self.scaling)                     # [H, n/64, Rx]
+            member = torch.zeros(n, dtype=torch.bool, device=q.device)
+            for h in range(bh):                             # per head: an int64 index over all heads is 8.6 GB at 4M
+                member.zero_()
+                member[idx[h].long()] = True
+                e = extra[h]
+                dup = member[e.clamp(min=0).long()] & (e >= 0)
+                extra[h] = e.masked_fill(dup, -1)           # a key routed twice would count twice in the softmax
+            del member
+            chunk = 64
+            routed = torch.cat([idx[:, None, :].expand(-1, extra.shape[1], -1), extra], -1)
+            del extra
         elif self.vertical_scope:
             # Only query chunks overlapping the final `vertical_scope` tokens use routed columns;
             # earlier queries see sink + local only.
