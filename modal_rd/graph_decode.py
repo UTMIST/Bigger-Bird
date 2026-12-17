@@ -273,6 +273,15 @@ class StaticDecoder:
 
 
 _DECODERS = {}
+_DECODER_CLASS = None       # None: StaticDecoder. See set_decoder_class.
+
+
+def set_decoder_class(cls):
+    """Use another decoder class (same interface as StaticDecoder) for BF16/FP8 KV caches from now on, e.g. the fused
+    or tree-speculative decoders of experiments/exp_22_decode_speed. Cached decoders are dropped."""
+    global _DECODER_CLASS
+    _DECODER_CLASS = cls
+    _DECODERS.clear()
 
 
 def _evicting(model):
@@ -280,7 +289,7 @@ def _evicting(model):
 
 
 def _key(model, turbo_bits=0):
-    return tuple(id(layer.self_attn) for layer in model.model.layers) + (turbo_bits,)
+    return tuple(id(layer.self_attn) for layer in model.model.layers) + (turbo_bits, _DECODER_CLASS)
 
 
 def decoder_for(model, capacity):
@@ -291,7 +300,7 @@ def decoder_for(model, capacity):
         _DECODERS.clear()
         dec = None
         torch.cuda.empty_cache()
-        dec = _DECODERS[key] = StaticDecoder(model, capacity)
+        dec = _DECODERS[key] = (_DECODER_CLASS or StaticDecoder)(model, capacity)
     return dec
 
 
@@ -348,6 +357,8 @@ def graph_prefill(model, input_ids, max_new, headroom=4096, position_offset=0, t
         dec = _DECODERS.get(key)
         if dec is None or dec.capacity < m + max_new + 8:
             dec = decoder_for(model, m + max_new + 8 + headroom)
+    if hasattr(dec, "set_history"):             # speculative decoders draft from the prompt
+        dec.set_history(input_ids[0])
     dec.load(cache, position_offset + n, out.logits[0, -1].argmax().item())
     del cache
     return dec, out, prefill_s

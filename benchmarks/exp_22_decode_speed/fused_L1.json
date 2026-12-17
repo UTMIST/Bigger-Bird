@@ -1,0 +1,107 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "bandwidth_gbs": 566.6753337328048,
+ "rows": [
+  {
+   "layers": 1,
+   "n": 32832,
+   "impl": "fused",
+   "eager_ms": 2.5752159118652345,
+   "graph_ms": 2.730670166015625,
+   "bytes_per_layer": 570703872,
+   "bytes_fixed": 1050673152,
+   "profile": {
+    "kernels": 8,
+    "gpu_us": 2254.675,
+    "top": [
+     {
+      "name": "_head_argmax",
+      "calls": 1,
+      "us": 1438.25
+     },
+     {
+      "name": "_gate_up",
+      "calls": 1,
+      "us": 326.192
+     },
+     {
+      "name": "_gemv_residual",
+      "calls": 2,
+      "us": 214.98699999999917
+     },
+     {
+      "name": "_attn_partial",
+      "calls": 1,
+      "us": 188.29800000000068
+     },
+     {
+      "name": "_qkv_rope",
+      "calls": 1,
+      "us": 78.91600000000017
+     },
+     {
+      "name": "_finish",
+      "calls": 1,
+      "us": 4.576000000000022
+     },
+     {
+      "name": "_attn_merge",
+      "calls": 1,
+      "us": 3.456000000000131
+     }
+    ]
+   }
+  },
+  {
+   "layers": 1,
+   "n": 131072,
+   "impl": "fused",
+   "eager_ms": 3.3737823486328127,
+   "graph_ms": 3.39075927734375,
+   "bytes_per_layer": 973094912,
+   "bytes_fixed": 1050673152,
+   "profile": {
+    "kernels": 8,
+    "gpu_us": 3117.945,
+    "top": [
+     {
+      "name": "_head_argmax",
+      "calls": 1,
+      "us": 1752.346
+     },
+     {
+      "name": "_attn_partial",
+      "calls": 1,
+      "us": 738.721
+     },
+     {
+      "name": "_gate_up",
+      "calls": 1,
+      "us": 326.5709999999999
+     },
+     {
+      "name": "_gemv_residual",
+      "calls": 2,
+      "us": 214.34400000000005
+     },
+     {
+      "name": "_qkv_rope",
+      "calls": 1,
+      "us": 78.41200000000026
+     },
+     {
+      "name": "_finish",
+      "calls": 1,
+      "us": 4.255000000000109
+     },
+     {
+      "name": "_attn_merge",
+      "calls": 1,
+      "us": 3.2959999999998217
+     }
+    ]
+   }
+  }
+ ],
+ "fits": {}
+}

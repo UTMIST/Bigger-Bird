@@ -1,0 +1,74 @@
+[
+ {
+  "file": "benchmarks/exp_21_kascade/phase4/nemotron_graph_long_128k.json",
+  "drafter": "pld",
+  "gamma": 3,
+  "runs": 30,
+  "tokens": 5404,
+  "steps": 4294,
+  "tokens_per_step": 1.2585002328830928
+ },
+ {
+  "file": "benchmarks/exp_21_kascade/phase4/nemotron_graph_long_128k.json",
+  "drafter": "pld",
+  "gamma": 5,
+  "runs": 30,
+  "tokens": 5404,
+  "steps": 4253,
+  "tokens_per_step": 1.2706324947096168
+ },
+ {
+  "file": "benchmarks/exp_21_kascade/phase4/nemotron_graph_long_128k.json",
+  "drafter": "pld",
+  "gamma": 7,
+  "runs": 30,
+  "tokens": 5404,
+  "steps": 4227,
+  "tokens_per_step": 1.2784480719186184
+ },
+ {
+  "file": "benchmarks/exp_21_kascade/phase4/nemotron_graph_long_128k.json",
+  "drafter": "pld",
+  "gamma": 15,
+  "runs": 30,
+  "tokens": 5404,
+  "steps": 4218,
+  "tokens_per_step": 1.28117591275486
+ },
+ {
+  "file": "benchmarks/exp_21_kascade/phase4/nemotron_graph_long_128k.json",
+  "drafter": "suffix",
+  "gamma": 3,
+  "runs": 30,
+  "tokens": 5404,
+  "steps": 4193,
+  "tokens_per_step": 1.2888146911519198
+ },
+ {
+  "file": "benchmarks/exp_21_kascade/phase4/nemotron_graph_long_128k.json",
+  "drafter": "suffix",
+  "gamma": 5,
+  "runs": 30,
+  "tokens": 5404,
+  "steps": 4155,
+  "tokens_per_step": 1.3006016847172082
+ },
+ {
+  "file": "benchmarks/exp_21_kascade/phase4/nemotron_graph_long_128k.json",
+  "drafter": "suffix",
+  "gamma": 7,
+  "runs": 30,
+  "tokens": 5404,
+  "steps": 4130,
+  "tokens_per_step": 1.3084745762711865
+ },
+ {
+  "file": "benchmarks/exp_21_kascade/phase4/nemotron_graph_long_128k.json",
+  "drafter": "suffix",
+  "gamma": 15,
+  "runs": 30,
+  "tokens": 5404,
+  "steps": 4120,
+  "tokens_per_step": 1.311650485436893
+ }
+]
