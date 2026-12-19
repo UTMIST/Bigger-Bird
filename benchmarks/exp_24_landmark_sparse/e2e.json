@@ -1,0 +1,4821 @@
+{
+ "model": "unsloth/Llama-3.2-1B-Instruct",
+ "sink": 64,
+ "window": 256,
+ "summary": {
+  "fp16 dense (exact)": {
+   "correct": 38,
+   "total": 40,
+   "needle": 9
+  },
+  "4-bit dense": {
+   "correct": 38,
+   "total": 40,
+   "needle": 9
+  },
+  "oracle top-1024 tokens (full scan)": {
+   "correct": 37,
+   "total": 40,
+   "needle": 9
+  },
+  "mean-fp8 C=32 B=1024 rescore x4": {
+   "correct": 32,
+   "total": 40,
+   "needle": 8,
+   "bytes_1m_d128": {
+    "N": 1048576,
+    "scan": 4259840,
+    "always": 42240,
+    "selected": 337920,
+    "total": 4640000,
+    "dense": 138412032,
+    "reduction": 29.83017931034483
+   }
+  },
+  "mean-fp8 C=32 B=1024 rescore x4 +tail": {
+   "correct": 37,
+   "total": 40,
+   "needle": 9,
+   "bytes_1m_d128": {
+    "N": 1048576,
+    "scan": 8454144,
+    "always": 42240,
+    "selected": 337920,
+    "total": 8834304,
+    "dense": 138412032,
+    "reduction": 15.667564983047901
+   }
+  },
+  "mean-fp8 C=32 B=512 rescore x4 +tail": {
+   "correct": 32,
+   "total": 40,
+   "needle": 9,
+   "bytes_1m_d128": {
+    "N": 1048576,
+    "scan": 8454144,
+    "always": 42240,
+    "selected": 168960,
+    "total": 8665344,
+    "dense": 138412032,
+    "reduction": 15.97305681113179
+   }
+  },
+  "mean C=64 B=1024 rescore x4": {
+   "correct": 25,
+   "total": 40,
+   "needle": 6,
+   "bytes_1m_d128": {
+    "N": 1048576,
+    "scan": 4227072,
+    "always": 42240,
+    "selected": 337920,
+    "total": 4607232,
+    "dense": 138412032,
+    "reduction": 30.04234039006501
+   }
+  },
+  "bound C=64 B=1024 rescore x4": {
+   "correct": 17,
+   "total": 40,
+   "needle": 4,
+   "bytes_1m_d128": {
+    "N": 1048576,
+    "scan": 4227072,
+    "always": 42240,
+    "selected": 337920,
+    "total": 4607232,
+    "dense": 138412032,
+    "reduction": 30.04234039006501
+   }
+  },
+  "lowrank-r2 C=64 B=1024 rescore x4": {
+   "correct": 32,
+   "total": 40,
+   "needle": 9,
+   "bytes_1m_d128": {
+    "N": 1048576,
+    "scan": 12779520,
+    "always": 42240,
+    "selected": 337920,
+    "total": 13159680,
+    "dense": 138412032,
+    "reduction": 10.517887365042311
+   }
+  },
+  "lowrank-r2 C=64 B=1024 rescore x4 +tail": {
+   "correct": 37,
+   "total": 40,
+   "needle": 9,
+   "bytes_1m_d128": {
+    "N": 1048576,
+    "scan": 16973824,
+    "always": 42240,
+    "selected": 337920,
+    "total": 17353984,
+    "dense": 138412032,
+    "reduction": 7.97580728436767
+   }
+  },
+  "mean C=64 B=1024 (no rescore)": {
+   "correct": 5,
+   "total": 40,
+   "needle": 2,
+   "bytes_1m_d128": {
+    "N": 1048576,
+    "scan": 4227072,
+    "always": 42240,
+    "selected": 135168,
+    "total": 4404480,
+    "dense": 138412032,
+    "reduction": 31.425283347863992
+   }
+  },
+  "control: sink + window only (B=0)": {
+   "correct": 0,
+   "total": 40,
+   "needle": 0,
+   "bytes_1m_d128": {
+    "N": 1048576,
+    "scan": 4227072,
+    "always": 42240,
+    "selected": 0,
+    "total": 4269312,
+    "dense": 138412032,
+    "reduction": 32.42021946393236
+   }
+  }
+ },
+ "results": [
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "fp16 dense (exact)",
+   "cfg": {
+    "variant": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "2058756",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "982313",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "199365",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "864975",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 19
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "4-bit dense",
+   "cfg": {
+    "variant": "all"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "2058756",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "982313",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "199365",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "864975",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 12
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "oracle top-1024 tokens (full scan)",
+   "cfg": {
+    "variant": "oracle_token",
+    "C": 1,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "2058756",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "982313",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "199365",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "864975",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "2058756",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "982313",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "199365",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "864975",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "2058756",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "982313",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "199365",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "864975",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "mean-fp8 C=32 B=512 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 512,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "2058756",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "982313",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "199365",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "864975",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "mean C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "205875",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "982313",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "199365",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "864975",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "bound C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "bound",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "2058756",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "982313",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "199365",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "199365",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "2058756",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "982313",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "199365",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "123456",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 27
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "2058756",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "982313",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "199365",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "No ticket nu",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 17
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "mean C=64 B=1024 (no rescore)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "205",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "199",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "864975",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "199",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "control: sink + window only (B=0)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 0
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the number only.",
+     "answer": "2058756",
+     "output_first12": "205",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "982313",
+     "output_first12": "No access co",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "199365",
+     "output_first12": "No serial nu",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "864975",
+     "output_first12": "No ticket nu",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "fp16 dense (exact)",
+   "cfg": {
+    "variant": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "2536537",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "446346",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "976147",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "545749",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 21
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "4-bit dense",
+   "cfg": {
+    "variant": "all"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "2536537",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "446346",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "976147",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "545749",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "oracle top-1024 tokens (full scan)",
+   "cfg": {
+    "variant": "oracle_token",
+    "C": 1,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "2536537",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "446346",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "976147",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "545749",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "2536537",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "446",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "976147",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "545749",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "2536537",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "446346",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "976147",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "545749",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "mean-fp8 C=32 B=512 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 512,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "2536537",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "446",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "976149",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "545749",
+     "correct": true
+    }
+   ],
+   "correct": 2,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "mean C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "2536537",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "446",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "976147",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "545749",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "bound C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "bound",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "253346",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "446",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "976147",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "545654",
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "2536537",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "446346",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "976147",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "545749",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 27
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "2536537",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "446346",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "976147",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "545749",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "mean C=64 B=1024 (no rescore)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "253",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "I can't answ",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "No serial nu",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "No ticket nu",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "control: sink + window only (B=0)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 0
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "2536537",
+     "output_first12": "253",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "446346",
+     "output_first12": "123",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "976147",
+     "output_first12": "1234",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "545749",
+     "output_first12": "123",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "fp16 dense (exact)",
+   "cfg": {
+    "variant": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3188131",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "761509",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "435833",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "842576",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 20
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "4-bit dense",
+   "cfg": {
+    "variant": "all"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3188131",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "761509",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "435833",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "842576",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 12
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "oracle top-1024 tokens (full scan)",
+   "cfg": {
+    "variant": "oracle_token",
+    "C": 1,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3188131",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "761509",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "435833",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "842576",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 19
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3188131",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "761509",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "842576",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "761509",
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "seconds": 20
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3188131",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "761509",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "435833",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "842576",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "mean-fp8 C=32 B=512 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 512,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3188131",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "761509",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "435833",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "8425761",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "mean C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3188131",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "761",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "318813",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "761",
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "bound C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "bound",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3181",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "842",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "842576",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "842576",
+     "correct": true
+    }
+   ],
+   "correct": 1,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3188131",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "761",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "842576",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "842576",
+     "correct": true
+    }
+   ],
+   "correct": 2,
+   "seconds": 32
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3188131",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "761509",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "435833",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "842576",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 25
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "mean C=64 B=1024 (no rescore)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "3181",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "123",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "123",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "123",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "control: sink + window only (B=0)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 0
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "3188131",
+     "output_first12": "318",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "761509",
+     "output_first12": "0",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "435833",
+     "output_first12": "123",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "842576",
+     "output_first12": "1234",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "fp16 dense (exact)",
+   "cfg": {
+    "variant": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277549",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "231231",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "239443",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 19
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "4-bit dense",
+   "cfg": {
+    "variant": "all"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277549",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "231231",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "239443",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 11
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "oracle top-1024 tokens (full scan)",
+   "cfg": {
+    "variant": "oracle_token",
+    "C": 1,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277549",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "231231",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "239443",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277549",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "231231",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "239443",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277549",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "231231",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "239443",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "mean-fp8 C=32 B=512 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 512,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277549",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "239443",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "239443",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "mean C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277549",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "231",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "239443",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "bound C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "bound",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "231443",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "239443",
+     "correct": true
+    }
+   ],
+   "correct": 2,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277549",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "231443",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "239443",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 30
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277549",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "231231",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "239443",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "mean C=64 B=1024 (no rescore)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "6088505",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "277549",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "277549",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "277549",
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "control: sink + window only (B=0)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 0
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "6088505",
+     "output_first12": "608",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "277549",
+     "output_first12": "123",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "231231",
+     "output_first12": "123456",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "239443",
+     "output_first12": "12345678",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "fp16 dense (exact)",
+   "cfg": {
+    "variant": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "7015227",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613707",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "255112",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "502483",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 24
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "4-bit dense",
+   "cfg": {
+    "variant": "all"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "7015227",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613707",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "255112",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "502483",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "oracle top-1024 tokens (full scan)",
+   "cfg": {
+    "variant": "oracle_token",
+    "C": 1,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "7015227",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613707",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "255112",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "701483",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "701",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613707",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "255112",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "701",
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "7015227",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613707",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "255112",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "701483",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "mean-fp8 C=32 B=512 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 512,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "7015227",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613707",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "255112",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "502483",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "mean C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "7012",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613707",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "255112",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "No ticket nu",
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "bound C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "bound",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "701",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613707",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "255112",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "502483",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "7015227",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613707",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "255112",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "701522",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 27
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "7015227",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613707",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "255112",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "502483",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "mean C=64 B=1024 (no rescore)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "701",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "613",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "123",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "123",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "control: sink + window only (B=0)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 0
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the number only.",
+     "answer": "7015227",
+     "output_first12": "701",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "613707",
+     "output_first12": "None",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "255112",
+     "output_first12": "123",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "502483",
+     "output_first12": "123",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "fp16 dense (exact)",
+   "cfg": {
+    "variant": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "9137530",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "346521",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "681797",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 21
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "4-bit dense",
+   "cfg": {
+    "variant": "all"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "9137530",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "346521",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "681797",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 12
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "oracle top-1024 tokens (full scan)",
+   "cfg": {
+    "variant": "oracle_token",
+    "C": 1,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "9137530",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "346521",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "681797",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "9137530",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "346521",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "681797",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "9137530",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "346521",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "681797",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "mean-fp8 C=32 B=512 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 512,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "9137530",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "346521",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "230516",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "mean C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "9137530",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "346521",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "346797",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "bound C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "bound",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "9135210",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "346",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "346521",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 1,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "9137530",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "346521",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "681797",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 28
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "9137530",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "346521",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "681797",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "mean C=64 B=1024 (no rescore)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "913521",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "None",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "346521",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "230516",
+     "correct": true
+    }
+   ],
+   "correct": 1,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "control: sink + window only (B=0)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 0
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with the number only.",
+     "answer": "9137530",
+     "output_first12": "913",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "346521",
+     "output_first12": "None",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "681797",
+     "output_first12": "12345678",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "230516",
+     "output_first12": "123",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 12
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "fp16 dense (exact)",
+   "cfg": {
+    "variant": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "3530829",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "296788",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "147326",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "845573",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 18
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "4-bit dense",
+   "cfg": {
+    "variant": "all"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "3530829",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "296788",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "147326",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "845573",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 11
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "oracle top-1024 tokens (full scan)",
+   "cfg": {
+    "variant": "oracle_token",
+    "C": 1,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "3530829",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "296788",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "147326",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "845573",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "3530829",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "296",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "147326",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "845573",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "3530829",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "296788",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "147326",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "845573",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "mean-fp8 C=32 B=512 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 512,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "3530829",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "147326",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "147326",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "845573",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "mean C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "353",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "296",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "147326",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "845573",
+     "correct": true
+    }
+   ],
+   "correct": 2,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "bound C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "bound",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "353",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "296788",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "147326",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "296788",
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "3530829",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "296788",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "147326",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "845573",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 27
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "3530829",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "296788",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "147326",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "845573",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "mean C=64 B=1024 (no rescore)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "353",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "None",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "296",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "845573",
+     "correct": true
+    }
+   ],
+   "correct": 1,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "control: sink + window only (B=0)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 0
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with the number only.",
+     "answer": "3530829",
+     "output_first12": "353",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "296788",
+     "output_first12": "None",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "147326",
+     "output_first12": "12345678",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "845573",
+     "output_first12": "123",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "fp16 dense (exact)",
+   "cfg": {
+    "variant": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "207394",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "164125",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "131191",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 19
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "4-bit dense",
+   "cfg": {
+    "variant": "all"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "207394",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "164125",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "131191",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 11
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "oracle top-1024 tokens (full scan)",
+   "cfg": {
+    "variant": "oracle_token",
+    "C": 1,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "207394",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "164125",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "131191",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "207394",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "164125",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "131191",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "207394",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "164125",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "131191",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "mean-fp8 C=32 B=512 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 512,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "207394",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "No serial nu",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "131191",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "mean C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "2073941",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "164125",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "131191",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "bound C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "bound",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "207",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "207",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "207",
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "207394",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "164125",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "131191",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 26
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "207394",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "164125",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "131191",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "mean C=64 B=1024 (no rescore)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "7214479",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "207",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "7214479",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "131",
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "control: sink + window only (B=0)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 0
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with the number only.",
+     "answer": "7214479",
+     "output_first12": "721",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "207394",
+     "output_first12": "None",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "164125",
+     "output_first12": "123456",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "131191",
+     "output_first12": "123",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 12
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "fp16 dense (exact)",
+   "cfg": {
+    "variant": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850586",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "460282",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "7263134",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "433718",
+     "correct": true
+    }
+   ],
+   "correct": 2,
+   "seconds": 18
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "4-bit dense",
+   "cfg": {
+    "variant": "all"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850718",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "460282",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "7263134",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "433718",
+     "correct": true
+    }
+   ],
+   "correct": 2,
+   "seconds": 11
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "oracle top-1024 tokens (full scan)",
+   "cfg": {
+    "variant": "oracle_token",
+    "C": 1,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850586",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "460282",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "850586",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "433718",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850586",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "460282",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "850586",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "433718",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850586",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "460282",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "850586",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "433718",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "mean-fp8 C=32 B=512 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 512,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850586",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "460282",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "850586",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "433718",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "mean C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850586",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "460",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "850586",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "460",
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "bound C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "bound",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "433",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "850586",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "433",
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850586",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "460282",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "850586",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "433718",
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "seconds": 27
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850586",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "460282",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "7263134",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "433718",
+     "correct": true
+    }
+   ],
+   "correct": 2,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "mean C=64 B=1024 (no rescore)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "460",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "123",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "123",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "control: sink + window only (B=0)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 0
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with the number only.",
+     "answer": "7263134",
+     "output_first12": "850",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "460282",
+     "output_first12": "None",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "850586",
+     "output_first12": "123",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "433718",
+     "output_first12": "123",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 13
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "fp16 dense (exact)",
+   "cfg": {
+    "variant": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "8195564",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "430523",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "612353",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "893944",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 18
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "4-bit dense",
+   "cfg": {
+    "variant": "all"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "8195564",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "430523",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "612353",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "893944",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 11
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "oracle top-1024 tokens (full scan)",
+   "cfg": {
+    "variant": "oracle_token",
+    "C": 1,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "8195564",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "430523",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "612353",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "8195564",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "8195564",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "430523",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "612353",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "430523",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "mean-fp8 C=32 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "8195564",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "430523",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "612353",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "430523",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "mean-fp8 C=32 B=512 rescore x4 +tail",
+   "cfg": {
+    "variant": "mean",
+    "store": "fp8",
+    "C": 32,
+    "budget": 512,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "8195564",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "430523",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "612353",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "430523",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 16
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "mean C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "8195564",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "430523",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "612353",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "430523",
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "bound C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "bound",
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "8195564",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "430523",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "8195564",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "430523",
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "8195564",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "430523",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "8193534",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "430523",
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "seconds": 26
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "lowrank-r2 C=64 B=1024 rescore x4 +tail",
+   "cfg": {
+    "variant": "lowrank",
+    "rank": 2,
+    "C": 64,
+    "budget": 1024,
+    "rescore": 4,
+    "tail": true
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "8195564",
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "430523",
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "612353",
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "893944",
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "seconds": 15
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "mean C=64 B=1024 (no rescore)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 1024
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "819",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "No access co",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "430",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "No ticket nu",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 14
+  },
+  {
+   "prompt": "32768:0.9:10",
+   "tokens": 32774,
+   "arm": "control: sink + window only (B=0)",
+   "cfg": {
+    "variant": "mean",
+    "C": 64,
+    "budget": 0
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the number only.",
+     "answer": "8195564",
+     "output_first12": "819",
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with the number only.",
+     "answer": "430523",
+     "output_first12": "None",
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with the number only.",
+     "answer": "612353",
+     "output_first12": "No serial nu",
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with the number only.",
+     "answer": "893944",
+     "output_first12": "No ticket nu",
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "seconds": 13
+  }
+ ],
+ "note": "Rebuilt from e2e_run.log (the run crashed while writing the summary, after all 10 prompts; bug fixed). Outputs are the first 12 characters as logged; per-turn correctness recomputed from them matches every logged per-arm count."
+}

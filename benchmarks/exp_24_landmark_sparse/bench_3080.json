@@ -1,0 +1,64 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "args": {
+  "n": [
+   131072,
+   524288
+  ],
+  "budget": [
+   4096,
+   8192
+  ],
+  "window": 4096,
+  "sink": 64,
+  "C": 32,
+  "tag": "bench_3080"
+ },
+ "time": "2026-12-17 23:47",
+ "rows": [
+  {
+   "n": 131072,
+   "dense_dot_us": 330.88134108928216,
+   "dense_fma_us": 2367.9228678141553,
+   "dense_us": 330.88134108928216,
+   "landmark4096_dot_us": 148.04114447785662,
+   "landmark4096_fma_us": 404.54257892237774,
+   "landmark4096_us": 148.04114447785662,
+   "speedup4096": 2.2350633822529926,
+   "landmark4096_MB": 17.140736,
+   "landmark8192_dot_us": 179.16050282391635,
+   "landmark8192_fma_us": 374.0083651978578,
+   "landmark8192_us": 179.16050282391635,
+   "speedup8192": 1.8468431148269384,
+   "landmark8192_MB": 21.466112,
+   "dense_MB": 138.412032,
+   "piece_summary_refresh_us": 7.271636445004718,
+   "piece_flat_topk_us": 160.7761700498931,
+   "piece_no_tail_us": 134.10779355902864,
+   "piece_budget_32_us": 107.40241058990715,
+   "piece_short_context_us": 98.69581350768117
+  },
+  {
+   "n": 524288,
+   "dense_dot_us": 1170.807190523803,
+   "dense_fma_us": 8967.997006007603,
+   "dense_us": 1170.807190523803,
+   "landmark4096_dot_us": 215.73968555046315,
+   "landmark4096_fma_us": 347.96477500483286,
+   "landmark4096_us": 215.73968555046315,
+   "speedup4096": 5.426943992879522,
+   "landmark4096_MB": 42.30656,
+   "landmark8192_dot_us": 247.23417812456657,
+   "landmark8192_fma_us": 445.6698735149539,
+   "landmark8192_us": 247.23417812456657,
+   "speedup8192": 4.735620290872175,
+   "landmark8192_MB": 46.631936,
+   "dense_MB": 553.648128,
+   "piece_summary_refresh_us": 7.417806526699034,
+   "piece_flat_topk_us": 262.3325452918098,
+   "piece_no_tail_us": 183.7795540690422,
+   "piece_budget_32_us": 161.10297843338327,
+   "piece_short_context_us": 152.0237939832098
+  }
+ ]
+}
