@@ -288,8 +288,8 @@ def _evicting(model):
     return any(getattr(layer.self_attn, "kv_evict", False) for layer in model.model.layers)
 
 
-def _key(model, turbo_bits=0):
-    return tuple(id(layer.self_attn) for layer in model.model.layers) + (turbo_bits, _DECODER_CLASS)
+def _key(model, turbo_bits=0, turbo_uniform=True):
+    return tuple(id(layer.self_attn) for layer in model.model.layers) + (turbo_bits, turbo_uniform, _DECODER_CLASS)
 
 
 def decoder_for(model, capacity):
@@ -304,7 +304,7 @@ def decoder_for(model, capacity):
     return dec
 
 
-def _turbo_prefill(model, input_ids, max_new, headroom, position_offset, bits, key, uniform=False, stage_above=262144):
+def _turbo_prefill(model, input_ids, max_new, headroom, position_offset, bits, key, uniform=True, stage_above=262144):
     """graph_prefill for the compressed full cache (see the module doc)."""
     from modal_rd.turbo_kv import TurboKVCache
     n = input_ids.shape[1]
@@ -329,14 +329,14 @@ def _turbo_prefill(model, input_ids, max_new, headroom, position_offset, bits, k
 
 
 @torch.inference_mode()
-def graph_prefill(model, input_ids, max_new, headroom=4096, position_offset=0, turbo_bits=0, turbo_uniform=False):
+def graph_prefill(model, input_ids, max_new, headroom=4096, position_offset=0, turbo_bits=0, turbo_uniform=True):
     """Eager prefill of `input_ids` [1, n], then load the result into a (cached) StaticDecoder.
 
     Returns (decoder, prefill output, prefill seconds). The first generated token is the argmax of the
     output's last logits and is already set as the decoder's next input. Capacity covers the kept cache
     plus `max_new` tokens; `headroom` extra slots let later, slightly longer prompts reuse the same graph."""
     n = input_ids.shape[1]
-    key = _key(model, turbo_bits)
+    key = _key(model, turbo_bits, turbo_uniform)
     if _DECODERS and key not in _DECODERS:      # another arm's buffers: free them before this prefill
         _DECODERS.clear()
         torch.cuda.empty_cache()

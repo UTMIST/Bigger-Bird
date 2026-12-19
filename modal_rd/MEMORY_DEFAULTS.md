@@ -12,7 +12,7 @@ transformers 5.15.1, R1-Distill-Llama-8B BF16, `modal_rd.eval_niah`, `--warm fir
 | B `--mlp-chunk 8192` | **on** | exact; now also chunks RMSNorm (this PR) |
 | In-place RoPE (this PR) | always on (code path) | bit-identical |
 | `--cpu-embed` (this PR) | **on** | bit-identical, −1.05 GB, ~free |
-| C `kv_evict` | **on**, `evict_pool=8`, `evict_keep=16384` | ~127K: single NIAH 20/20 (same as no eviction), peak 38.1 → 26.3 GB, decode ~2× faster |
+| C `kv_evict` | **on**, `evict_pool=8`, `evict_keep=16384` (~1M: `65536`) | ~127K: single NIAH 20/20 (same as no eviction), peak 38.1 → 26.3 GB, decode ~2× faster. ~1M (Nemotron-UltraLong, H100): 16384 keeps 62 of 100 follow-up facts, 65536 keeps 85 (65 GB peak); see `experiments/exp_21_kascade/SUMMARY.md` |
 | D `--kv-int8` | **off** (opt-in) | only −1.6 GB once C is on, decode +29%, not lossless |
 
 ## Default command
