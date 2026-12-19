@@ -1,0 +1,67 @@
+name, memory.used [MiB]
+NVIDIA H100 80GB HBM3, 0 MiB
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:13<1:04:16, 13.30s/it]Loading weights:   1%|          | 2/291 [00:14<30:37,  6.36s/it]  Loading weights:  11%|█         | 31/291 [00:15<01:13,  3.52it/s]Loading weights:  11%|█▏        | 33/291 [00:16<01:12,  3.58it/s]Loading weights:  12%|█▏        | 36/291 [00:16<01:06,  3.81it/s]Loading weights:  13%|█▎        | 38/291 [00:16<00:59,  4.23it/s]Loading weights:  14%|█▎        | 40/291 [00:18<01:27,  2.88it/s]Loading weights:  14%|█▍        | 41/291 [00:19<01:35,  2.62it/s]Loading weights:  15%|█▌        | 45/291 [00:19<01:02,  3.95it/s]Loading weights:  16%|█▌        | 47/291 [00:20<01:03,  3.82it/s]Loading weights:  17%|█▋        | 49/291 [00:22<01:42,  2.37it/s]Loading weights:  17%|█▋        | 50/291 [00:22<01:35,  2.51it/s]Loading weights:  20%|█▉        | 58/291 [00:24<01:09,  3.35it/s]Loading weights:  20%|██        | 59/291 [00:24<01:10,  3.31it/s]Loading weights:  23%|██▎       | 67/291 [00:26<00:57,  3.88it/s]Loading weights:  23%|██▎       | 68/291 [00:26<00:54,  4.09it/s]Loading weights:  24%|██▎       | 69/291 [00:26<00:51,  4.32it/s]Loading weights:  26%|██▌       | 76/291 [00:27<00:44,  4.83it/s]Loading weights:  26%|██▋       | 77/291 [00:28<00:46,  4.62it/s]Loading weights:  29%|██▉       | 85/291 [00:30<00:48,  4.25it/s]Loading weights:  30%|██▉       | 87/291 [00:30<00:42,  4.84it/s]Loading weights:  32%|███▏      | 94/291 [00:34<01:19,  2.49it/s]Loading weights:  33%|███▎      | 96/291 [00:35<01:13,  2.64it/s]Loading weights:  35%|███▌      | 103/291 [00:36<00:54,  3.45it/s]Loading weights:  36%|███▌      | 104/291 [00:36<00:53,  3.50it/s]Loading weights:  37%|███▋      | 109/291 [00:37<00:43,  4.20it/s]Loading weights:  38%|███▊      | 112/291 [00:38<00:52,  3.43it/s]Loading weights:  39%|███▉      | 114/291 [00:39<00:47,  3.76it/s]Loading weights:  40%|████      | 117/291 [00:39<00:39,  4.39it/s]Loading weights:  42%|████▏     | 121/291 [00:41<00:47,  3.56it/s]Loading weights:  42%|████▏     | 123/291 [00:41<00:40,  4.10it/s]Loading weights:  44%|████▎     | 127/291 [00:41<00:30,  5.31it/s]Loading weights:  45%|████▍     | 130/291 [00:46<01:33,  1.71it/s]Loading weights:  45%|████▌     | 132/291 [00:46<01:18,  2.03it/s]Loading weights:  48%|████▊     | 139/291 [00:48<00:53,  2.82it/s]Loading weights:  48%|████▊     | 140/291 [00:48<00:51,  2.96it/s]Loading weights:  48%|████▊     | 141/291 [00:49<01:09,  2.15it/s]Loading weights:  51%|█████     | 148/291 [00:52<01:00,  2.37it/s]Loading weights:  51%|█████     | 149/291 [00:53<01:01,  2.31it/s]Loading weights:  53%|█████▎    | 154/291 [00:54<00:49,  2.79it/s]Loading weights:  54%|█████▍    | 157/291 [00:56<00:57,  2.35it/s]Loading weights:  54%|█████▍    | 158/291 [00:56<00:55,  2.41it/s]Loading weights:  56%|█████▌    | 163/291 [00:56<00:32,  3.96it/s]Loading weights:  57%|█████▋    | 166/291 [01:00<01:03,  1.98it/s]Loading weights:  59%|█████▉    | 172/291 [01:00<00:37,  3.15it/s]Loading weights:  60%|██████    | 175/291 [01:03<00:50,  2.30it/s]Loading weights:  60%|██████    | 176/291 [01:03<00:49,  2.31it/s]Loading weights:  62%|██████▏   | 181/291 [01:04<00:30,  3.60it/s]Loading weights:  63%|██████▎   | 184/291 [01:04<00:26,  4.04it/s]Loading weights:  65%|██████▍   | 189/291 [01:05<00:23,  4.37it/s]Loading weights:  65%|██████▌   | 190/291 [01:05<00:22,  4.56it/s]Loading weights:  67%|██████▋   | 194/291 [01:06<00:21,  4.55it/s]Loading weights:  67%|██████▋   | 195/291 [01:07<00:26,  3.64it/s]Loading weights:  69%|██████▉   | 202/291 [01:08<00:17,  5.10it/s]Loading weights:  70%|██████▉   | 203/291 [01:08<00:18,  4.74it/s]Loading weights:  70%|███████   | 204/291 [01:08<00:19,  4.36it/s]Loading weights:  73%|███████▎  | 211/291 [01:10<00:18,  4.37it/s]Loading weights:  73%|███████▎  | 213/291 [01:10<00:17,  4.56it/s]Loading weights:  75%|███████▍  | 217/291 [01:11<00:12,  5.77it/s]Loading weights:  76%|███████▌  | 220/291 [01:12<00:15,  4.73it/s]Loading weights:  76%|███████▌  | 221/291 [01:12<00:14,  4.79it/s]Loading weights:  78%|███████▊  | 226/291 [01:12<00:09,  6.53it/s]Loading weights:  79%|███████▊  | 229/291 [01:17<00:33,  1.86it/s]Loading weights:  82%|████████▏ | 238/291 [01:20<00:22,  2.40it/s]Loading weights:  82%|████████▏ | 240/291 [01:20<00:19,  2.65it/s]Loading weights:  84%|████████▍ | 244/291 [01:21<00:16,  2.90it/s]Loading weights:  85%|████████▍ | 247/291 [01:22<00:15,  2.77it/s]Loading weights:  86%|████████▌ | 249/291 [01:22<00:13,  3.21it/s]Loading weights:  87%|████████▋ | 253/291 [01:23<00:10,  3.73it/s]Loading weights:  88%|████████▊ | 256/291 [01:24<00:10,  3.46it/s]Loading weights:  88%|████████▊ | 257/291 [01:25<00:10,  3.24it/s]Loading weights:  90%|█████████ | 262/291 [01:25<00:05,  5.49it/s]Loading weights:  91%|█████████ | 265/291 [01:26<00:06,  4.05it/s]Loading weights:  92%|█████████▏| 267/291 [01:26<00:05,  4.21it/s]Loading weights:  94%|█████████▍| 274/291 [01:28<00:03,  4.66it/s]Loading weights:  97%|█████████▋| 281/291 [01:28<00:01,  7.66it/s]Loading weights:  98%|█████████▊| 284/291 [01:31<00:02,  3.24it/s]Loading weights: 100%|██████████| 291/291 [01:31<00:00,  3.18it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+USDT:2026-12-18 16:37:17 3590796:3590796 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-18 16:37:17 3590796:3590796 SyncActivityProfilerHandler.cpp:59] profiler_stop
+N=8765 duo_direct: graph 6.187 ms, kernels 6.02 ms (545 launches) {'other': 2.769, 'gemm': 2.027, 'attention': 0.845, 'kv_write': 0.206, 'norm_rope': 0.174}
+      2.2765 ms x97   _fused_lin_kernel
+      1.5980 ms x32   _fused_gate_up_silu_kernel
+      0.8448 ms x32   void (anonymous namespace)::stream_coop_kernel<128, 3, false, false>(__half const*, unsigned char const*, __half const*,
+      0.4288 ms x64   sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cubla
+      0.2058 ms x32   _quant_write_kernel
+      0.1621 ms x20   void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal
+      0.1228 ms x65   _rms
+      0.0920 ms x20   void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,
+      0.0678 ms x64   void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::nati
+      0.0548 ms x20   void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int
+      0.0476 ms x32   _rope_inplace_kernel
+      0.0381 ms x1    void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l
+USDT:2026-12-18 16:37:18 3590796:3590796 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-18 16:37:18 3590796:3590796 SyncActivityProfilerHandler.cpp:59] profiler_stop
+N=8765 dense_direct: graph 4.951 ms, kernels 4.995 ms (369 launches) {'other': 2.996, 'gemm': 1.62, 'kv_write': 0.206, 'norm_rope': 0.174}
+      2.2968 ms x97   _fused_lin_kernel
+      1.6202 ms x32   _fused_gate_up_silu_kernel
+      0.4090 ms x32   void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal
+      0.2056 ms x32   _quant_write_kernel
+      0.1473 ms x32   void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,
+      0.1230 ms x65   _rms
+      0.0866 ms x32   void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int
+      0.0471 ms x32   _rope_inplace_kernel
+      0.0388 ms x1    void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l
+      0.0038 ms x3    void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int,
+      0.0028 ms x2    void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(int, at::n
+      0.0024 ms x2    void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_inte
+USDT:2026-12-18 16:37:32 3590796:3590796 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-18 16:37:32 3590796:3590796 SyncActivityProfilerHandler.cpp:59] profiler_stop
+N=136764 duo_direct: graph 6.801 ms, kernels 6.955 ms (545 launches) {'other': 3.517, 'gemm': 2.137, 'attention': 0.901, 'kv_write': 0.218, 'norm_rope': 0.181}
+      2.3975 ms x97   _fused_lin_kernel
+      1.7020 ms x32   _fused_gate_up_silu_kernel
+      0.9010 ms x32   void (anonymous namespace)::stream_coop_kernel<128, 3, false, false>(__half const*, unsigned char const*, __half const*,
+      0.6468 ms x20   void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal
+      0.4352 ms x64   sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cubla
+      0.2289 ms x20   void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,
+      0.2179 ms x32   _quant_write_kernel
+      0.1270 ms x65   _rms
+      0.0681 ms x64   void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::nati
+      0.0567 ms x20   void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int
+      0.0490 ms x32   _rope_inplace_kernel
+      0.0393 ms x1    void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l
+USDT:2026-12-18 16:37:32 3590796:3590796 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-18 16:37:32 3590796:3590796 SyncActivityProfilerHandler.cpp:59] profiler_stop
+N=136764 dense_direct: graph 6.825 ms, kernels 6.928 ms (369 launches) {'other': 4.928, 'gemm': 1.61, 'kv_write': 0.213, 'norm_rope': 0.177}
+      2.2961 ms x97   _fused_lin_kernel
+      2.2579 ms x32   void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal
+      1.6099 ms x32   _fused_gate_up_silu_kernel
+      0.2306 ms x32   void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,
+      0.2134 ms x32   _quant_write_kernel
+      0.1240 ms x65   _rms
+      0.0875 ms x32   void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int
+      0.0479 ms x32   _rope_inplace_kernel
+      0.0383 ms x1    void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l
+      0.0041 ms x3    void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int,
+      0.0027 ms x2    void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(int, at::n
+      0.0026 ms x1    void at::native::vectorized_elementwise_kernel<4, at::native::sin_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::op
+Saved /scratch/dwjj/results/exp_32/prof_floor.json

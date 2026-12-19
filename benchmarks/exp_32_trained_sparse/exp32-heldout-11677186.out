@@ -1,0 +1,216 @@
+name, memory.used [MiB]
+NVIDIA H100 80GB HBM3, 0 MiB
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 47 deselected, 1 warning in 68.96s (0:01:08)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:13<1:07:28, 13.96s/it]Loading weights:  11%|█         | 31/291 [00:14<01:27,  2.97it/s] Loading weights:  13%|█▎        | 37/291 [00:15<01:17,  3.28it/s]Loading weights:  14%|█▎        | 40/291 [00:17<01:24,  2.96it/s]Loading weights:  14%|█▍        | 42/291 [00:18<01:29,  2.77it/s]Loading weights:  15%|█▌        | 45/291 [00:18<01:14,  3.32it/s]Loading weights:  17%|█▋        | 49/291 [00:20<01:20,  3.00it/s]Loading weights:  17%|█▋        | 50/291 [00:20<01:17,  3.10it/s]Loading weights:  20%|█▉        | 58/291 [00:22<01:01,  3.81it/s]Loading weights:  21%|██        | 60/291 [00:22<00:53,  4.33it/s]Loading weights:  23%|██▎       | 67/291 [00:23<00:50,  4.44it/s]Loading weights:  26%|██▌       | 76/291 [00:27<01:09,  3.08it/s]Loading weights:  31%|███       | 89/291 [00:28<00:36,  5.47it/s]Loading weights:  31%|███▏      | 91/291 [00:28<00:37,  5.37it/s]Loading weights:  32%|███▏      | 94/291 [00:33<01:27,  2.26it/s]Loading weights:  33%|███▎      | 95/291 [00:33<01:22,  2.38it/s]Loading weights:  33%|███▎      | 96/291 [00:33<01:16,  2.56it/s]Loading weights:  35%|███▌      | 103/291 [00:36<01:05,  2.86it/s]Loading weights:  36%|███▌      | 104/291 [00:36<01:04,  2.89it/s]Loading weights:  37%|███▋      | 109/291 [00:36<00:46,  3.93it/s]Loading weights:  38%|███▊      | 112/291 [00:38<00:51,  3.48it/s]Loading weights:  39%|███▉      | 114/291 [00:38<00:43,  4.05it/s]Loading weights:  41%|████      | 118/291 [00:38<00:29,  5.94it/s]Loading weights:  42%|████▏     | 121/291 [00:40<00:47,  3.54it/s]Loading weights:  42%|████▏     | 123/291 [00:40<00:41,  4.02it/s]Loading weights:  44%|████▍     | 128/291 [00:40<00:28,  5.69it/s]Loading weights:  45%|████▍     | 130/291 [00:53<03:36,  1.35s/it]Loading weights:  48%|████▊     | 141/291 [00:56<01:44,  1.44it/s]Loading weights:  51%|█████     | 148/291 [00:57<01:15,  1.89it/s]Loading weights:  52%|█████▏    | 150/291 [00:57<01:06,  2.11it/s]Loading weights:  53%|█████▎    | 155/291 [00:57<00:45,  3.00it/s]Loading weights:  54%|█████▍    | 157/291 [01:00<01:06,  2.01it/s]Loading weights:  55%|█████▍    | 159/291 [01:00<00:56,  2.34it/s]Loading weights:  56%|█████▌    | 163/291 [01:01<00:37,  3.38it/s]Loading weights:  57%|█████▋    | 166/291 [01:02<00:42,  2.95it/s]Loading weights:  58%|█████▊    | 168/291 [01:02<00:38,  3.16it/s]Loading weights:  60%|██████    | 175/291 [01:04<00:30,  3.82it/s]Loading weights:  61%|██████    | 177/291 [01:04<00:25,  4.39it/s]Loading weights:  63%|██████▎   | 184/291 [01:09<00:50,  2.13it/s]Loading weights:  66%|██████▋   | 193/291 [01:10<00:29,  3.34it/s]Loading weights:  67%|██████▋   | 194/291 [01:12<00:39,  2.46it/s]Loading weights:  67%|██████▋   | 195/291 [01:13<00:42,  2.26it/s]Loading weights:  69%|██████▉   | 202/291 [01:14<00:30,  2.91it/s]Loading weights:  70%|███████   | 204/291 [01:15<00:28,  3.06it/s]Loading weights:  73%|███████▎  | 211/291 [01:17<00:26,  3.07it/s]Loading weights:  73%|███████▎  | 212/291 [01:17<00:24,  3.18it/s]Loading weights:  76%|███████▌  | 220/291 [01:20<00:21,  3.32it/s]Loading weights:  76%|███████▌  | 221/291 [01:20<00:20,  3.46it/s]Loading weights:  78%|███████▊  | 226/291 [01:20<00:13,  4.94it/s]Loading weights:  79%|███████▊  | 229/291 [01:25<00:31,  1.95it/s]Loading weights:  82%|████████▏ | 238/291 [01:28<00:23,  2.28it/s]Loading weights:  84%|████████▍ | 244/291 [01:29<00:17,  2.69it/s]Loading weights:  85%|████████▍ | 247/291 [01:31<00:17,  2.54it/s]Loading weights:  86%|████████▌ | 249/291 [01:31<00:15,  2.71it/s]Loading weights:  87%|████████▋ | 252/291 [01:32<00:12,  3.14it/s]Loading weights:  87%|████████▋ | 253/291 [01:32<00:12,  3.03it/s]Loading weights:  88%|████████▊ | 256/291 [01:33<00:12,  2.89it/s]Loading weights:  88%|████████▊ | 257/291 [01:34<00:11,  3.04it/s]Loading weights:  90%|█████████ | 262/291 [01:34<00:06,  4.71it/s]Loading weights:  91%|█████████ | 265/291 [01:36<00:08,  3.21it/s]Loading weights:  91%|█████████▏| 266/291 [01:36<00:07,  3.45it/s]Loading weights:  93%|█████████▎| 271/291 [01:36<00:03,  5.11it/s]Loading weights:  94%|█████████▍| 274/291 [01:38<00:05,  3.36it/s]Loading weights:  95%|█████████▍| 275/291 [01:38<00:04,  3.54it/s]Loading weights:  97%|█████████▋| 283/291 [01:41<00:02,  3.30it/s]Loading weights: 100%|██████████| 291/291 [01:41<00:00,  2.88it/s]
+
+=== N=130672 (target 131072) pg19/summarize ===
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  [prefix/exp31] LOSSLESS dense_direct         6.893 ms/tok (  5.9x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3      6.524 ms/tok (  6.2x) tpv=1.21 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         5.739 ms/tok (  7.1x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         5.032 ms/tok (  8.1x) tpv=1.32 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            6.088 ms/tok (  6.7x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            5.445 ms/tok (  7.5x) tpv=1.29 match=True
+  [prefix/splitk] LOSSLESS dense_direct         6.538 ms/tok (  6.2x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3      6.015 ms/tok (  6.7x) tpv=1.24 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         5.374 ms/tok (  7.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         4.896 ms/tok (  8.3x) tpv=1.26 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            5.743 ms/tok (  7.1x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            5.138 ms/tok (  7.9x) tpv=1.28 match=True
+  parts (ms, one graph replay, p=0.15625): {'duo_direct': 5.3, 'dense_direct': 6.471, "('duo_chain', 5)": 6.918, 'duo_tree16': 8.75, 'lossless_tree16': 13.998}
+
+=== N=130672 (target 131072) arxiv/continue ===
+  [prefix/exp31] LOSSLESS dense_direct         6.907 ms/tok (  5.9x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3      6.982 ms/tok (  5.8x) tpv=1.13 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         5.722 ms/tok (  7.1x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         5.348 ms/tok (  7.6x) tpv=1.24 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            6.092 ms/tok (  6.7x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            5.968 ms/tok (  6.8x) tpv=1.18 match=True
+  [prefix/splitk] LOSSLESS dense_direct         6.545 ms/tok (  6.2x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3      6.562 ms/tok (  6.2x) tpv=1.14 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         5.372 ms/tok (  7.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         4.955 ms/tok (  8.2x) tpv=1.25 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            5.741 ms/tok (  7.1x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            5.518 ms/tok (  7.4x) tpv=1.19 match=True
+
+=== N=130672 (target 131072) govreport/summarize ===
+  [prefix/exp31] LOSSLESS dense_direct         6.909 ms/tok (  5.9x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3      6.843 ms/tok (  5.9x) tpv=1.16 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         5.715 ms/tok (  7.1x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         5.589 ms/tok (  7.3x) tpv=1.19 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            6.089 ms/tok (  6.7x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            5.895 ms/tok (  6.9x) tpv=1.19 match=True
+  [prefix/splitk] LOSSLESS dense_direct         6.533 ms/tok (  6.2x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3      6.447 ms/tok (  6.3x) tpv=1.16 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         5.369 ms/tok (  7.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         5.150 ms/tok (  7.9x) tpv=1.20 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            5.743 ms/tok (  7.1x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            5.726 ms/tok (  7.1x) tpv=1.16 match=True
+
+=== N=130672 (target 131072) pg19/continue ===
+  [prefix/exp31] LOSSLESS dense_direct         6.944 ms/tok (  5.8x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3      7.175 ms/tok (  5.7x) tpv=1.10 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         5.715 ms/tok (  7.1x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         5.966 ms/tok (  6.8x) tpv=1.11 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            6.094 ms/tok (  6.7x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            5.860 ms/tok (  6.9x) tpv=1.20 match=True
+  [prefix/splitk] LOSSLESS dense_direct         6.564 ms/tok (  6.2x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3      6.823 ms/tok (  6.0x) tpv=1.10 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         5.365 ms/tok (  7.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         5.499 ms/tok (  7.4x) tpv=1.12 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            5.743 ms/tok (  7.1x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            5.556 ms/tok (  7.3x) tpv=1.19 match=True
+  [mean of 4] prefix lossless dense_direct                 6.913 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix lossless lossless_chain3              6.881 ms/tok tpv=1.15 match 4/4
+  [mean of 4] prefix lossy duo_direct@0.15625              5.722 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix lossy duo_chain3@0.15625              5.502 ms/tok tpv=1.21 match 4/4
+  [mean of 4] prefix lossy duo_direct@0.25                 6.091 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix lossy duo_chain3@0.25                 5.812 ms/tok tpv=1.21 match 4/4
+  [mean of 4] prefix+splitk lossless dense_direct          6.545 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix+splitk lossless lossless_chain3       6.465 ms/tok tpv=1.16 match 4/4
+  [mean of 4] prefix+splitk lossy duo_direct@0.15625       5.370 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix+splitk lossy duo_chain3@0.15625       5.126 ms/tok tpv=1.21 match 4/4
+  [mean of 4] prefix+splitk lossy duo_direct@0.25          5.742 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix+splitk lossy duo_chain3@0.25          5.507 ms/tok tpv=1.20 match 4/4
+
+=== N=523888 (target 524288) pg19/summarize ===
+  [prefix/exp31] LOSSLESS dense_direct        11.715 ms/tok (  3.5x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3     10.949 ms/tok (  3.7x) tpv=1.16 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         6.618 ms/tok (  6.1x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         6.144 ms/tok (  6.6x) tpv=1.23 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            7.461 ms/tok (  5.4x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            6.990 ms/tok (  5.8x) tpv=1.21 match=True
+  [prefix/splitk] LOSSLESS dense_direct        11.417 ms/tok (  3.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3     10.544 ms/tok (  3.9x) tpv=1.17 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         6.274 ms/tok (  6.5x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         6.008 ms/tok (  6.8x) tpv=1.19 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            7.126 ms/tok (  5.7x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            6.385 ms/tok (  6.4x) tpv=1.25 match=True
+  parts (ms, one graph replay, p=0.15625): {'duo_direct': 6.194, 'dense_direct': 11.333, "('duo_chain', 5)": 8.507, 'duo_tree16': 11.703, 'lossless_tree16': 31.072}
+
+=== N=523888 (target 524288) arxiv/continue ===
+  [prefix/exp31] LOSSLESS dense_direct        11.724 ms/tok (  3.5x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3     10.959 ms/tok (  3.7x) tpv=1.16 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         6.644 ms/tok (  6.1x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         5.885 ms/tok (  6.9x) tpv=1.28 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            7.459 ms/tok (  5.4x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            6.637 ms/tok (  6.1x) tpv=1.28 match=True
+  [prefix/splitk] LOSSLESS dense_direct        11.428 ms/tok (  3.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3     10.437 ms/tok (  3.9x) tpv=1.20 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         6.295 ms/tok (  6.4x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         5.505 ms/tok (  7.4x) tpv=1.30 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            7.126 ms/tok (  5.7x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            6.171 ms/tok (  6.6x) tpv=1.30 match=True
+
+=== N=523888 (target 524288) govreport/summarize ===
+  [prefix/exp31] LOSSLESS dense_direct        11.728 ms/tok (  3.5x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3     10.404 ms/tok (  3.9x) tpv=1.22 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         6.615 ms/tok (  6.1x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         6.605 ms/tok (  6.1x) tpv=1.15 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            7.455 ms/tok (  5.4x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            6.936 ms/tok (  5.9x) tpv=1.22 match=True
+  [prefix/splitk] LOSSLESS dense_direct        11.418 ms/tok (  3.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3      9.708 ms/tok (  4.2x) tpv=1.27 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         6.294 ms/tok (  6.5x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         5.933 ms/tok (  6.8x) tpv=1.20 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            7.125 ms/tok (  5.7x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            6.655 ms/tok (  6.1x) tpv=1.20 match=True
+
+=== N=523888 (target 524288) pg19/continue ===
+  [prefix/exp31] LOSSLESS dense_direct        11.837 ms/tok (  3.4x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3     11.828 ms/tok (  3.4x) tpv=1.09 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         6.649 ms/tok (  6.1x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         6.268 ms/tok (  6.5x) tpv=1.21 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            7.478 ms/tok (  5.4x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            7.927 ms/tok (  5.1x) tpv=1.07 match=True
+  [prefix/splitk] LOSSLESS dense_direct        11.568 ms/tok (  3.5x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3     11.460 ms/tok (  3.5x) tpv=1.09 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         6.447 ms/tok (  6.3x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         6.124 ms/tok (  6.6x) tpv=1.16 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            7.141 ms/tok (  5.7x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            6.851 ms/tok (  5.9x) tpv=1.17 match=True
+  [mean of 4] prefix lossless dense_direct                11.751 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix lossless lossless_chain3             11.036 ms/tok tpv=1.16 match 4/4
+  [mean of 4] prefix lossy duo_direct@0.15625              6.632 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix lossy duo_chain3@0.15625              6.217 ms/tok tpv=1.22 match 4/4
+  [mean of 4] prefix lossy duo_direct@0.25                 7.464 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix lossy duo_chain3@0.25                 7.130 ms/tok tpv=1.18 match 4/4
+  [mean of 4] prefix+splitk lossless dense_direct         11.459 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix+splitk lossless lossless_chain3      10.564 ms/tok tpv=1.17 match 4/4
+  [mean of 4] prefix+splitk lossy duo_direct@0.15625       6.330 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix+splitk lossy duo_chain3@0.15625       5.889 ms/tok tpv=1.21 match 4/4
+  [mean of 4] prefix+splitk lossy duo_direct@0.25          7.130 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix+splitk lossy duo_chain3@0.25          6.513 ms/tok tpv=1.23 match 4/4
+
+=== N=1048176 (target 1048576) pg19/summarize ===
+  [prefix/exp31] LOSSLESS dense_direct        18.338 ms/tok (  2.2x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3     16.566 ms/tok (  2.5x) tpv=1.18 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         7.727 ms/tok (  5.3x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         7.278 ms/tok (  5.6x) tpv=1.19 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            9.160 ms/tok (  4.4x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            8.914 ms/tok (  4.6x) tpv=1.14 match=True
+  [prefix/splitk] LOSSLESS dense_direct        18.085 ms/tok (  2.2x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3     15.946 ms/tok (  2.5x) tpv=1.19 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         7.397 ms/tok (  5.5x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         7.089 ms/tok (  5.7x) tpv=1.16 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            8.846 ms/tok (  4.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            8.396 ms/tok (  4.8x) tpv=1.16 match=True
+  parts (ms, one graph replay, p=0.15625): {'duo_direct': 7.298, 'dense_direct': 17.957, "('duo_chain', 5)": 10.35, 'duo_tree16': 15.414, 'lossless_tree16': 52.831}
+
+=== N=1048176 (target 1048576) arxiv/continue ===
+  [prefix/exp31] LOSSLESS dense_direct        18.584 ms/tok (  2.2x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3     14.921 ms/tok (  2.7x) tpv=1.31 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         7.717 ms/tok (  5.3x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         6.885 ms/tok (  5.9x) tpv=1.25 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            9.188 ms/tok (  4.4x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            7.935 ms/tok (  5.1x) tpv=1.28 match=True
+  [prefix/splitk] LOSSLESS dense_direct        18.395 ms/tok (  2.2x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3     14.752 ms/tok (  2.8x) tpv=1.31 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         7.406 ms/tok (  5.5x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         6.476 ms/tok (  6.3x) tpv=1.27 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            8.893 ms/tok (  4.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            7.781 ms/tok (  5.2x) tpv=1.25 match=True
+
+=== N=1048176 (target 1048576) govreport/summarize ===
+  [prefix/exp31] LOSSLESS dense_direct        18.344 ms/tok (  2.2x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3     16.012 ms/tok (  2.5x) tpv=1.21 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         7.715 ms/tok (  5.3x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         7.354 ms/tok (  5.5x) tpv=1.18 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            9.185 ms/tok (  4.4x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            8.679 ms/tok (  4.7x) tpv=1.17 match=True
+  [prefix/splitk] LOSSLESS dense_direct        18.085 ms/tok (  2.2x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3     15.963 ms/tok (  2.5x) tpv=1.19 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         7.387 ms/tok (  5.5x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         6.792 ms/tok (  6.0x) tpv=1.21 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            8.864 ms/tok (  4.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            8.706 ms/tok (  4.7x) tpv=1.12 match=True
+
+=== N=1048176 (target 1048576) pg19/continue ===
+  [prefix/exp31] LOSSLESS dense_direct        18.588 ms/tok (  2.2x) tpv=1.00 match=True
+  [prefix/exp31] LOSSLESS lossless_chain3     18.600 ms/tok (  2.2x) tpv=1.05 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.15625         7.739 ms/tok (  5.2x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.15625         7.238 ms/tok (  5.6x) tpv=1.20 match=True
+  [prefix/exp31] LOSSY    duo_direct@0.25            9.218 ms/tok (  4.4x) tpv=1.00 match=True
+  [prefix/exp31] LOSSY    duo_chain3@0.25            9.081 ms/tok (  4.5x) tpv=1.12 match=True
+  [prefix/splitk] LOSSLESS dense_direct        18.351 ms/tok (  2.2x) tpv=1.00 match=True
+  [prefix/splitk] LOSSLESS lossless_chain3     16.465 ms/tok (  2.5x) tpv=1.17 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.15625         7.406 ms/tok (  5.5x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.15625         6.819 ms/tok (  6.0x) tpv=1.21 match=True
+  [prefix/splitk] LOSSY    duo_direct@0.25            8.897 ms/tok (  4.6x) tpv=1.00 match=True
+  [prefix/splitk] LOSSY    duo_chain3@0.25            9.307 ms/tok (  4.4x) tpv=1.05 match=True
+  [mean of 4] prefix lossless dense_direct                18.465 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix lossless lossless_chain3             16.530 ms/tok tpv=1.18 match 4/4
+  [mean of 4] prefix lossy duo_direct@0.15625              7.724 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix lossy duo_chain3@0.15625              7.181 ms/tok tpv=1.20 match 4/4
+  [mean of 4] prefix lossy duo_direct@0.25                 9.188 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix lossy duo_chain3@0.25                 8.652 ms/tok tpv=1.17 match 4/4
+  [mean of 4] prefix+splitk lossless dense_direct         18.231 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix+splitk lossless lossless_chain3      15.779 ms/tok tpv=1.21 match 4/4
+  [mean of 4] prefix+splitk lossy duo_direct@0.15625       7.399 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix+splitk lossy duo_chain3@0.15625       6.794 ms/tok tpv=1.21 match 4/4
+  [mean of 4] prefix+splitk lossy duo_direct@0.25          8.875 ms/tok tpv=1.00 match 4/4
+  [mean of 4] prefix+splitk lossy duo_chain3@0.25          8.543 ms/tok tpv=1.14 match 4/4
+Saved /scratch/dwjj/results/exp_32/bench_heldout.json
