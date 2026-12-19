@@ -29,7 +29,7 @@ def main(argv=None):
     p.add_argument("--ablate", action="store_true")
     p.add_argument("--out", default=str(OUT / "phase4" / "bench_turbo_h100.json"))
     a = p.parse_args(argv)
-    tq = TurboQuantizer(128, a.bits, "cuda")
+    tq = TurboQuantizer(128, a.bits, "cuda", uniform=False)
     tqu = TurboQuantizer(128, a.bits, "cuda", uniform=True)
     rows = []
     for n in map(int, a.n.split(",")):
