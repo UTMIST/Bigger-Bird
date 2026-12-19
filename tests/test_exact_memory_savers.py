@@ -1,4 +1,5 @@
-"""In-place RoPE, chunked RMSNorm and the CPU embedding table are bit-identical to the HF ops they replace."""
+"""In-place RoPE, chunked RMSNorm, the CPU embedding table and the kernel output written into Q's buffer are
+bit-identical to the ops they replace."""
 import pytest
 import torch
 from transformers import LlamaConfig, LlamaForCausalLM
@@ -40,6 +41,27 @@ def test_rd_attention_logits_unchanged_by_inplace_rope(monkeypatch):
         monkeypatch.setattr(rd, "rope_inplace", lambda x, cos, sin, chunk=0: apply_rotary_pos_emb(x, x, cos, sin)[0])
         want = model(ids).logits
     assert torch.equal(got, want)
+
+
+@pytest.mark.parametrize("extra", [{}, {"exact_tail": 0}, {"vertical_scope": 64, "scope_chunk": 64},
+                                   {"kv_evict": True, "evict_pool": 4, "evict_keep": 24},
+                                   {"kv_evict": True, "evict_keep": 24, "evict_obs": 12}])
+def test_out_in_q_is_bit_identical(extra):
+    """The sparse prefill kernel writing into Q's buffer (`out_in_q`, default) == a fresh output tensor: same logits,
+    same generated tokens and the same kept keys after eviction (evict_obs scores are read before Q is overwritten)."""
+    kw = {**dict(sink=4, window=32, vertical=16, n_route=8, exact_tail=16, block_m=16, block_n=16), **extra}
+    ids = torch.randint(0, 512, (1, 200), generator=torch.Generator().manual_seed(2)).to(DEV)
+    runs = []
+    for out_in_q in (False, True):
+        model = tiny()
+        rd.install(model, "vs", out_in_q=out_in_q, **kw)
+        with torch.inference_mode():
+            logits = model(ids).logits
+            gen = model.generate(ids, max_new_tokens=8, do_sample=False, use_cache=True)
+        runs.append((logits, gen, [layer.self_attn.kept for layer in model.model.layers]))
+    (l0, g0, k0), (l1, g1, k1) = runs
+    assert torch.equal(l0, l1) and torch.equal(g0, g1)
+    assert all((a is None and b is None) or torch.equal(a, b) for a, b in zip(k0, k1))
 
 
 @pytest.mark.parametrize("n,chunk", [(300, 64), (257, 128), (100, 1000)])

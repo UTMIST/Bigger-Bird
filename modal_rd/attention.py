@@ -40,11 +40,26 @@ except ImportError:  # no Triton (CPU/MPS dev box)
     _triton_flash = None
 
 
-def bigger_bird_flash(q, *args, **kwargs):
-    """Triton kernel for CUDA FP16/BF16; otherwise the slow pure-PyTorch reference (same semantics)."""
+def bigger_bird_flash(q, *args, impl="v8", tma=False, out=None, **kwargs):
+    """Triton kernel for CUDA FP16/BF16; otherwise the slow pure-PyTorch reference (same semantics).
+    impl: v3 (kernels/bigger_bird_flash.py), v6 (unmasked window interior) or v7 (v6 + compacted routed K/V with
+    causal tile skipping) or v8 (FA3 for the window band + v7's routed loop, exact merge; the default since
+    2026-12-13, Hopper only, otherwise it runs v7). tma: v6/v7 tensor-descriptor loads (Hopper+).
+    `out` (shape of q, any strides; may be q itself) receives the result instead of a new tensor."""
+    if impl not in ("v3", "v6", "v7", "v8"):
+        raise ValueError("kernel_impl must be v3, v6, v7 or v8")
     if _triton_flash is not None and q.is_cuda and q.dtype in (torch.float16, torch.bfloat16):
-        return _triton_flash(q, *args, **kwargs)
-    return bigger_bird_flash_ref(q, *args, **kwargs)
+        if impl == "v3" or q.shape[-1] & (q.shape[-1] - 1):     # v6/v7 need a power-of-two head dim
+            return _triton_flash(q, *args, out=out, **kwargs)
+        if impl == "v6":
+            from kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6 as fn
+        elif impl == "v7":
+            from kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7 as fn
+        else:       # v8: FA3 window band + Triton sink/routed keys, exact merge (Hopper; else falls back to v7)
+            from kernels.bigger_bird_flash_v8 import bigger_bird_flash_v8 as fn
+        return fn(q, *args, tma=tma, out=out, **kwargs)
+    res = bigger_bird_flash_ref(q, *args, **kwargs)
+    return res if out is None else out.copy_(res)
 
 
 ROPE_CHUNK = 8192
@@ -84,8 +99,8 @@ class RDAttention(nn.Module):
                  vertical_scope=0, scope_chunk=4096, kv_evict=False, evict_keep=0, evict_pool=0, evict_obs=0,
                  evict_obs_max=False, evict_pool_back=0, evict_window=0, evict_full_layers=0, dense=False, block_m=64, block_n=64,
                  num_warps=4, num_stages=2, route_mode="shared", route_block=256, key_block=64, block_score="quest",
-                 summary="none", summary_m=62, window_pow=0.0, budget_ref=131072, kernel_impl="v3",
-                 kernel_tma=False, route_extra="none", route_extra_k=512):
+                 summary="none", summary_m=62, window_pow=0.0, budget_ref=131072, kernel_impl="v8",
+                 kernel_tma=False, route_extra="none", route_extra_k=512, out_in_q=True):
         super().__init__()
         cfg = base.config
         self.layer_idx = base.layer_idx
@@ -120,7 +135,14 @@ class RDAttention(nn.Module):
         # With vertical_sqrt the routed budget scales too; together they give a sqrt(n) budget at window_pow=0.5.
         self.window_pow, self.budget_ref = window_pow, budget_ref
         # "v6": kernels/bigger_bird_flash_v6.py (same attention, unmasked window interior) for the sparse prefill
-        # and the exact tail.
+        # and the exact tail. "v7": v6 + routed K/V compacted into contiguous per-head buffers and routed tiles after
+        # a query tile's window skipped (kernels/bigger_bird_flash_v7.py; bit-identical to v6).
+        # Default v8 (2026-12-13, H100): FA3 runs the window band, Triton the sink + routed keys, merged exactly
+        # (BF16 rounding vs v7). Attention vs v7: 1.6-1.74x at 128K-4M; prefill vs v7 1.16x at ~127K, 1.16x (fixed) /
+        # 1.27x (sqrt(n)) at 1M, same generated text. Without Hopper + FA3 it runs v7 (block_m 64, no TMA on the H100;
+        # on the B200, v6/v7 + TMA with block_m=128 was faster, BUDGET_RD.md stage C.1).
+        if kernel_impl not in ("v3", "v6", "v7", "v8"):
+            raise ValueError("kernel_impl must be v3, v6, v7 or v8")
         self.kernel_impl, self.kernel_tma = kernel_impl, kernel_tma     # kernel_tma: v6 TMA loads (Hopper+)
         # Per-tile routes on top of the shared (question) routes (stage D): "tile2" adds `route_extra_k` tokens per
         # 64-query tile from the v5t token router, so haystack tokens (e.g. a fact) can reach the far tokens they
@@ -128,7 +150,11 @@ class RDAttention(nn.Module):
         if route_extra not in ("none", "tile2"):
             raise ValueError("route_extra must be none or tile2")
         self.route_extra, self.route_extra_k = route_extra, route_extra_k
+        # The sparse prefill kernel writes its output into Q's buffer (exact: each kernel program reads its own Q
+        # tile once and stores to the same tile; nothing reads Q afterwards). Saves one [H, n, d] tensor.
+        self.out_in_q = out_in_q
         self.last_routes = None
+        self._evict_score = None
         self.kept = None            # [Hkv, m] absolute positions left in the cache after eviction
         self._col = None
 
@@ -219,14 +245,23 @@ class RDAttention(nn.Module):
         qpos_g = qpos.repeat(g)                                         # row j*r+i -> position of query i
         col = torch.zeros(self.num_heads, n, device=q.device, dtype=torch.float32)
         keypos = torch.arange(n, device=q.device)
-        step = max(1, 8 // g)                                           # ~8 query heads per chunk
+        # Keys before the earliest routing query are never masked: build the causal mask for the columns from there on.
+        lo = n - r if self.route_queries == "last" else self.sink + self.window
+        causal_mask = keypos[None, lo:] > qpos_g[:, None]               # [g*r, n - lo] bool
+        step = max(1, 8 // g)                                           # ~8 query heads per matmul
         for k0 in range(0, hk, step):
             k1 = min(k0 + step, hk)
-            s = torch.matmul(qa[k0:k1], k[0, k0:k1].transpose(-1, -2)).float() * self.scaling
-            s.masked_fill_(keypos[None, None, :] > qpos_g[None, :, None], -float("inf"))
-            p = s.softmax(-1).view(k1 - k0, g, r, n)
-            pooled = p.amax(2) if self.route_pool == "max" else p.mean(2)
-            col[k0 * g:k1 * g] = pooled.reshape((k1 - k0) * g, n)
+            mm = torch.matmul(qa[k0:k1], k[0, k0:k1].transpose(-1, -2))
+            # FP32 work one KV head at a time with an in-place scale (same ops, bit-identical). Peak per key: the BF16
+            # matmul + two [g*r] FP32 rows, instead of two [step*g*r] FP32 rows (step 2, g 4, r 64: 4 -> 3 KB).
+            for j in range(k1 - k0):
+                s = mm[j].float().mul_(self.scaling)
+                s[:, lo:].masked_fill_(causal_mask, -float("inf"))
+                p = s.softmax(-1).view(g, r, n)
+                del s
+                col[(k0 + j) * g:(k0 + j + 1) * g] = p.amax(1) if self.route_pool == "max" else p.mean(1)
+                del p
+            del mm
         col[:, :self.sink] = -1
         col[:, n - self.window:] = -1                                   # handled by the window branch
         if self.kv_evict:
@@ -299,15 +334,10 @@ class RDAttention(nn.Module):
         # no pre-scaled Q copy and no repeat_interleave'd K/V.
         Q, K, V = q[0], k[0], v[0]
         kernel = bigger_bird_flash
-        if self.kernel_impl == "v6":
-            from kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6 as kernel
-        elif self.kernel_impl != "v3":
-            raise ValueError("kernel_impl must be v3 or v6")
         flash = dict(num_heads=self.num_heads, kv_groups=self.groups, scale=self.scaling,
                      block_m=self.block_m, block_n=self.block_n,
                      num_warps=self.num_warps, num_stages=self.num_stages)
-        if self.kernel_impl == "v6":
-            flash["tma"] = self.kernel_tma
+        impl = dict(impl=self.kernel_impl, tma=self.kernel_tma)
         if self.route_mode in ("chunk", "tile2"):
             chunk, routed = (self.route_block if self.route_mode == "chunk" else 64), idx
         elif self.route_extra != "none":
@@ -337,6 +367,19 @@ class RDAttention(nn.Module):
             routed = torch.where(active, idx[:, None, :], torch.full_like(idx[:, None, :], -1))
         else:
             chunk, routed = None, idx.view(bh, 1, -1)
+        # Eviction scores read Q, which the kernel is about to overwrite: compute them first.
+        inplace = self.out_in_q and self.summary == "none" and not (torch.is_grad_enabled() and q.requires_grad)
+        if inplace and self.kv_evict and self.evict_obs:
+            self._evict_score = self.evict_scores(q, k)
+        r = min(self.exact_tail, n)
+        tail = None
+        if r:
+            # Final r prompt queries (question / answer cue) attend exactly: O(r * n). Same kernel
+            # with window=n (dense causal row), so no [H, r, n] score/mask workspace. Run before the main kernel,
+            # which (with out_in_q) overwrites the Q rows this reads.
+            none = torch.full((bh, 1, 1), -1, dtype=torch.int32, device=q.device)
+            tail = kernel(Q[:, n - r:], K, V, none, front=0, window=n,
+                          token_mask=None, route_chunk=None, **flash, **impl)
         if self.summary != "none":
             from kernels.bigger_bird_flash_v5 import bigger_bird_flash_v5, build_pyramid
             if self.summary not in ("pyr", "pyr_dc"):
@@ -348,14 +391,9 @@ class RDAttention(nn.Module):
                                        summary_m=self.summary_m, exclude=self.summary == "pyr", **flash)[None]
         else:
             out = kernel(Q, K, V, routed.contiguous(), front=self.sink, window=self.window,
-                         token_mask=None, route_chunk=chunk, **flash)[None]
-        r = min(self.exact_tail, n)
-        if r:
-            # Final r prompt queries (question / answer cue) attend exactly: O(r * n). Same kernel
-            # with window=n (dense causal row), so no [H, r, n] score/mask workspace.
-            none = torch.full((bh, 1, 1), -1, dtype=torch.int32, device=q.device)
-            out[:, :, n - r:] = kernel(Q[:, n - r:], K, V, none, front=0, window=n,
-                                       token_mask=None, route_chunk=None, **flash)[None]
+                         token_mask=None, route_chunk=chunk, out=Q if inplace else None, **flash, **impl)[None]
+        if tail is not None:
+            out[:, :, n - r:] = tail[None]
         return out
 
 
@@ -367,12 +405,13 @@ class RDAttention(nn.Module):
         r = min(self.evict_obs, n)
         qa = q[0][:, n - r:, :].reshape(hk, g * r, self.head_dim)
         qpos = torch.arange(n - r, n, device=q.device).repeat(g)
-        keypos = torch.arange(n, device=q.device)
+        causal_mask = torch.arange(n - r, n, device=q.device)[None, :] > qpos[:, None]     # keys before n - r: never masked
         out = torch.empty(hk, n, device=q.device, dtype=torch.float32)
         for h in range(hk):                                             # one KV head at a time: [g*r, n] fp32
-            s = torch.matmul(qa[h], k[0, h].transpose(-1, -2)).float() * self.scaling
-            s.masked_fill_(keypos[None, :] > qpos[:, None], -float("inf"))
+            s = torch.matmul(qa[h], k[0, h].transpose(-1, -2)).float().mul_(self.scaling)
+            s[:, n - r:].masked_fill_(causal_mask, -float("inf"))
             p = s.softmax(-1).view(g, r, n)
+            del s
             out[h] = (p.amax(1) if self.evict_obs_max else p.mean(1)).amax(0)
         return out
 
@@ -393,7 +432,11 @@ class RDAttention(nn.Module):
             return
         member = torch.zeros(self.num_heads, n, dtype=torch.bool, device=k.device)
         member.scatter_(1, idx.long(), True)
-        score = self.evict_scores(q, k) if self.evict_obs else col.view(hk, g, n).amax(1)
+        pre, self._evict_score = self._evict_score, None
+        if self.evict_obs:
+            score = pre if pre is not None else self.evict_scores(q, k)
+        else:
+            score = col.view(hk, g, n).amax(1)
         if self.evict_pool > 1 or self.evict_pool_back:
             score = forward_pool(score, self.evict_pool, self.evict_pool_back)
         # Every head's routed column is kept; leftover slots go to the best remaining columns.

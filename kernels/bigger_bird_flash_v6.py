@@ -123,7 +123,7 @@ def _attention_v6(Q, K, V, IDX, OUT,
 
 def bigger_bird_flash_v6(q, k, v, indices, *, front=64, window=256, num_heads=32, route_chunk=None, kv_groups=1,
                          scale=1.0, block_m=64, block_n=64, num_warps=4, num_stages=2, token_mask=None,
-                         tma=False, ws=False):
+                         tma=False, ws=False, out=None):
     """Drop-in for kernels.bigger_bird_flash.bigger_bird_flash (token_mask must be None)."""
     if token_mask is not None:
         raise ValueError("v6 kernel has no token_mask")
@@ -151,7 +151,10 @@ def bigger_bird_flash_v6(q, k, v, indices, *, front=64, window=256, num_heads=32
         if k.stride(-1) != 1 or v.stride(-1) != 1:
             raise ValueError("tma=True needs unit-stride head dim")
         _ensure_allocator()
-    out = torch.empty((t, bh, d), dtype=q.dtype, device=q.device).permute(1, 0, 2)
+    if out is None:
+        out = torch.empty((t, bh, d), dtype=q.dtype, device=q.device).permute(1, 0, 2)
+    elif out.shape != q.shape or out.dtype != q.dtype or out.device != q.device:
+        raise ValueError("out must match q's shape, dtype and device")
     _attention_v6[(triton.cdiv(t, block_m), bh)](
         q, k, v, indices, out, *q.stride(), *k.stride(), *v.stride(), *indices.stride(), *out.stride(),
         n, t, offset, d, num_heads, kv_groups, min(front, n), window, indices.shape[-1], route_chunk, scale,
