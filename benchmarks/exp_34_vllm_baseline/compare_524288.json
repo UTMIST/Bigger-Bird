@@ -1,0 +1,32 @@
+{
+ "ours_1024": {
+  "n": 6,
+  "tokens": 4321,
+  "ms_per_token": 11.854,
+  "tau": null,
+  "ttft_s": 45.36,
+  "identical": "6/6",
+  "common_prefix_frac": 1.0,
+  "positionwise_match": 1.0
+ },
+ "ar_fp8_524288_1024": {
+  "n": 6,
+  "tokens": 4226,
+  "ms_per_token": 18.077,
+  "tau": null,
+  "ttft_s": 117.57,
+  "identical": "0/6",
+  "common_prefix_frac": 0.013,
+  "positionwise_match": 0.032
+ },
+ "dflash_fp8_524288_1024": {
+  "n": 6,
+  "tokens": 2646,
+  "ms_per_token": 13.413,
+  "tau": 1.562,
+  "ttft_s": 118.35,
+  "identical": "0/6",
+  "common_prefix_frac": 0.015,
+  "positionwise_match": 0.053
+ }
+}
