@@ -1,0 +1,1511 @@
+{
+ "prompts": "/scratch/dwjj/bbdev2/benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_15_15_0.pt",
+ "arm": "turbo",
+ "arms": [
+  "turbo4u_fastspec_g12_d4_s3"
+ ],
+ "keep": 65536,
+ "kv_bits": 4,
+ "attn": {
+  "sink": 64,
+  "window": 16384,
+  "vertical": 512,
+  "exact_tail": 256
+ },
+ "landmark": null,
+ "spec": {
+  "decoder": "fastspec",
+  "gamma": 12,
+  "n_dfwd": 4,
+  "hier_k": 4,
+  "k_ws": 16,
+  "read_kernel": "wg2",
+  "tile_mode": "v8",
+  "tree_sib": 3,
+  "draft_view": "evict",
+  "ev_keep": 8192,
+  "residual_tail": false,
+  "linears": "splitk"
+ },
+ "fp8": true,
+ "quant": "bf16",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "model": {
+  "model_id": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct",
+  "model_path": "/scratch/dwjj/models/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct",
+  "requested_revision": "fa3a10b9c6ad02f42c81e1d68dcf6967afb230ef",
+  "resolved_revision": null,
+  "prompt_format": "chat",
+  "max_context": 1073152,
+  "source_sha256": {
+   "modal_rd/model_config.py": "ffd81b0183a6471b8ce33e6ff49a3d7798ac2bb4e01863fce6e8881371e26684",
+   "modal_rd/model_preflight.py": "14b46b881789ed1c2a5013ad20189c1d13bb5227c15cfecfbd1ba6bae09897f2",
+   "modal_rd/niah.py": "42ca15e9fbf360254be3245a239e7482682e09c8f62c6090d8a63d2539839917",
+   "modal_rd/attention.py": "f8840746ba44418b082a9c1ff4bf0affc8cb8ef67f9e2b61c6e4bb4d03fceea7",
+   "modal_rd/eval_niah.py": "77fc983a261753ba4c40d4d519d11a3143fe7f5038f74459c098d1ce4c3d831d",
+   "modal_rd/selfcheck.py": "b56d9c1bb052f1a0efe419d1b2ab2ddf9bac0031c2098bb4d03a5790c0f74e74",
+   "modal_rd/nemotron_bringup.py": "4e8f05c54047d59ee047fc50e8433bfd8df3151fb994e8af9e2bf6f25116cc52",
+   "kernels/bigger_bird_flash.py": "713c725888d42c1608b919cb66c7e376bd3fb52b7a79cc314e593344e522226d"
+  }
+ },
+ "depths": [
+  0.15,
+  0.35,
+  0.55,
+  0.8
+ ],
+ "facts": {
+  "turbo4u_fastspec_g12_d4_s3": [
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.55,
+      "question": "What is the access code for the green locker? The answer is:",
+      "answer": "747520",
+      "output": " The access code for the green locker is 747520.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the ticket number for the Indus ferry? The answer is:",
+      "answer": "181484",
+      "output": " The ticket number for the Indus ferry is 181484.",
+      "correct": true
+     },
+     {
+      "depth": 0.8,
+      "question": "What is the PIN for the Uranus account? The answer is:",
+      "answer": "171271",
+      "output": " The PIN for the Uranus account is 171271.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the serial number of the walrus printer? The answer is:",
+      "answer": "720580",
+      "output": " The serial number of the walrus printer is 5069954.",
+      "correct": false
+     }
+    ],
+    "needle_output": " The special magic jade-lantern is: 3820213.",
+    "idx": 15,
+    "tokens": 978589,
+    "prefill_s": 89.29127471614629,
+    "peak_gb": 53.79334144,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09223572909832001,
+      "ms_per_token": 6.588266364165714,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.09048111410811543,
+      "ms_per_token": 7.540092842342953,
+      "rounds": 2,
+      "emitted": 15,
+      "tokens_per_verify": 7.5,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1140575206474117
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09120525186881423,
+      "ms_per_token": 7.015788605293403,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.063030881496767
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.046325068920850754,
+      "ms_per_token": 3.860422410070896,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.139568308611279
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09125034231692553,
+      "ms_per_token": 6.517881594066109,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0815161988139153
+     }
+    ],
+    "capture_s": 99.51879268139601,
+    "gen_tokens_total": 65,
+    "ms_per_token": 6.330730866354245,
+    "tokens_per_verify": 8.777777777777779
+   },
+   {
+    "needle": false,
+    "facts": [
+     {
+      "depth": 0.8,
+      "question": "What is the serial number of the falcon printer? The answer is:",
+      "answer": "520878",
+      "output": " The serial number of the falcon printer is 520878.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the access code for the black locker? The answer is:",
+      "answer": "970563",
+      "output": " The access code for the black locker is 970563.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the PIN for the Uranus account? The answer is:",
+      "answer": "176521",
+      "output": " The PIN for the Uranus account is 176521.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the ticket number for the Orinoco ferry? The answer is:",
+      "answer": "115225",
+      "output": " The ticket number for the Orinoco ferry is 115225.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic amber-nexus is: 3114085.",
+    "idx": 16,
+    "tokens": 978349,
+    "prefill_s": 84.40813474683091,
+    "peak_gb": 53.782597632,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09426984516903758,
+      "ms_per_token": 7.251526551464429,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.04569802712649107,
+      "ms_per_token": 3.5152328558839283,
+      "rounds": 1,
+      "emitted": 13,
+      "tokens_per_verify": 13.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0366611812884607
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.04578132601454854,
+      "ms_per_token": 3.8151105012123785,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.15159856673816
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.045965834986418486,
+      "ms_per_token": 3.830486248868207,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1714932771156663
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09119407366961241,
+      "ms_per_token": 6.513862404972315,
+      "rounds": 2,
+      "emitted": 19,
+      "tokens_per_verify": 9.5,
+      "append_tokens": 25,
+      "append_ms_per_token": 1.9826778396964073
+     }
+    ],
+    "capture_s": 0.3124259146861732,
+    "gen_tokens_total": 64,
+    "ms_per_token": 5.045454796345439,
+    "tokens_per_verify": 10.428571428571429
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.8,
+      "question": "What is the ticket number for the Orinoco ferry? The answer is:",
+      "answer": "977688",
+      "output": " The ticket number for the Orinoco ferry is 977688.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the serial number of the walrus printer? The answer is:",
+      "answer": "407872",
+      "output": " The serial number of the walrus printer is 407872.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the access code for the red locker? The answer is:",
+      "answer": "253490",
+      "output": " The access code for the red locker is 253490.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the PIN for the Neptune account? The answer is:",
+      "answer": "512254",
+      "output": " The PIN for the Neptune account is 512254.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic bronze-canyon is: 7024459.",
+    "idx": 17,
+    "tokens": 979539,
+    "prefill_s": 84.50629204371944,
+    "peak_gb": 53.837039616,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09325305791571736,
+      "ms_per_token": 6.660932708265526,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09149416210129857,
+      "ms_per_token": 6.535297292949898,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 25,
+      "append_ms_per_token": 2.019465360790491
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.04674770403653383,
+      "ms_per_token": 3.5959772335795255,
+      "rounds": 1,
+      "emitted": 13,
+      "tokens_per_verify": 13.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.101571842407187
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.04671234404668212,
+      "ms_per_token": 3.89269533722351,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1730419653265374
+     },
+     {
+      "gen_tokens": 11,
+      "decode_s": 0.046229555271565914,
+      "ms_per_token": 4.202686842869628,
+      "rounds": 1,
+      "emitted": 11,
+      "tokens_per_verify": 11.0,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.3322273680770937
+     }
+    ],
+    "capture_s": 0.3075700676999986,
+    "gen_tokens_total": 64,
+    "ms_per_token": 5.069325365184341,
+    "tokens_per_verify": 10.142857142857142
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.8,
+      "question": "What is the serial number of the walrus printer? The answer is:",
+      "answer": "284837",
+      "output": " The serial number of the walrus printer is 284837.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the ticket number for the Yukon ferry? The answer is:",
+      "answer": "763880",
+      "output": " The ticket number for the Yukon ferry is 763880.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the access code for the orange locker? The answer is:",
+      "answer": "407517",
+      "output": " The access code for the orange locker is 407517.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the PIN for the Mercury account? The answer is:",
+      "answer": "898545",
+      "output": " The PIN for the Mercury account is 898545.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic azure-harbor is: 7300029.",
+    "idx": 18,
+    "tokens": 979085,
+    "prefill_s": 77.32391417212784,
+    "peak_gb": 53.816541184,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09281742991879582,
+      "ms_per_token": 6.62981642277113,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.04630858497694135,
+      "ms_per_token": 3.5621988443801036,
+      "rounds": 1,
+      "emitted": 13,
+      "tokens_per_verify": 13.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0613661229920885
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.0914623336866498,
+      "ms_per_token": 7.035564129742292,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.063708166436603
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.04635217599570751,
+      "ms_per_token": 3.862681332975626,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1597637349496717
+     },
+     {
+      "gen_tokens": 11,
+      "decode_s": 0.04663012409582734,
+      "ms_per_token": 4.239102190529758,
+      "rounds": 1,
+      "emitted": 11,
+      "tokens_per_verify": 11.0,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.2579539059238
+     }
+    ],
+    "capture_s": 0.3058673250488937,
+    "gen_tokens_total": 63,
+    "ms_per_token": 5.136042042443203,
+    "tokens_per_verify": 10.142857142857142
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.35,
+      "question": "What is the serial number of the bison printer? The answer is:",
+      "answer": "500643",
+      "output": " The serial number of the bison printer is: 500643.",
+      "correct": true
+     },
+     {
+      "depth": 0.8,
+      "question": "What is the PIN for the Mars account? The answer is:",
+      "answer": "984903",
+      "output": " The PIN for the Mars account is: 984903.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the access code for the yellow locker? The answer is:",
+      "answer": "911223",
+      "output": " The access code for the yellow locker is: 911223.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the ticket number for the Zambezi ferry? The answer is:",
+      "answer": "995268",
+      "output": " The ticket number for the Zambezi ferry is: 995268.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic crimson-willow is: 9427864.",
+    "idx": 19,
+    "tokens": 979862,
+    "prefill_s": 82.54223586805165,
+    "peak_gb": 53.852155904,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09269767301157117,
+      "ms_per_token": 7.130590231659321,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.0914696054533124,
+      "ms_per_token": 6.533543246665171,
+      "rounds": 2,
+      "emitted": 19,
+      "tokens_per_verify": 9.5,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0617812018220625
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.09178580529987812,
+      "ms_per_token": 7.648817108323176,
+      "rounds": 2,
+      "emitted": 16,
+      "tokens_per_verify": 8.0,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.2412063130600886
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09199498500674963,
+      "ms_per_token": 7.07653730821151,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1700425397442733
+     },
+     {
+      "gen_tokens": 15,
+      "decode_s": 0.09234793297946453,
+      "ms_per_token": 6.156528865297635,
+      "rounds": 2,
+      "emitted": 19,
+      "tokens_per_verify": 9.5,
+      "append_tokens": 25,
+      "append_ms_per_token": 2.161273919045925
+     }
+    ],
+    "capture_s": 0.30711281718686223,
+    "gen_tokens_total": 67,
+    "ms_per_token": 6.870089578372774,
+    "tokens_per_verify": 8.8
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.55,
+      "question": "What is the ticket number for the Murray ferry? The answer is:",
+      "answer": "990984",
+      "output": " The ticket number for the Murray ferry is 990984.",
+      "correct": true
+     },
+     {
+      "depth": 0.8,
+      "question": "What is the serial number of the marmot printer? The answer is:",
+      "answer": "600976",
+      "output": " The serial number of the marmot printer is 600976.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the PIN for the Eris account? The answer is:",
+      "answer": "587560",
+      "output": " The PIN for the Eris account is 587560.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the access code for the green locker? The answer is:",
+      "answer": "541770",
+      "output": " The access code for the green locker is 8948822.",
+      "correct": false
+     }
+    ],
+    "needle_output": " The special magic pearl-meadow is: 4864143.",
+    "idx": 20,
+    "tokens": 979699,
+    "prefill_s": 73.53764991136268,
+    "peak_gb": 53.844922368,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09273152332752943,
+      "ms_per_token": 6.623680237680674,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.09133083606138825,
+      "ms_per_token": 7.610903005115688,
+      "rounds": 2,
+      "emitted": 16,
+      "tokens_per_verify": 8.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1566862604864268
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09208704391494393,
+      "ms_per_token": 6.577645993924567,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 25,
+      "append_ms_per_token": 1.986957360059023
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.04675586987286806,
+      "ms_per_token": 3.8963224894056716,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.19703095195734
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09212526399642229,
+      "ms_per_token": 7.086558768955561,
+      "rounds": 2,
+      "emitted": 16,
+      "tokens_per_verify": 8.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1888796523537324
+     }
+    ],
+    "capture_s": 0.3079753089696169,
+    "gen_tokens_total": 65,
+    "ms_per_token": 6.385085187279261,
+    "tokens_per_verify": 8.88888888888889
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.8,
+      "question": "What is the ticket number for the Rhine ferry? The answer is:",
+      "answer": "827556",
+      "output": " The ticket number for the Rhine ferry is 827556.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the PIN for the Venus account? The answer is:",
+      "answer": "838520",
+      "output": " The PIN for the Venus account is 838520.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the access code for the white locker? The answer is:",
+      "answer": "531173",
+      "output": " The access code for the white locker is 531173.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the serial number of the badger printer? The answer is:",
+      "answer": "125458",
+      "output": " The serial number of the badger printer is 1615804.",
+      "correct": false
+     }
+    ],
+    "needle_output": " The special magic coral-harbor is: 7504893.",
+    "idx": 21,
+    "tokens": 978849,
+    "prefill_s": 84.33924812776968,
+    "peak_gb": 53.806372864,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09450174123048782,
+      "ms_per_token": 6.7501243736062735,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.04624577704817057,
+      "ms_per_token": 3.55736746524389,
+      "rounds": 1,
+      "emitted": 13,
+      "tokens_per_verify": 13.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.039360930211842
+     },
+     {
+      "gen_tokens": 11,
+      "decode_s": 0.046055158134549856,
+      "ms_per_token": 4.18683255768635,
+      "rounds": 1,
+      "emitted": 11,
+      "tokens_per_verify": 11.0,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.253640040924603
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.04582381807267666,
+      "ms_per_token": 3.8186515060563884,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1479591808241345
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09281978290528059,
+      "ms_per_token": 6.6299844932343275,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.103226627999296
+     }
+    ],
+    "capture_s": 0.30550579680129886,
+    "gen_tokens_total": 64,
+    "ms_per_token": 5.085098084236961,
+    "tokens_per_verify": 10.285714285714286
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.15,
+      "question": "What is the access code for the black locker? The answer is:",
+      "answer": "128938",
+      "output": " The access code for the black locker is: 482073.",
+      "correct": false
+     },
+     {
+      "depth": 0.8,
+      "question": "What is the ticket number for the Indus ferry? The answer is:",
+      "answer": "260560",
+      "output": " The ticket number for the Indus ferry is: 260560.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the serial number of the ibis printer? The answer is:",
+      "answer": "262409",
+      "output": " The serial number of the ibis printer is: 262409.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the PIN for the Mercury account? The answer is:",
+      "answer": "482073",
+      "output": " The PIN for the Mercury account is: 482073.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic onyx-lantern is: 8657137.",
+    "idx": 22,
+    "tokens": 979625,
+    "prefill_s": 76.40821346268058,
+    "peak_gb": 53.841942528,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 15,
+      "decode_s": 0.1375175858847797,
+      "ms_per_token": 9.167839058985313,
+      "rounds": 3,
+      "emitted": 19,
+      "tokens_per_verify": 6.333333333333333,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09135745093226433,
+      "ms_per_token": 7.027496225558794,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.148156398502381
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.0914297210983932,
+      "ms_per_token": 6.530694364170943,
+      "rounds": 2,
+      "emitted": 20,
+      "tokens_per_verify": 10.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0693773791814842
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09104931214824319,
+      "ms_per_token": 6.5035222963030845,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0487032403859
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.09102914202958345,
+      "ms_per_token": 7.585761835798621,
+      "rounds": 2,
+      "emitted": 16,
+      "tokens_per_verify": 8.0,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.2328003225001423
+     }
+    ],
+    "capture_s": 0.9283100101165473,
+    "gen_tokens_total": 68,
+    "ms_per_token": 7.387988413136234,
+    "tokens_per_verify": 8.181818181818182
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.35,
+      "question": "What is the PIN for the Saturn account? The answer is:",
+      "answer": "645858",
+      "output": " The PIN for the Saturn account is 645858.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the ticket number for the Murray ferry? The answer is:",
+      "answer": "242627",
+      "output": " The ticket number for the Murray ferry is 242627.",
+      "correct": true
+     },
+     {
+      "depth": 0.8,
+      "question": "What is the access code for the black locker? The answer is:",
+      "answer": "126651",
+      "output": " The access code for the black locker is 126651.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the serial number of the gecko printer? The answer is:",
+      "answer": "740985",
+      "output": " The serial number of the gecko printer is 740985.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic scarlet-umbra is: 6129221.",
+    "idx": 23,
+    "tokens": 978283,
+    "prefill_s": 68.17706346604973,
+    "peak_gb": 53.780965376,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 15,
+      "decode_s": 0.09203118877485394,
+      "ms_per_token": 6.135412584990263,
+      "rounds": 2,
+      "emitted": 19,
+      "tokens_per_verify": 9.5,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 11,
+      "decode_s": 0.09158114902675152,
+      "ms_per_token": 8.325559002431957,
+      "rounds": 2,
+      "emitted": 16,
+      "tokens_per_verify": 8.0,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.2601289462975482
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.045894654002040625,
+      "ms_per_token": 3.824554500170052,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1718815576447095
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.09125023987144232,
+      "ms_per_token": 7.6041866559535265,
+      "rounds": 2,
+      "emitted": 15,
+      "tokens_per_verify": 7.5,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1496363915503025
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.04601251380518079,
+      "ms_per_token": 3.5394241388600607,
+      "rounds": 1,
+      "emitted": 13,
+      "tokens_per_verify": 13.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.102429784523944
+     }
+    ],
+    "capture_s": 0.30542924301698804,
+    "gen_tokens_total": 63,
+    "ms_per_token": 5.821741991750304,
+    "tokens_per_verify": 9.375
+   },
+   {
+    "needle": false,
+    "facts": [
+     {
+      "depth": 0.15,
+      "question": "What is the PIN for the Mars account? The answer is:",
+      "answer": "384078",
+      "output": " The PIN for the Mars account is: 384078.",
+      "correct": true
+     },
+     {
+      "depth": 0.8,
+      "question": "What is the serial number of the gecko printer? The answer is:",
+      "answer": "297636",
+      "output": " The serial number of the gecko printer is: 297636.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the access code for the purple locker? The answer is:",
+      "answer": "156803",
+      "output": " The access code for the purple locker is: 156803.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the ticket number for the Zambezi ferry? The answer is:",
+      "answer": "400408",
+      "output": " The ticket number for the Zambezi ferry is: 400408.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic onyx-willow is: 2111020.",
+    "idx": 24,
+    "tokens": 979543,
+    "prefill_s": 79.11707013985142,
+    "peak_gb": 53.838598144,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09269671095535159,
+      "ms_per_token": 6.621193639667971,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.09196503181010485,
+      "ms_per_token": 7.663752650842071,
+      "rounds": 2,
+      "emitted": 16,
+      "tokens_per_verify": 8.0,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.263381230560216
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09169098315760493,
+      "ms_per_token": 6.549355939828923,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0741677920644483
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.0931285209953785,
+      "ms_per_token": 7.163732384259884,
+      "rounds": 2,
+      "emitted": 16,
+      "tokens_per_verify": 8.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.204548952210209
+     },
+     {
+      "gen_tokens": 15,
+      "decode_s": 0.13996172090992332,
+      "ms_per_token": 9.330781393994888,
+      "rounds": 3,
+      "emitted": 19,
+      "tokens_per_verify": 6.333333333333333,
+      "append_tokens": 25,
+      "append_ms_per_token": 2.1331649273633957
+     }
+    ],
+    "capture_s": 0.30755708320066333,
+    "gen_tokens_total": 68,
+    "ms_per_token": 7.491808350417106,
+    "tokens_per_verify": 7.909090909090909
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.15,
+      "question": "What is the serial number of the marmot printer? The answer is:",
+      "answer": "449040",
+      "output": " The serial number of the marmot printer is 449040.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the ticket number for the Volga ferry? The answer is:",
+      "answer": "548560",
+      "output": " The ticket number for the Volga ferry is 548560.",
+      "correct": true
+     },
+     {
+      "depth": 0.8,
+      "question": "What is the PIN for the Mars account? The answer is:",
+      "answer": "184546",
+      "output": " The PIN for the Mars account is 184546.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the access code for the green locker? The answer is:",
+      "answer": "302807",
+      "output": " The access code for the green locker is 302807.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic violet-willow is: 4605577.",
+    "idx": 25,
+    "tokens": 978836,
+    "prefill_s": 68.21090247202665,
+    "peak_gb": 53.8065664,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09229381196200848,
+      "ms_per_token": 7.099523997077575,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09202752215787768,
+      "ms_per_token": 6.573394439848406,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 25,
+      "append_ms_per_token": 1.9803683087229729
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.04591101594269276,
+      "ms_per_token": 3.531616610976366,
+      "rounds": 1,
+      "emitted": 13,
+      "tokens_per_verify": 13.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0606174560574195
+     },
+     {
+      "gen_tokens": 11,
+      "decode_s": 0.04631103714928031,
+      "ms_per_token": 4.21009428629821,
+      "rounds": 1,
+      "emitted": 11,
+      "tokens_per_verify": 11.0,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.2734249518676237
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.046107706148177385,
+      "ms_per_token": 3.842308845681449,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1664669089343236
+     }
+    ],
+    "capture_s": 0.3065818678587675,
+    "gen_tokens_total": 63,
+    "ms_per_token": 5.121445926349788,
+    "tokens_per_verify": 10.142857142857142
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.35,
+      "question": "What is the serial number of the walrus printer? The answer is:",
+      "answer": "172704",
+      "output": " The serial number of the walrus printer is 172704.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the ticket number for the Zambezi ferry? The answer is:",
+      "answer": "422981",
+      "output": " The ticket number for the Zambezi ferry is 422981.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the PIN for the Eris account? The answer is:",
+      "answer": "729366",
+      "output": " The PIN for the Eris account is 729366.",
+      "correct": true
+     },
+     {
+      "depth": 0.8,
+      "question": "What is the access code for the orange locker? The answer is:",
+      "answer": "302439",
+      "output": " The access code for the orange locker is 302439.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic silver-summit is: 7560879.",
+    "idx": 26,
+    "tokens": 979404,
+    "prefill_s": 83.98399945301935,
+    "peak_gb": 53.832654848,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09333412908017635,
+      "ms_per_token": 7.179548390782797,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09261070005595684,
+      "ms_per_token": 7.123900004304373,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0653556178634367
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.0924934409558773,
+      "ms_per_token": 6.606674353991236,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 25,
+      "append_ms_per_token": 2.0133669674396515
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.04642826970666647,
+      "ms_per_token": 3.869022475555539,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1675371200494142
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.04659658903256059,
+      "ms_per_token": 3.8830490860467157,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1787663192852684
+     }
+    ],
+    "capture_s": 0.30599746759980917,
+    "gen_tokens_total": 64,
+    "ms_per_token": 5.804111387988087,
+    "tokens_per_verify": 9.5
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.8,
+      "question": "What is the serial number of the falcon printer? The answer is:",
+      "answer": "122533",
+      "output": " The serial number of the falcon printer is 122533.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the access code for the silver locker? The answer is:",
+      "answer": "416712",
+      "output": " The access code for the silver locker is 416712.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the PIN for the Jupiter account? The answer is:",
+      "answer": "247351",
+      "output": " The PIN for the Jupiter account is 247351.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the ticket number for the Yukon ferry? The answer is:",
+      "answer": "170986",
+      "output": " The ticket number for the Yukon ferry is 170986.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic golden-willow is: 5429793.",
+    "idx": 27,
+    "tokens": 978589,
+    "prefill_s": 77.55671282112598,
+    "peak_gb": 53.795700736,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09377154102548957,
+      "ms_per_token": 7.213195463499198,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.0449261087924242,
+      "ms_per_token": 3.4558545224941692,
+      "rounds": 1,
+      "emitted": 13,
+      "tokens_per_verify": 13.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0324242068454623
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.04511790908873081,
+      "ms_per_token": 3.759825757394234,
+      "rounds": 1,
+      "emitted": 12,
+      "tokens_per_verify": 12.0,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.0831193086569724
+     },
+     {
+      "gen_tokens": 11,
+      "decode_s": 0.09137660637497902,
+      "ms_per_token": 8.306964215907184,
+      "rounds": 2,
+      "emitted": 14,
+      "tokens_per_verify": 7.0,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.275459955192425
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09118399722501636,
+      "ms_per_token": 7.014153632693565,
+      "rounds": 2,
+      "emitted": 16,
+      "tokens_per_verify": 8.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.031928782040874
+     }
+    ],
+    "capture_s": 0.3051764350384474,
+    "gen_tokens_total": 62,
+    "ms_per_token": 5.909292943655483,
+    "tokens_per_verify": 9.0
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.8,
+      "question": "What is the ticket number for the Indus ferry? The answer is:",
+      "answer": "471110",
+      "output": " The ticket number for the Indus ferry is 471110.",
+      "correct": true
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the serial number of the falcon printer? The answer is:",
+      "answer": "100243",
+      "output": " The serial number of the falcon printer is 100243.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the access code for the red locker? The answer is:",
+      "answer": "501407",
+      "output": " The access code for the red locker is 501407.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the PIN for the Neptune account? The answer is:",
+      "answer": "682071",
+      "output": " The PIN for the Neptune account is 7837523.",
+      "correct": false
+     }
+    ],
+    "needle_output": " The special magic silver-harbor is: 6212079.",
+    "idx": 28,
+    "tokens": 979523,
+    "prefill_s": 74.98510955227539,
+    "peak_gb": 53.838473216,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09370248205959797,
+      "ms_per_token": 6.693034432828426,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.0458371639251709,
+      "ms_per_token": 3.5259356865516076,
+      "rounds": 1,
+      "emitted": 13,
+      "tokens_per_verify": 13.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0938413799740374
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.04598905285820365,
+      "ms_per_token": 3.53761945063105,
+      "rounds": 1,
+      "emitted": 13,
+      "tokens_per_verify": 13.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.060387710419794
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.09220151510089636,
+      "ms_per_token": 7.6834595917413635,
+      "rounds": 2,
+      "emitted": 15,
+      "tokens_per_verify": 7.5,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1632301783108194
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.09474769979715347,
+      "ms_per_token": 7.89564164976279,
+      "rounds": 2,
+      "emitted": 15,
+      "tokens_per_verify": 7.5,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.3069641849195417
+     }
+    ],
+    "capture_s": 0.3072344148531556,
+    "gen_tokens_total": 64,
+    "ms_per_token": 5.819967402203474,
+    "tokens_per_verify": 9.25
+   },
+   {
+    "needle": true,
+    "facts": [
+     {
+      "depth": 0.55,
+      "question": "What is the access code for the yellow locker? The answer is:",
+      "answer": "740742",
+      "output": " The access code for the yellow locker is: 740742.",
+      "correct": true
+     },
+     {
+      "depth": 0.8,
+      "question": "What is the PIN for the Saturn account? The answer is:",
+      "answer": "940434",
+      "output": " The PIN for the Saturn account is: 940434.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the serial number of the lynx printer? The answer is:",
+      "answer": "864561",
+      "output": " The serial number of the lynx printer is: 864561.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the ticket number for the Loire ferry? The answer is:",
+      "answer": "842381",
+      "output": " The ticket number for the Loire ferry is: 842381.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic crimson-falcon is: 3868148.",
+    "idx": 29,
+    "tokens": 979204,
+    "prefill_s": 71.27972863567993,
+    "peak_gb": 53.824128,
+    "kept": null,
+    "decode": [
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09132927283644676,
+      "ms_per_token": 7.025328679726674,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.09127115411683917,
+      "ms_per_token": 7.020858008987629,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1367355695237285
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.09100899426266551,
+      "ms_per_token": 7.5840828552221256,
+      "rounds": 2,
+      "emitted": 17,
+      "tokens_per_verify": 8.5,
+      "append_tokens": 22,
+      "append_ms_per_token": 2.221805424514142
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09225797140970826,
+      "ms_per_token": 6.589855100693447,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0637132111005485
+     },
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.09187638200819492,
+      "ms_per_token": 6.562598714871066,
+      "rounds": 2,
+      "emitted": 18,
+      "tokens_per_verify": 9.0,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.088466911421468
+     }
+    ],
+    "capture_s": 0.8240740951150656,
+    "gen_tokens_total": 66,
+    "ms_per_token": 6.9355117368765855,
+    "tokens_per_verify": 8.7
+   }
+  ]
+ },
+ "long": {
+  "turbo4u_fastspec_g12_d4_s3": []
+ },
+ "elapsed_s": 1455.5020876550116,
+ "decode_summary": {
+  "turbo4u_fastspec_g12_d4_s3": {
+   "gen_tokens_total": 970,
+   "ms_per_token": 6.033499897025602,
+   "tokens_per_verify": 9.181102362204724
+  }
+ },
+ "decode_summary_facts": {
+  "turbo4u_fastspec_g12_d4_s3": {
+   "gen_tokens_total": 970,
+   "ms_per_token": 6.033499897025602,
+   "tokens_per_verify": 9.181102362204724
+  }
+ },
+ "decode_summary_long": {
+  "turbo4u_fastspec_g12_d4_s3": {
+   "gen_tokens_total": 0,
+   "ms_per_token": 0.0,
+   "tokens_per_verify": null
+  }
+ }
+}

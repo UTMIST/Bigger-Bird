@@ -1,0 +1,25 @@
+[1/3] ccache c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=bb_wg_read_v3 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/include -isystem /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/cudacore/13.2.0/include -isystem /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.12.4/include/python3.12 -fPIC -std=c++20 -c /home/dwjj/.cache/torch_extensions/py312_cu132/bb_wg_read_v3/main.cpp -o main.o 
+[2/3] ccache /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/cudacore/13.2.0/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=bb_wg_read_v3 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/include -isystem /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/cudacore/13.2.0/include -isystem /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.12.4/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 -gencode=arch=compute_90a,code=sm_90a -fmad=false --ptxas-options=-v -c /home/dwjj/.cache/torch_extensions/py312_cu132/bb_wg_read_v3/cuda.cu -o cuda.cuda.o 
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers
+.....                                                                    [100%]
+5 passed in 29.17s
+ninja: no work to do.
+N=1048576 (1107 MB/layer) T= 1: {'wg': 741.9, 'wg_harv_lse': 788.6, 'wg_gb_s': 1492.5}
+N=1048576 (1107 MB/layer) T=16: {'wg': 749.9, 'wg_harv_lse': 808.1, 'wg_gb_s': 1476.6}
+    smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio                   inst         0.05
+    smsp__average_warps_issue_stalled_branch_resolving_per_issue_active.ratio          inst         0.03
+    smsp__average_warps_issue_stalled_dispatch_stall_per_issue_active.ratio            inst         0.47
+    smsp__average_warps_issue_stalled_gmma_per_issue_active.ratio                      inst         0.21
+    smsp__average_warps_issue_stalled_lg_throttle_per_issue_active.ratio               inst         0.01
+    smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio           inst         0.15
+    smsp__average_warps_issue_stalled_math_pipe_throttle_per_issue_active.ratio        inst         0.21
+    smsp__average_warps_issue_stalled_mio_throttle_per_issue_active.ratio              inst         0.09
+    smsp__average_warps_issue_stalled_no_instruction_per_issue_active.ratio            inst         0.06
+    smsp__average_warps_issue_stalled_not_selected_per_issue_active.ratio              inst         0.37
+    smsp__average_warps_issue_stalled_selected_per_issue_active.ratio                  inst            1
+    smsp__average_warps_issue_stalled_short_scoreboard_per_issue_active.ratio          inst         0.68
+    smsp__average_warps_issue_stalled_wait_per_issue_active.ratio                      inst         0.94
+EXIT 0

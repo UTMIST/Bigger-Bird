@@ -1,0 +1,11 @@
+=========================== short test summary info ============================
+FAILED tests/test_exp31_draft.py::test_w4_linear_modes_and_row_invariance[True-1024-2048]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 3 passed, 2 deselected, 1 warning in 256.72s (0:04:16)
+fp8_unfused {'draft': 5.345, 'draft_hier4': 5.266, 'restore_only': 0.017}
+linears T=1 (us): {'qkv_fp8': 15.4, 'qkv_w4': 16.9, 'o_fp8': 11.6, 'o_w4': 16.0, 'gu_fp8': 51.2, 'gu_w4': 44.3, 'down_fp8': 34.2, 'down_w4': 47.1}
+linears T=4 (us): {'qkv_fp8': 16.2, 'qkv_w4': 23.0, 'o_fp8': 12.4, 'o_w4': 19.9, 'gu_fp8': 50.4, 'gu_w4': 46.9, 'down_fp8': 36.7, 'down_w4': 63.7}
+fp8_fused {'draft': 4.728, 'draft_hier4': 4.825, 'restore_only': 0.017}
+int4mlp_fused {'draft': 5.271, 'draft_hier4': 5.684, 'restore_only': 0.02, 'int4_gb': 3.275}
+int4all_fused {'draft': 5.699, 'draft_hier4': 6.291, 'restore_only': 0.02, 'int4_gb': 3.989}
+EXIT 0

@@ -1,0 +1,310 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "args": {
+  "tokens": [
+   131072,
+   1048576
+  ],
+  "n_prompts": 1,
+  "max_new": 2048,
+  "arms": [
+   "ev8k_static",
+   "ev8k_gen",
+   "ev8k_gen_dyn16_r1",
+   "ev8k_gen_dyn16_r8",
+   "ev64k_gen",
+   "ws_tail"
+  ],
+  "linears": "exp31",
+  "read_kernel": "wg",
+  "out": "/scratch/dwjj/results/exp_31/exp31_long.json"
+ },
+ "tree": {
+  "gamma": 12,
+  "n_dfwd": 4,
+  "hier_k": 4,
+  "tree_sib": 3
+ },
+ "arms_cfg": {
+  "ev8k_static": {
+   "draft_view": "evict",
+   "ev_keep": 8192,
+   "residual_tail": false,
+   "ev_gen": false,
+   "ev_dyn": 0
+  },
+  "ev8k_gen": {
+   "draft_view": "evict",
+   "ev_keep": 8192,
+   "residual_tail": false,
+   "ev_gen": true,
+   "ev_dyn": 0
+  },
+  "ev8k_gen_dyn16_r1": {
+   "draft_view": "evict",
+   "ev_keep": 8192,
+   "residual_tail": false,
+   "ev_gen": true,
+   "ev_dyn": 16,
+   "ev_refresh": 1
+  },
+  "ev8k_gen_dyn16_r8": {
+   "draft_view": "evict",
+   "ev_keep": 8192,
+   "residual_tail": false,
+   "ev_gen": true,
+   "ev_dyn": 16,
+   "ev_refresh": 8
+  },
+  "ev64k_gen": {
+   "draft_view": "evict",
+   "ev_keep": 65536,
+   "residual_tail": false,
+   "ev_gen": true,
+   "ev_dyn": 0
+  },
+  "ws_tail": {
+   "draft_view": "ws",
+   "residual_tail": true
+  }
+ },
+ "rows": [
+  {
+   "label": "summary131072_p0",
+   "prompt_tokens": 130865,
+   "prefill_s": 21.7,
+   "plain_tokens": 887,
+   "plain_ms_per_token": 8.24,
+   "plain_tail": " blending the mundane with the fantastical. The use of whimsical language, the introduction of mythological elements, and the repetition of themes create a sense of wonder and enchantment, suggesting that even in the most ordinary tasks, there can be a sense of joy and exploration. The special magic number mentioned in the text is 4187348, which is associated with the onyx-thistle.<|eot_id|>",
+   "arms": {
+    "ev8k_static": {
+     "ms_per_token": 5.436,
+     "tokens": 887,
+     "match": true,
+     "tokens_per_verify": 5.494,
+     "rounds": 162,
+     "sib_hits": 43,
+     "ev_index_s": 3.18,
+     "tpv_windows": [
+      5.49,
+      6.68,
+      4.76,
+      5.26
+     ],
+     "speedup_vs_plain": 1.516
+    },
+    "ev8k_gen": {
+     "ms_per_token": 4.84,
+     "tokens": 887,
+     "match": true,
+     "tokens_per_verify": 6.181,
+     "rounds": 144,
+     "sib_hits": 39,
+     "ev_index_s": 0.39,
+     "tpv_windows": [
+      5.38,
+      6.68,
+      6.24,
+      7.25
+     ],
+     "speedup_vs_plain": 1.702
+    },
+    "ev8k_gen_dyn16_r1": {
+     "ms_per_token": 4.814,
+     "tokens": 887,
+     "match": true,
+     "tokens_per_verify": 6.312,
+     "rounds": 141,
+     "sib_hits": 35,
+     "ev_index_s": 0.39,
+     "tpv_windows": [
+      5.49,
+      6.76,
+      6.47,
+      7.25
+     ],
+     "speedup_vs_plain": 1.712
+    },
+    "ev8k_gen_dyn16_r8": {
+     "ms_per_token": 4.833,
+     "tokens": 887,
+     "match": true,
+     "tokens_per_verify": 6.224,
+     "rounds": 143,
+     "sib_hits": 34,
+     "ev_index_s": 0.39,
+     "tpv_windows": [
+      5.49,
+      6.86,
+      6.09,
+      7.25
+     ],
+     "speedup_vs_plain": 1.705
+    },
+    "ev64k_gen": {
+     "ms_per_token": 5.917,
+     "tokens": 887,
+     "match": true,
+     "tokens_per_verify": 6.496,
+     "rounds": 137,
+     "sib_hits": 24,
+     "ev_index_s": 0.39,
+     "tpv_windows": [
+      5.49,
+      7.26,
+      6.67,
+      7.38
+     ],
+     "speedup_vs_plain": 1.393
+    },
+    "ws_tail": {
+     "ms_per_token": 5.226,
+     "tokens": 887,
+     "match": true,
+     "tokens_per_verify": 6.014,
+     "rounds": 148,
+     "sib_hits": 36,
+     "ev_index_s": 0.0,
+     "tpv_windows": [
+      5.4,
+      6.66,
+      5.86,
+      6.67
+     ],
+     "speedup_vs_plain": 1.577
+    }
+   }
+  },
+  {
+   "label": "summary1048576_p0",
+   "prompt_tokens": 1044482,
+   "prefill_s": 90.9,
+   "plain_tokens": 2048,
+   "plain_ms_per_token": 27.787,
+   "plain_tail": ".\" This emphasizes the competitive nature of the event and the importance of the judges' decisions. The use of alliteration in \"boxing wizards\" adds to the rhythm and creates a sense of excitement.\n\nThe twenty-ninth section introduces the idea of the judges' decisions and the importance of the event, with the phrase \"The five boxing wizards jump quickly.\" This emphasizes the competitive nature of the event and the",
+   "arms": {
+    "ev8k_static": {
+     "ms_per_token": 4.778,
+     "tokens": 2048,
+     "match": true,
+     "tokens_per_verify": 10.449,
+     "rounds": 196,
+     "sib_hits": 19,
+     "ev_index_s": 17.75,
+     "tpv_windows": [
+      5.69,
+      9.48,
+      12.62,
+      12.14,
+      12.33,
+      12.25,
+      12.57,
+      12.4
+     ],
+     "speedup_vs_plain": 5.815
+    },
+    "ev8k_gen": {
+     "ms_per_token": 4.834,
+     "tokens": 2048,
+     "match": true,
+     "tokens_per_verify": 10.364,
+     "rounds": 198,
+     "sib_hits": 25,
+     "ev_index_s": 2.83,
+     "tpv_windows": [
+      5.57,
+      9.18,
+      12.57,
+      12.14,
+      12.33,
+      12.45,
+      12.57,
+      12.4
+     ],
+     "speedup_vs_plain": 5.748
+    },
+    "ev8k_gen_dyn16_r1": {
+     "ms_per_token": 4.94,
+     "tokens": 2048,
+     "match": true,
+     "tokens_per_verify": 10.523,
+     "rounds": 195,
+     "sib_hits": 19,
+     "ev_index_s": 2.83,
+     "tpv_windows": [
+      5.57,
+      10.04,
+      12.65,
+      12.29,
+      12.52,
+      12.45,
+      12.57,
+      12.4
+     ],
+     "speedup_vs_plain": 5.625
+    },
+    "ev8k_gen_dyn16_r8": {
+     "ms_per_token": 4.842,
+     "tokens": 2048,
+     "match": true,
+     "tokens_per_verify": 10.416,
+     "rounds": 197,
+     "sib_hits": 23,
+     "ev_index_s": 2.83,
+     "tpv_windows": [
+      5.57,
+      9.52,
+      12.57,
+      12.14,
+      12.33,
+      12.45,
+      12.57,
+      12.4
+     ],
+     "speedup_vs_plain": 5.738
+    },
+    "ev64k_gen": {
+     "ms_per_token": 5.571,
+     "tokens": 2048,
+     "match": true,
+     "tokens_per_verify": 10.523,
+     "rounds": 195,
+     "sib_hits": 18,
+     "ev_index_s": 2.83,
+     "tpv_windows": [
+      5.82,
+      9.52,
+      12.57,
+      12.14,
+      12.33,
+      12.45,
+      12.57,
+      12.4
+     ],
+     "speedup_vs_plain": 4.988
+    },
+    "ws_tail": {
+     "ms_per_token": 5.188,
+     "tokens": 2048,
+     "match": true,
+     "tokens_per_verify": 10.189,
+     "rounds": 201,
+     "sib_hits": 20,
+     "ev_index_s": 0.0,
+     "tpv_windows": [
+      5.42,
+      8.86,
+      12.48,
+      12.14,
+      12.24,
+      12.25,
+      12.57,
+      12.4
+     ],
+     "speedup_vs_plain": 5.356
+    }
+   }
+  }
+ ],
+ "elapsed_s": 643.8
+}

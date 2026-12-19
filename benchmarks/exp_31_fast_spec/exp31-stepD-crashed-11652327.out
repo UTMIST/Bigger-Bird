@@ -1,0 +1,115 @@
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 13 deselected, 1 warning in 68.66s (0:01:08)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:15<1:16:12, 15.77s/it]Loading weights:  11%|█         | 31/291 [00:16<01:35,  2.71it/s] Loading weights:  14%|█▍        | 42/291 [00:21<01:39,  2.51it/s]Loading weights:  17%|█▋        | 49/291 [00:22<01:24,  2.87it/s]Loading weights:  18%|█▊        | 52/291 [00:23<01:21,  2.92it/s]Loading weights:  20%|█▉        | 58/291 [00:24<01:06,  3.51it/s]Loading weights:  21%|██        | 60/291 [00:24<01:08,  3.39it/s]Loading weights:  22%|██▏       | 64/291 [00:25<00:54,  4.18it/s]Loading weights:  23%|██▎       | 67/291 [00:26<01:02,  3.59it/s]Loading weights:  23%|██▎       | 68/291 [00:26<00:58,  3.79it/s]Loading weights:  24%|██▎       | 69/291 [00:26<00:56,  3.94it/s]Loading weights:  26%|██▌       | 76/291 [00:30<01:24,  2.54it/s]Loading weights:  29%|██▉       | 85/291 [00:30<00:44,  4.66it/s]Loading weights:  30%|██▉       | 87/291 [00:30<00:44,  4.64it/s]Loading weights:  31%|███▏      | 91/291 [00:31<00:37,  5.38it/s]Loading weights:  32%|███▏      | 94/291 [00:37<02:03,  1.59it/s]Loading weights:  35%|███▌      | 103/291 [00:40<01:25,  2.19it/s]Loading weights:  36%|███▌      | 104/291 [00:40<01:24,  2.22it/s]Loading weights:  36%|███▌      | 105/291 [00:40<01:20,  2.30it/s]Loading weights:  38%|███▊      | 112/291 [00:42<00:56,  3.16it/s]Loading weights:  39%|███▉      | 113/291 [00:42<00:54,  3.28it/s]Loading weights:  39%|███▉      | 114/291 [00:42<00:50,  3.51it/s]Loading weights:  42%|████▏     | 121/291 [00:44<00:42,  4.00it/s]Loading weights:  42%|████▏     | 122/291 [00:44<00:42,  4.01it/s]Loading weights:  45%|████▍     | 130/291 [00:48<01:05,  2.45it/s]Loading weights:  45%|████▌     | 132/291 [00:49<00:58,  2.73it/s]Loading weights:  48%|████▊     | 139/291 [00:49<00:39,  3.86it/s]Loading weights:  48%|████▊     | 141/291 [00:53<01:10,  2.13it/s]Loading weights:  51%|█████     | 149/291 [00:54<00:50,  2.84it/s]Loading weights:  54%|█████▍    | 157/291 [00:55<00:33,  3.97it/s]Loading weights:  54%|█████▍    | 158/291 [00:55<00:32,  4.10it/s]Loading weights:  55%|█████▍    | 159/291 [00:56<00:33,  3.99it/s]Loading weights:  57%|█████▋    | 166/291 [00:57<00:28,  4.46it/s]Loading weights:  58%|█████▊    | 168/291 [00:57<00:25,  4.90it/s]Loading weights:  60%|██████    | 175/291 [00:59<00:23,  5.02it/s]Loading weights:  61%|██████    | 177/291 [00:59<00:21,  5.42it/s]Loading weights:  63%|██████▎   | 184/291 [01:04<00:45,  2.33it/s]Loading weights:  66%|██████▋   | 193/291 [01:04<00:25,  3.88it/s]Loading weights:  67%|██████▋   | 195/291 [01:07<00:39,  2.43it/s]Loading weights:  68%|██████▊   | 199/291 [01:08<00:30,  3.04it/s]Loading weights:  69%|██████▉   | 202/291 [01:09<00:32,  2.70it/s]Loading weights:  70%|███████   | 204/291 [01:10<00:27,  3.11it/s]Loading weights:  73%|███████▎  | 211/291 [01:11<00:23,  3.39it/s]Loading weights:  76%|███████▌  | 220/291 [01:13<00:17,  4.17it/s]Loading weights:  76%|███████▌  | 221/291 [01:13<00:16,  4.22it/s]Loading weights:  79%|███████▊  | 229/291 [01:17<00:20,  2.96it/s]Loading weights:  82%|████████▏ | 238/291 [01:19<00:16,  3.16it/s]Loading weights:  84%|████████▍ | 244/291 [01:22<00:15,  3.04it/s]Loading weights:  85%|████████▍ | 247/291 [01:23<00:14,  2.97it/s]Loading weights:  86%|████████▌ | 249/291 [01:25<00:17,  2.37it/s]Loading weights:  88%|████████▊ | 256/291 [01:26<00:10,  3.23it/s]Loading weights:  88%|████████▊ | 257/291 [01:26<00:10,  3.39it/s]Loading weights:  89%|████████▊ | 258/291 [01:26<00:10,  3.26it/s]Loading weights:  91%|█████████ | 265/291 [01:28<00:07,  3.65it/s]Loading weights:  91%|█████████▏| 266/291 [01:28<00:06,  3.68it/s]Loading weights:  94%|█████████▍| 274/291 [01:30<00:03,  4.44it/s]Loading weights:  95%|█████████▍| 275/291 [01:30<00:03,  4.58it/s]Loading weights:  95%|█████████▍| 276/291 [01:30<00:03,  4.51it/s]Loading weights:  96%|█████████▌| 280/291 [01:31<00:02,  5.41it/s]Loading weights:  97%|█████████▋| 283/291 [01:33<00:03,  2.56it/s]Loading weights:  98%|█████████▊| 285/291 [01:33<00:01,  3.02it/s]Loading weights: 100%|██████████| 291/291 [01:33<00:00,  3.10it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[e2e read_kernel=wg view=ws n=130854 p=0 ev_index=0.0s] prefill=13.8s plain=8.04ms/tok parts={'plain': 7.977, 'draft': 4.748, 'verify12': 8.561, 'draft_hier4': 4.898, 'update_ws': 1.854, 'round_11_3_4': 26.548, 'round_11_4_4': 32.002, 'round_tree_11_3_4_4': 27.562}
+  A1_chain_g11:  11.34 ms/tok (0.71x plain,   1.0x stock) tpv=5.88 match=True
+  A2_hier_g11_d3:   5.90 ms/tok (1.36x plain,   2.0x stock) tpv=4.58 match=True
+  A2_hier_g11_d4:   5.46 ms/tok (1.47x plain,   2.1x stock) tpv=5.92 match=True
+  B_tree_g11_d3_s4:   5.30 ms/tok (1.52x plain,   2.2x stock) tpv=5.52 sib_hits=12 match=True
+
+[e2e read_kernel=wg view=evict8192 n=130854 p=0 ev_index=0.4s] prefill=13.8s plain=8.04ms/tok parts={'plain': 7.975, 'draft': 8.852, 'verify12': 8.356, 'draft_hier4': 9.037, 'update_ws': 6.264, 'round_11_3_4': 42.13, 'round_11_4_4': 51.246, 'round_tree_11_3_4_4': 42.954}
+  A1_chain_g11:  19.26 ms/tok (0.42x plain,   0.6x stock) tpv=6.29 match=True
+  A2_hier_g11_d3:   9.59 ms/tok (0.84x plain,   1.2x stock) tpv=4.56 match=True
+  A2_hier_g11_d4:  10.95 ms/tok (0.73x plain,   1.1x stock) tpv=4.70 match=True
+  B_tree_g11_d3_s4:   8.25 ms/tok (0.97x plain,   1.4x stock) tpv=5.33 sib_hits=8 match=True
+
+[e2e read_kernel=wg view=evict16384 n=130854 p=0 ev_index=0.4s] prefill=13.8s plain=8.04ms/tok parts={'plain': 7.975, 'draft': 8.757, 'verify12': 8.36, 'draft_hier4': 9.027, 'update_ws': 6.091, 'round_11_3_4': 41.628, 'round_11_4_4': 50.633, 'round_tree_11_3_4_4': 42.427}
+  A1_chain_g11:  19.04 ms/tok (0.42x plain,   0.6x stock) tpv=6.00 match=True
+  A2_hier_g11_d3:   7.70 ms/tok (1.04x plain,   1.5x stock) tpv=5.58 match=True
+  A2_hier_g11_d4:  10.08 ms/tok (0.80x plain,   1.2x stock) tpv=5.14 match=True
+  B_tree_g11_d3_s4:   8.76 ms/tok (0.92x plain,   1.3x stock) tpv=5.00 sib_hits=15 match=True
+
+[e2e read_kernel=wg view=evict65536 n=130854 p=0 ev_index=0.4s] prefill=13.8s plain=8.04ms/tok parts={'plain': 7.972, 'draft': 8.852, 'verify12': 8.244, 'draft_hier4': 9.093, 'update_ws': 6.287, 'round_11_3_4': 42.049, 'round_11_4_4': 51.152, 'round_tree_11_3_4_4': 42.857}
+  A1_chain_g11:  15.21 ms/tok (0.53x plain,   0.8x stock) tpv=7.95 match=True
+  A2_hier_g11_d3:   7.19 ms/tok (1.12x plain,   1.6x stock) tpv=6.08 match=True
+  A2_hier_g11_d4:   8.38 ms/tok (0.96x plain,   1.4x stock) tpv=6.26 match=True
+  B_tree_g11_d3_s4:   7.93 ms/tok (1.01x plain,   1.5x stock) tpv=5.58 sib_hits=11 match=True
+
+[e2e read_kernel=wg view=evict16384 no-tail n=130854 p=0 ev_index=0.4s] prefill=13.8s plain=8.04ms/tok parts={'plain': 7.973, 'draft': 8.739, 'verify12': 8.191, 'draft_hier4': 8.995, 'round_11_3_4': 35.217, 'round_11_4_4': 44.204, 'round_tree_11_3_4_4': 36.074}
+  A1_chain_g11:  13.40 ms/tok (0.60x plain,   0.9x stock) tpv=8.22 match=True
+  A2_hier_g11_d3:   6.27 ms/tok (1.28x plain,   1.9x stock) tpv=5.92 match=True
+  A2_hier_g11_d4:   8.18 ms/tok (0.98x plain,   1.4x stock) tpv=5.54 match=True
+  B_tree_g11_d3_s4:   6.92 ms/tok (1.16x plain,   1.7x stock) tpv=5.52 sib_hits=9 match=True
+
+[e2e read_kernel=wg view=ws n=130774 p=1 ev_index=0.0s] prefill=12.9s plain=8.06ms/tok parts={'plain': 7.982, 'draft': 4.739, 'verify12': 8.592, 'draft_hier4': 4.926, 'update_ws': 1.853, 'round_11_3_4': 26.717, 'round_11_4_4': 32.021, 'round_tree_11_3_4_4': 27.667}
+  A1_chain_g11:   7.89 ms/tok (1.02x plain,   1.5x stock) tpv=8.67 match=True
+  A2_hier_g11_d3:   5.15 ms/tok (1.57x plain,   2.3x stock) tpv=5.24 match=True
+  A2_hier_g11_d4:   5.58 ms/tok (1.44x plain,   2.1x stock) tpv=5.81 match=True
+  B_tree_g11_d3_s4:   4.36 ms/tok (1.85x plain,   2.7x stock) tpv=6.46 sib_hits=8 match=True
+
+[e2e read_kernel=wg view=evict8192 n=130774 p=1 ev_index=0.4s] prefill=12.9s plain=8.06ms/tok parts={'plain': 7.985, 'draft': 8.944, 'verify12': 8.362, 'draft_hier4': 9.132, 'update_ws': 6.256, 'round_11_3_4': 42.085, 'round_11_4_4': 51.366, 'round_tree_11_3_4_4': 43.15}
+  A1_chain_g11:  14.02 ms/tok (0.57x plain,   0.8x stock) tpv=8.27 match=True
+  A2_hier_g11_d3:   6.91 ms/tok (1.17x plain,   1.7x stock) tpv=6.17 match=True
+  A2_hier_g11_d4:   8.11 ms/tok (0.99x plain,   1.4x stock) tpv=6.36 match=True
+  B_tree_g11_d3_s4:   6.80 ms/tok (1.19x plain,   1.7x stock) tpv=6.46 sib_hits=7 match=True
+
+[e2e read_kernel=wg view=evict16384 n=130774 p=1 ev_index=0.4s] prefill=12.9s plain=8.06ms/tok parts={'plain': 7.986, 'draft': 8.836, 'verify12': 8.358, 'draft_hier4': 9.024, 'update_ws': 6.109, 'round_11_3_4': 41.733, 'round_11_4_4': 50.788, 'round_tree_11_3_4_4': 42.722}
+  A1_chain_g11:  13.24 ms/tok (0.61x plain,   0.9x stock) tpv=8.67 match=True
+  A2_hier_g11_d3:   7.07 ms/tok (1.14x plain,   1.7x stock) tpv=5.97 match=True
+  A2_hier_g11_d4:   8.03 ms/tok (1.00x plain,   1.5x stock) tpv=6.43 match=True
+  B_tree_g11_d3_s4:   6.96 ms/tok (1.16x plain,   1.7x stock) tpv=6.24 sib_hits=10 match=True
+
+[e2e read_kernel=wg view=evict65536 n=130774 p=1 ev_index=0.4s] prefill=12.9s plain=8.06ms/tok parts={'plain': 7.986, 'draft': 8.905, 'verify12': 8.375, 'draft_hier4': 9.098, 'update_ws': 6.302, 'round_11_3_4': 42.011, 'round_11_4_4': 51.117, 'round_tree_11_3_4_4': 42.87}
+  A1_chain_g11:  13.99 ms/tok (0.58x plain,   0.8x stock) tpv=8.50 match=True
+  A2_hier_g11_d3:   7.14 ms/tok (1.13x plain,   1.6x stock) tpv=6.30 match=True
+  A2_hier_g11_d4:   7.81 ms/tok (1.03x plain,   1.5x stock) tpv=6.70 match=True
+  B_tree_g11_d3_s4:   6.79 ms/tok (1.19x plain,   1.7x stock) tpv=6.68 sib_hits=4 match=True
+
+[e2e read_kernel=wg view=evict16384 no-tail n=130774 p=1 ev_index=0.4s] prefill=12.9s plain=8.06ms/tok parts={'plain': 7.988, 'draft': 8.792, 'verify12': 8.197, 'draft_hier4': 8.98, 'round_11_3_4': 35.184, 'round_11_4_4': 44.166, 'round_tree_11_3_4_4': 35.926}
+  A1_chain_g11:  13.01 ms/tok (0.62x plain,   0.9x stock) tpv=8.32 match=True
+  A2_hier_g11_d3:   6.37 ms/tok (1.26x plain,   1.8x stock) tpv=5.91 match=True
+  A2_hier_g11_d4:   7.00 ms/tok (1.15x plain,   1.7x stock) tpv=6.68 match=True
+  B_tree_g11_d3_s4:   5.90 ms/tok (1.37x plain,   2.0x stock) tpv=6.48 sib_hits=10 match=True
+
+[e2e read_kernel=wg view=ws n=522531 p=0 ev_index=0.0s] prefill=44.9s plain=16.55ms/tok parts={'plain': 16.436, 'draft': 4.733, 'verify12': 17.797, 'draft_hier4': 4.939, 'update_ws': 1.93, 'round_11_3_4': 36.003, 'round_11_4_4': 41.183, 'round_tree_11_3_4_4': 36.711}
+  A1_chain_g11:  13.04 ms/tok (1.27x plain,   1.8x stock) tpv=5.86 match=True
+  A2_hier_g11_d3:   8.46 ms/tok (1.96x plain,   2.8x stock) tpv=4.30 match=True
+  A2_hier_g11_d4:   8.88 ms/tok (1.86x plain,   2.7x stock) tpv=4.69 match=True
+  B_tree_g11_d3_s4:   7.48 ms/tok (2.21x plain,   3.2x stock) tpv=4.94 sib_hits=17 match=True
+
+[e2e read_kernel=wg view=evict8192 n=522531 p=0 ev_index=1.6s] prefill=44.9s plain=16.55ms/tok parts={'plain': 16.437, 'draft': 8.941, 'verify12': 16.849, 'draft_hier4': 9.151, 'update_ws': 6.246, 'round_11_3_4': 50.645, 'round_11_4_4': 59.744, 'round_tree_11_3_4_4': 51.419}
+  A1_chain_g11:  20.45 ms/tok (0.81x plain,   1.2x stock) tpv=6.00 match=True
+  A2_hier_g11_d3:  10.72 ms/tok (1.54x plain,   2.2x stock) tpv=4.82 match=True
+  A2_hier_g11_d4:  12.18 ms/tok (1.36x plain,   1.9x stock) tpv=5.02 match=True
+  B_tree_g11_d3_s4:   9.87 ms/tok (1.68x plain,   2.4x stock) tpv=5.26 sib_hits=18 match=True
+
+[e2e read_kernel=wg view=evict16384 n=522531 p=0 ev_index=1.4s] prefill=44.9s plain=16.55ms/tok parts={'plain': 16.429, 'draft': 8.847, 'verify12': 16.86, 'draft_hier4': 9.041, 'update_ws': 6.128, 'round_11_3_4': 50.162, 'round_11_4_4': 59.215, 'round_tree_11_3_4_4': 50.967}
+  A1_chain_g11:  10.35 ms/tok (1.60x plain,   2.3x stock) tpv=12.00 match=False
+  A2_hier_g11_d3:   4.32 ms/tok (3.83x plain,   5.5x stock) tpv=12.00 match=False
+  A2_hier_g11_d4:   5.10 ms/tok (3.25x plain,   4.7x stock) tpv=12.00 match=False
+  B_tree_g11_d3_s4:  25.51 ms/tok (0.65x plain,   0.9x stock) tpv=2.00 sib_hits=130 match=False
+/tmp/build_wheels_tmp.3807/python-3.12/torch/aten/src/ATen/native/cuda/Indexing.cu:1524: indexSelectSmallIndex: block: [0,0,0], thread: [0,0,0] Assertion `srcIndex < srcSelectDimSize` failed.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/bench_step1.py", line 280, in <module>
+    main()
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/bench_step1.py", line 271, in main
+    report["e2e"] = run_e2e(a, tile_mode)
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/bench_step1.py", line 163, in run_e2e
+    parts = dec.time_parts(a.gammas, iters=10, rounds=rkeys if a.time_rounds else ())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/fast_spec.py", line 992, in time_parts
+    torch.cuda.synchronize()
+  File "/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/cuda/__init__.py", line 1219, in synchronize
+    return torch._C._cuda_synchronize()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+[W1218 18:40:48.067345296 CUDAEvent.h:57] Warning: CUDA warning: device-side assert triggered (function ~CUDAEvent)
+[W1218 18:40:48.067463015 CUDAEvent.h:57] Warning: CUDA warning: device-side assert triggered (function ~CUDAEvent)

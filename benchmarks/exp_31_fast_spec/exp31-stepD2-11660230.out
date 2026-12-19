@@ -1,0 +1,212 @@
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:14<1:10:54, 14.67s/it]Loading weights:  14%|█▍        | 41/291 [00:15<01:11,  3.52it/s] Loading weights:  15%|█▌        | 45/291 [00:16<01:08,  3.57it/s]Loading weights:  17%|█▋        | 49/291 [00:17<01:06,  3.65it/s]Loading weights:  18%|█▊        | 51/291 [00:19<01:12,  3.30it/s]Loading weights:  20%|█▉        | 58/291 [00:19<00:56,  4.15it/s]Loading weights:  20%|██        | 59/291 [00:20<00:59,  3.88it/s]Loading weights:  21%|██        | 60/291 [00:20<01:02,  3.69it/s]Loading weights:  22%|██▏       | 64/291 [00:20<00:43,  5.17it/s]Loading weights:  23%|██▎       | 67/291 [00:22<01:02,  3.59it/s]Loading weights:  24%|██▎       | 69/291 [00:22<00:52,  4.23it/s]Loading weights:  26%|██▌       | 76/291 [00:25<01:13,  2.92it/s]Loading weights:  29%|██▉       | 85/291 [00:26<00:41,  5.01it/s]Loading weights:  31%|███       | 90/291 [00:26<00:34,  5.87it/s]Loading weights:  32%|███▏      | 92/291 [00:26<00:31,  6.32it/s]Loading weights:  32%|███▏      | 94/291 [00:31<01:41,  1.94it/s]Loading weights:  33%|███▎      | 95/291 [00:31<01:39,  1.96it/s]Loading weights:  33%|███▎      | 96/291 [00:32<01:30,  2.16it/s]Loading weights:  35%|███▌      | 103/291 [00:34<01:13,  2.57it/s]Loading weights:  36%|███▌      | 104/291 [00:34<01:12,  2.58it/s]Loading weights:  37%|███▋      | 109/291 [00:35<00:45,  4.02it/s]Loading weights:  38%|███▊      | 112/291 [00:36<00:53,  3.37it/s]Loading weights:  39%|███▉      | 113/291 [00:36<00:53,  3.31it/s]Loading weights:  39%|███▉      | 114/291 [00:37<00:58,  3.03it/s]Loading weights:  42%|████▏     | 121/291 [00:38<00:37,  4.54it/s]Loading weights:  42%|████▏     | 122/291 [00:38<00:35,  4.72it/s]Loading weights:  42%|████▏     | 123/291 [00:38<00:43,  3.83it/s]Loading weights:  45%|████▍     | 130/291 [00:45<01:44,  1.54it/s]Loading weights:  48%|████▊     | 139/291 [00:46<00:54,  2.79it/s]Loading weights:  48%|████▊     | 141/291 [00:49<01:16,  1.96it/s]Loading weights:  51%|█████     | 148/291 [00:51<01:02,  2.29it/s]Loading weights:  51%|█████     | 149/291 [00:51<00:59,  2.38it/s]Loading weights:  53%|█████▎    | 154/291 [00:53<00:51,  2.68it/s]Loading weights:  54%|█████▍    | 157/291 [00:54<00:53,  2.49it/s]Loading weights:  55%|█████▍    | 159/291 [00:54<00:46,  2.85it/s]Loading weights:  56%|█████▌    | 162/291 [00:55<00:37,  3.43it/s]Loading weights:  56%|█████▌    | 163/291 [00:55<00:40,  3.14it/s]Loading weights:  57%|█████▋    | 166/291 [00:57<00:54,  2.27it/s]Loading weights:  58%|█████▊    | 168/291 [00:58<00:45,  2.69it/s]Loading weights:  59%|█████▉    | 172/291 [00:59<00:37,  3.19it/s]Loading weights:  60%|██████    | 175/291 [01:00<00:43,  2.65it/s]Loading weights:  60%|██████    | 176/291 [01:01<00:44,  2.61it/s]Loading weights:  62%|██████▏   | 181/291 [01:01<00:24,  4.48it/s]Loading weights:  63%|██████▎   | 184/291 [01:01<00:22,  4.76it/s]Loading weights:  65%|██████▍   | 189/291 [01:02<00:18,  5.45it/s]Loading weights:  65%|██████▌   | 190/291 [01:02<00:18,  5.47it/s]Loading weights:  67%|██████▋   | 194/291 [01:05<00:34,  2.84it/s]Loading weights:  69%|██████▉   | 202/291 [01:06<00:23,  3.78it/s]Loading weights:  70%|███████   | 204/291 [01:07<00:21,  4.08it/s]Loading weights:  71%|███████▏  | 208/291 [01:07<00:16,  4.90it/s]Loading weights:  73%|███████▎  | 211/291 [01:08<00:17,  4.58it/s]Loading weights:  73%|███████▎  | 212/291 [01:08<00:18,  4.21it/s]Loading weights:  74%|███████▍  | 216/291 [01:09<00:13,  5.45it/s]Loading weights:  76%|███████▌  | 220/291 [01:10<00:17,  4.08it/s]Loading weights:  78%|███████▊  | 226/291 [01:11<00:11,  5.60it/s]Loading weights:  79%|███████▊  | 229/291 [01:15<00:27,  2.23it/s]Loading weights:  82%|████████▏ | 238/291 [01:17<00:20,  2.60it/s]Loading weights:  82%|████████▏ | 240/291 [01:18<00:17,  2.89it/s]Loading weights:  84%|████████▍ | 244/291 [01:18<00:14,  3.28it/s]Loading weights:  85%|████████▍ | 247/291 [01:20<00:14,  3.13it/s]Loading weights:  85%|████████▌ | 248/291 [01:20<00:12,  3.32it/s]Loading weights:  86%|████████▌ | 249/291 [01:20<00:11,  3.56it/s]Loading weights:  87%|████████▋ | 252/291 [01:20<00:08,  4.70it/s]Loading weights:  87%|████████▋ | 253/291 [01:20<00:09,  4.20it/s]Loading weights:  88%|████████▊ | 256/291 [01:22<00:10,  3.19it/s]Loading weights:  88%|████████▊ | 257/291 [01:22<00:09,  3.55it/s]Loading weights:  91%|█████████ | 265/291 [01:24<00:06,  4.21it/s]Loading weights:  91%|█████████▏| 266/291 [01:24<00:05,  4.47it/s]Loading weights:  94%|█████████▍| 274/291 [01:26<00:03,  4.30it/s]Loading weights:  97%|█████████▋| 283/291 [01:28<00:02,  3.82it/s]Loading weights:  98%|█████████▊| 284/291 [01:30<00:02,  2.77it/s]Loading weights: 100%|██████████| 291/291 [01:30<00:00,  3.22it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[e2e read_kernel=wg view=ws no-tail n=130854 p=0 ev_index=0.0s] prefill=16.2s plain=8.01ms/tok parts={'plain': 7.951, 'draft': 4.709, 'verify12': 8.445, 'verify13': 8.53, 'verify16': 8.437, 'draft_hier4': 4.961, 'update_ws': 0.055, 'round_11_3_4': 24.108, 'round_15_5_4': 34.713, 'round_tree_11_3_4_4': 25.063, 'round_tree_12_4_4_3': 30.269}
+  A2_hier_g11_d3:   4.65 ms/tok (1.72x plain,   2.5x stock) tpv=5.33 match=True
+  A2_hier_g15_d5:   4.70 ms/tok (1.71x plain,   2.5x stock) tpv=7.58 match=True
+  B_tree_g11_d3_s4:   4.98 ms/tok (1.61x plain,   2.4x stock) tpv=5.14 sib_hits=8 match=True
+  B_tree_g12_d4_s3:   4.48 ms/tok (1.79x plain,   2.6x stock) tpv=6.86 sib_hits=7 match=True
+
+[e2e read_kernel=wg view=evict8192 no-tail n=130854 p=0 ev_index=0.9s] prefill=16.2s plain=8.01ms/tok parts={'plain': 7.934, 'draft': 4.957, 'verify12': 8.175, 'verify13': 8.331, 'verify16': 8.3, 'draft_hier4': 5.177, 'round_11_3_4': 23.897, 'round_15_5_4': 34.385, 'round_tree_11_3_4_4': 24.767, 'round_tree_12_4_4_3': 29.914}
+  A2_hier_g11_d3:   4.42 ms/tok (1.81x plain,   2.6x stock) tpv=5.62 match=True
+  A2_hier_g15_d5:   5.12 ms/tok (1.57x plain,   2.3x stock) tpv=7.00 match=True
+  B_tree_g11_d3_s4:   4.73 ms/tok (1.69x plain,   2.5x stock) tpv=5.44 sib_hits=9 match=True
+  B_tree_g12_d4_s3:   4.44 ms/tok (1.80x plain,   2.6x stock) tpv=6.95 sib_hits=8 match=True
+
+[e2e read_kernel=wg view=evict16384 no-tail n=130854 p=0 ev_index=0.4s] prefill=16.2s plain=8.01ms/tok parts={'plain': 7.95, 'draft': 5.016, 'verify12': 8.161, 'verify13': 8.275, 'verify16': 8.221, 'draft_hier4': 5.254, 'round_11_3_4': 24.017, 'round_15_5_4': 34.617, 'round_tree_11_3_4_4': 24.887, 'round_tree_12_4_4_3': 30.063}
+  A2_hier_g11_d3:   4.28 ms/tok (1.87x plain,   2.7x stock) tpv=5.88 match=True
+  A2_hier_g15_d5:   4.68 ms/tok (1.71x plain,   2.5x stock) tpv=7.95 match=True
+  B_tree_g11_d3_s4:   4.78 ms/tok (1.68x plain,   2.5x stock) tpv=5.52 sib_hits=11 match=True
+  B_tree_g12_d4_s3:   4.70 ms/tok (1.70x plain,   2.5x stock) tpv=6.82 sib_hits=9 match=True
+
+[e2e read_kernel=wg view=evict65536 no-tail n=130854 p=0 ev_index=0.4s] prefill=16.2s plain=8.01ms/tok parts={'plain': 7.954, 'draft': 7.096, 'verify12': 8.128, 'verify13': 8.328, 'verify16': 8.235, 'draft_hier4': 7.297, 'round_11_3_4': 30.143, 'round_15_5_4': 44.745, 'round_tree_11_3_4_4': 30.973, 'round_tree_12_4_4_3': 38.245}
+  A2_hier_g11_d3:   5.80 ms/tok (1.38x plain,   2.0x stock) tpv=5.41 match=True
+  A2_hier_g15_d5:   6.37 ms/tok (1.26x plain,   1.8x stock) tpv=7.10 match=True
+  B_tree_g11_d3_s4:   5.73 ms/tok (1.40x plain,   2.0x stock) tpv=5.50 sib_hits=14 match=True
+  B_tree_g12_d4_s3:   6.25 ms/tok (1.28x plain,   1.9x stock) tpv=6.43 sib_hits=12 match=True
+
+[e2e read_kernel=wg view=ws no-tail n=130774 p=1 ev_index=0.0s] prefill=12.6s plain=8.05ms/tok parts={'plain': 7.973, 'draft': 4.747, 'verify12': 8.427, 'verify13': 8.549, 'verify16': 8.488, 'draft_hier4': 4.948, 'update_ws': 0.056, 'round_11_3_4': 24.017, 'round_15_5_4': 34.473, 'round_tree_11_3_4_4': 24.865, 'round_tree_12_4_4_3': 29.914}
+  A2_hier_g11_d3:   4.34 ms/tok (1.85x plain,   2.7x stock) tpv=5.56 match=True
+  A2_hier_g15_d5:   4.67 ms/tok (1.73x plain,   2.5x stock) tpv=7.54 match=True
+  B_tree_g11_d3_s4:   4.35 ms/tok (1.85x plain,   2.7x stock) tpv=5.87 sib_hits=14 match=True
+  B_tree_g12_d4_s3:   4.74 ms/tok (1.70x plain,   2.5x stock) tpv=6.46 sib_hits=12 match=True
+
+[e2e read_kernel=wg view=evict8192 no-tail n=130774 p=1 ev_index=0.4s] prefill=12.6s plain=8.05ms/tok parts={'plain': 7.937, 'draft': 4.975, 'verify12': 8.165, 'verify13': 8.288, 'verify16': 8.211, 'draft_hier4': 5.178, 'round_11_3_4': 23.761, 'round_15_5_4': 34.216, 'round_tree_11_3_4_4': 24.541, 'round_tree_12_4_4_3': 29.684}
+  A2_hier_g11_d3:   4.56 ms/tok (1.77x plain,   2.6x stock) tpv=5.35 match=True
+  A2_hier_g15_d5:   4.83 ms/tok (1.67x plain,   2.4x stock) tpv=7.16 match=True
+  B_tree_g11_d3_s4:   4.16 ms/tok (1.94x plain,   2.8x stock) tpv=6.07 sib_hits=5 match=True
+  B_tree_g12_d4_s3:   3.85 ms/tok (2.09x plain,   3.0x stock) tpv=7.83 sib_hits=5 match=True
+
+[e2e read_kernel=wg view=evict16384 no-tail n=130774 p=1 ev_index=0.4s] prefill=12.6s plain=8.05ms/tok parts={'plain': 7.936, 'draft': 5.044, 'verify12': 8.177, 'verify13': 8.291, 'verify16': 8.211, 'draft_hier4': 5.258, 'round_11_3_4': 24.004, 'round_15_5_4': 34.54, 'round_tree_11_3_4_4': 24.73, 'round_tree_12_4_4_3': 29.964}
+  A2_hier_g11_d3:   4.34 ms/tok (1.86x plain,   2.7x stock) tpv=5.91 match=True
+  A2_hier_g15_d5:   4.68 ms/tok (1.72x plain,   2.5x stock) tpv=7.46 match=True
+  B_tree_g11_d3_s4:   4.06 ms/tok (1.99x plain,   2.9x stock) tpv=6.48 sib_hits=9 match=True
+  B_tree_g12_d4_s3:   4.40 ms/tok (1.83x plain,   2.7x stock) tpv=6.88 sib_hits=11 match=True
+
+[e2e read_kernel=wg view=evict65536 no-tail n=130774 p=1 ev_index=0.4s] prefill=12.6s plain=8.05ms/tok parts={'plain': 7.943, 'draft': 7.091, 'verify12': 8.183, 'verify13': 8.287, 'verify16': 8.21, 'draft_hier4': 7.292, 'round_11_3_4': 30.032, 'round_15_5_4': 44.795, 'round_tree_11_3_4_4': 30.897, 'round_tree_12_4_4_3': 38.121}
+  A2_hier_g11_d3:   4.93 ms/tok (1.63x plain,   2.4x stock) tpv=6.14 match=True
+  A2_hier_g15_d5:   4.80 ms/tok (1.68x plain,   2.4x stock) tpv=9.42 match=True
+  B_tree_g11_d3_s4:   5.41 ms/tok (1.49x plain,   2.2x stock) tpv=5.87 sib_hits=7 match=True
+  B_tree_g12_d4_s3:   5.59 ms/tok (1.44x plain,   2.1x stock) tpv=7.31 sib_hits=5 match=True
+
+[e2e read_kernel=wg view=ws no-tail n=522531 p=0 ev_index=0.0s] prefill=44.5s plain=16.44ms/tok parts={'plain': 16.415, 'draft': 4.713, 'verify12': 17.559, 'verify13': 17.662, 'verify16': 17.57, 'draft_hier4': 4.92, 'update_ws': 0.102, 'round_11_3_4': 33.099, 'round_15_5_4': 43.491, 'round_tree_11_3_4_4': 33.794, 'round_tree_12_4_4_3': 38.991}
+  A2_hier_g11_d3:   6.49 ms/tok (2.53x plain,   3.7x stock) tpv=5.20 match=True
+  A2_hier_g15_d5:   6.82 ms/tok (2.41x plain,   3.5x stock) tpv=6.47 match=True
+  B_tree_g11_d3_s4:   6.23 ms/tok (2.64x plain,   3.8x stock) tpv=5.45 sib_hits=18 match=True
+  B_tree_g12_d4_s3:   6.57 ms/tok (2.50x plain,   3.6x stock) tpv=6.07 sib_hits=19 match=True
+
+[e2e read_kernel=wg view=evict8192 no-tail n=522531 p=0 ev_index=1.4s] prefill=44.5s plain=16.44ms/tok parts={'plain': 16.308, 'draft': 4.963, 'verify12': 16.533, 'verify13': 16.749, 'verify16': 16.7, 'draft_hier4': 5.202, 'round_11_3_4': 32.111, 'round_15_5_4': 42.709, 'round_tree_11_3_4_4': 32.989, 'round_tree_12_4_4_3': 38.219}
+  A2_hier_g11_d3:   5.82 ms/tok (2.83x plain,   4.1x stock) tpv=5.65 match=True
+  A2_hier_g15_d5:   6.03 ms/tok (2.73x plain,   3.9x stock) tpv=7.14 match=True
+  B_tree_g11_d3_s4:   5.69 ms/tok (2.89x plain,   4.2x stock) tpv=5.91 sib_hits=15 match=True
+  B_tree_g12_d4_s3:   6.29 ms/tok (2.61x plain,   3.8x stock) tpv=6.17 sib_hits=14 match=True
+
+[e2e read_kernel=wg view=evict16384 no-tail n=522531 p=0 ev_index=1.4s] prefill=44.5s plain=16.44ms/tok parts={'plain': 16.39, 'draft': 5.059, 'verify12': 16.585, 'verify13': 16.735, 'verify16': 16.683, 'draft_hier4': 5.28, 'round_11_3_4': 32.496, 'round_15_5_4': 43.062, 'round_tree_11_3_4_4': 33.138, 'round_tree_12_4_4_3': 38.433}
+  A2_hier_g11_d3:   5.99 ms/tok (2.75x plain,   4.0x stock) tpv=5.45 match=True
+  A2_hier_g15_d5:   6.09 ms/tok (2.70x plain,   3.9x stock) tpv=7.17 match=True
+  B_tree_g11_d3_s4:   5.86 ms/tok (2.80x plain,   4.1x stock) tpv=5.80 sib_hits=14 match=True
+  B_tree_g12_d4_s3:   6.04 ms/tok (2.72x plain,   3.9x stock) tpv=6.47 sib_hits=11 match=True
+
+[e2e read_kernel=wg view=evict65536 no-tail n=522531 p=0 ev_index=1.4s] prefill=44.5s plain=16.44ms/tok parts={'plain': 16.367, 'draft': 7.123, 'verify12': 16.587, 'verify13': 16.722, 'verify16': 16.682, 'draft_hier4': 7.349, 'round_11_3_4': 38.581, 'round_15_5_4': 53.247, 'round_tree_11_3_4_4': 39.326, 'round_tree_12_4_4_3': 46.672}
+  A2_hier_g11_d3:   6.50 ms/tok (2.53x plain,   3.7x stock) tpv=5.98 match=True
+  A2_hier_g15_d5:   6.48 ms/tok (2.54x plain,   3.7x stock) tpv=8.39 match=True
+  B_tree_g11_d3_s4:   6.01 ms/tok (2.73x plain,   4.0x stock) tpv=6.64 sib_hits=5 match=True
+  B_tree_g12_d4_s3:   6.76 ms/tok (2.43x plain,   3.5x stock) tpv=6.92 sib_hits=6 match=True
+
+[e2e read_kernel=wg view=ws no-tail n=522008 p=1 ev_index=0.0s] prefill=38.0s plain=16.79ms/tok parts={'plain': 16.703, 'draft': 4.713, 'verify12': 17.835, 'verify13': 17.945, 'verify16': 17.891, 'draft_hier4': 4.919, 'update_ws': 0.103, 'round_11_3_4': 33.424, 'round_15_5_4': 43.846, 'round_tree_11_3_4_4': 34.283, 'round_tree_12_4_4_3': 39.461}
+  A2_hier_g11_d3:   6.88 ms/tok (2.44x plain,   3.5x stock) tpv=4.94 match=True
+  A2_hier_g15_d5:   6.85 ms/tok (2.45x plain,   3.5x stock) tpv=6.50 match=True
+  B_tree_g11_d3_s4:   6.48 ms/tok (2.59x plain,   3.7x stock) tpv=5.30 sib_hits=15 match=True
+  B_tree_g12_d4_s3:   6.00 ms/tok (2.80x plain,   4.0x stock) tpv=6.68 sib_hits=14 match=True
+
+[e2e read_kernel=wg view=evict8192 no-tail n=522008 p=1 ev_index=1.4s] prefill=38.0s plain=16.79ms/tok parts={'plain': 16.65, 'draft': 4.965, 'verify12': 16.89, 'verify13': 17.09, 'verify16': 17.037, 'draft_hier4': 5.207, 'round_11_3_4': 32.668, 'round_15_5_4': 42.984, 'round_tree_11_3_4_4': 33.262, 'round_tree_12_4_4_3': 38.511}
+  A2_hier_g11_d3:   5.88 ms/tok (2.85x plain,   4.0x stock) tpv=5.64 match=True
+  A2_hier_g15_d5:   5.83 ms/tok (2.88x plain,   4.1x stock) tpv=7.51 match=True
+  B_tree_g11_d3_s4:   5.76 ms/tok (2.92x plain,   4.1x stock) tpv=5.81 sib_hits=14 match=True
+  B_tree_g12_d4_s3:   5.25 ms/tok (3.20x plain,   4.5x stock) tpv=7.39 sib_hits=8 match=True
+
+[e2e read_kernel=wg view=evict16384 no-tail n=522008 p=1 ev_index=1.4s] prefill=38.0s plain=16.79ms/tok parts={'plain': 16.72, 'draft': 5.058, 'verify12': 16.955, 'verify13': 17.076, 'verify16': 17.019, 'draft_hier4': 5.282, 'round_11_3_4': 32.894, 'round_15_5_4': 43.391, 'round_tree_11_3_4_4': 33.535, 'round_tree_12_4_4_3': 38.705}
+  A2_hier_g11_d3:   5.13 ms/tok (3.27x plain,   4.6x stock) tpv=6.53 match=True
+  A2_hier_g15_d5:   5.54 ms/tok (3.03x plain,   4.3x stock) tpv=8.13 match=True
+  B_tree_g11_d3_s4:   4.84 ms/tok (3.47x plain,   4.9x stock) tpv=6.97 sib_hits=3 match=True
+  B_tree_g12_d4_s3:   5.61 ms/tok (2.99x plain,   4.2x stock) tpv=6.97 sib_hits=9 match=True
+
+[e2e read_kernel=wg view=evict65536 no-tail n=522008 p=1 ev_index=1.4s] prefill=38.0s plain=16.79ms/tok parts={'plain': 16.711, 'draft': 7.128, 'verify12': 16.856, 'verify13': 17.058, 'verify16': 17.041, 'draft_hier4': 7.352, 'round_11_3_4': 39.066, 'round_15_5_4': 53.884, 'round_tree_11_3_4_4': 39.858, 'round_tree_12_4_4_3': 47.253}
+  A2_hier_g11_d3:   6.27 ms/tok (2.68x plain,   3.8x stock) tpv=6.36 match=True
+  A2_hier_g15_d5:   6.42 ms/tok (2.61x plain,   3.7x stock) tpv=8.59 match=True
+  B_tree_g11_d3_s4:   6.06 ms/tok (2.77x plain,   3.9x stock) tpv=6.84 sib_hits=5 match=True
+  B_tree_g12_d4_s3:   6.60 ms/tok (2.54x plain,   3.6x stock) tpv=7.29 sib_hits=7 match=True
+
+[e2e read_kernel=wg view=ws no-tail n=1044471 p=0 ev_index=0.0s] prefill=94.5s plain=27.87ms/tok parts={'plain': 27.8, 'draft': 4.734, 'verify12': 30.052, 'verify13': 30.086, 'verify16': 30.364, 'draft_hier4': 4.868, 'update_ws': 0.134, 'round_11_3_4': 45.481, 'round_15_5_4': 55.846, 'round_tree_11_3_4_4': 46.41, 'round_tree_12_4_4_3': 51.639}
+  A2_hier_g11_d3:   9.22 ms/tok (3.02x plain,   4.4x stock) tpv=5.07 match=True
+  A2_hier_g15_d5:   9.24 ms/tok (3.02x plain,   4.4x stock) tpv=6.23 match=True
+  B_tree_g11_d3_s4:   9.44 ms/tok (2.95x plain,   4.3x stock) tpv=5.00 sib_hits=14 match=True
+  B_tree_g12_d4_s3:   9.72 ms/tok (2.87x plain,   4.2x stock) tpv=5.48 sib_hits=11 match=True
+
+[e2e read_kernel=wg view=evict8192 no-tail n=1044471 p=0 ev_index=3.2s] prefill=94.5s plain=27.87ms/tok parts={'plain': 27.793, 'draft': 4.988, 'verify12': 28.184, 'verify13': 28.412, 'verify16': 29.383, 'draft_hier4': 5.251, 'round_11_3_4': 43.684, 'round_15_5_4': 54.191, 'round_tree_11_3_4_4': 44.858, 'round_tree_12_4_4_3': 50.105}
+  A2_hier_g11_d3:   9.16 ms/tok (3.04x plain,   4.4x stock) tpv=4.93 match=True
+  A2_hier_g15_d5:   8.52 ms/tok (3.27x plain,   4.8x stock) tpv=6.62 match=True
+  B_tree_g11_d3_s4:   7.39 ms/tok (3.77x plain,   5.5x stock) tpv=6.14 sib_hits=5 match=True
+  B_tree_g12_d4_s3:   7.88 ms/tok (3.54x plain,   5.2x stock) tpv=6.57 sib_hits=6 match=True
+
+[e2e read_kernel=wg view=evict16384 no-tail n=1044471 p=0 ev_index=2.8s] prefill=94.5s plain=27.87ms/tok parts={'plain': 27.77, 'draft': 5.056, 'verify12': 28.103, 'verify13': 28.543, 'verify16': 29.336, 'draft_hier4': 5.316, 'round_11_3_4': 43.947, 'round_15_5_4': 54.688, 'round_tree_11_3_4_4': 45.074, 'round_tree_12_4_4_3': 50.308}
+  A2_hier_g11_d3:   9.54 ms/tok (2.92x plain,   4.3x stock) tpv=4.79 match=True
+  A2_hier_g15_d5:   8.17 ms/tok (3.41x plain,   5.0x stock) tpv=7.15 match=True
+  B_tree_g11_d3_s4:   8.78 ms/tok (3.17x plain,   4.6x stock) tpv=5.19 sib_hits=12 match=True
+  B_tree_g12_d4_s3:   8.31 ms/tok (3.36x plain,   4.9x stock) tpv=6.27 sib_hits=9 match=True
+
+[e2e read_kernel=wg view=evict65536 no-tail n=1044471 p=0 ev_index=2.8s] prefill=94.5s plain=27.87ms/tok parts={'plain': 27.742, 'draft': 7.125, 'verify12': 28.188, 'verify13': 28.366, 'verify16': 29.46, 'draft_hier4': 7.394, 'round_11_3_4': 50.273, 'round_15_5_4': 64.806, 'round_tree_11_3_4_4': 51.313, 'round_tree_12_4_4_3': 58.62}
+  A2_hier_g11_d3:  10.14 ms/tok (2.75x plain,   4.0x stock) tpv=5.00 match=True
+  A2_hier_g15_d5:   9.71 ms/tok (2.87x plain,   4.2x stock) tpv=7.25 match=True
+  B_tree_g11_d3_s4:   9.59 ms/tok (2.91x plain,   4.2x stock) tpv=5.40 sib_hits=7 match=True
+  B_tree_g12_d4_s3:   9.22 ms/tok (3.02x plain,   4.4x stock) tpv=6.38 sib_hits=8 match=True
+
+[e2e read_kernel=wg view=ws no-tail n=1045112 p=1 ev_index=0.0s] prefill=90.5s plain=28.52ms/tok parts={'plain': 28.471, 'draft': 4.734, 'verify12': 30.631, 'verify13': 30.603, 'verify16': 30.716, 'draft_hier4': 4.945, 'update_ws': 0.135, 'round_11_3_4': 46.373, 'round_15_5_4': 56.687, 'round_tree_11_3_4_4': 47.558, 'round_tree_12_4_4_3': 52.758}
+  A2_hier_g11_d3:   8.86 ms/tok (3.22x plain,   4.6x stock) tpv=5.25 match=True
+  A2_hier_g15_d5:   7.38 ms/tok (3.86x plain,   5.5x stock) tpv=7.80 match=True
+  B_tree_g11_d3_s4:   7.85 ms/tok (3.63x plain,   5.2x stock) tpv=6.16 sib_hits=13 match=True
+  B_tree_g12_d4_s3:   7.33 ms/tok (3.89x plain,   5.5x stock) tpv=7.34 sib_hits=10 match=True
+
+[e2e read_kernel=wg view=evict8192 no-tail n=1045112 p=1 ev_index=2.8s] prefill=90.5s plain=28.52ms/tok parts={'plain': 28.462, 'draft': 4.987, 'verify12': 28.841, 'verify13': 28.969, 'verify16': 29.972, 'draft_hier4': 5.219, 'round_11_3_4': 44.35, 'round_15_5_4': 54.852, 'round_tree_11_3_4_4': 45.626, 'round_tree_12_4_4_3': 50.863}
+  A2_hier_g11_d3:   8.09 ms/tok (3.52x plain,   5.0x stock) tpv=5.52 match=True
+  A2_hier_g15_d5:   6.67 ms/tok (4.28x plain,   6.1x stock) tpv=8.25 match=True
+  B_tree_g11_d3_s4:   8.32 ms/tok (3.43x plain,   4.9x stock) tpv=5.55 sib_hits=13 match=True
+  B_tree_g12_d4_s3:   7.28 ms/tok (3.92x plain,   5.6x stock) tpv=7.12 sib_hits=13 match=True
+
+[e2e read_kernel=wg view=evict16384 no-tail n=1045112 p=1 ev_index=2.8s] prefill=90.5s plain=28.52ms/tok parts={'plain': 28.437, 'draft': 5.06, 'verify12': 28.834, 'verify13': 29.057, 'verify16': 29.731, 'draft_hier4': 5.348, 'round_11_3_4': 44.636, 'round_15_5_4': 55.056, 'round_tree_11_3_4_4': 45.947, 'round_tree_12_4_4_3': 51.118}
+  A2_hier_g11_d3:   8.34 ms/tok (3.42x plain,   4.9x stock) tpv=5.37 match=True
+  A2_hier_g15_d5:   7.21 ms/tok (3.96x plain,   5.6x stock) tpv=7.90 match=True
+  B_tree_g11_d3_s4:   7.38 ms/tok (3.87x plain,   5.5x stock) tpv=6.32 sib_hits=14 match=True
+  B_tree_g12_d4_s3:   7.12 ms/tok (4.01x plain,   5.7x stock) tpv=7.31 sib_hits=12 match=True
+
+[e2e read_kernel=wg view=evict65536 no-tail n=1045112 p=1 ev_index=2.8s] prefill=90.5s plain=28.52ms/tok parts={'plain': 28.464, 'draft': 7.143, 'verify12': 28.857, 'verify13': 29.03, 'verify16': 29.809, 'draft_hier4': 7.4, 'round_11_3_4': 50.889, 'round_15_5_4': 65.634, 'round_tree_11_3_4_4': 52.166, 'round_tree_12_4_4_3': 59.418}
+  A2_hier_g11_d3:   7.96 ms/tok (3.58x plain,   5.1x stock) tpv=6.42 match=True
+  A2_hier_g15_d5:   7.70 ms/tok (3.70x plain,   5.3x stock) tpv=8.70 match=True
+  B_tree_g11_d3_s4:   8.37 ms/tok (3.41x plain,   4.8x stock) tpv=6.46 sib_hits=9 match=True
+  B_tree_g12_d4_s3:   7.75 ms/tok (3.68x plain,   5.2x stock) tpv=8.00 sib_hits=7 match=True
+
+=== STEP 1 E2E SUMMARY (mean over prompts) ===
+Length 131072 view ws-notail (plain=8.03 ms/tok):
+  A2_hier_g11_d3_k4   :   4.50 ms/tok | tpv= 5.45 | 1.79x plain | 2.60x stock | match=True
+  A2_hier_g15_d5_k4   :   4.68 ms/tok | tpv= 7.56 | 1.72x plain | 2.50x stock | match=True
+  B_tree_g11_d3_s4    :   4.67 ms/tok | tpv= 5.51 | 1.72x plain | 2.51x stock | match=True
+  B_tree_g12_d4_s3    :   4.61 ms/tok | tpv= 6.66 | 1.74x plain | 2.54x stock | match=True
+Length 131072 view evict8192-notail (plain=8.03 ms/tok):
+  A2_hier_g11_d3_k4   :   4.49 ms/tok | tpv= 5.48 | 1.79x plain | 2.60x stock | match=True
+  A2_hier_g15_d5_k4   :   4.97 ms/tok | tpv= 7.08 | 1.62x plain | 2.35x stock | match=True
+  B_tree_g11_d3_s4    :   4.45 ms/tok | tpv= 5.76 | 1.81x plain | 2.63x stock | match=True
+  B_tree_g12_d4_s3    :   4.15 ms/tok | tpv= 7.39 | 1.94x plain | 2.82x stock | match=True
+Length 131072 view evict16384-notail (plain=8.03 ms/tok):
+  A2_hier_g11_d3_k4   :   4.31 ms/tok | tpv= 5.89 | 1.87x plain | 2.72x stock | match=True
+  A2_hier_g15_d5_k4   :   4.68 ms/tok | tpv= 7.70 | 1.72x plain | 2.50x stock | match=True
+  B_tree_g11_d3_s4    :   4.42 ms/tok | tpv= 6.00 | 1.82x plain | 2.65x stock | match=True
+  B_tree_g12_d4_s3    :   4.55 ms/tok | tpv= 6.85 | 1.76x plain | 2.57x stock | match=True
+Length 131072 view evict65536-notail (plain=8.03 ms/tok):
+  A2_hier_g11_d3_k4   :   5.36 ms/tok | tpv= 5.77 | 1.50x plain | 2.18x stock | match=True
+  A2_hier_g15_d5_k4   :   5.59 ms/tok | tpv= 8.26 | 1.44x plain | 2.09x stock | match=True
+  B_tree_g11_d3_s4    :   5.57 ms/tok | tpv= 5.69 | 1.44x plain | 2.10x stock | match=True
+  B_tree_g12_d4_s3    :   5.92 ms/tok | tpv= 6.87 | 1.36x plain | 1.98x stock | match=True
+Length 524288 view ws-notail (plain=16.62 ms/tok):
+  A2_hier_g11_d3_k4   :   6.68 ms/tok | tpv= 5.07 | 2.49x plain | 3.56x stock | match=True
+  A2_hier_g15_d5_k4   :   6.83 ms/tok | tpv= 6.49 | 2.43x plain | 3.48x stock | match=True
+  B_tree_g11_d3_s4    :   6.35 ms/tok | tpv= 5.38 | 2.62x plain | 3.75x stock | match=True
+  B_tree_g12_d4_s3    :   6.29 ms/tok | tpv= 6.37 | 2.64x plain | 3.79x stock | match=True
+Length 524288 view evict8192-notail (plain=16.62 ms/tok):
+  A2_hier_g11_d3_k4   :   5.85 ms/tok | tpv= 5.64 | 2.84x plain | 4.07x stock | match=True
+  A2_hier_g15_d5_k4   :   5.93 ms/tok | tpv= 7.33 | 2.80x plain | 4.01x stock | match=True
+  B_tree_g11_d3_s4    :   5.73 ms/tok | tpv= 5.86 | 2.90x plain | 4.16x stock | match=True
+  B_tree_g12_d4_s3    :   5.77 ms/tok | tpv= 6.78 | 2.88x plain | 4.13x stock | match=True
+Length 524288 view evict16384-notail (plain=16.62 ms/tok):
+  A2_hier_g11_d3_k4   :   5.56 ms/tok | tpv= 5.99 | 2.99x plain | 4.28x stock | match=True
+  A2_hier_g15_d5_k4   :   5.82 ms/tok | tpv= 7.65 | 2.86x plain | 4.09x stock | match=True
+  B_tree_g11_d3_s4    :   5.35 ms/tok | tpv= 6.39 | 3.10x plain | 4.45x stock | match=True
+  B_tree_g12_d4_s3    :   5.83 ms/tok | tpv= 6.72 | 2.85x plain | 4.09x stock | match=True
+Length 524288 view evict65536-notail (plain=16.62 ms/tok):
+  A2_hier_g11_d3_k4   :   6.38 ms/tok | tpv= 6.17 | 2.60x plain | 3.73x stock | match=True
+  A2_hier_g15_d5_k4   :   6.45 ms/tok | tpv= 8.49 | 2.58x plain | 3.69x stock | match=True
+  B_tree_g11_d3_s4    :   6.03 ms/tok | tpv= 6.74 | 2.75x plain | 3.94x stock | match=True
+  B_tree_g12_d4_s3    :   6.68 ms/tok | tpv= 7.11 | 2.49x plain | 3.56x stock | match=True
+Length 1048576 view ws-notail (plain=28.20 ms/tok):
+  A2_hier_g11_d3_k4   :   9.04 ms/tok | tpv= 5.16 | 3.12x plain | 4.49x stock | match=True
+  A2_hier_g15_d5_k4   :   8.31 ms/tok | tpv= 7.01 | 3.39x plain | 4.88x stock | match=True
+  B_tree_g11_d3_s4    :   8.64 ms/tok | tpv= 5.58 | 3.26x plain | 4.70x stock | match=True
+  B_tree_g12_d4_s3    :   8.52 ms/tok | tpv= 6.41 | 3.31x plain | 4.76x stock | match=True
+Length 1048576 view evict8192-notail (plain=28.20 ms/tok):
+  A2_hier_g11_d3_k4   :   8.62 ms/tok | tpv= 5.23 | 3.27x plain | 4.71x stock | match=True
+  A2_hier_g15_d5_k4   :   7.60 ms/tok | tpv= 7.43 | 3.71x plain | 5.34x stock | match=True
+  B_tree_g11_d3_s4    :   7.85 ms/tok | tpv= 5.84 | 3.59x plain | 5.17x stock | match=True
+  B_tree_g12_d4_s3    :   7.58 ms/tok | tpv= 6.85 | 3.72x plain | 5.36x stock | match=True
+Length 1048576 view evict16384-notail (plain=28.20 ms/tok):
+  A2_hier_g11_d3_k4   :   8.94 ms/tok | tpv= 5.08 | 3.15x plain | 4.54x stock | match=True
+  A2_hier_g15_d5_k4   :   7.69 ms/tok | tpv= 7.53 | 3.67x plain | 5.28x stock | match=True
+  B_tree_g11_d3_s4    :   8.08 ms/tok | tpv= 5.76 | 3.49x plain | 5.02x stock | match=True
+  B_tree_g12_d4_s3    :   7.71 ms/tok | tpv= 6.79 | 3.66x plain | 5.27x stock | match=True
+Length 1048576 view evict65536-notail (plain=28.20 ms/tok):
+  A2_hier_g11_d3_k4   :   9.05 ms/tok | tpv= 5.71 | 3.12x plain | 4.49x stock | match=True
+  A2_hier_g15_d5_k4   :   8.71 ms/tok | tpv= 7.98 | 3.24x plain | 4.66x stock | match=True
+  B_tree_g11_d3_s4    :   8.98 ms/tok | tpv= 5.93 | 3.14x plain | 4.52x stock | match=True
+  B_tree_g12_d4_s3    :   8.49 ms/tok | tpv= 7.19 | 3.32x plain | 4.78x stock | match=True
+
+Saved Step 1 report to /scratch/dwjj/results/exp_31/exp31_stepD2_notail.json

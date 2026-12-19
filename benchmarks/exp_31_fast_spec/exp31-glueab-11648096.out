@@ -1,0 +1,70 @@
+=== unfused glue
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:02<13:48,  2.86s/it]Loading weights:   1%|          | 2/291 [00:04<09:59,  2.07s/it]Loading weights:  26%|██▌       | 76/291 [00:04<00:07, 29.03it/s]Loading weights:  36%|███▌      | 104/291 [00:05<00:05, 32.69it/s]Loading weights:  42%|████▏     | 123/291 [00:05<00:04, 35.85it/s]Loading weights:  47%|████▋     | 137/291 [00:05<00:03, 40.74it/s]Loading weights:  51%|█████     | 149/291 [00:05<00:03, 44.20it/s]Loading weights:  55%|█████▍    | 160/291 [00:06<00:02, 45.83it/s]Loading weights:  58%|█████▊    | 169/291 [00:06<00:02, 48.58it/s]Loading weights:  61%|██████    | 177/291 [00:06<00:02, 49.16it/s]Loading weights:  64%|██████▎   | 185/291 [00:06<00:02, 49.67it/s]Loading weights:  66%|██████▋   | 193/291 [00:06<00:01, 51.25it/s]Loading weights:  69%|██████▊   | 200/291 [00:06<00:01, 53.57it/s]Loading weights:  72%|███████▏  | 209/291 [00:06<00:01, 56.36it/s]Loading weights:  75%|███████▍  | 217/291 [00:07<00:01, 56.54it/s]Loading weights:  78%|███████▊  | 226/291 [00:07<00:01, 57.06it/s]Loading weights:  80%|████████  | 233/291 [00:07<00:01, 57.40it/s]Loading weights:  82%|████████▏ | 239/291 [00:07<00:01, 51.19it/s]Loading weights:  85%|████████▌ | 248/291 [00:07<00:00, 59.75it/s]Loading weights:  88%|████████▊ | 256/291 [00:07<00:00, 60.98it/s]Loading weights:  90%|█████████ | 263/291 [00:07<00:00, 56.73it/s]Loading weights:  93%|█████████▎| 272/291 [00:08<00:00, 57.98it/s]Loading weights:  96%|█████████▌| 279/291 [00:08<00:00, 58.26it/s]Loading weights: 100%|██████████| 291/291 [00:08<00:00, 35.33it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[e2e read_kernel=wg tile_mode=v8 n=130854 p=0] prefill=13.5s plain=8.17ms/tok parts={'plain': 7.793, 'draft': 5.35, 'verify8': 8.506, 'verify12': 8.583, 'verify16': 8.67}
+  A1_chain_g 7:  11.42 ms/tok (0.71x plain,   1.0x stock) tpv=4.84 match=True
+  A1_chain_g11:  12.49 ms/tok (0.65x plain,   0.9x stock) tpv=6.38 match=True
+  A1_chain_g15:  16.34 ms/tok (0.50x plain,   0.7x stock) tpv=6.83 match=True
+  A2_hier_g 7_d3:   8.00 ms/tok (1.02x plain,   1.5x stock) tpv=4.10 match=True
+  A2_hier_g11_d3:   6.41 ms/tok (1.27x plain,   1.8x stock) tpv=4.56 match=True
+  A2_hier_g11_d4:   5.76 ms/tok (1.42x plain,   2.0x stock) tpv=5.88 match=True
+  A2_hier_g15_d5:   7.91 ms/tok (1.03x plain,   1.5x stock) tpv=5.64 match=True
+
+[e2e read_kernel=wg tile_mode=v8 n=130774 p=1] prefill=12.6s plain=8.27ms/tok parts={'plain': 7.986, 'draft': 5.407, 'verify8': 8.548, 'verify12': 8.583, 'verify16': 8.677}
+  A1_chain_g 7:   7.92 ms/tok (1.04x plain,   1.5x stock) tpv=6.36 match=True
+  A1_chain_g11:   8.26 ms/tok (1.00x plain,   1.4x stock) tpv=9.10 match=True
+  A1_chain_g15:  10.80 ms/tok (0.77x plain,   1.1x stock) tpv=9.85 match=True
+  A2_hier_g 7_d3:   6.97 ms/tok (1.19x plain,   1.7x stock) tpv=4.59 match=True
+  A2_hier_g11_d3:   5.72 ms/tok (1.45x plain,   2.0x stock) tpv=5.47 match=True
+  A2_hier_g11_d4:   6.08 ms/tok (1.36x plain,   1.9x stock) tpv=6.28 match=True
+  A2_hier_g15_d5:   5.34 ms/tok (1.55x plain,   2.2x stock) tpv=7.58 match=True
+
+=== STEP 1 E2E SUMMARY (mean over prompts) ===
+Length 131072 (plain=8.22 ms/tok):
+  A1_chain_g7         :   9.67 ms/tok | tpv= 5.60 | 0.85x plain | 1.21x stock | match=True
+  A1_chain_g11        :  10.38 ms/tok | tpv= 7.74 | 0.79x plain | 1.13x stock | match=True
+  A1_chain_g15        :  13.57 ms/tok | tpv= 8.34 | 0.61x plain | 0.86x stock | match=True
+  A2_hier_g7_d3_k4    :   7.48 ms/tok | tpv= 4.35 | 1.10x plain | 1.56x stock | match=True
+  A2_hier_g11_d3_k4   :   6.07 ms/tok | tpv= 5.02 | 1.35x plain | 1.93x stock | match=True
+  A2_hier_g11_d4_k4   :   5.92 ms/tok | tpv= 6.08 | 1.39x plain | 1.98x stock | match=True
+  A2_hier_g15_d5_k4   :   6.62 ms/tok | tpv= 6.61 | 1.24x plain | 1.77x stock | match=True
+
+Saved Step 1 report to /scratch/dwjj/results/exp_31/exp31_glue_ab_unfused.json
+=== fused glue
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:01<08:13,  1.70s/it]Loading weights:  11%|█         | 31/291 [00:02<00:13, 19.38it/s]Loading weights:  12%|█▏        | 36/291 [00:02<00:12, 20.52it/s]Loading weights:  14%|█▎        | 40/291 [00:02<00:15, 16.32it/s]Loading weights:  22%|██▏       | 64/291 [00:02<00:06, 36.86it/s]Loading weights:  25%|██▌       | 74/291 [00:02<00:04, 43.65it/s]Loading weights:  29%|██▉       | 84/291 [00:03<00:04, 46.03it/s]Loading weights:  32%|███▏      | 92/291 [00:03<00:04, 47.95it/s]Loading weights:  34%|███▍      | 100/291 [00:03<00:03, 47.98it/s]Loading weights:  37%|███▋      | 108/291 [00:03<00:03, 52.80it/s]Loading weights:  40%|███▉      | 115/291 [00:03<00:03, 55.18it/s]Loading weights:  42%|████▏     | 122/291 [00:03<00:03, 49.30it/s]Loading weights:  45%|████▌     | 131/291 [00:03<00:02, 57.21it/s]Loading weights:  48%|████▊     | 139/291 [00:04<00:03, 45.61it/s]Loading weights:  53%|█████▎    | 153/291 [00:04<00:02, 62.19it/s]Loading weights:  56%|█████▌    | 162/291 [00:04<00:02, 61.76it/s]Loading weights:  59%|█████▉    | 171/291 [00:04<00:01, 65.25it/s]Loading weights:  62%|██████▏   | 179/291 [00:04<00:01, 63.41it/s]Loading weights:  64%|██████▍   | 186/291 [00:04<00:01, 59.42it/s]Loading weights:  66%|██████▋   | 193/291 [00:05<00:01, 56.27it/s]Loading weights:  69%|██████▉   | 202/291 [00:05<00:01, 63.61it/s]Loading weights:  72%|███████▏  | 209/291 [00:05<00:01, 55.29it/s]Loading weights:  75%|███████▍  | 217/291 [00:05<00:01, 58.29it/s]Loading weights:  77%|███████▋  | 224/291 [00:05<00:01, 56.23it/s]Loading weights:  79%|███████▉  | 231/291 [00:05<00:01, 57.03it/s]Loading weights:  82%|████████▏ | 240/291 [00:05<00:00, 53.60it/s]Loading weights:  86%|████████▌ | 249/291 [00:05<00:00, 61.31it/s]Loading weights:  88%|████████▊ | 256/291 [00:06<00:00, 57.86it/s]Loading weights:  91%|█████████ | 265/291 [00:06<00:00, 56.44it/s]Loading weights:  94%|█████████▍| 274/291 [00:06<00:00, 59.47it/s]Loading weights:  97%|█████████▋| 283/291 [00:06<00:00, 36.01it/s]Loading weights: 100%|██████████| 291/291 [00:06<00:00, 42.22it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[e2e read_kernel=wg tile_mode=v8 n=130854 p=0] prefill=13.4s plain=8.17ms/tok parts={'plain': 7.762, 'draft': 4.749, 'verify8': 8.503, 'verify12': 8.62, 'verify16': 8.663}
+  A1_chain_g 7:   9.18 ms/tok (0.89x plain,   1.3x stock) tpv=5.32 match=True
+  A1_chain_g11:  11.31 ms/tok (0.72x plain,   1.0x stock) tpv=5.88 match=True
+  A1_chain_g15:  14.74 ms/tok (0.55x plain,   0.8x stock) tpv=5.88 match=True
+  A2_hier_g 7_d3:   6.82 ms/tok (1.20x plain,   1.7x stock) tpv=4.44 match=True
+  A2_hier_g11_d3:   6.08 ms/tok (1.34x plain,   1.9x stock) tpv=4.88 match=True
+  A2_hier_g11_d4:   5.45 ms/tok (1.50x plain,   2.1x stock) tpv=5.92 match=True
+  A2_hier_g15_d5:   7.41 ms/tok (1.10x plain,   1.6x stock) tpv=5.04 match=True
+
+[e2e read_kernel=wg tile_mode=v8 n=130774 p=1] prefill=12.6s plain=8.27ms/tok parts={'plain': 8.039, 'draft': 4.81, 'verify8': 8.564, 'verify12': 8.6, 'verify16': 8.661}
+  A1_chain_g 7:   8.32 ms/tok (0.99x plain,   1.4x stock) tpv=6.06 match=True
+  A1_chain_g11:   8.96 ms/tok (0.92x plain,   1.3x stock) tpv=8.38 match=True
+  A1_chain_g15:   9.74 ms/tok (0.85x plain,   1.2x stock) tpv=9.85 match=True
+  A2_hier_g 7_d3:   6.00 ms/tok (1.38x plain,   1.9x stock) tpv=4.62 match=True
+  A2_hier_g11_d3:   5.42 ms/tok (1.52x plain,   2.2x stock) tpv=5.47 match=True
+  A2_hier_g11_d4:   5.77 ms/tok (1.43x plain,   2.0x stock) tpv=6.00 match=True
+  A2_hier_g15_d5:   5.03 ms/tok (1.64x plain,   2.3x stock) tpv=8.25 match=True
+
+=== STEP 1 E2E SUMMARY (mean over prompts) ===
+Length 131072 (plain=8.22 ms/tok):
+  A1_chain_g7         :   8.75 ms/tok | tpv= 5.69 | 0.94x plain | 1.34x stock | match=True
+  A1_chain_g11        :  10.14 ms/tok | tpv= 7.12 | 0.81x plain | 1.15x stock | match=True
+  A1_chain_g15        :  12.24 ms/tok | tpv= 7.86 | 0.67x plain | 0.96x stock | match=True
+  A2_hier_g7_d3_k4    :   6.41 ms/tok | tpv= 4.53 | 1.28x plain | 1.83x stock | match=True
+  A2_hier_g11_d3_k4   :   5.75 ms/tok | tpv= 5.17 | 1.43x plain | 2.03x stock | match=True
+  A2_hier_g11_d4_k4   :   5.61 ms/tok | tpv= 5.96 | 1.46x plain | 2.09x stock | match=True
+  A2_hier_g15_d5_k4   :   6.22 ms/tok | tpv= 6.64 | 1.32x plain | 1.88x stock | match=True
+
+Saved Step 1 report to /scratch/dwjj/results/exp_31/exp31_glue_ab_fused.json

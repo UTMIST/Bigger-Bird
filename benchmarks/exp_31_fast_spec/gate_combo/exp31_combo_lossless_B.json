@@ -1,0 +1,206 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "args": {
+  "tokens": [
+   1048576
+  ],
+  "lens": [
+   256
+  ],
+  "max_exp33": 0,
+  "no_niah": false,
+  "linears": "splitk",
+  "read_kernel": "wg2",
+  "dump": null,
+  "slice": null,
+  "extra_views": [],
+  "labels": "niahdoc1",
+  "out": "/scratch/dwjj/results/exp_31/exp31_combo_lossless_B.json"
+ },
+ "fixed_view": "fast_spec.default_view(prompt_tokens), per row: view",
+ "fixed": {
+  "gamma": 12,
+  "n_dfwd": 4,
+  "hier_k": 4,
+  "tree_sib": 3
+ },
+ "old_best": {
+  "131072": [
+   8192,
+   {
+    "gamma": 12,
+    "n_dfwd": 4,
+    "hier_k": 4,
+    "tree_sib": 3
+   }
+  ],
+  "524288": [
+   16384,
+   {
+    "gamma": 11,
+    "n_dfwd": 3,
+    "hier_k": 4,
+    "tree_sib": 4
+   }
+  ],
+  "1048576": [
+   8192,
+   {
+    "gamma": 12,
+    "n_dfwd": 4,
+    "hier_k": 4,
+    "tree_sib": 3
+   }
+  ]
+ },
+ "rows": [
+  {
+   "label": "niahdoc1",
+   "length": 1048576,
+   "prompt_tokens": 1045112,
+   "prefill_s": 99.03,
+   "index_evict_s": 3.0,
+   "view": {
+    "draft_view": "evict",
+    "ev_keep": 8192,
+    "residual_tail": false,
+    "ev_gen": true,
+    "ev_dyn": 0
+   },
+   "arms": {
+    "fixed_256": {
+     "tokens": 256,
+     "ms_per_token": 8.476,
+     "match": true,
+     "accepted": [
+      5,
+      3,
+      4,
+      2,
+      6,
+      5,
+      4,
+      5,
+      4,
+      3,
+      3,
+      1,
+      4,
+      2,
+      8,
+      9,
+      4,
+      4,
+      4,
+      4,
+      4,
+      6,
+      4,
+      1,
+      4,
+      1,
+      4,
+      5,
+      5,
+      5,
+      3,
+      11,
+      4,
+      12,
+      4,
+      6,
+      8,
+      2,
+      2,
+      5,
+      4,
+      5,
+      6,
+      7,
+      4,
+      5
+     ],
+     "tokens_per_verify": 5.587,
+     "rounds": 46,
+     "sib_hits": 16,
+     "speedup_vs_plain": 2.755,
+     "speedup_vs_stock": 4.79,
+     "tpv_windows": [
+      5.59
+     ]
+    },
+    "oldbest_ev8192_static_256": {
+     "tokens": 256,
+     "ms_per_token": 8.437,
+     "match": true,
+     "accepted": [
+      5,
+      3,
+      4,
+      2,
+      5,
+      5,
+      4,
+      5,
+      4,
+      4,
+      3,
+      1,
+      4,
+      2,
+      8,
+      6,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      6,
+      4,
+      1,
+      4,
+      4,
+      4,
+      7,
+      3,
+      6,
+      8,
+      7,
+      12,
+      4,
+      6,
+      8,
+      2,
+      2,
+      5,
+      4,
+      5,
+      6,
+      7,
+      4,
+      5
+     ],
+     "tokens_per_verify": 5.587,
+     "rounds": 46,
+     "sib_hits": 16,
+     "speedup_vs_plain": 2.768,
+     "speedup_vs_stock": 4.812,
+     "tpv_windows": [
+      5.59
+     ]
+    }
+   },
+   "plain_tokens": 256,
+   "plain_ms_per_token": 23.354,
+   "parts": {
+    "plain": 23.079,
+    "draft": 4.657,
+    "verify13": 26.476,
+    "draft_hier4": 4.826,
+    "round_tree_12_4_4_3": 46.777
+   }
+  }
+ ],
+ "elapsed_s": 142.5
+}

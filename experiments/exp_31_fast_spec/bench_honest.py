@@ -1,0 +1,331 @@
+"""Exp 31 honest end-to-end benchmark (after the state-leak fixes).
+
+* Default drafting (David, 2026-12-19): exp 33's trained drafter at every length (drafter_glue.DEFAULT_EXT, tree
+  k4 D8 T12 + lookup 3; --drafter defaults to its checkpoint, 'none' = self-draft only). Each length also reports
+  the self-draft arm below on the same prompts, so any length where the drafter loses shows up.
+* Self-draft arm: ONE fixed lossless config, chosen before the run (fast_spec.default_view + DEFAULT_ARM): evicted draft view (8192
+  prompt tokens by Bigger Bird's eviction score, plus every generated token; up to 512K also 16 verify-harvested
+  blocks refreshed every round), no residual tail, read_kernel "wg2" (exact build; jobs before 2026-12-19 used
+  "wg"), tree verify (gamma 12, 4 hierarchical draft forwards of 4, 3 siblings). No per-length best-of. Jobs
+  11683601-03 / 11706808 ran the frozen view at every length. The 512K refresh cutoff is post hoc: re-check it with
+  --extra-views ev8k_gen ev8k_gen_dyn16.
+* 8 prompts per length: the 6 exp 33 held-out documents (pg19 x2, arxiv, govreport, wiki, code; one task each,
+  data.eval_plan_v2) plus the 2 NIAH-document prompts every earlier exp 31 table used.
+* 256- and 1024-token generations, each checked token-for-token against the plain step (match).
+* prefill and index_evict reported separately (neither is in ms/token).
+* Offline-acceptance data per prompt (--dump): the prompt ids, the plain greedy trajectory, and per draft view the
+  draft's top-1 / top-2 / margin at every trajectory position (FastSpecDecoder.dump_draft, chunk as DUMP_VIEWS), plus graph-timed round
+  parts (time_parts) for the cost model. sim_accept.py scores arms from these on a CPU.
+* The 2 NIAH prompts also rerun each length's earlier best arm exactly as job 11660230 ran it (static evicted view,
+  256 tokens), so the earlier numbers can be compared with leak-free ones prompt for prompt.
+
+Graphs are captured before rewind_to(..., reset_lookup=True), so no capture run can feed the timed arms.
+
+python -m experiments.exp_31_fast_spec.bench_honest --tokens 131072 524288 --out x.json
+"""
+import argparse
+import gc
+import hashlib
+import json
+
+from experiments.exp_31_fast_spec.drafter_glue import DEFAULT_EXT, DRAFTER_CKPT, TREE_EXT
+import time
+from pathlib import Path
+
+import torch
+
+STOCK_MS = {131072: 11.7, 524288: 23.8, 1048576: 40.6}
+FIXED = dict(gamma=12, n_dfwd=4, hier_k=4, tree_sib=3)
+# earlier (job 11660230) best arm per length: static evicted view (no generated-token blocks), 256 tokens
+OLD_BEST = {131072: (8192, dict(gamma=12, n_dfwd=4, hier_k=4, tree_sib=3)),
+            524288: (16384, dict(gamma=11, n_dfwd=3, hier_k=4, tree_sib=4)),
+            1048576: (8192, dict(gamma=12, n_dfwd=4, hier_k=4, tree_sib=3))}
+WIN = 256
+
+
+def fixed_view(n_ctx):
+    """The fixed (default) draft view for an n_ctx-token prompt: fast_spec.default_view."""
+    from experiments.exp_31_fast_spec.fast_spec import default_view
+    return default_view(n_ctx)
+
+
+# draft views dumped for the offline simulator: name -> (configure_view kwargs, refresh the view once per chunk,
+# dump chunk). The draft inside a dump chunk reads draft K/V for the chunk's earlier rows (as a round's draft reads
+# draft K/V from the round's start), so the chunk sets that exposure: 4 is close to a round's mean (tpv ~5); the fixed
+# view is also dumped at 1 (none) and 16 (more than any round) to bracket it.
+EV8K_GEN = dict(draft_view="evict", ev_keep=8192, residual_tail=False, ev_gen=True, ev_dyn=0)
+DUMP_VIEWS = {
+    "ev8k_gen": (EV8K_GEN, False, 4),
+    "ev8k_gen@1": (EV8K_GEN, False, 1),
+    "ev8k_gen@16": (EV8K_GEN, False, 16),
+    "ev8k_static": (dict(EV8K_GEN, ev_gen=False), False, 4),
+    "ev64k_gen": (dict(EV8K_GEN, ev_keep=65536), False, 4),
+    "ev8k_gen_dyn16": (dict(EV8K_GEN, ev_dyn=16), True, 4),
+    # HiDraft-style test (PRIOR_ART.md): the whole ~8K budget re-selected from the verify's attention every chunk
+    # (64 harvested 128-token blocks, EMA top-k) instead of frozen at prefill; 32 static tokens is the minimum.
+    "ev0_dyn64": (dict(EV8K_GEN, ev_keep=32, ev_dyn=64), True, 4),
+    "ws16_tail": (dict(draft_view="ws", residual_tail=True), True, 4),
+}
+
+
+def windows(acc):
+    out, pos, cur = [], 0, []
+    for a in acc:
+        cur.append(a + 1)
+        pos += a + 1
+        if pos >= (len(out) + 1) * WIN:
+            out.append(round(sum(cur) / len(cur), 2))
+            cur = []
+    if cur:
+        out.append(round(sum(cur) / len(cur), 2))
+    return out
+
+
+def exp33_prompts(tok, lengths, cache):
+    """{length: [(source, ids)]}: exp 33 eval_plan_v2 documents rendered as exp 33 renders them (chat prefix +
+    document + blank line + question + chat suffix). Cached."""
+    path = Path(cache) / "honest_exp33_evalv2.pt"
+    if path.exists():
+        allp = torch.load(path)
+    else:
+        from experiments.exp_33_long_drafter import data as D
+        ids_of = lambda s: tok(s, add_special_tokens=False)["input_ids"]
+        pre_t, suf_t, _, _ = D.chat_template_parts(tok)
+        pre, suf, sep = ids_of(pre_t), ids_of(suf_t), ids_of("\n\n")
+        allp = {}
+        for t in D.eval_plan_v2(tok, max_new=1024):
+            q = t.convs[0].turns[0][0]
+            ids = pre + list(t.doc_ids) + sep + ids_of(q) + suf
+            allp.setdefault(t.target_len, []).append({"source": t.source, "question": q,
+                                                      "ids": torch.tensor(ids, dtype=torch.int32)})
+            if tok.decode(ids_of(q)) != q:
+                raise RuntimeError("tokenizer round trip failed: build prompts with common.load_tok()")
+            print(f"built exp33 prompt {t.source} L={t.target_len}: {len(ids)} tokens", flush=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(allp, path)
+    return {L: allp.get(L, []) for L in lengths}
+
+
+def gen(dec, first, p2, p1, eos, n, kw, s0=0):
+    dec.rewind_to(s0, first, prev2=p2, prev1=p1, reset_lookup=True, reset_drafter=dec._rt0 is not None)
+    toks, info = dec.generate(n, eos=eos, graph=True, **kw)
+    return toks, info
+
+
+@torch.inference_mode()
+def run_prompt(model, eos, ids_cpu, length, label, old, a, rt=None):
+    """rt: exp 33 DraftRuntime. Then the prompt is prefilled except its last --prime-tail tokens, which are appended
+    tapped (priming the drafter), and every arm (plain, self-draft, drafter) starts from that same state."""
+    from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
+    ids = ids_cpu.long()[None].cuda()
+    n = ids.shape[1]
+    view = fixed_view(n)
+    p2, p1 = int(ids[0, -2]), int(ids[0, -1])
+    gc.collect()
+    torch.cuda.empty_cache()
+    kw = dict(gammas=(11, 12), k_ws=16, sink=128, window=256, ema_decay=0.85, rb=64, fp8_draft_head=True,
+              read_kernel=a.read_kernel, capture_evict_q=True, linears=a.linears, **view)
+    pc = None
+    if a.prefill_cache != "off":
+        from experiments.exp_31_fast_spec.prefill_cache import PrefillCache
+        pc = PrefillCache("bench", attn_tag=a._attn_tag, tokenizer=a._tok_name, save=a.prefill_cache == "on")
+        kw["prefill_cache"] = pc
+    prime_s = None
+    if rt is not None:
+        from experiments.exp_31_fast_spec.drafter_glue import prefill_with_drafter
+        dec, prefill_s, prime_s, first = prefill_with_drafter(model, ids, rt, max(a.lens) + 64, tail=a.prime_tail,
+                                                              **kw)
+    else:
+        dec, prefill_s = FastSpecDecoder.from_prefill(model, ids, max(a.lens) + 64, **kw)
+        first = int(dec.token)
+    s0 = int(dec.step_i)                                             # every arm starts here
+    row = {"label": label, "length": length, "prompt_tokens": n, "prefill_s": round(prefill_s, 2),
+           "index_evict_s": round(dec.ev_index_s, 2), "view": view, "arms": {},
+           "prime_tail": a.prime_tail if rt is not None else 0,
+           "prime_s": round(prime_s, 2) if prime_s is not None else None,
+           "prefill_cache": dict(pc.last) if pc is not None else None}
+    key = ("tree", FIXED["gamma"], FIXED["n_dfwd"], FIXED["hier_k"], FIXED["tree_sib"])
+    for k in (0, key):                                               # capture first, then reset the tables
+        dec.capture(k)
+    plain, pinfo = gen(dec, first, p2, p1, eos, max(a.lens), dict(gamma=0), s0)
+    plain_ms = 1000.0 * pinfo["seconds"] / max(len(plain), 1)
+    row.update(plain_tokens=len(plain), plain_ms_per_token=round(plain_ms, 3), first_token=first,
+               plain_sha256={str(m): hashlib.sha256(str(plain[:m]).encode()).hexdigest()[:16]
+                             for m in sorted({*a.lens, 256}) if m <= len(plain)})
+    print(f"\n[{label} n={n}] prefill={prefill_s:.1f}s index_evict={dec.ev_index_s:.2f}s "
+          f"plain={plain_ms:.2f} ms/tok over {len(plain)}", flush=True)
+
+    def arm(name, n_new, kw):
+        toks, info = gen(dec, first, p2, p1, eos, n_new, kw, s0)
+        want = plain[:min(n_new, len(plain))]
+        acc = info["accepted"]
+        ms = 1000.0 * info["seconds"] / max(len(toks), 1)
+        r = {"tokens": len(toks), "ms_per_token": round(ms, 3), "match": toks == want, "accepted": acc,
+             "tokens_per_verify": round(sum(x + 1 for x in acc) / max(len(acc), 1), 3), "rounds": len(acc),
+             "sib_hits": info["sib_hits"], "speedup_vs_plain": round(plain_ms / ms, 3),
+             "speedup_vs_stock": round(STOCK_MS[length] / ms, 3), "tpv_windows": windows(acc)}
+        row["arms"][name] = r
+        print(f"  {name:22s} {ms:6.2f} ms/tok ({r['speedup_vs_stock']:.2f}x stock) tpv={r['tokens_per_verify']:.2f} "
+              f"tokens={len(toks)} match={r['match']} windows={r['tpv_windows']}", flush=True)
+
+    for n_new in a.lens:
+        arm(f"fixed_{n_new}", n_new, FIXED)
+    for vname in a.extra_views:                                     # same arm, other draft view, same prefill
+        dec.configure_view(**DUMP_VIEWS[vname][0])
+        dec.capture(key)
+        for n_new in a.lens:
+            arm(f"fixed_{n_new}@{vname}", n_new, FIXED)
+        r = row["arms"][f"fixed_{max(a.lens)}@{vname}"]
+        r["index_evict_s"] = round(dec.ev_index_s, 2)
+        dec.configure_view(**view)
+        dec.capture(key)
+    if rt is not None:                                              # drafter arms, same state
+        row["ext_parts"] = {}
+        for ext in a.ext_list:
+            name = "ext_k{}_D{}_T{}_l{}".format(*ext)
+            for n_new in a.lens:
+                arm(f"{name}_{n_new}", n_new, dict(ext=ext))
+            dec.rewind_to(s0, first, prev2=p2, prev1=p1, reset_lookup=True, reset_drafter=True)
+            row["ext_parts"][name] = dec.time_ext_parts(ext, iters=10)
+            print(f"  ext parts {name} {row['ext_parts'][name]}", flush=True)
+    dec.rewind_to(s0, first, prev2=p2, prev1=p1, reset_lookup=True, reset_drafter=rt is not None)
+    row["parts"] = dec.time_parts([FIXED["gamma"]], iters=10, rounds=[key])
+    print(f"  parts {row['parts']}", flush=True)
+    if a.dump:
+        seq = [first] + plain
+        dump = {"label": label, "length": length, "prompt_ids": ids_cpu.to(torch.int32), "seq": seq, "views": {}}
+        for vname, (vkw, refresh, chunk) in DUMP_VIEWS.items():
+            dec.configure_view(**vkw)
+            dec.rewind_to(s0, first, prev2=p2, prev1=p1, reset_lookup=True)
+            t1 = time.perf_counter()
+            dump["views"][vname] = dec.dump_draft(seq, first_step=s0, chunk=chunk, refresh=refresh)
+            dump["views"][vname]["chunk"] = chunk
+            dump["views"][vname]["seconds"] = time.perf_counter() - t1
+            if "@" not in vname:                                    # per-view draft / round cost for the cost model
+                dec.rewind_to(s0, first, prev2=p2, prev1=p1, reset_lookup=True)
+                try:
+                    dump["views"][vname]["parts"] = dec.time_parts([], iters=10, rounds=[key])
+                except Exception as e:                              # timing is optional; keep the dump
+                    print(f"  time_parts {vname} failed: {e!r}", flush=True)
+            print(f"  dump {vname}: top1==truth {dump['views'][vname]['top1'].eq(torch.tensor(seq[1:])).float().mean():.3f}"
+                  f" target_ok {bool(dump['views'][vname]['target_ok'].all())}", flush=True)
+        Path(a.dump).mkdir(parents=True, exist_ok=True)
+        torch.save(dump, Path(a.dump) / f"dump_{length}_{label}.pt")
+        dec.configure_view(**view)
+    if old is not None:
+        keep, okw = old
+        dec.configure_view("evict", keep, residual_tail=False, ev_gen=False, ev_dyn=0)
+        okey = ("tree", okw["gamma"], okw["n_dfwd"], okw["hier_k"], okw["tree_sib"])
+        dec.capture(okey)
+        arm(f"oldbest_ev{keep}_static_256", 256, okw)
+    dec.graphs.clear()
+    del dec, ids
+    gc.collect()
+    torch.cuda.empty_cache()
+    return row
+
+
+def build_parser():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tokens", type=int, nargs="+", default=[131072, 524288, 1048576])
+    ap.add_argument("--lens", type=int, nargs="+", default=[256, 1024])
+    ap.add_argument("--max-exp33", type=int, default=6)
+    ap.add_argument("--no-niah", action="store_true")
+    ap.add_argument("--linears", default="exp31", choices=["exp31", "splitk"])
+    ap.add_argument("--read-kernel", default="wg2", choices=["wg", "wg2"],
+                    help="wg2 (default, = fast_spec.DEFAULT_READ_KERNEL): wg_read_v2; env WG_V2_FAST=1: its FAST build")
+    ap.add_argument("--dump", default=None, help="dir for offline-acceptance dumps (sim_accept.py)")
+    ap.add_argument("--slice", default=None, help="a:b, run only these prompt indices per length (job splitting)")
+    ap.add_argument("--extra-views", nargs="*", default=[], help="also run the fixed arm on these DUMP_VIEWS views")
+    ap.add_argument("--labels", default=None, help="comma list: run only these prompt labels (e.g. a report half)")
+    ap.add_argument("--drafter", default=DRAFTER_CKPT,
+                    help="exp 33 EAGLE-3 checkpoint dir (the default drafting at every length); 'none' = self-draft "
+                         "arms only")
+    ap.add_argument("--ext-arms", default=",".join(map(str, DEFAULT_EXT)) + ";" + ",".join(map(str, TREE_EXT)),
+                    help="k,D,T,n_lookup;... drafter arms (first = drafter_glue.DEFAULT_EXT, the default)")
+    ap.add_argument("--prime-tail", type=int, default=1024, help="--drafter: prompt tokens appended tapped")
+    ap.add_argument("--prefill-cache", default="on", choices=["on", "read", "off"],
+                    help="prefill_cache.PrefillCache('bench'): on = reload or compute + save; read = never save")
+    ap.add_argument("--out", required=True)
+    return ap
+
+
+@torch.inference_mode()
+def main():
+    a = build_parser().parse_args()
+    if str(a.drafter).lower() in ("", "none"):
+        a.drafter = None
+    a.ext_list = [tuple(int(x) for x in c.split(",")) for c in a.ext_arms.split(";") if c]
+    from experiments.exp_21_kascade.common import load_model, load_tok
+    from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN, build_prompts
+    from modal_rd import attention as rd
+    from modal_rd.fp8 import install_fp8
+    tok = load_tok()
+    a._tok_name, a._attn_tag = getattr(tok, "name_or_path", None), None
+    ex33 = exp33_prompts(tok, a.tokens, "benchmarks/exp_31_fast_spec/prompts")
+    model = load_model()
+    install_fp8(model)
+    rt = None
+    if a.drafter:
+        from experiments.exp_31_fast_spec.drafter_glue import load_drafter
+        rt = load_drafter(model, a.drafter)
+    gc_eos = model.generation_config.eos_token_id
+    eos = {tok.eos_token_id, *([gc_eos] if isinstance(gc_eos, int) else (gc_eos or []))}
+    report = {"gpu": torch.cuda.get_device_name(0), "args": {k: v for k, v in vars(a).items() if k != "ext_list" and not k.startswith("_")},
+              "fixed_view": "fast_spec.default_view(prompt_tokens), per row: view", "fixed": FIXED,
+              "old_best": {str(k): v for k, v in OLD_BEST.items()}, "rows": []}
+    rd_on = False
+    t0 = time.time()
+    for L in a.tokens:
+        jobs = [(f"{p['source']}{i}", p["ids"], None) for i, p in enumerate(ex33[L][:a.max_exp33])]
+        if not a.no_niah:
+            jobs += [(f"niahdoc{i}", ids, OLD_BEST[L]) for i, ids in
+                     enumerate(build_prompts(tok, L, 2, 4.0, "benchmarks/exp_25_self_spec/prompts"))]
+        if a.slice:
+            lo, hi = (int(x) if x else None for x in a.slice.split(":"))
+            jobs = jobs[lo:hi]
+        if a.labels:
+            jobs = [j for j in jobs if j[0] in a.labels.split(",")]
+        for label, ids, old in jobs:
+            if ids.numel() > 140000 and not rd_on:
+                rd.install(model, "vs", **PREFILL_ATTN)
+                rd_on = True
+            a._attn_tag = {"rd": "vs", **PREFILL_ATTN} if rd_on else None
+            report["rows"].append(run_prompt(model, eos, ids, L, label, old, a, rt))
+            Path(a.out).write_text(json.dumps(report, indent=1))
+    report["elapsed_s"] = round(time.time() - t0, 1)
+    print("\n=== HONEST SUMMARY (fixed config; mean over prompts; total = sum time / sum tokens) ===", flush=True)
+    for L in a.tokens:
+        rows = [r for r in report["rows"] if r["length"] == L]
+        if not rows:
+            continue
+        pm = sum(r["plain_ms_per_token"] for r in rows) / len(rows)
+        print(f"{L}: {len(rows)} prompts, plain {pm:.2f} ms/tok, prefill {sum(r['prefill_s'] for r in rows) / len(rows):.1f}s,"
+              f" index_evict {sum(r['index_evict_s'] for r in rows) / len(rows):.2f}s (stock {STOCK_MS[L]} ms)", flush=True)
+        pcs = [r["prefill_cache"] for r in rows if r.get("prefill_cache")]
+        if pcs:
+            ld = [p["load_s"] for p in pcs if p.get("hit")]
+            cp = [p["compute_s"] for p in pcs if not p.get("hit")]
+            print(f"  prefill cache: {len(ld)}/{len(pcs)} hits"
+                  + (f", reload {sum(ld) / len(ld):.1f}s" if ld else "")
+                  + (f", compute {sum(cp) / len(cp):.1f}s + save {sum(p.get('save_s', 0) for p in pcs if not p.get('hit')) / len(cp):.1f}s" if cp else ""),
+                  flush=True)
+        for name in [k for k in rows[0]["arms"] if k.startswith(("fixed", "ext"))]:
+            rs = [r["arms"][name] for r in rows]
+            ms = sum(x["ms_per_token"] for x in rs) / len(rs)
+            tot = sum(x["ms_per_token"] * x["tokens"] for x in rs) / sum(x["tokens"] for x in rs)
+            tpv = sum(x["tokens_per_verify"] for x in rs) / len(rs)
+            print(f"  {name:12s} mean {ms:6.2f} ms/tok (total {tot:6.2f}) | {STOCK_MS[L] / ms:4.2f}x stock | "
+                  f"tpv {tpv:5.2f} (min {min(x['tokens_per_verify'] for x in rs):.2f}) | "
+                  f"match {all(x['match'] for x in rs)} | per prompt "
+                  f"{[(r['label'], x['ms_per_token'], x['tokens']) for r, x in zip(rows, rs)]}", flush=True)
+        for r in rows:
+            for name, x in r["arms"].items():
+                if name.startswith("oldbest"):
+                    print(f"  {r['label']} {name}: {x['ms_per_token']:.2f} ms/tok tpv {x['tokens_per_verify']:.2f} "
+                          f"match {x['match']}", flush=True)
+    Path(a.out).write_text(json.dumps(report, indent=1))
+
+
+if __name__ == "__main__":
+    main()

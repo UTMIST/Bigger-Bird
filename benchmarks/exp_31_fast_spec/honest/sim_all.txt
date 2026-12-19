@@ -1,0 +1,170 @@
+== predicted vs measured (fixed view ev8k_gen, tree g12_d4_s3; dump chunk after @, default 4)
+ 1048576 arxiv1       ev8k_gen     n=  256 tpv sim  4.20 meas  4.39 ( -4.4%) | sib sim 20 meas 17 | ms pred  12.16 meas  11.79
+ 1048576 arxiv1       ev8k_gen     n= 1024 tpv sim  4.38 meas  4.55 ( -3.8%) | sib sim 29 meas 26 | ms pred  11.66 meas  11.29
+ 1048576 arxiv1       ev8k_gen@1   n=  256 tpv sim  4.49 meas  4.39 ( +2.3%) | sib sim 18 meas 17 | ms pred  11.37 meas  11.79
+ 1048576 arxiv1       ev8k_gen@1   n= 1024 tpv sim  4.63 meas  4.55 ( +1.8%) | sib sim 26 meas 26 | ms pred  11.01 meas  11.29
+ 1048576 arxiv1       ev8k_gen@16  n=  256 tpv sim  4.06 meas  4.39 ( -7.4%) | sib sim 25 meas 17 | ms pred  12.56 meas  11.79
+ 1048576 arxiv1       ev8k_gen@16  n= 1024 tpv sim  4.28 meas  4.55 ( -5.9%) | sib sim 36 meas 26 | ms pred  11.92 meas  11.29
+ 1048576 code4        ev8k_gen     n=  256 tpv sim  6.40 meas  7.05 ( -9.3%) | sib sim 9 meas 9 | ms pred   7.84 meas   7.46
+ 1048576 code4        ev8k_gen     n= 1024 tpv sim 10.34 meas 10.67 ( -3.1%) | sib sim 9 meas 9 | ms pred   4.85 meas   4.76
+ 1048576 code4        ev8k_gen@1   n=  256 tpv sim  6.09 meas  7.05 (-13.6%) | sib sim 10 meas 9 | ms pred   8.23 meas   7.46
+ 1048576 code4        ev8k_gen@1   n= 1024 tpv sim 10.14 meas 10.67 ( -5.0%) | sib sim 10 meas 9 | ms pred   4.95 meas   4.76
+ 1048576 code4        ev8k_gen@16  n=  256 tpv sim  5.95 meas  7.05 (-15.6%) | sib sim 12 meas 9 | ms pred   8.43 meas   7.46
+ 1048576 code4        ev8k_gen@16  n= 1024 tpv sim 10.04 meas 10.67 ( -5.9%) | sib sim 12 meas 9 | ms pred   5.00 meas   4.76
+ 1048576 govreport2   ev8k_gen     n=  256 tpv sim  4.00 meas  4.14 ( -3.5%) | sib sim 20 meas 21 | ms pred  12.45 meas  12.07
+ 1048576 govreport2   ev8k_gen     n= 1024 tpv sim  4.27 meas  4.46 ( -4.3%) | sib sim 24 meas 24 | ms pred  11.65 meas  11.24
+ 1048576 govreport2   ev8k_gen@1   n=  256 tpv sim  4.13 meas  4.14 ( -0.4%) | sib sim 15 meas 21 | ms pred  12.06 meas  12.07
+ 1048576 govreport2   ev8k_gen@1   n= 1024 tpv sim  4.38 meas  4.46 ( -1.8%) | sib sim 20 meas 24 | ms pred  11.37 meas  11.24
+ 1048576 govreport2   ev8k_gen@16  n=  256 tpv sim  4.20 meas  4.14 ( +1.3%) | sib sim 19 meas 21 | ms pred  11.86 meas  12.07
+ 1048576 govreport2   ev8k_gen@16  n= 1024 tpv sim  4.49 meas  4.46 ( +0.7%) | sib sim 21 meas 24 | ms pred  11.08 meas  11.24
+ 1048576 niahdoc0     ev8k_gen     n=  256 tpv sim  4.96 meas  5.48 ( -9.4%) | sib sim 4 meas 6 | ms pred  10.22 meas   9.48
+ 1048576 niahdoc0     ev8k_gen     n= 1024 tpv sim  4.96 meas  5.48 ( -9.4%) | sib sim 4 meas 6 | ms pred  10.22 meas   9.48
+ 1048576 niahdoc0     ev8k_gen@1   n=  256 tpv sim  4.79 meas  5.48 (-12.7%) | sib sim 5 meas 6 | ms pred  10.60 meas   9.48
+ 1048576 niahdoc0     ev8k_gen@1   n= 1024 tpv sim  4.79 meas  5.48 (-12.7%) | sib sim 5 meas 6 | ms pred  10.60 meas   9.48
+ 1048576 niahdoc0     ev8k_gen@16  n=  256 tpv sim  4.62 meas  5.48 (-15.7%) | sib sim 7 meas 6 | ms pred  10.98 meas   9.48
+ 1048576 niahdoc0     ev8k_gen@16  n= 1024 tpv sim  4.62 meas  5.48 (-15.7%) | sib sim 7 meas 6 | ms pred  10.98 meas   9.48
+ 1048576 niahdoc1     ev8k_gen     n=  256 tpv sim  5.37 meas  5.59 ( -4.0%) | sib sim 13 meas 15 | ms pred   9.31 meas   9.12
+ 1048576 niahdoc1     ev8k_gen     n= 1024 tpv sim  5.37 meas  5.59 ( -4.0%) | sib sim 13 meas 15 | ms pred   9.31 meas   9.11
+ 1048576 niahdoc1     ev8k_gen@1   n=  256 tpv sim  5.37 meas  5.59 ( -4.0%) | sib sim 12 meas 15 | ms pred   9.31 meas   9.12
+ 1048576 niahdoc1     ev8k_gen@1   n= 1024 tpv sim  5.37 meas  5.59 ( -4.0%) | sib sim 12 meas 15 | ms pred   9.31 meas   9.11
+ 1048576 niahdoc1     ev8k_gen@16  n=  256 tpv sim  5.37 meas  5.59 ( -4.0%) | sib sim 15 meas 15 | ms pred   9.31 meas   9.12
+ 1048576 niahdoc1     ev8k_gen@16  n= 1024 tpv sim  5.37 meas  5.59 ( -4.0%) | sib sim 15 meas 15 | ms pred   9.31 meas   9.11
+ 1048576 pg190        ev8k_gen     n=  256 tpv sim  4.59 meas  4.95 ( -7.2%) | sib sim 10 meas 11 | ms pred  10.92 meas  10.16
+ 1048576 pg190        ev8k_gen     n= 1024 tpv sim  4.59 meas  4.95 ( -7.2%) | sib sim 10 meas 11 | ms pred  10.92 meas  10.16
+ 1048576 pg190        ev8k_gen@1   n=  256 tpv sim  4.83 meas  4.95 ( -2.5%) | sib sim 6 meas 11 | ms pred  10.40 meas  10.16
+ 1048576 pg190        ev8k_gen@1   n= 1024 tpv sim  4.83 meas  4.95 ( -2.5%) | sib sim 6 meas 11 | ms pred  10.40 meas  10.16
+ 1048576 pg190        ev8k_gen@16  n=  256 tpv sim  4.49 meas  4.95 ( -9.3%) | sib sim 14 meas 11 | ms pred  11.18 meas  10.16
+ 1048576 pg190        ev8k_gen@16  n= 1024 tpv sim  4.49 meas  4.95 ( -9.3%) | sib sim 14 meas 11 | ms pred  11.18 meas  10.16
+ 1048576 pg195        ev8k_gen     n=  256 tpv sim  4.27 meas  4.43 ( -3.7%) | sib sim 17 meas 13 | ms pred  11.62 meas  11.29
+ 1048576 pg195        ev8k_gen     n= 1024 tpv sim  4.45 meas  4.58 ( -2.7%) | sib sim 28 meas 24 | ms pred  11.13 meas  10.96
+ 1048576 pg195        ev8k_gen@1   n=  256 tpv sim  4.41 meas  4.43 ( -0.4%) | sib sim 13 meas 13 | ms pred  11.24 meas  11.29
+ 1048576 pg195        ev8k_gen@1   n= 1024 tpv sim  4.55 meas  4.58 ( -0.7%) | sib sim 23 meas 24 | ms pred  10.91 meas  10.96
+ 1048576 pg195        ev8k_gen@16  n=  256 tpv sim  4.27 meas  4.43 ( -3.7%) | sib sim 16 meas 13 | ms pred  11.62 meas  11.29
+ 1048576 pg195        ev8k_gen@16  n= 1024 tpv sim  4.36 meas  4.58 ( -4.7%) | sib sim 28 meas 24 | ms pred  11.36 meas  10.96
+ 1048576 wiki3        ev8k_gen     n=  256 tpv sim  4.83 meas  5.22 ( -7.4%) | sib sim 10 meas 11 | ms pred  10.56 meas  10.18
+ 1048576 wiki3        ev8k_gen     n= 1024 tpv sim  9.14 meas  9.39 ( -2.6%) | sib sim 10 meas 11 | ms pred   5.58 meas   6.15
+ 1048576 wiki3        ev8k_gen@1   n=  256 tpv sim  4.83 meas  5.22 ( -7.4%) | sib sim 12 meas 11 | ms pred  10.56 meas  10.18
+ 1048576 wiki3        ev8k_gen@1   n= 1024 tpv sim  9.14 meas  9.39 ( -2.6%) | sib sim 12 meas 11 | ms pred   5.58 meas   6.15
+ 1048576 wiki3        ev8k_gen@16  n=  256 tpv sim  4.49 meas  5.22 (-13.9%) | sib sim 12 meas 11 | ms pred  11.36 meas  10.18
+ 1048576 wiki3        ev8k_gen@16  n= 1024 tpv sim  8.83 meas  9.39 ( -6.0%) | sib sim 12 meas 11 | ms pred   5.78 meas   6.15
+  131072 arxiv1       ev8k_gen     n=  256 tpv sim  3.77 meas  4.08 ( -7.7%) | sib sim 20 meas 24 | ms pred   7.84 meas   7.31
+  131072 arxiv1       ev8k_gen     n= 1024 tpv sim  3.93 meas  4.06 ( -3.2%) | sib sim 33 meas 39 | ms pred   7.52 meas   7.36
+  131072 arxiv1       ev8k_gen@1   n=  256 tpv sim  4.13 meas  4.08 ( +1.2%) | sib sim 19 meas 24 | ms pred   7.15 meas   7.31
+  131072 arxiv1       ev8k_gen@1   n= 1024 tpv sim  4.08 meas  4.06 ( +0.5%) | sib sim 31 meas 39 | ms pred   7.25 meas   7.36
+  131072 arxiv1       ev8k_gen@16  n=  256 tpv sim  3.46 meas  4.08 (-15.2%) | sib sim 20 meas 24 | ms pred   8.54 meas   7.31
+  131072 arxiv1       ev8k_gen@16  n= 1024 tpv sim  3.69 meas  4.06 ( -9.0%) | sib sim 33 meas 39 | ms pred   8.00 meas   7.36
+  131072 code4        ev8k_gen     n=  256 tpv sim  4.06 meas  4.54 (-10.6%) | sib sim 23 meas 20 | ms pred   7.28 meas   6.61
+  131072 code4        ev8k_gen     n= 1024 tpv sim  5.45 meas  5.75 ( -5.3%) | sib sim 52 meas 49 | ms pred   5.43 meas   5.16
+  131072 code4        ev8k_gen@1   n=  256 tpv sim  4.20 meas  4.54 ( -7.6%) | sib sim 20 meas 20 | ms pred   7.05 meas   6.61
+  131072 code4        ev8k_gen@1   n= 1024 tpv sim  5.75 meas  5.75 ( +0.0%) | sib sim 41 meas 49 | ms pred   5.14 meas   5.16
+  131072 code4        ev8k_gen@16  n=  256 tpv sim  4.00 meas  4.54 (-12.0%) | sib sim 21 meas 20 | ms pred   7.39 meas   6.61
+  131072 code4        ev8k_gen@16  n= 1024 tpv sim  5.22 meas  5.75 ( -9.2%) | sib sim 51 meas 49 | ms pred   5.66 meas   5.16
+  131072 govreport2   ev8k_gen     n=  256 tpv sim  4.74 meas  5.19 ( -8.7%) | sib sim 5 meas 4 | ms pred   6.24 meas   5.73
+  131072 govreport2   ev8k_gen     n= 1024 tpv sim  4.74 meas  5.19 ( -8.7%) | sib sim 5 meas 4 | ms pred   6.24 meas   5.73
+  131072 govreport2   ev8k_gen@1   n=  256 tpv sim  5.19 meas  5.19 ( +0.0%) | sib sim 5 meas 4 | ms pred   5.70 meas   5.73
+  131072 govreport2   ev8k_gen@1   n= 1024 tpv sim  5.19 meas  5.19 ( +0.0%) | sib sim 5 meas 4 | ms pred   5.70 meas   5.73
+  131072 govreport2   ev8k_gen@16  n=  256 tpv sim  4.54 meas  5.19 (-12.5%) | sib sim 6 meas 4 | ms pred   6.51 meas   5.73
+  131072 govreport2   ev8k_gen@16  n= 1024 tpv sim  4.54 meas  5.19 (-12.5%) | sib sim 6 meas 4 | ms pred   6.51 meas   5.73
+  131072 niahdoc0     ev8k_gen     n=  256 tpv sim  4.86 meas  5.00 ( -2.8%) | sib sim 7 meas 9 | ms pred   6.12 meas   6.12
+  131072 niahdoc0     ev8k_gen     n= 1024 tpv sim  4.86 meas  5.00 ( -2.8%) | sib sim 7 meas 9 | ms pred   6.12 meas   6.12
+  131072 niahdoc0     ev8k_gen@1   n=  256 tpv sim  4.86 meas  5.00 ( -2.8%) | sib sim 9 meas 9 | ms pred   6.12 meas   6.12
+  131072 niahdoc0     ev8k_gen@1   n= 1024 tpv sim  4.86 meas  5.00 ( -2.8%) | sib sim 9 meas 9 | ms pred   6.12 meas   6.12
+  131072 niahdoc0     ev8k_gen@16  n=  256 tpv sim  4.70 meas  5.00 ( -6.0%) | sib sim 9 meas 9 | ms pred   6.34 meas   6.12
+  131072 niahdoc0     ev8k_gen@16  n= 1024 tpv sim  4.70 meas  5.00 ( -6.0%) | sib sim 9 meas 9 | ms pred   6.34 meas   6.12
+  131072 niahdoc1     ev8k_gen     n=  256 tpv sim  5.56 meas  5.97 ( -6.8%) | sib sim 7 meas 6 | ms pred   5.34 meas   5.42
+  131072 niahdoc1     ev8k_gen     n= 1024 tpv sim  5.56 meas  5.97 ( -6.8%) | sib sim 7 meas 6 | ms pred   5.34 meas   5.03
+  131072 niahdoc1     ev8k_gen@1   n=  256 tpv sim  5.56 meas  5.97 ( -6.8%) | sib sim 8 meas 6 | ms pred   5.34 meas   5.42
+  131072 niahdoc1     ev8k_gen@1   n= 1024 tpv sim  5.56 meas  5.97 ( -6.8%) | sib sim 8 meas 6 | ms pred   5.34 meas   5.03
+  131072 niahdoc1     ev8k_gen@16  n=  256 tpv sim  5.74 meas  5.97 ( -3.8%) | sib sim 8 meas 6 | ms pred   5.17 meas   5.42
+  131072 niahdoc1     ev8k_gen@16  n= 1024 tpv sim  5.74 meas  5.97 ( -3.8%) | sib sim 8 meas 6 | ms pred   5.17 meas   5.03
+  131072 pg190        ev8k_gen     n=  256 tpv sim  4.49 meas  4.85 ( -7.4%) | sib sim 11 meas 10 | ms pred   6.59 meas   6.17
+  131072 pg190        ev8k_gen     n= 1024 tpv sim  3.45 meas  3.66 ( -5.8%) | sib sim 69 meas 69 | ms pred   8.58 meas   8.13
+  131072 pg190        ev8k_gen@1   n=  256 tpv sim  4.92 meas  4.85 ( +1.5%) | sib sim 10 meas 10 | ms pred   6.01 meas   6.17
+  131072 pg190        ev8k_gen@1   n= 1024 tpv sim  4.06 meas  3.66 (+11.0%) | sib sim 64 meas 69 | ms pred   7.28 meas   8.13
+  131072 pg190        ev8k_gen@16  n=  256 tpv sim  3.77 meas  4.85 (-22.4%) | sib sim 14 meas 10 | ms pred   7.86 meas   6.17
+  131072 pg190        ev8k_gen@16  n= 1024 tpv sim  2.94 meas  3.66 (-19.6%) | sib sim 74 meas 69 | ms pred  10.05 meas   8.13
+  131072 pg195        ev8k_gen     n=  256 tpv sim  3.88 meas  4.21 ( -7.9%) | sib sim 11 meas 13 | ms pred   7.65 meas   7.22
+  131072 pg195        ev8k_gen     n= 1024 tpv sim  4.06 meas  4.30 ( -5.6%) | sib sim 23 meas 30 | ms pred   7.31 meas   6.99
+  131072 pg195        ev8k_gen@1   n=  256 tpv sim  4.20 meas  4.21 ( -0.3%) | sib sim 11 meas 13 | ms pred   7.07 meas   7.22
+  131072 pg195        ev8k_gen@1   n= 1024 tpv sim  4.41 meas  4.30 ( +2.5%) | sib sim 23 meas 30 | ms pred   6.73 meas   6.99
+  131072 pg195        ev8k_gen@16  n=  256 tpv sim  3.71 meas  4.21 (-11.9%) | sib sim 16 meas 13 | ms pred   8.00 meas   7.22
+  131072 pg195        ev8k_gen@16  n= 1024 tpv sim  3.94 meas  4.30 ( -8.4%) | sib sim 29 meas 30 | ms pred   7.53 meas   6.99
+  131072 wiki3        ev8k_gen     n=  256 tpv sim  4.66 meas  5.10 ( -8.7%) | sib sim 20 meas 17 | ms pred   6.36 meas   5.91
+  131072 wiki3        ev8k_gen     n= 1024 tpv sim  4.59 meas  4.85 ( -5.3%) | sib sim 27 meas 23 | ms pred   6.44 meas   6.16
+  131072 wiki3        ev8k_gen@1   n=  256 tpv sim  4.83 meas  5.10 ( -5.3%) | sib sim 16 meas 17 | ms pred   6.13 meas   5.91
+  131072 wiki3        ev8k_gen@1   n= 1024 tpv sim  4.76 meas  4.85 ( -1.8%) | sib sim 21 meas 23 | ms pred   6.21 meas   6.16
+  131072 wiki3        ev8k_gen@16  n=  256 tpv sim  4.74 meas  5.10 ( -7.0%) | sib sim 17 meas 17 | ms pred   6.25 meas   5.91
+  131072 wiki3        ev8k_gen@16  n= 1024 tpv sim  4.65 meas  4.85 ( -4.1%) | sib sim 25 meas 23 | ms pred   6.37 meas   6.16
+  524288 arxiv1       ev8k_gen     n=  256 tpv sim  5.21 meas  5.48 ( -4.9%) | sib sim 15 meas 17 | ms pred   7.46 meas   7.18
+  524288 arxiv1       ev8k_gen     n= 1024 tpv sim  5.21 meas  5.48 ( -4.9%) | sib sim 15 meas 17 | ms pred   7.46 meas   7.18
+  524288 arxiv1       ev8k_gen@1   n=  256 tpv sim  5.10 meas  5.48 ( -6.9%) | sib sim 16 meas 17 | ms pred   7.61 meas   7.18
+  524288 arxiv1       ev8k_gen@1   n= 1024 tpv sim  5.10 meas  5.48 ( -6.9%) | sib sim 16 meas 17 | ms pred   7.61 meas   7.18
+  524288 arxiv1       ev8k_gen@16  n=  256 tpv sim  5.10 meas  5.48 ( -6.9%) | sib sim 14 meas 17 | ms pred   7.61 meas   7.18
+  524288 arxiv1       ev8k_gen@16  n= 1024 tpv sim  5.10 meas  5.48 ( -6.9%) | sib sim 14 meas 17 | ms pred   7.61 meas   7.18
+  524288 code4        ev8k_gen     n=  256 tpv sim  5.22 meas  5.72 ( -8.6%) | sib sim 10 meas 11 | ms pred   7.47 meas   7.00
+  524288 code4        ev8k_gen     n= 1024 tpv sim  9.48 meas  9.81 ( -3.4%) | sib sim 10 meas 11 | ms pred   4.12 meas   4.00
+  524288 code4        ev8k_gen@1   n=  256 tpv sim  5.82 meas  5.72 ( +1.8%) | sib sim 8 meas 11 | ms pred   6.71 meas   7.00
+  524288 code4        ev8k_gen@1   n= 1024 tpv sim  9.94 meas  9.81 ( +1.3%) | sib sim 8 meas 11 | ms pred   3.92 meas   4.00
+  524288 code4        ev8k_gen@16  n=  256 tpv sim  5.02 meas  5.72 (-12.2%) | sib sim 8 meas 11 | ms pred   7.77 meas   7.00
+  524288 code4        ev8k_gen@16  n= 1024 tpv sim  9.31 meas  9.81 ( -5.1%) | sib sim 8 meas 11 | ms pred   4.19 meas   4.00
+  524288 govreport2   ev8k_gen     n=  256 tpv sim  4.00 meas  4.22 ( -5.3%) | sib sim 15 meas 17 | ms pred   9.61 meas   9.50
+  524288 govreport2   ev8k_gen     n= 1024 tpv sim  6.28 meas  6.48 ( -3.0%) | sib sim 29 meas 31 | ms pred   6.12 meas   5.99
+  524288 govreport2   ev8k_gen@1   n=  256 tpv sim  4.00 meas  4.22 ( -5.3%) | sib sim 16 meas 17 | ms pred   9.61 meas   9.50
+  524288 govreport2   ev8k_gen@1   n= 1024 tpv sim  6.44 meas  6.48 ( -0.6%) | sib sim 26 meas 31 | ms pred   5.97 meas   5.99
+  524288 govreport2   ev8k_gen@16  n=  256 tpv sim  3.66 meas  4.22 (-13.4%) | sib sim 19 meas 17 | ms pred  10.51 meas   9.50
+  524288 govreport2   ev8k_gen@16  n= 1024 tpv sim  5.95 meas  6.48 ( -8.1%) | sib sim 33 meas 31 | ms pred   6.46 meas   5.99
+  524288 niahdoc0     ev8k_gen     n=  256 tpv sim  4.92 meas  5.49 (-10.3%) | sib sim 14 meas 14 | ms pred   7.83 meas   7.10
+  524288 niahdoc0     ev8k_gen     n= 1024 tpv sim  4.80 meas  5.47 (-12.2%) | sib sim 16 meas 15 | ms pred   8.03 meas   7.18
+  524288 niahdoc0     ev8k_gen@1   n=  256 tpv sim  5.12 meas  5.49 ( -6.7%) | sib sim 13 meas 14 | ms pred   7.53 meas   7.10
+  524288 niahdoc0     ev8k_gen@1   n= 1024 tpv sim  5.08 meas  5.47 ( -7.2%) | sib sim 14 meas 15 | ms pred   7.60 meas   7.18
+  524288 niahdoc0     ev8k_gen@16  n=  256 tpv sim  4.92 meas  5.49 (-10.3%) | sib sim 17 meas 14 | ms pred   7.83 meas   7.10
+  524288 niahdoc0     ev8k_gen@16  n= 1024 tpv sim  4.80 meas  5.47 (-12.2%) | sib sim 19 meas 15 | ms pred   8.03 meas   7.18
+  524288 niahdoc1     ev8k_gen     n=  256 tpv sim  5.54 meas  5.81 ( -4.6%) | sib sim 14 meas 12 | ms pred   6.88 meas   6.59
+  524288 niahdoc1     ev8k_gen     n= 1024 tpv sim  5.54 meas  5.81 ( -4.6%) | sib sim 14 meas 12 | ms pred   6.88 meas   6.59
+  524288 niahdoc1     ev8k_gen@1   n=  256 tpv sim  5.54 meas  5.81 ( -4.6%) | sib sim 14 meas 12 | ms pred   6.88 meas   6.59
+  524288 niahdoc1     ev8k_gen@1   n= 1024 tpv sim  5.54 meas  5.81 ( -4.6%) | sib sim 14 meas 12 | ms pred   6.88 meas   6.59
+  524288 niahdoc1     ev8k_gen@16  n=  256 tpv sim  5.08 meas  5.81 (-12.5%) | sib sim 16 meas 12 | ms pred   7.51 meas   6.59
+  524288 niahdoc1     ev8k_gen@16  n= 1024 tpv sim  5.08 meas  5.81 (-12.5%) | sib sim 16 meas 12 | ms pred   7.51 meas   6.59
+  524288 pg190        ev8k_gen     n=  256 tpv sim  3.94 meas  4.03 ( -2.3%) | sib sim 19 meas 21 | ms pred   9.77 meas   9.60
+  524288 pg190        ev8k_gen     n= 1024 tpv sim  4.18 meas  4.24 ( -1.4%) | sib sim 48 meas 52 | ms pred   9.20 meas   9.06
+  524288 pg190        ev8k_gen@1   n=  256 tpv sim  4.06 meas  4.03 ( +0.8%) | sib sim 21 meas 21 | ms pred   9.47 meas   9.60
+  524288 pg190        ev8k_gen@1   n= 1024 tpv sim  4.34 meas  4.24 ( +2.4%) | sib sim 48 meas 52 | ms pred   8.86 meas   9.06
+  524288 pg190        ev8k_gen@16  n=  256 tpv sim  3.95 meas  4.03 ( -1.9%) | sib sim 22 meas 21 | ms pred   9.73 meas   9.60
+  524288 pg190        ev8k_gen@16  n= 1024 tpv sim  4.05 meas  4.24 ( -4.4%) | sib sim 54 meas 52 | ms pred   9.49 meas   9.06
+  524288 pg195        ev8k_gen     n=  256 tpv sim  4.27 meas  4.42 ( -3.5%) | sib sim 16 meas 11 | ms pred   9.12 meas   8.99
+  524288 pg195        ev8k_gen     n= 1024 tpv sim  6.92 meas  6.96 ( -0.6%) | sib sim 36 meas 35 | ms pred   5.63 meas   5.63
+  524288 pg195        ev8k_gen@1   n=  256 tpv sim  4.34 meas  4.42 ( -1.9%) | sib sim 14 meas 11 | ms pred   8.97 meas   8.99
+  524288 pg195        ev8k_gen@1   n= 1024 tpv sim  7.01 meas  6.96 ( +0.8%) | sib sim 29 meas 35 | ms pred   5.55 meas   5.63
+  524288 pg195        ev8k_gen@16  n=  256 tpv sim  4.00 meas  4.42 ( -9.6%) | sib sim 17 meas 11 | ms pred   9.73 meas   8.99
+  524288 pg195        ev8k_gen@16  n= 1024 tpv sim  6.69 meas  6.96 ( -3.8%) | sib sim 37 meas 35 | ms pred   5.82 meas   5.63
+  524288 wiki3        ev8k_gen     n=  256 tpv sim  6.40 meas  6.46 ( -1.0%) | sib sim 7 meas 9 | ms pred   6.01 meas   6.15
+  524288 wiki3        ev8k_gen     n= 1024 tpv sim 10.34 meas 10.32 ( +0.2%) | sib sim 7 meas 9 | ms pred   3.72 meas   3.75
+  524288 wiki3        ev8k_gen@1   n=  256 tpv sim  6.40 meas  6.46 ( -1.0%) | sib sim 4 meas 9 | ms pred   6.01 meas   6.15
+  524288 wiki3        ev8k_gen@1   n= 1024 tpv sim 10.34 meas 10.32 ( +0.2%) | sib sim 4 meas 9 | ms pred   3.72 meas   3.75
+  524288 wiki3        ev8k_gen@16  n=  256 tpv sim  6.56 meas  6.46 ( +1.6%) | sib sim 6 meas 9 | ms pred   5.86 meas   6.15
+  524288 wiki3        ev8k_gen@16  n= 1024 tpv sim 10.45 meas 10.32 ( +1.2%) | sib sim 6 meas 9 | ms pred   3.68 meas   3.75
+
+== 131072: choose on ['arxiv1', 'govreport2', 'niahdoc1', 'pg195'], report on ['code4', 'niahdoc0', 'pg190', 'wiki3']
+
+== 524288: choose on ['arxiv1', 'govreport2', 'niahdoc1', 'pg195'], report on ['code4', 'niahdoc0', 'pg190', 'wiki3']
+
+== 1048576: choose on ['arxiv1', 'govreport2', 'niahdoc1', 'pg195'], report on ['code4', 'niahdoc0', 'pg190', 'wiki3']
+== cost model (ms = sum round ms / sum tokens). Top arms on the selection half; the pick and the fixed config (ev8k_gen/tree_g12_d4_s3) on the report half
+  131072 n=  256 select: ev0_dyn64/tree_g12_d4_s3 5.89 (tpv 5.09) | ev0_dyn64/tree_g11_d3_s4 5.95 (tpv 4.16) | ev8k_gen_dyn16/tree_g11_d3_s4 6.02 (tpv 4.12) | ev8k_gen_dyn16/tree_g12_d4_s3 6.20 (tpv 4.84) | ev0_dyn64/hier_g11_d3 6.23 (tpv 3.98)
+                 report pick  ev0_dyn64/tree_g12_d4_s3: 5.40 ms/token predicted (tpv 5.54, 4p)
+                 report fixed ev8k_gen/tree_g12_d4_s3: 6.65 ms/token predicted (tpv 4.46, 4p)
+  131072 n= 1024 select: ev0_dyn64/tree_g12_d4_s3 5.92 (tpv 5.06) | ev0_dyn64/tree_g11_d3_s4 5.95 (tpv 4.17) | ev8k_gen_dyn16/tree_g11_d3_s4 6.00 (tpv 4.14) | ev8k_gen_dyn16/tree_g12_d4_s3 6.14 (tpv 4.89) | ev0_dyn64/hier_g11_d3 6.16 (tpv 4.02)
+                 report pick  ev0_dyn64/tree_g12_d4_s3: 4.41 ms/token predicted (tpv 6.78, 4p)
+                 report fixed ev8k_gen/tree_g12_d4_s3: 6.87 ms/token predicted (tpv 4.31, 4p)
+  524288 n=  256 select: ev0_dyn64/tree_g12_d4_s3 8.04 (tpv 4.93) | ev8k_gen_dyn16/tree_g12_d4_s3 8.16 (tpv 4.86) | ev0_dyn64/tree_g15_d5_s0 8.24 (tpv 5.44) | ev0_dyn64/hier_g15_d5 8.24 (tpv 5.44) | ev8k_gen/tree_g12_d4_s3 8.29 (tpv 4.66)
+                 report pick  ev0_dyn64/tree_g12_d4_s3: 6.92 ms/token predicted (tpv 5.72, 4p)
+                 report fixed ev8k_gen/tree_g12_d4_s3: 7.77 ms/token predicted (tpv 4.97, 4p)
+  524288 n= 1024 select: ev0_dyn64/tree_g12_d4_s3 5.82 (tpv 6.82) | ev0_dyn64/tree_g15_d5_s0 5.91 (tpv 7.59) | ev0_dyn64/hier_g15_d5 5.91 (tpv 7.59) | ev8k_gen_dyn16/tree_g12_d4_s3 5.95 (tpv 6.67) | ev0_dyn64/tree_g11_d3_s4 6.00 (tpv 5.75)
+                 report pick  ev0_dyn64/tree_g12_d4_s3: 5.12 ms/token predicted (tpv 7.72, 4p)
+                 report fixed ev8k_gen/tree_g12_d4_s3: 5.47 ms/token predicted (tpv 7.06, 4p)
+ 1048576 n=  256 select: ev0_dyn64/tree_g12_d4_s3 10.81 (tpv 4.80) | ev8k_gen_dyn16/tree_g12_d4_s3 11.14 (tpv 4.67) | ev0_dyn64/tree_g15_d5_s0 11.42 (tpv 5.00) | ev0_dyn64/hier_g15_d5 11.42 (tpv 5.00) | ev8k_gen/tree_g12_d4_s3 11.44 (tpv 4.38)
+                 report pick  ev0_dyn64/tree_g12_d4_s3: 9.55 ms/token predicted (tpv 5.48, 4p)
+                 report fixed ev8k_gen/tree_g12_d4_s3: 9.76 ms/token predicted (tpv 5.18, 4p)
+ 1048576 n= 1024 select: ev0_dyn64/tree_g12_d4_s3 10.59 (tpv 4.91) | ev8k_gen_dyn16/tree_g12_d4_s3 11.01 (tpv 4.72) | ev8k_gen/tree_g12_d4_s3 11.11 (tpv 4.51) | ev0_dyn64/tree_g15_d5_s0 11.15 (tpv 5.12) | ev0_dyn64/hier_g15_d5 11.15 (tpv 5.12)
+                 report pick  ev0_dyn64/tree_g12_d4_s3: 6.00 ms/token predicted (tpv 8.73, 4p)
+                 report fixed ev8k_gen/tree_g12_d4_s3: 5.96 ms/token predicted (tpv 8.48, 4p)

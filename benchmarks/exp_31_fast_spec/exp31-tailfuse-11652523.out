@@ -1,0 +1,4 @@
+=========================== short test summary info ============================
+FAILED tests/test_exp31_draft.py::test_ws_tail_refresh_fused_matches_unfused[128]
+FAILED tests/test_exp31_draft.py::test_ws_tail_refresh_fused_matches_unfused[32]
+2 failed, 20 passed, 1 warning in 376.57s (0:06:16)
