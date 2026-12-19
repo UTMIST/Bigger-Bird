@@ -1,0 +1,7 @@
+exp 31 references measured online in gen_data (eval v2), pooled over the 6 prompts per length:
+L         plain ms/tok | arm: ms/token (token-weighted), tpv (tokens/rounds)
+8192 plain: 5.16 ms, 1.000 hier_g11_d4_n256: 4.99 ms, 5.973 hier_g11_d4: 5.01 ms, 5.860 hier_g7_d2_n256: 4.89 ms, 3.819 hier_g7_d2: 4.94 ms, 3.773
+32768 plain: 5.76 ms, 1.000 hier_g11_d4_n256: 6.29 ms, 5.005 hier_g11_d4: 6.30 ms, 4.995 hier_g7_d2_n256: 5.78 ms, 3.466 hier_g7_d2: 5.90 ms, 3.390
+131072 plain: 7.07 ms, 1.000 hier_g11_d4_n256: 6.45 ms, 5.460 hier_g11_d4: 5.40 ms, 6.473 hier_g7_d2_n256: 6.25 ms, 3.591 hier_g7_d2: 5.28 ms, 4.252
+524288 plain: 11.98 ms, 1.000 hier_g11_d4_n256: 10.79 ms, 4.582 hier_g11_d4: 8.75 ms, 5.630 hier_g7_d2_n256: 9.91 ms, 3.244 hier_g7_d2: 8.06 ms, 3.970
+1048576 plain: 18.67 ms, 1.000 hier_g11_d4: 11.38 ms, 5.979 hier_g7_d2: 11.25 ms, 4.051 hier_g11_d4_n256: 15.71 ms, 4.366 hier_g7_d2_n256: 14.86 ms, 3.040

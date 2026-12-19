@@ -1,0 +1,70 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+[  0.4 min] L=131072 doc=0 pg19 gen=1024 W1024_none=2.024 W1024_fold=2.004 W1024_fold_prompt=1.996 W1024_fold_own=2.016 W512_none=1.981 W512_fold=2.016
+[  0.5 min] L=131072 doc=1 arxiv gen=362 W1024_none=2.850 W1024_fold=2.623 W1024_fold_prompt=2.623 W1024_fold_own=2.850 W512_none=2.850 W512_fold=2.514
+[  0.5 min] L=131072 doc=2 govreport gen=159 W1024_none=3.698 W1024_fold=3.383 W1024_fold_prompt=3.383 W1024_fold_own=3.698 W512_none=3.698 W512_fold=3.058
+[  0.6 min] L=131072 doc=3 wiki gen=343 W1024_none=3.649 W1024_fold=3.267 W1024_fold_prompt=3.267 W1024_fold_own=3.649 W512_none=3.649 W512_fold=3.035
+[  0.8 min] L=131072 doc=4 code gen=1024 W1024_none=2.860 W1024_fold=2.813 W1024_fold_prompt=2.813 W1024_fold_own=2.860 W512_none=2.860 W512_fold=2.709
+[  1.0 min] L=131072 doc=5 pg19 gen=1024 W1024_none=4.000 W1024_fold=3.012 W1024_fold_prompt=3.003 W1024_fold_own=4.000 W512_none=3.908 W512_fold=2.852
+[  1.5 min] L=524288 doc=0 pg19 gen=533 W1024_none=3.395 W1024_fold=2.288 W1024_fold_prompt=2.288 W1024_fold_own=3.395 W512_none=3.417 W512_fold=2.379
+[  1.7 min] L=524288 doc=1 arxiv gen=191 W1024_none=3.820 W1024_fold=2.616 W1024_fold_prompt=2.616 W1024_fold_own=3.820 W512_none=3.820 W512_fold=2.247
+[  2.1 min] L=524288 doc=2 govreport gen=596 W1024_none=3.870 W1024_fold=2.865 W1024_fold_prompt=2.865 W1024_fold_own=3.870 W512_none=3.821 W512_fold=2.614
+[  2.9 min] L=524288 doc=3 wiki gen=1024 W1024_none=6.400 W1024_fold=5.818 W1024_fold_prompt=5.785 W1024_fold_own=6.400 W512_none=6.400 W512_fold=4.000
+[  3.6 min] L=524288 doc=4 code gen=1024 W1024_none=4.016 W1024_fold=2.821 W1024_fold_prompt=2.821 W1024_fold_own=4.016 W512_none=3.984 W512_fold=2.107
+[  3.9 min] L=524288 doc=5 pg19 gen=285 W1024_none=2.568 W1024_fold=1.839 W1024_fold_prompt=1.839 W1024_fold_own=2.568 W512_none=2.591 W512_fold=1.792
+[  4.3 min] L=1048576 doc=0 pg19 gen=205 W1024_none=3.417 W1024_fold=2.253 W1024_fold_prompt=2.253 W1024_fold_own=3.417 W512_none=3.361 W512_fold=2.303
+[  5.2 min] L=1048576 doc=1 arxiv gen=573 W1024_none=3.770 W1024_fold=2.179 W1024_fold_prompt=2.179 W1024_fold_own=3.770 W512_none=3.721 W512_fold=2.003
+[  5.7 min] L=1048576 doc=2 govreport gen=348 W1024_none=4.350 W1024_fold=2.468 W1024_fold_prompt=2.468 W1024_fold_own=4.350 W512_none=4.350 W512_fold=2.275
+[  7.2 min] L=1048576 doc=3 wiki gen=1024 W1024_none=5.251 W1024_fold=3.519 W1024_fold_prompt=3.519 W1024_fold_own=5.251 W512_none=5.020 W512_fold=3.057
+[  8.7 min] L=1048576 doc=4 code gen=1024 W1024_none=4.395 W1024_fold=3.122 W1024_fold_prompt=3.122 W1024_fold_own=4.395 W512_none=4.395 W512_fold=2.579
+[  9.6 min] L=1048576 doc=5 pg19 gen=543 W1024_none=4.177 W1024_fold=2.088 W1024_fold_prompt=2.088 W1024_fold_own=4.177 W512_none=4.145 W512_fold=1.975
+{
+ "256:131072": {
+  "W1024_none": 2.838,
+  "W1024_fold": 2.69,
+  "W1024_fold_prompt": 2.69,
+  "W1024_fold_own": 2.838,
+  "W512_none": 2.838,
+  "W512_fold": 2.579
+ },
+ "0:131072": {
+  "W1024_none": 2.844,
+  "W1024_fold": 2.615,
+  "W1024_fold_prompt": 2.61,
+  "W1024_fold_own": 2.84,
+  "W512_none": 2.809,
+  "W512_fold": 2.533
+ },
+ "256:524288": {
+  "W1024_none": 3.291,
+  "W1024_fold": 2.46,
+  "W1024_fold_prompt": 2.46,
+  "W1024_fold_own": 3.291,
+  "W512_none": 3.298,
+  "W512_fold": 2.288
+ },
+ "0:524288": {
+  "W1024_none": 4.118,
+  "W1024_fold": 3.024,
+  "W1024_fold_prompt": 3.022,
+  "W1024_fold_own": 4.118,
+  "W512_none": 4.109,
+  "W512_fold": 2.54
+ },
+ "256:1048576": {
+  "W1024_none": 3.649,
+  "W1024_fold": 2.24,
+  "W1024_fold_prompt": 2.24,
+  "W1024_fold_own": 3.649,
+  "W512_none": 3.64,
+  "W512_fold": 2.146
+ },
+ "0:1048576": {
+  "W1024_none": 4.373,
+  "W1024_fold": 2.705,
+  "W1024_fold_prompt": 2.705,
+  "W1024_fold_own": 4.373,
+  "W512_none": 4.307,
+  "W512_fold": 2.421
+ }
+}
