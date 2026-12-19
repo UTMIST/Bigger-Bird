@@ -73,10 +73,11 @@ def test_tree_decoder_is_greedy(fp8):
     assert_greedy(model, toks[:40])
 
 
-@pytest.mark.parametrize("kind", ["stock", "fused", "tree"])
+@pytest.mark.parametrize("kind", ["stock", "fused", "tree", "tree_eagle3"])
 def test_graph_generate_hook_matches_hf_generate(kind):
     """modal_rd.graph_decode.set_decoder_class: prefill + graph decode equals HF greedy generate."""
     from modal_rd import graph_decode as gd
+    from experiments.exp_22_decode_speed.eagle3 import Eagle3Config, Eagle3Drafter
     from experiments.exp_22_decode_speed.fused_decode import FusedDecoder
     from experiments.exp_22_decode_speed.tree_decode import TreeDecoder, default_template
     model = tiny_llama()
@@ -84,8 +85,21 @@ def test_graph_generate_hook_matches_hf_generate(kind):
     ids = torch.randint(0, 512, (1, 300), device=DEV)
     with torch.inference_mode():
         want = model.generate(ids, max_new_tokens=24, do_sample=False, min_new_tokens=24)[0, 300:].tolist()
-    cls = {"stock": None, "fused": FusedDecoder,
-           "tree": lambda m, c: TreeDecoder(m, c, tree=default_template(7), pld=4)}[kind]
+    eagle = None
+    if kind == "tree_eagle3":
+        ecfg = Eagle3Config.from_target_config(model.config, draft_vocab_size=128)
+        torch.manual_seed(6)
+        eagle = Eagle3Drafter(ecfg, embed_tokens=model.model.embed_tokens).to(DEV, model.lm_head.weight.dtype).eval()
+        chosen = torch.sort(torch.randperm(512)[:128]).values
+        eagle.d2t.copy_((chosen - torch.arange(128)).to(DEV))
+    cls = {
+        "stock": None,
+        "fused": FusedDecoder,
+        "tree": lambda m, c: TreeDecoder(m, c, tree=default_template(7), pld=4),
+        "tree_eagle3": lambda m, c: TreeDecoder(
+            m, c, tree=default_template(7), pld=4, eagle=eagle, eagle_tokens=8, eagle_depth=4, eagle_top_k=4
+        ),
+    }[kind]
     gd.set_decoder_class(cls)
     try:
         got, *_ = gd.graph_generate(model, ids, 24)

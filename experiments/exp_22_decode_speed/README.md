@@ -139,11 +139,75 @@ H100 has the compute headroom): v3 + eviction **~2.5-2.9 ms/token** (3.0-3.5x vs
 Validating this needs an H100 run (`bench_step.py`, `e2e_estimate.py`, `check_tree.py` on Modal, ~15 min).
 Not run: Modal credits need approval.
 
-## 6. Correctness
+## 6. Opt-in EAGLE-3 hybrid drafter: measured, shelved for long context
 
+**Verdict (Dec 17 2026, 1x H100 on Fir, BF16, v3 + eviction, 3 prompts per length, 256 new tokens):** not worth it
+for Bigger Bird's long-context target, so it stays off by default. Tokens per verify step (totals over prompts;
+results and log in `benchmarks/exp_22_decode_speed/fir_h100/`):
+
+| Context | TR + PLD | EAGLE-3 | Hybrid | EAGLE-3, drafter KV capped at 2048 | Hybrid, capped |
+|---|---|---|---|---|---|
+| short | 2.74 | 4.13 | 4.59 | 4.13 | 4.59 |
+| 8K | 3.49 / 2.79 | 1.73 | 4.30 | 3.49 | 5.24 |
+| 32K | 3.02 | 1.14 | 4.27 | 3.48 | 4.90 |
+| 128K | 5.28 / 4.97 | 1.18 | 4.47 | 4.09 | 4.90 |
+
+(TR + PLD was run in both jobs; where they differ, both are shown.)
+
+- Uncapped, the EAGLE-3 head collapses beyond its 2K training window (1.1-1.7 tok/step), as OWL (arXiv 2510.07535)
+  reported. Capping its KV to 2048 tokens (`--eagle-max-kv 2048`) restores 3.5-4.2.
+- Even capped, it only helps at <= 32K (hybrid ~1.5-1.9x the tokens/step of TR + PLD). At 128K, prompt lookup alone
+  already reaches ~5 and the hybrid adds nothing. 1M was not run.
+- Lossless check (`diag_lossless.py`, `fir_h100/diag_lossless.json`): every divergence from token-by-token greedy
+  sits at an exact BF16 logit tie (margin 0) or one BF16 step (0.125), and TR + PLD diverges at the same positions.
+  So these are near-ties from batched verification shapes, not a verification bug.
+- Long-context drafting is pursued instead with self-speculation from a sparse view of the target's own cache
+  (`experiments/exp_25_self_spec/`).
+
+`eagle3.py` integrates a pretrained EAGLE-3 draft head (`yuhuili/EAGLE3-DeepSeek-R1-Distill-LLaMA-8B`: 1 Llama
+layer, `fc` from `3 * 4096 -> 4096`, `draft_vocab_size = 32000` with additive `d2t` mapping, tapping target hidden
+states immediately before layers `(2, L // 2, L - 3)` = `(2, 16, 29)` per SafeAILab/EAGLE `cnets.py` and
+`modeling_llama_kv.py`) as an opt-in drafter in `TreeDecoder(..., eagle=drafter)`.
+
+- **Hybrid tree (SuffixDecoding / HOWL style)**: the EAGLE-3 dynamic draft tree is merged with the existing Token
+  Recycling template and prompt-lookup chain into a single deduplicated trie (`<= 64` nodes, `build_hybrid_tree`),
+  reserving slots for Token Recycling and prompt lookup so a weak EAGLE draft cannot fall below the model-free
+  baseline. Greedy target verification stays lossless.
+- **CUDA graph + prefill tapping**: when `eagle=None` (default), `TreeDecoder` is unchanged. When `eagle` is passed,
+  the target verify pass (including the 3-layer hidden-state copies into `tap_h`) stays captured as one CUDA graph,
+  and EAGLE-3 + TR + PLD drafting updates the tree tensors between verify replays. Prefill tapping uses forward
+  pre-hooks (`HiddenStateTap`, streaming through `fc` slices so `modal_rd.inplace_residual` cannot alias and 128K
+  prefill does not retain all 32 layers); for `kv_evict=True` with `graph_prefill`, wrap prefill in
+  `eagle_prefill_tap(model, eagle)`.
+- **Decision depends on long-context GPU measurement (do not assume 5–6 tok/step)**:
+  OWL (arXiv 2510.07535) measured the Llama-3.1-8B EAGLE-3 drafter at only **1.28 tokens/step** on 4K–64K inputs
+  because the checkpoint was trained on 2K windows (`max_position_embeddings = 2048`, `rope_theta = 10000`), and
+  independent short-context re-runs report ~2.8–4.7 rather than the 6+ in the paper. Whether EAGLE-3 adds net speed
+  at 8K / 32K / 128K over Token Recycling + prompt lookup (~2.16 tok/step, zero draft-model cost) — and whether
+  capping the drafter's KV window (`--eagle-max-kv 2048`) helps — must be measured first with `spec_eagle3_eval.py`:
+  - **Keep / invest further** (e.g. fused Triton EAGLE-3 step) only if `hybrid` beats `tr_pld` at 32K–128K by enough
+    to pay for the extra 1-layer draft rollouts (~5–10% of a verify step).
+  - **Otherwise** stay on model-free Token Recycling + prompt lookup (or pivot to multi-query `turbo_decode.py` /
+    self-speculation).
+
+Run the paired 8K / 32K / 128K acceptance check on Modal H100 (not yet run; requires GPU approval):
+
+```bash
+modal run modal_rd/app.py --module experiments.exp_22_decode_speed.spec_eagle3_eval \
+    --args "--lengths 8k,32k,128k --include-short --n-docs 3 --max-new 256 --v3 --evict --verify-lossless --out /vol/results/exp_22_decode_speed/eagle3_accept.json"
+```
+
+## 7. Correctness
+
+- `tests/test_exp22_eagle3.py` (tiny random 8-layer Llama, **CPU**): verifies `(2, L // 2, L - 3)` hidden-state
+  tapping vs HF `output_hidden_states=True` (including streaming `fc` projection and `inplace_residual` safety),
+  additive `d2t` token mapping and `pytorch_model.bin` / `model.safetensors` loading, EAGLE-3 draft-tree parent /
+  ancestor-mask invariants (including tied logits and dynamic RoPE beyond `max_position_embeddings`), hybrid trie
+  deduplication/fallback, and exact bit-identical greedy output vs HF `model.generate(do_sample=False)` for `tr_pld`,
+  `eagle`, `hybrid`, weak/adversarial EAGLE, and sliding KV caps.
 - `tests/test_exp22_decode.py` (tiny random Llama, CUDA): fused and tree decoders (BF16 and FP8) are greedy, checked
-  by teacher-forcing the stock step along their output. `graph_generate` through the new `set_decoder_class` hook
-  reproduces HF `generate` exactly for stock, fused and tree decoders.
+  by teacher-forcing the stock step along their output. `graph_generate` through the `set_decoder_class` hook
+  reproduces HF `generate` exactly for stock, fused, tree, and `tree_eagle3` decoders.
 - `check_fused.py` (real weights): layer-0 K/V bit-identical to HF; logit error vs FP32 equal to the stock path's.
 - `check_tree.py` (real weights, 128 tokens): every emitted token is the reference argmax, apart from 2-3 BF16
   near-ties (logit gap 0.062). Free-running streams agree until the first near-tie.
@@ -158,10 +222,12 @@ Not run: Modal credits need approval.
 | `bench_step.py` | Stock vs fused graph step per layer count + profile, fit to 32 layers |
 | `bench_kernels.py` | Per-kernel microbenchmark (stock vs fused, BF16 / FP8), block-size tuning (`--tune`) |
 | `fused_kernels.py`, `fused_decode.py` | Fused one-token step, `FusedDecoder` |
-| `tree_kernels.py`, `tree_decode.py` | Tree verification, acceptance, compaction, Token Recycling + prompt lookup, `TreeDecoder` |
+| `eagle3.py` | Pure-PyTorch EAGLE-3 drafter, 3-layer hidden-state tap, `d2t` mapping, hybrid trie, CPU/GPU HF verifier |
+| `tree_kernels.py`, `tree_decode.py` | Tree verification, acceptance, compaction, Token Recycling + prompt lookup + opt-in EAGLE-3, `TreeDecoder` |
 | `check_fused.py`, `check_tree.py` | Parity / speed checks on real-weight slices |
 | `gen_traces.py`, `spec_sim.py`, `spec_tree_sim.py` | Greedy traces with top-k; offline drafter simulation |
 | `spec_hf_eval.py` | Measured tree acceptance with the real model (HF, NF4) |
+| `spec_eagle3_eval.py` | GPU acceptance benchmark: EAGLE-3 vs Token Recycling + prompt lookup vs Hybrid at 8K / 32K / 128K |
 | `e2e_estimate.py` | 32-layer ms/token table |
 | `benchmarks/exp_22_decode_speed/` | All result JSONs |
 
@@ -173,6 +239,7 @@ SCRATCH=~/scratch python -m experiments.exp_22_decode_speed.bench_kernels --n 32
 SCRATCH=~/scratch python -m experiments.exp_22_decode_speed.e2e_estimate --out e2e.json
 SCRATCH=~/scratch python -m experiments.exp_22_decode_speed.check_tree --layers 2 --n 4096 --tokens 128 --sizes 7,15,31
 SCRATCH=~/scratch BB_QUANT=nf4 python -m experiments.exp_22_decode_speed.spec_hf_eval --size 15 --pld --out x.json
+python3 -m pytest tests/test_exp22_eagle3.py
 pytest tests/test_exp22_decode.py
 ```
 

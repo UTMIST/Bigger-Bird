@@ -1,0 +1,122 @@
+[
+ {
+  "prompt": 0,
+  "kind": "math",
+  "arm": "tr_pld",
+  "tokens_per_step": 1.8478260869565217,
+  "match": true,
+  "diverge_at": null,
+  "margin_at_divergence": null,
+  "min_margin_before": null
+ },
+ {
+  "prompt": 0,
+  "kind": "math",
+  "arm": "eagle",
+  "tokens_per_step": 5.12,
+  "match": true,
+  "diverge_at": null,
+  "margin_at_divergence": null,
+  "min_margin_before": null
+ },
+ {
+  "prompt": 0,
+  "kind": "math",
+  "arm": "hybrid",
+  "tokens_per_step": 5.224489795918367,
+  "match": true,
+  "diverge_at": null,
+  "margin_at_divergence": null,
+  "min_margin_before": null
+ },
+ {
+  "prompt": 1,
+  "kind": "math",
+  "arm": "tr_pld",
+  "tokens_per_step": 1.7862068965517242,
+  "match": false,
+  "diverge_at": 197,
+  "margin_at_divergence": 0.0,
+  "min_margin_before": 0.125
+ },
+ {
+  "prompt": 1,
+  "kind": "math",
+  "arm": "eagle",
+  "tokens_per_step": 5.468085106382978,
+  "match": false,
+  "diverge_at": 155,
+  "margin_at_divergence": 0.125,
+  "min_margin_before": 0.125
+ },
+ {
+  "prompt": 1,
+  "kind": "math",
+  "arm": "hybrid",
+  "tokens_per_step": 5.51063829787234,
+  "match": false,
+  "diverge_at": 197,
+  "margin_at_divergence": 0.0,
+  "min_margin_before": 0.125
+ },
+ {
+  "prompt": 2,
+  "kind": "math",
+  "arm": "tr_pld",
+  "tokens_per_step": 1.875,
+  "match": false,
+  "diverge_at": 0,
+  "margin_at_divergence": 0.0,
+  "min_margin_before": null
+ },
+ {
+  "prompt": 2,
+  "kind": "math",
+  "arm": "eagle",
+  "tokens_per_step": 5.0,
+  "match": false,
+  "diverge_at": 0,
+  "margin_at_divergence": 0.0,
+  "min_margin_before": null
+ },
+ {
+  "prompt": 2,
+  "kind": "math",
+  "arm": "hybrid",
+  "tokens_per_step": 5.1,
+  "match": false,
+  "diverge_at": 0,
+  "margin_at_divergence": 0.0,
+  "min_margin_before": null
+ },
+ {
+  "prompt": 3,
+  "kind": "math",
+  "arm": "tr_pld",
+  "tokens_per_step": 1.984732824427481,
+  "match": false,
+  "diverge_at": 76,
+  "margin_at_divergence": 0.0,
+  "min_margin_before": 0.125
+ },
+ {
+  "prompt": 3,
+  "kind": "math",
+  "arm": "eagle",
+  "tokens_per_step": 5.0,
+  "match": false,
+  "diverge_at": 76,
+  "margin_at_divergence": 0.0,
+  "min_margin_before": 0.125
+ },
+ {
+  "prompt": 3,
+  "kind": "math",
+  "arm": "hybrid",
+  "tokens_per_step": 5.468085106382978,
+  "match": false,
+  "diverge_at": 76,
+  "margin_at_divergence": 0.0,
+  "min_margin_before": 0.125
+ }
+]
