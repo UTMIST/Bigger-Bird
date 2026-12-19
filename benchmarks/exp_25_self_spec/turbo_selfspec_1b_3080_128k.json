@@ -1,0 +1,240 @@
+{
+ "model": "~/scratch/models/Llama-3.2-1B-Instruct",
+ "quant": "bf16",
+ "fp8": false,
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "landmark": {
+  "variant": "mean",
+  "store": "fp8",
+  "C": 32,
+  "budget": 1024,
+  "rescore": 1,
+  "tail": true,
+  "sink": 64,
+  "window": 256
+ },
+ "gammas": [
+  2,
+  3,
+  4
+ ],
+ "max_new": 256,
+ "exact_codes": false,
+ "stock_encode": false,
+ "torch": "2.13.0+cu130",
+ "rows": [
+  {
+   "target": 131072,
+   "prompt": 0,
+   "prompt_tokens": 130854,
+   "prefill": "dense",
+   "prefill_s": 26.83427971200001,
+   "capture_s": 0.763507068999985,
+   "plain_tokens": 256,
+   "plain_ms_per_token": 8.759353089843769,
+   "plain_text": " is a summary of the essay excerpts in about 200 words:\n\nThe five boxing wizards jump quickly, and the grass is green. The sky is blue. The sun is yellow. The job requires extra pluck and zeal. The five boxing wizards jump quickly. The grass is green. The sky is blue. The sun is yellow. The job requ",
+   "min_margin": 0.0,
+   "step_ms": {
+    "plain": 8.813619232177734,
+    "draft": 6.774578857421875,
+    "verify3": 8.475698852539063,
+    "verify4": 8.477388763427735,
+    "verify5": 12.944844055175782
+   },
+   "spec": {
+    "2": {
+     "tokens": 256,
+     "rounds": 90,
+     "tokens_per_verify": 2.8666666666666667,
+     "draft_forwards_per_verify": 2,
+     "accept_hist": [
+      5,
+      2,
+      83
+     ],
+     "ms_per_token": 7.734536644531276,
+     "speedup": 1.1324987510450406,
+     "match": false,
+     "diverge_at": 12,
+     "margin_at_divergence": 0.125,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.14070638385601342,
+      "per_layer": [
+       0.0087890625,
+       0.0358072929084301,
+       0.0999348983168602,
+       0.1005859375,
+       0.1383463591337204,
+       0.1845703125,
+       0.1575520932674408,
+       0.1861979216337204,
+       0.1588541716337204,
+       0.1474609375,
+       0.169921875,
+       0.1328125,
+       0.1555989682674408,
+       0.1826171875,
+       0.2054036557674408,
+       0.1868489682674408
+      ],
+      "tokens": 12
+     },
+     "divergence": {
+      "plain_tok": 1473,
+      "spec_tok": 11,
+      "gap_plain_spec": 0.125,
+      "gap_verify_spec": 0.0,
+      "gap_fp32_attn_spec": 0.0,
+      "gap_plain_own": 0.125,
+      "gap_verify_own": 0.0,
+      "gap_fp32_attn_own": 0.125
+     }
+    },
+    "3": {
+     "tokens": 256,
+     "rounds": 69,
+     "tokens_per_verify": 3.7246376811594204,
+     "draft_forwards_per_verify": 3,
+     "accept_hist": [
+      1,
+      6,
+      4,
+      58
+     ],
+     "ms_per_token": 7.761394742187511,
+     "speedup": 1.1285797695911275,
+     "match": false,
+     "diverge_at": 20,
+     "margin_at_divergence": 0.125,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.14771728694904596,
+      "per_layer": [
+       0.00839843787252903,
+       0.03125,
+       0.10527344048023224,
+       0.08554687350988388,
+       0.13828125596046448,
+       0.19082032144069672,
+       0.158203125,
+       0.20664063096046448,
+       0.17792968451976776,
+       0.16035155951976776,
+       0.19511719048023224,
+       0.13906250894069672,
+       0.16718749701976776,
+       0.19160155951976776,
+       0.21523438394069672,
+       0.19257812201976776
+      ],
+      "tokens": 20
+     },
+     "divergence": {
+      "plain_tok": 323,
+      "spec_tok": 264,
+      "gap_plain_spec": 0.125,
+      "gap_verify_spec": -0.125,
+      "gap_fp32_attn_spec": 0.0,
+      "gap_plain_own": 0.125,
+      "gap_verify_own": 0.125,
+      "gap_fp32_attn_own": 0.25
+     }
+    },
+    "4": {
+     "tokens": 256,
+     "rounds": 56,
+     "tokens_per_verify": 4.625,
+     "draft_forwards_per_verify": 4,
+     "accept_hist": [
+      2,
+      4,
+      0,
+      1,
+      49
+     ],
+     "ms_per_token": 8.716629996093793,
+     "speedup": 1.0049013315661122,
+     "match": false,
+     "diverge_at": 12,
+     "margin_at_divergence": 0.125,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.14528402127325535,
+      "per_layer": [
+       0.0087890625,
+       0.0361328125,
+       0.0992838591337204,
+       0.1044921875,
+       0.1432291716337204,
+       0.1917317807674408,
+       0.1552734375,
+       0.1803385466337204,
+       0.1617838591337204,
+       0.16015625,
+       0.1888020932674408,
+       0.1360677182674408,
+       0.1611328125,
+       0.1878255307674408,
+       0.2180989682674408,
+       0.19140625
+      ],
+      "tokens": 12
+     },
+     "divergence": {
+      "plain_tok": 1473,
+      "spec_tok": 11,
+      "gap_plain_spec": 0.125,
+      "gap_verify_spec": 0.0,
+      "gap_fp32_attn_spec": 0.0,
+      "gap_plain_own": 0.125,
+      "gap_verify_own": 0.25,
+      "gap_fp32_attn_own": 0.125
+     }
+    }
+   },
+   "noise": {
+    "max": 0.859375,
+    "per_point": [
+     {
+      "step": 0,
+      "max_abs_dlogit": 0.5,
+      "margin": 0.25,
+      "same_argmax": true
+     },
+     {
+      "step": 41,
+      "max_abs_dlogit": 0.859375,
+      "margin": 8.375,
+      "same_argmax": true
+     },
+     {
+      "step": 83,
+      "max_abs_dlogit": 0.34375,
+      "margin": 4.0,
+      "same_argmax": true
+     },
+     {
+      "step": 125,
+      "max_abs_dlogit": 0.55078125,
+      "margin": 6.5,
+      "same_argmax": true
+     },
+     {
+      "step": 167,
+      "max_abs_dlogit": 0.65625,
+      "margin": 11.125,
+      "same_argmax": true
+     },
+     {
+      "step": 209,
+      "max_abs_dlogit": 0.53125,
+      "margin": 6.25,
+      "same_argmax": true
+     }
+    ]
+   },
+   "peak_gb": 7.140992
+  }
+ ]
+}

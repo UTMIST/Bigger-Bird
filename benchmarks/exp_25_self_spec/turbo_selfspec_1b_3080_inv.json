@@ -1,0 +1,479 @@
+{
+ "model": "~/scratch/models/Llama-3.2-1B-Instruct",
+ "quant": "bf16",
+ "fp8": false,
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "landmark": {
+  "variant": "mean",
+  "store": "fp8",
+  "C": 32,
+  "budget": 1024,
+  "rescore": 1,
+  "tail": true,
+  "sink": 64,
+  "window": 256
+ },
+ "gammas": [
+  2,
+  3,
+  4
+ ],
+ "max_new": 256,
+ "exact_codes": false,
+ "stock_encode": false,
+ "torch": "2.13.0+cu130",
+ "rows": [
+  {
+   "target": 32768,
+   "prompt": 0,
+   "prompt_tokens": 32646,
+   "prefill": "dense",
+   "prefill_s": 3.1286341050000033,
+   "capture_s": 0.8079139719999944,
+   "plain_kernel": "exp23 turbo_tree_decode T=1",
+   "plain_tokens": 256,
+   "plain_ms_per_token": 5.259270562499974,
+   "plain_text": "'s a summary of the essay excerpts:\n\nThe five boxing wizards jump quickly. Sphinx of black quartz, judge my vow. A quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs. All questions asked by five watched experts amaze the judge. Jackdaws love my big sphinx of quartz. The",
+   "min_margin": 0.0,
+   "step_ms": {
+    "plain": 5.6521728515625,
+    "draft": 5.936108779907227,
+    "plain_tree": 5.321614456176758,
+    "verify3": 5.43897590637207,
+    "verify4": 5.45873908996582,
+    "verify5": 6.5216514587402346
+   },
+   "spec": {
+    "2": {
+     "tokens": 256,
+     "rounds": 90,
+     "tokens_per_verify": 2.8666666666666667,
+     "draft_forwards_per_verify": 2,
+     "accept_hist": [
+      4,
+      4,
+      82
+     ],
+     "ms_per_token": 6.135633496093806,
+     "speedup_vs_turbo_decode": 0.9244631890423213,
+     "speedup_vs_plain": 0.8571683047640051,
+     "speedup": 0.8571683047640051,
+     "match": false,
+     "diverge_at": 12,
+     "margin_at_divergence": 0.25,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.0855509465909563,
+      "per_layer": [
+       0.0,
+       0.004557291977107525,
+       0.0358072929084301,
+       0.0472005233168602,
+       0.0807291716337204,
+       0.1184895858168602,
+       0.0940755233168602,
+       0.1184895858168602,
+       0.1139322966337204,
+       0.1162109375,
+       0.1165364608168602,
+       0.0973307341337204,
+       0.0911458358168602,
+       0.1048177108168602,
+       0.1276041716337204,
+       0.1018880233168602
+      ],
+      "tokens": 12
+     },
+     "divergence": {
+      "plain_tok": 7940,
+      "spec_tok": 27096,
+      "gap_plain_spec": -0.25,
+      "gap_verify_spec": -0.25,
+      "gap_fp32_attn_spec": -0.25,
+      "gap_plain_own": 0.25,
+      "gap_verify_own": 0.25,
+      "gap_fp32_attn_own": 0.25
+     }
+    },
+    "3": {
+     "tokens": 256,
+     "rounds": 66,
+     "tokens_per_verify": 3.909090909090909,
+     "draft_forwards_per_verify": 3,
+     "accept_hist": [
+      1,
+      1,
+      1,
+      63
+     ],
+     "ms_per_token": 6.030281523437542,
+     "speedup_vs_turbo_decode": 0.9406140138811243,
+     "speedup_vs_plain": 0.8721434550043933,
+     "speedup": 0.8721434550043933,
+     "match": false,
+     "diverge_at": 12,
+     "margin_at_divergence": 0.25,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.08044433772738557,
+      "per_layer": [
+       0.0,
+       0.0035807292442768812,
+       0.0319010429084301,
+       0.0364583358168602,
+       0.0699869841337204,
+       0.1067708358168602,
+       0.08984375,
+       0.1077473983168602,
+       0.095703125,
+       0.1080729216337204,
+       0.1184895858168602,
+       0.087890625,
+       0.0833333358168602,
+       0.0999348983168602,
+       0.134765625,
+       0.1126302108168602
+      ],
+      "tokens": 12
+     },
+     "divergence": {
+      "plain_tok": 7940,
+      "spec_tok": 27096,
+      "gap_plain_spec": -0.125,
+      "gap_verify_spec": -0.125,
+      "gap_fp32_attn_spec": -0.25,
+      "gap_plain_own": 0.25,
+      "gap_verify_own": 0.25,
+      "gap_fp32_attn_own": 0.25
+     }
+    },
+    "4": {
+     "tokens": 256,
+     "rounds": 54,
+     "tokens_per_verify": 4.777777777777778,
+     "draft_forwards_per_verify": 4,
+     "accept_hist": [
+      1,
+      0,
+      4,
+      0,
+      49
+     ],
+     "ms_per_token": 6.403555152343698,
+     "speedup_vs_turbo_decode": 0.8857840954985383,
+     "speedup_vs_plain": 0.8213047966917382,
+     "speedup": 0.8213047966917382,
+     "match": false,
+     "diverge_at": 12,
+     "margin_at_divergence": 0.25,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.09889729972928762,
+      "per_layer": [
+       0.0,
+       0.0078125,
+       0.0498046875,
+       0.0550130233168602,
+       0.0849609375,
+       0.1259765625,
+       0.0999348983168602,
+       0.1295572966337204,
+       0.1315104216337204,
+       0.1298828125,
+       0.1484375,
+       0.1061197966337204,
+       0.107421875,
+       0.1295572966337204,
+       0.146484375,
+       0.1298828125
+      ],
+      "tokens": 12
+     },
+     "divergence": {
+      "plain_tok": 7940,
+      "spec_tok": 27096,
+      "gap_plain_spec": -0.125,
+      "gap_verify_spec": -0.125,
+      "gap_fp32_attn_spec": -0.125,
+      "gap_plain_own": 0.25,
+      "gap_verify_own": 0.125,
+      "gap_fp32_attn_own": 0.25
+     }
+    }
+   },
+   "noise": {
+    "max": 1.177734375,
+    "per_point": [
+     {
+      "step": 0,
+      "max_abs_dlogit": 0.453125,
+      "margin": 0.25,
+      "same_argmax": true
+     },
+     {
+      "step": 41,
+      "max_abs_dlogit": 1.177734375,
+      "margin": 8.375,
+      "same_argmax": true
+     },
+     {
+      "step": 83,
+      "max_abs_dlogit": 0.85546875,
+      "margin": 13.125,
+      "same_argmax": true
+     },
+     {
+      "step": 125,
+      "max_abs_dlogit": 0.22412109375,
+      "margin": 0.875,
+      "same_argmax": true
+     },
+     {
+      "step": 167,
+      "max_abs_dlogit": 0.625,
+      "margin": 12.25,
+      "same_argmax": true
+     },
+     {
+      "step": 209,
+      "max_abs_dlogit": 0.484375,
+      "margin": 6.375,
+      "same_argmax": true
+     }
+    ]
+   },
+   "turbo_decode_ms_per_token": 5.672167308593767,
+   "turbo_decode_tokens": 256,
+   "turbo_decode_match": false,
+   "turbo_decode_diverge_at": 160,
+   "best_plain_ms_per_token": 5.259270562499974,
+   "peak_gb": 3.644787712
+  },
+  {
+   "target": 131072,
+   "prompt": 0,
+   "prompt_tokens": 130854,
+   "prefill": "dense",
+   "prefill_s": 25.008057312999995,
+   "capture_s": 0.756128058999991,
+   "plain_kernel": "exp23 turbo_tree_decode T=1",
+   "plain_tokens": 256,
+   "plain_ms_per_token": 6.757663519531221,
+   "plain_text": " is a summary of the essay excerpts in about 200 words:\n\nThe five boxing wizards jump quickly, and the grass is green. The sky is blue. The sun is yellow. The job requires extra pluck and zeal. The five boxing wizards jump quickly, and the grass is green. The sky is blue. The sun is yellow. The job ",
+   "min_margin": 0.0,
+   "step_ms": {
+    "plain": 7.630899047851562,
+    "draft": 6.398976135253906,
+    "plain_tree": 6.857062530517578,
+    "verify3": 6.989209747314453,
+    "verify4": 7.030060577392578,
+    "verify5": 11.07126235961914
+   },
+   "spec": {
+    "2": {
+     "tokens": 256,
+     "rounds": 88,
+     "tokens_per_verify": 2.909090909090909,
+     "draft_forwards_per_verify": 2,
+     "accept_hist": [
+      2,
+      4,
+      82
+     ],
+     "ms_per_token": 6.84072294921878,
+     "speedup_vs_turbo_decode": 1.097652259233425,
+     "speedup_vs_plain": 0.9878580918560596,
+     "speedup": 0.9878580918560596,
+     "match": false,
+     "diverge_at": 19,
+     "margin_at_divergence": 0.125,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.12510279478738084,
+      "per_layer": [
+       0.0,
+       0.00513980258256197,
+       0.04893092066049576,
+       0.05921052768826485,
+       0.09745065867900848,
+       0.15645559132099152,
+       0.14144736528396606,
+       0.1967516392469406,
+       0.18462170660495758,
+       0.16817434132099152,
+       0.1875,
+       0.1303453892469406,
+       0.12890625,
+       0.15933388471603394,
+       0.18050986528396606,
+       0.15686677396297455
+      ],
+      "tokens": 19
+     },
+     "divergence": {
+      "plain_tok": 11,
+      "spec_tok": 13,
+      "gap_plain_spec": -0.25,
+      "gap_verify_spec": -0.25,
+      "gap_fp32_attn_spec": -0.25,
+      "gap_plain_own": 0.125,
+      "gap_verify_own": 0.125,
+      "gap_fp32_attn_own": 0.25
+     }
+    },
+    "3": {
+     "tokens": 256,
+     "rounds": 68,
+     "tokens_per_verify": 3.7794117647058822,
+     "draft_forwards_per_verify": 3,
+     "accept_hist": [
+      3,
+      3,
+      0,
+      62
+     ],
+     "ms_per_token": 6.877956167968713,
+     "speedup_vs_turbo_decode": 1.0917102139977013,
+     "speedup_vs_plain": 0.9825104078159576,
+     "speedup": 0.9825104078159576,
+     "match": false,
+     "diverge_at": 12,
+     "margin_at_divergence": 0.125,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.11755371367326006,
+      "per_layer": [
+       0.0,
+       0.004557291977107525,
+       0.0426432304084301,
+       0.0556640625,
+       0.1259765625,
+       0.1572265625,
+       0.1435546875,
+       0.1725260466337204,
+       0.1617838591337204,
+       0.146484375,
+       0.1637369841337204,
+       0.1197916716337204,
+       0.1233723983168602,
+       0.1513671875,
+       0.1673177182674408,
+       0.1448567807674408
+      ],
+      "tokens": 12
+     },
+     "divergence": {
+      "plain_tok": 1473,
+      "spec_tok": 11,
+      "gap_plain_spec": 0.125,
+      "gap_verify_spec": 0.125,
+      "gap_fp32_attn_spec": -0.25,
+      "gap_plain_own": 0.125,
+      "gap_verify_own": 0.125,
+      "gap_fp32_attn_own": 0.25
+     }
+    },
+    "4": {
+     "tokens": 256,
+     "rounds": 55,
+     "tokens_per_verify": 4.709090909090909,
+     "draft_forwards_per_verify": 4,
+     "accept_hist": [
+      2,
+      2,
+      0,
+      2,
+      49
+     ],
+     "ms_per_token": 7.7633226718749615,
+     "speedup_vs_turbo_decode": 0.9672063518888181,
+     "speedup_vs_plain": 0.8704602146723783,
+     "speedup": 0.8704602146723783,
+     "match": false,
+     "diverge_at": 12,
+     "margin_at_divergence": 0.125,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.12162272579735145,
+      "per_layer": [
+       0.0,
+       0.006510416977107525,
+       0.0514322929084301,
+       0.0628255233168602,
+       0.1080729216337204,
+       0.1673177182674408,
+       0.1233723983168602,
+       0.1643880307674408,
+       0.1790364682674408,
+       0.1510416716337204,
+       0.1920572966337204,
+       0.134765625,
+       0.1276041716337204,
+       0.1643880307674408,
+       0.1630859375,
+       0.1500651091337204
+      ],
+      "tokens": 12
+     },
+     "divergence": {
+      "plain_tok": 1473,
+      "spec_tok": 11,
+      "gap_plain_spec": -0.125,
+      "gap_verify_spec": -0.125,
+      "gap_fp32_attn_spec": -0.125,
+      "gap_plain_own": 0.125,
+      "gap_verify_own": 0.0,
+      "gap_fp32_attn_own": 0.25
+     }
+    }
+   },
+   "noise": {
+    "max": 0.90234375,
+    "per_point": [
+     {
+      "step": 0,
+      "max_abs_dlogit": 0.78125,
+      "margin": 0.25,
+      "same_argmax": true
+     },
+     {
+      "step": 41,
+      "max_abs_dlogit": 0.90234375,
+      "margin": 8.25,
+      "same_argmax": true
+     },
+     {
+      "step": 83,
+      "max_abs_dlogit": 0.65625,
+      "margin": 2.625,
+      "same_argmax": true
+     },
+     {
+      "step": 125,
+      "max_abs_dlogit": 0.71875,
+      "margin": 8.75,
+      "same_argmax": true
+     },
+     {
+      "step": 167,
+      "max_abs_dlogit": 0.4375,
+      "margin": 7.125,
+      "same_argmax": true
+     },
+     {
+      "step": 209,
+      "max_abs_dlogit": 0.375,
+      "margin": 4.625,
+      "same_argmax": true
+     }
+    ]
+   },
+   "turbo_decode_ms_per_token": 7.508734999999933,
+   "turbo_decode_tokens": 256,
+   "turbo_decode_match": false,
+   "turbo_decode_diverge_at": 20,
+   "best_plain_ms_per_token": 6.757663519531221,
+   "peak_gb": 7.235757056
+  }
+ ]
+}

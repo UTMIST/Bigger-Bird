@@ -1,0 +1,512 @@
+{
+ "model": "~/scratch/models/Llama-3.2-1B-Instruct",
+ "quant": "bf16",
+ "fp8": false,
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "landmark": {
+  "variant": "mean",
+  "store": "fp8",
+  "C": 32,
+  "budget": 1024,
+  "rescore": 1,
+  "tail": true,
+  "sink": 64,
+  "window": 256
+ },
+ "gammas": [
+  2,
+  3,
+  4,
+  6
+ ],
+ "max_new": 256,
+ "exact_codes": false,
+ "stock_encode": false,
+ "torch": "2.13.0+cu130",
+ "rows": [
+  {
+   "target": 32768,
+   "prompt": 0,
+   "prompt_tokens": 32646,
+   "prefill": "dense",
+   "prefill_s": 3.0539418680000097,
+   "capture_s": 1.1446347739999965,
+   "plain_kernel": "exp23 turbo_tree_decode T=1",
+   "plain_tokens": 256,
+   "plain_ms_per_token": 5.204539847656231,
+   "plain_text": "'s a summary of the essay excerpts:\n\nThe five boxing wizards jump quickly. Sphinx of black quartz, judge my vow. A quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs. All questions asked by five watched experts amaze the judge. The grass is green. The sky is blue. The s",
+   "min_margin": 0.125,
+   "step_ms": {
+    "plain": 5.661630249023437,
+    "draft": 5.938224029541016,
+    "plain_tree": 5.291876983642578,
+    "verify3": 5.431756973266602,
+    "verify4": 5.444607925415039,
+    "verify5": 5.972108840942383,
+    "verify7": 5.99183349609375
+   },
+   "spec": {
+    "2": {
+     "tokens": 256,
+     "rounds": 89,
+     "tokens_per_verify": 2.8876404494382024,
+     "draft_forwards_per_verify": 2,
+     "accept_hist": [
+      2,
+      6,
+      81
+     ],
+     "ms_per_token": 5.94761089062501,
+     "speedup_vs_turbo_decode": 0.9342211422408478,
+     "speedup_vs_plain": 0.8750639447277808,
+     "speedup": 0.8750639447277808,
+     "match": true,
+     "diverge_at": null,
+     "margin_at_divergence": null,
+     "near_tie": null,
+     "key_code_mismatch": {
+      "mean": 0.0,
+      "per_layer": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "tokens": 256
+     }
+    },
+    "3": {
+     "tokens": 256,
+     "rounds": 68,
+     "tokens_per_verify": 3.7794117647058822,
+     "draft_forwards_per_verify": 3,
+     "accept_hist": [
+      3,
+      1,
+      4,
+      60
+     ],
+     "ms_per_token": 6.089156300781329,
+     "speedup_vs_turbo_decode": 0.9125047158225906,
+     "speedup_vs_plain": 0.8547226562386667,
+     "speedup": 0.8547226562386667,
+     "match": true,
+     "diverge_at": null,
+     "margin_at_divergence": null,
+     "near_tie": null,
+     "key_code_mismatch": {
+      "mean": 0.0,
+      "per_layer": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "tokens": 256
+     }
+    },
+    "4": {
+     "tokens": 256,
+     "rounds": 56,
+     "tokens_per_verify": 4.642857142857143,
+     "draft_forwards_per_verify": 4,
+     "accept_hist": [
+      2,
+      2,
+      2,
+      2,
+      48
+     ],
+     "ms_per_token": 6.404695500000002,
+     "speedup_vs_turbo_decode": 0.8675484790563115,
+     "speedup_vs_plain": 0.8126131597757036,
+     "speedup": 0.8126131597757036,
+     "match": true,
+     "diverge_at": null,
+     "margin_at_divergence": null,
+     "near_tie": null,
+     "key_code_mismatch": {
+      "mean": 0.0,
+      "per_layer": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "tokens": 256
+     }
+    },
+    "6": {
+     "tokens": 256,
+     "rounds": 43,
+     "tokens_per_verify": 6.023255813953488,
+     "draft_forwards_per_verify": 6,
+     "accept_hist": [
+      3,
+      1,
+      4,
+      0,
+      0,
+      3,
+      32
+     ],
+     "ms_per_token": 6.879593082031232,
+     "speedup_vs_turbo_decode": 0.8076616994043571,
+     "speedup_vs_plain": 0.7565185593970576,
+     "speedup": 0.7565185593970576,
+     "match": true,
+     "diverge_at": null,
+     "margin_at_divergence": null,
+     "near_tie": null,
+     "key_code_mismatch": {
+      "mean": 0.0,
+      "per_layer": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "tokens": 256
+     }
+    }
+   },
+   "noise": {
+    "max": 0.0,
+    "per_point": [
+     {
+      "step": 0,
+      "max_abs_dlogit": 0.0,
+      "margin": 0.25,
+      "same_argmax": true
+     },
+     {
+      "step": 41,
+      "max_abs_dlogit": 0.0,
+      "margin": 8.0,
+      "same_argmax": true
+     },
+     {
+      "step": 83,
+      "max_abs_dlogit": 0.0,
+      "margin": 9.5,
+      "same_argmax": true
+     },
+     {
+      "step": 124,
+      "max_abs_dlogit": 0.0,
+      "margin": 12.5,
+      "same_argmax": true
+     },
+     {
+      "step": 166,
+      "max_abs_dlogit": 0.0,
+      "margin": 5.375,
+      "same_argmax": true
+     },
+     {
+      "step": 207,
+      "max_abs_dlogit": 0.0,
+      "margin": 10.125,
+      "same_argmax": true
+     }
+    ]
+   },
+   "turbo_decode_ms_per_token": 5.556383839843804,
+   "turbo_decode_tokens": 256,
+   "turbo_decode_match": false,
+   "turbo_decode_diverge_at": 56,
+   "best_plain_ms_per_token": 5.204539847656231,
+   "peak_gb": 3.644804096
+  },
+  {
+   "target": 131072,
+   "prompt": 0,
+   "prompt_tokens": 130854,
+   "prefill": "dense",
+   "prefill_s": 24.891577331000008,
+   "capture_s": 1.2558150050000165,
+   "plain_kernel": "exp23 turbo_tree_decode T=1",
+   "plain_tokens": 256,
+   "plain_ms_per_token": 6.704215765625077,
+   "plain_text": " is a summary of the essay excerpts in about 200 words, quoting key phrases:\n\nThe five boxing wizards jump quickly. Sphinx of black quartz, judge my vow. The grass is green. The sky is blue. The sun is yellow. Here we go. There and back again.\n\nThe five boxing wizards jump quickly. Sphinx of black q",
+   "min_margin": 0.0,
+   "step_ms": {
+    "plain": 7.633766174316406,
+    "draft": 6.397849655151367,
+    "plain_tree": 6.856038665771484,
+    "verify3": 6.968865966796875,
+    "verify4": 6.989299011230469,
+    "verify5": 9.003263854980469,
+    "verify7": 9.040220642089844
+   },
+   "spec": {
+    "2": {
+     "tokens": 256,
+     "rounds": 88,
+     "tokens_per_verify": 2.9318181818181817,
+     "draft_forwards_per_verify": 2,
+     "accept_hist": [
+      1,
+      4,
+      83
+     ],
+     "ms_per_token": 6.698599601562494,
+     "speedup_vs_turbo_decode": 1.1152428846808824,
+     "speedup_vs_plain": 1.000838408681909,
+     "speedup": 1.000838408681909,
+     "match": true,
+     "diverge_at": null,
+     "margin_at_divergence": null,
+     "near_tie": null,
+     "key_code_mismatch": {
+      "mean": 0.0,
+      "per_layer": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "tokens": 256
+     }
+    },
+    "3": {
+     "tokens": 256,
+     "rounds": 67,
+     "tokens_per_verify": 3.8656716417910446,
+     "draft_forwards_per_verify": 3,
+     "accept_hist": [
+      1,
+      3,
+      0,
+      63
+     ],
+     "ms_per_token": 6.7376076914063,
+     "speedup_vs_turbo_decode": 1.1087860684582957,
+     "speedup_vs_plain": 0.9950439492308503,
+     "speedup": 0.9950439492308503,
+     "match": true,
+     "diverge_at": null,
+     "margin_at_divergence": null,
+     "near_tie": null,
+     "key_code_mismatch": {
+      "mean": 0.0,
+      "per_layer": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "tokens": 256
+     }
+    },
+    "4": {
+     "tokens": 256,
+     "rounds": 55,
+     "tokens_per_verify": 4.709090909090909,
+     "draft_forwards_per_verify": 4,
+     "accept_hist": [
+      2,
+      2,
+      0,
+      2,
+      49
+     ],
+     "ms_per_token": 7.289390988281186,
+     "speedup_vs_turbo_decode": 1.0248545530043383,
+     "speedup_vs_plain": 0.9197223439383526,
+     "speedup": 0.9197223439383526,
+     "match": true,
+     "diverge_at": null,
+     "margin_at_divergence": null,
+     "near_tie": null,
+     "key_code_mismatch": {
+      "mean": 0.0,
+      "per_layer": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "tokens": 256
+     }
+    },
+    "6": {
+     "tokens": 256,
+     "rounds": 40,
+     "tokens_per_verify": 6.5,
+     "draft_forwards_per_verify": 6,
+     "accept_hist": [
+      3,
+      0,
+      0,
+      0,
+      1,
+      0,
+      36
+     ],
+     "ms_per_token": 7.259042394531345,
+     "speedup_vs_turbo_decode": 1.0291392634098366,
+     "speedup_vs_plain": 0.9235675177590571,
+     "speedup": 0.9235675177590571,
+     "match": true,
+     "diverge_at": null,
+     "margin_at_divergence": null,
+     "near_tie": null,
+     "key_code_mismatch": {
+      "mean": 0.0,
+      "per_layer": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "tokens": 256
+     }
+    }
+   },
+   "noise": {
+    "max": 0.0,
+    "per_point": [
+     {
+      "step": 0,
+      "max_abs_dlogit": 0.0,
+      "margin": 0.25,
+      "same_argmax": true
+     },
+     {
+      "step": 41,
+      "max_abs_dlogit": 0.0,
+      "margin": 8.375,
+      "same_argmax": true
+     },
+     {
+      "step": 83,
+      "max_abs_dlogit": 0.0,
+      "margin": 8.25,
+      "same_argmax": true
+     },
+     {
+      "step": 124,
+      "max_abs_dlogit": 0.0,
+      "margin": 7.625,
+      "same_argmax": true
+     },
+     {
+      "step": 166,
+      "max_abs_dlogit": 0.0,
+      "margin": 13.0,
+      "same_argmax": true
+     },
+     {
+      "step": 207,
+      "max_abs_dlogit": 0.0,
+      "margin": 3.875,
+      "same_argmax": true
+     }
+    ]
+   },
+   "turbo_decode_ms_per_token": 7.470565542968766,
+   "turbo_decode_tokens": 256,
+   "turbo_decode_match": false,
+   "turbo_decode_diverge_at": 12,
+   "best_plain_ms_per_token": 6.704215765625077,
+   "peak_gb": 7.2528128
+  }
+ ]
+}

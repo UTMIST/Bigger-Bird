@@ -1,0 +1,60 @@
+Fri Dec 18 12:40:39 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:4C:00.0 Off |                    0 |
+| N/A   22C    P0             66W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.13.0 5.16.1 3.9.0 NVIDIA H100 80GB HBM3
+.....................................................................    [100%]
+69 passed in 708.43s (0:11:48)
+{"n": 131072, "T": 1, "MB": 138.413, "old_us": 114.961, "old_GBps": 1204.002, "new_us": 90.803, "new_GBps": 1524.329, "max_abs_diff_old_new": 0.0, "speedup": 1.266}
+{"n": 131072, "T": 2, "MB": 138.414, "old_us": 117.323, "old_GBps": 1179.769, "new_us": 93.159, "new_GBps": 1485.782, "max_abs_diff_old_new": 0.0, "speedup": 1.259}
+{"n": 131072, "T": 3, "MB": 138.415, "old_us": 117.634, "old_GBps": 1176.66, "new_us": 94.887, "new_GBps": 1458.737, "max_abs_diff_old_new": 0.001, "speedup": 1.24}
+{"n": 131072, "T": 4, "MB": 138.416, "old_us": 117.685, "old_GBps": 1176.16, "new_us": 96.475, "new_GBps": 1434.74, "max_abs_diff_old_new": 0.002, "speedup": 1.22}
+{"n": 131072, "T": 5, "MB": 138.417, "old_us": 195.935, "old_GBps": 706.444, "new_us": 176.69, "new_GBps": 783.392, "max_abs_diff_old_new": 0.002, "speedup": 1.109}
+{"n": 131072, "T": 6, "MB": 138.418, "old_us": 195.184, "old_GBps": 709.17, "new_us": 180.01, "new_GBps": 768.948, "max_abs_diff_old_new": 0.001, "speedup": 1.084}
+{"n": 131072, "T": 7, "MB": 138.419, "old_us": 194.815, "old_GBps": 710.516, "new_us": 180.904, "new_GBps": 765.154, "max_abs_diff_old_new": 0.001, "speedup": 1.077}
+{"n": 131072, "T": 8, "MB": 138.42, "old_us": 196.851, "old_GBps": 703.174, "new_us": 183.256, "new_GBps": 755.339, "max_abs_diff_old_new": 0.001, "speedup": 1.074}
+{"n": 524288, "T": 1, "MB": 553.649, "old_us": 327.227, "old_GBps": 1691.943, "new_us": 242.882, "new_GBps": 2279.498, "max_abs_diff_old_new": 0.001, "speedup": 1.347}
+{"n": 524288, "T": 2, "MB": 553.65, "old_us": 333.366, "old_GBps": 1660.786, "new_us": 245.096, "new_GBps": 2258.908, "max_abs_diff_old_new": 0.0, "speedup": 1.36}
+{"n": 524288, "T": 3, "MB": 553.651, "old_us": 333.684, "old_GBps": 1659.209, "new_us": 247.012, "new_GBps": 2241.398, "max_abs_diff_old_new": 0.001, "speedup": 1.351}
+{"n": 524288, "T": 4, "MB": 553.652, "old_us": 334.1, "old_GBps": 1657.144, "new_us": 248.677, "new_GBps": 2226.391, "max_abs_diff_old_new": 0.002, "speedup": 1.344}
+{"n": 524288, "T": 5, "MB": 553.653, "old_us": 624.805, "old_GBps": 886.122, "new_us": 522.464, "new_GBps": 1059.697, "max_abs_diff_old_new": 0.001, "speedup": 1.196}
+{"n": 524288, "T": 6, "MB": 553.654, "old_us": 617.607, "old_GBps": 896.451, "new_us": 526.721, "new_GBps": 1051.133, "max_abs_diff_old_new": 0.001, "speedup": 1.173}
+{"n": 524288, "T": 7, "MB": 553.656, "old_us": 612.462, "old_GBps": 903.984, "new_us": 524.252, "new_GBps": 1056.086, "max_abs_diff_old_new": 0.002, "speedup": 1.168}
+{"n": 524288, "T": 8, "MB": 553.657, "old_us": 617.488, "old_GBps": 896.627, "new_us": 528.633, "new_GBps": 1047.336, "max_abs_diff_old_new": 0.001, "speedup": 1.168}
+{"n": 1048576, "T": 1, "MB": 1107.297, "old_us": 598.396, "old_GBps": 1850.442, "new_us": 445.704, "new_GBps": 2484.38, "max_abs_diff_old_new": 0.0, "speedup": 1.343}
+{"n": 1048576, "T": 2, "MB": 1107.298, "old_us": 605.263, "old_GBps": 1829.449, "new_us": 447.028, "new_GBps": 2477.024, "max_abs_diff_old_new": 0.001, "speedup": 1.354}
+{"n": 1048576, "T": 3, "MB": 1107.299, "old_us": 606.306, "old_GBps": 1826.304, "new_us": 447.635, "new_GBps": 2473.667, "max_abs_diff_old_new": 0.001, "speedup": 1.354}
+{"n": 1048576, "T": 4, "MB": 1107.3, "old_us": 606.439, "old_GBps": 1825.905, "new_us": 448.819, "new_GBps": 2467.143, "max_abs_diff_old_new": 0.001, "speedup": 1.351}
+{"n": 1048576, "T": 5, "MB": 1107.302, "old_us": 1168.374, "old_GBps": 947.729, "new_us": 971.593, "new_GBps": 1139.676, "max_abs_diff_old_new": 0.001, "speedup": 1.203}
+{"n": 1048576, "T": 6, "MB": 1107.303, "old_us": 1163.691, "old_GBps": 951.543, "new_us": 975.495, "new_GBps": 1135.119, "max_abs_diff_old_new": 0.001, "speedup": 1.193}
+{"n": 1048576, "T": 7, "MB": 1107.304, "old_us": 1161.072, "old_GBps": 953.691, "new_us": 980.012, "new_GBps": 1129.888, "max_abs_diff_old_new": 0.002, "speedup": 1.185}
+{"n": 1048576, "T": 8, "MB": 1107.305, "old_us": 1157.193, "old_GBps": 956.888, "new_us": 974.876, "new_GBps": 1135.842, "max_abs_diff_old_new": 0.002, "speedup": 1.187}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/dwjj/fast_read/repo/experiments/exp_25_self_spec/bench_turbo_self_spec.py", line 234, in <module>
+    main()
+  File "/scratch/dwjj/fast_read/repo/experiments/exp_25_self_spec/bench_turbo_self_spec.py", line 132, in main
+    from experiments.exp_21_kascade.common import MODEL, QUANT, load_model, load_tok
+  File "/scratch/dwjj/fast_read/repo/experiments/exp_21_kascade/common.py", line 29, in <module>
+    from modal_rd.niah import MODEL_PATH  # noqa: E402  ($SCRATCH/models/<BB_MODEL checkpoint>)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/fast_read/repo/modal_rd/niah.py", line 16, in <module>
+    from eval.lra_llama.lra_llama_dataset import _ids_to_text
+ModuleNotFoundError: No module named 'eval'

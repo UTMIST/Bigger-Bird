@@ -1,0 +1,573 @@
+{
+ "model": "/scratch/dwjj/models/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct",
+ "quant": "bf16",
+ "fp8": true,
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "landmark": {
+  "variant": "mean",
+  "store": "fp8",
+  "C": 32,
+  "budget": 1024,
+  "rescore": 1,
+  "tail": true,
+  "sink": 64,
+  "window": 256
+ },
+ "gammas": [
+  2,
+  3,
+  4
+ ],
+ "max_new": 256,
+ "exact_codes": false,
+ "stock_encode": false,
+ "torch": "2.13.0",
+ "rows": [
+  {
+   "target": 1048576,
+   "prompt": 0,
+   "prompt_tokens": 1044471,
+   "prefill": "vs",
+   "prefill_s": 89.99811454629526,
+   "capture_s": 1.7343243509531021,
+   "plain_tokens": 158,
+   "plain_ms_per_token": 39.42938031086439,
+   "plain_text": " essay excerpts describe a whimsical and playful scenario where a group of five experts judge various items, including antique ivory buckles, while following a specific structure and rhythm. The text is filled with clever wordplay, using alliteration and assonance to create a musical quality. The ju",
+   "min_margin": 0.0,
+   "step_ms": {
+    "plain": 38.870208740234375,
+    "draft": 9.490521240234376,
+    "plain_tree": 25.00101318359375,
+    "verify3": 26.928909301757812,
+    "verify4": 26.767025756835938,
+    "verify5": 34.74502868652344
+   },
+   "spec": {
+    "2": {
+     "tokens": 171,
+     "rounds": 64,
+     "tokens_per_verify": 2.671875,
+     "draft_forwards_per_verify": 2,
+     "accept_hist": [
+      8,
+      5,
+      51
+     ],
+     "ms_per_token": 17.40995759678166,
+     "speedup_vs_turbo_decode": 2.264760272486428,
+     "speedup_vs_tree": 1.49279269459062,
+     "speedup": 1.49279269459062,
+     "match": false,
+     "diverge_at": 28,
+     "margin_at_divergence": 0.25,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.10414777921141649,
+      "per_layer": [
+       0.0005580357392318547,
+       0.012765067629516125,
+       0.0714285746216774,
+       0.0800083726644516,
+       0.1087472140789032,
+       0.1676897406578064,
+       0.1281389594078064,
+       0.13134765625,
+       0.1374163031578064,
+       0.1591796875,
+       0.1525530219078064,
+       0.1530413031578064,
+       0.1145368367433548,
+       0.173479363322258,
+       0.1455078125,
+       0.14697265625,
+       0.1176060289144516,
+       0.1166294664144516,
+       0.1040039137005806,
+       0.0940290242433548,
+       0.0915178582072258,
+       0.0893554762005806,
+       0.100655697286129,
+       0.0910295769572258,
+       0.0831473246216774,
+       0.0784040242433548,
+       0.0819614976644516,
+       0.0847516804933548,
+       0.079171322286129,
+       0.0744977742433548,
+       0.0943777933716774,
+       0.0682198703289032
+      ],
+      "tokens": 28
+     },
+     "divergence": {
+      "plain_tok": 3230,
+      "spec_tok": 4101,
+      "gap_plain_spec": 0.0,
+      "gap_verify_spec": 0.0,
+      "gap_fp32_attn_spec": 0.0,
+      "gap_plain_own": 0.25,
+      "gap_verify_own": 0.25,
+      "gap_fp32_attn_own": 0.25
+     }
+    },
+    "3": {
+     "tokens": 178,
+     "rounds": 52,
+     "tokens_per_verify": 3.4615384615384617,
+     "draft_forwards_per_verify": 3,
+     "accept_hist": [
+      6,
+      2,
+      6,
+      38
+     ],
+     "ms_per_token": 16.304298392967898,
+     "speedup_vs_turbo_decode": 2.4183426579012086,
+     "speedup_vs_tree": 1.5940248937554697,
+     "speedup": 1.5940248937554697,
+     "match": false,
+     "diverge_at": 0,
+     "margin_at_divergence": 0.0,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": NaN,
+      "per_layer": [
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN,
+       NaN
+      ],
+      "tokens": 0
+     },
+     "divergence": {
+      "plain_tok": 9071,
+      "spec_tok": 84490,
+      "gap_plain_spec": 0.0,
+      "gap_verify_spec": -0.125,
+      "gap_fp32_attn_spec": 0.0,
+      "gap_plain_own": 0.0,
+      "gap_verify_own": -0.125,
+      "gap_fp32_attn_own": 0.0
+     }
+    },
+    "4": {
+     "tokens": 138,
+     "rounds": 36,
+     "tokens_per_verify": 3.888888888888889,
+     "draft_forwards_per_verify": 4,
+     "accept_hist": [
+      4,
+      4,
+      4,
+      4,
+      20
+     ],
+     "ms_per_token": 19.023390166272502,
+     "speedup_vs_turbo_decode": 2.0726789476657355,
+     "speedup_vs_tree": 1.3661843281586112,
+     "speedup": 1.3661843281586112,
+     "match": false,
+     "diverge_at": 15,
+     "margin_at_divergence": 0.0625,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.08963623524414288,
+      "per_layer": [
+       0.0002604166802484542,
+       0.015494792722165585,
+       0.08411458879709244,
+       0.0729166716337204,
+       0.10260417312383652,
+       0.17500001192092896,
+       0.13111980259418488,
+       0.12122396379709244,
+       0.12773437798023224,
+       0.13372395932674408,
+       0.13294272124767303,
+       0.13984376192092896,
+       0.09414062649011612,
+       0.14726562798023224,
+       0.11875000596046448,
+       0.11666667461395264,
+       0.08893229812383652,
+       0.0898437574505806,
+       0.0826822966337204,
+       0.07213541865348816,
+       0.06536458432674408,
+       0.07070312649011612,
+       0.0748697966337204,
+       0.06809896230697632,
+       0.07005208730697632,
+       0.0611979216337204,
+       0.06484375149011612,
+       0.07187500596046448,
+       0.06393229216337204,
+       0.0651041716337204,
+       0.08437500149011612,
+       0.0605468787252903
+      ],
+      "tokens": 15
+     },
+     "divergence": {
+      "plain_tok": 11913,
+      "spec_tok": 24958,
+      "gap_plain_spec": 0.0,
+      "gap_verify_spec": -0.0625,
+      "gap_fp32_attn_spec": 0.0,
+      "gap_plain_own": 0.125,
+      "gap_verify_own": 0.0625,
+      "gap_fp32_attn_own": 0.0
+     }
+    }
+   },
+   "noise": {
+    "max": 0.4375,
+    "per_point": [
+     {
+      "step": 0,
+      "max_abs_dlogit": 0.1875,
+      "margin": 0.0,
+      "same_argmax": true
+     },
+     {
+      "step": 25,
+      "max_abs_dlogit": 0.1875,
+      "margin": 1.875,
+      "same_argmax": true
+     },
+     {
+      "step": 51,
+      "max_abs_dlogit": 0.34375,
+      "margin": 5.25,
+      "same_argmax": true
+     },
+     {
+      "step": 76,
+      "max_abs_dlogit": 0.171875,
+      "margin": 7.0,
+      "same_argmax": true
+     },
+     {
+      "step": 102,
+      "max_abs_dlogit": 0.359375,
+      "margin": 3.75,
+      "same_argmax": true
+     },
+     {
+      "step": 127,
+      "max_abs_dlogit": 0.4375,
+      "margin": 11.375,
+      "same_argmax": true
+     }
+    ]
+   },
+   "plain_tree_ms_per_token": 25.98945751360813,
+   "plain_tree_tokens": 162,
+   "plain_tree_match": false,
+   "plain_tree_diverge_at": 42,
+   "best_plain_ms_per_token": 25.98945751360813,
+   "peak_gb": 56.779728896
+  },
+  {
+   "target": 1048576,
+   "prompt": 1,
+   "prompt_tokens": 1045112,
+   "prefill": "vs",
+   "prefill_s": 84.45698739495128,
+   "capture_s": 1.718137526884675,
+   "plain_tokens": 203,
+   "plain_ms_per_token": 39.96639738428255,
+   "plain_text": " essay excerpts present a whimsical and playful narrative that explores the themes of nature, whimsy, and the absurdity of language. The text is characterized by its use of wordplay, repetition, and clever turns of phrase, creating a sense of rhythm and flow. Key phrases include \"How vexingly quick ",
+   "min_margin": 0.0,
+   "step_ms": {
+    "plain": 39.01954956054688,
+    "draft": 9.53011703491211,
+    "plain_tree": 24.989646911621094,
+    "verify3": 26.983935546875,
+    "verify4": 26.900778198242186,
+    "verify5": 34.7260986328125
+   },
+   "spec": {
+    "2": {
+     "tokens": 184,
+     "rounds": 68,
+     "tokens_per_verify": 2.7941176470588234,
+     "draft_forwards_per_verify": 2,
+     "accept_hist": [
+      2,
+      10,
+      56
+     ],
+     "ms_per_token": 17.148733721114695,
+     "speedup_vs_turbo_decode": 2.330574258965441,
+     "speedup_vs_tree": 1.502966713755371,
+     "speedup": 1.502966713755371,
+     "match": false,
+     "diverge_at": 16,
+     "margin_at_divergence": 0.5625,
+     "near_tie": false,
+     "key_code_mismatch": {
+      "mean": 0.0888519287109375,
+      "per_layer": [
+       0.0,
+       0.0096435546875,
+       0.0584716796875,
+       0.0693359375,
+       0.08740234375,
+       0.13134765625,
+       0.1070556640625,
+       0.1141357421875,
+       0.1265869140625,
+       0.1416015625,
+       0.133544921875,
+       0.1361083984375,
+       0.1026611328125,
+       0.1505126953125,
+       0.1201171875,
+       0.1258544921875,
+       0.101318359375,
+       0.094970703125,
+       0.091064453125,
+       0.0794677734375,
+       0.0753173828125,
+       0.0745849609375,
+       0.0740966796875,
+       0.076904296875,
+       0.0731201171875,
+       0.064208984375,
+       0.06787109375,
+       0.071533203125,
+       0.069091796875,
+       0.066162109375,
+       0.0811767578125,
+       0.0679931640625
+      ],
+      "tokens": 16
+     },
+     "divergence": {
+      "plain_tok": 70205,
+      "spec_tok": 28697,
+      "gap_plain_spec": 0.125,
+      "gap_verify_spec": 0.0,
+      "gap_fp32_attn_spec": 0.1875,
+      "gap_plain_own": 0.625,
+      "gap_verify_own": 0.625,
+      "gap_fp32_attn_own": 0.5625
+     }
+    },
+    "3": {
+     "tokens": 225,
+     "rounds": 68,
+     "tokens_per_verify": 3.514705882352941,
+     "draft_forwards_per_verify": 3,
+     "accept_hist": [
+      5,
+      7,
+      4,
+      52
+     ],
+     "ms_per_token": 16.851088005221552,
+     "speedup_vs_turbo_decode": 2.371739876493339,
+     "speedup_vs_tree": 1.5295140561786416,
+     "speedup": 1.5295140561786416,
+     "match": false,
+     "diverge_at": 8,
+     "margin_at_divergence": 0.125,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.0843658447265625,
+      "per_layer": [
+       0.0,
+       0.011962890625,
+       0.05712890625,
+       0.06982421875,
+       0.083984375,
+       0.1328125,
+       0.1005859375,
+       0.117919921875,
+       0.104736328125,
+       0.136962890625,
+       0.127197265625,
+       0.1220703125,
+       0.096435546875,
+       0.138916015625,
+       0.103515625,
+       0.116455078125,
+       0.09765625,
+       0.091796875,
+       0.0810546875,
+       0.072021484375,
+       0.07373046875,
+       0.0703125,
+       0.079833984375,
+       0.073974609375,
+       0.06982421875,
+       0.063232421875,
+       0.06591796875,
+       0.067138671875,
+       0.0634765625,
+       0.06396484375,
+       0.0810546875,
+       0.064208984375
+      ],
+      "tokens": 8
+     },
+     "divergence": {
+      "plain_tok": 19775,
+      "spec_tok": 27501,
+      "gap_plain_spec": -0.375,
+      "gap_verify_spec": -0.375,
+      "gap_fp32_attn_spec": -0.375,
+      "gap_plain_own": 0.125,
+      "gap_verify_own": 0.25,
+      "gap_fp32_attn_own": 0.25
+     }
+    },
+    "4": {
+     "tokens": 200,
+     "rounds": 48,
+     "tokens_per_verify": 4.520833333333333,
+     "draft_forwards_per_verify": 4,
+     "accept_hist": [
+      2,
+      2,
+      3,
+      3,
+      38
+     ],
+     "ms_per_token": 17.52353300107643,
+     "speedup_vs_turbo_decode": 2.2807271445676798,
+     "speedup_vs_tree": 1.470820750832976,
+     "speedup": 1.470820750832976,
+     "match": false,
+     "diverge_at": 107,
+     "margin_at_divergence": 0.25,
+     "near_tie": false,
+     "key_code_mismatch": {
+      "mean": 0.13966839776276174,
+      "per_layer": [
+       0.0001460280327592045,
+       0.010349736548960209,
+       0.05910484492778778,
+       0.07228387892246246,
+       0.11665814369916916,
+       0.19191734492778778,
+       0.16322283446788788,
+       0.17441223561763763,
+       0.19920049607753754,
+       0.2107914686203003,
+       0.21217873692512512,
+       0.21511754393577576,
+       0.1730797290802002,
+       0.24096450209617615,
+       0.20135439932346344,
+       0.19857987761497498,
+       0.16908220946788788,
+       0.1617625504732132,
+       0.14471377432346344,
+       0.13635367155075073,
+       0.13029351830482483,
+       0.1254563331604004,
+       0.1317172795534134,
+       0.12521903216838837,
+       0.11671290546655655,
+       0.11094480007886887,
+       0.1205461397767067,
+       0.1173882856965065,
+       0.11114558577537537,
+       0.10484812408685684,
+       0.12653328478336334,
+       0.09730943292379379
+      ],
+      "tokens": 107
+     },
+     "divergence": {
+      "plain_tok": 31426,
+      "spec_tok": 37390,
+      "gap_plain_spec": -0.4375,
+      "gap_verify_spec": -0.375,
+      "gap_fp32_attn_spec": -0.4375,
+      "gap_plain_own": 0.3125,
+      "gap_verify_own": 0.5,
+      "gap_fp32_attn_own": 0.5
+     }
+    }
+   },
+   "noise": {
+    "max": 0.296875,
+    "per_point": [
+     {
+      "step": 0,
+      "max_abs_dlogit": 0.1953125,
+      "margin": 1.125,
+      "same_argmax": true
+     },
+     {
+      "step": 33,
+      "max_abs_dlogit": 0.296875,
+      "margin": 15.875,
+      "same_argmax": true
+     },
+     {
+      "step": 66,
+      "max_abs_dlogit": 0.215576171875,
+      "margin": 1.75,
+      "same_argmax": true
+     },
+     {
+      "step": 99,
+      "max_abs_dlogit": 0.21875,
+      "margin": 4.125,
+      "same_argmax": true
+     },
+     {
+      "step": 132,
+      "max_abs_dlogit": 0.28125,
+      "margin": 1.375,
+      "same_argmax": true
+     },
+     {
+      "step": 165,
+      "max_abs_dlogit": 0.20703125,
+      "margin": 0.125,
+      "same_argmax": true
+     }
+    ]
+   },
+   "plain_tree_ms_per_token": 25.77397596588967,
+   "plain_tree_tokens": 202,
+   "plain_tree_match": false,
+   "plain_tree_diverge_at": 53,
+   "best_plain_ms_per_token": 25.77397596588967,
+   "peak_gb": 57.180635136
+  }
+ ]
+}
