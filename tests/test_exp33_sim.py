@@ -50,3 +50,13 @@ def test_rounds_and_truth():
     t = truth_matrix(pred, torch.tensor([3, 8]), 9, 3)
     assert t.tolist() == [[103, 104, 105], [108, 109, -1]]
     assert matched([1, 2, 3], [1, 2, -1]) == 2 and matched([1, 5], [1, 2]) == 1
+
+
+def test_spec_decode_pick_docs_slots():
+    from experiments.exp_33_long_drafter.spec_decode import pick_docs
+    tr = [{"meta": {"L": L, "source": f"{L}_{i}"}} for L in (8, 16) for i in range(6)]
+    src = lambda ps: [t["meta"]["source"] for t in ps]
+    assert src(pick_docs(tr, [8, 16], "1,3,5", 2)) == ["8_1", "8_3", "8_5", "16_1", "16_3", "16_5"]
+    assert src(pick_docs(tr, [8, 16], "8:0,1,2,3,4,5;16:0,2,4", 2)) == [f"8_{i}" for i in range(6)] + \
+        ["16_0", "16_2", "16_4"]
+    assert src(pick_docs(tr, [16], "", 2)) == ["16_0", "16_1"]

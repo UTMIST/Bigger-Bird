@@ -512,21 +512,132 @@ what gets verified):
   lookup and adaptive arms. It needs exp 31's Hopper-only wg PATHS verify, so it runs in the H100 job's preamble.
 - Per-level host-check overhead on the 3080 (`bench_draft.py --adaptive`, `v3/bench_adapt_3080.json`, forced depth D
   vs the fixed round graph, wall time with one sync per round): 0.03 / 0.13 / 0.23 / 0.36 ms at D = 2 / 4 / 6 / 8,
-  ~60 µs per extra level. WSL2 adds latency to every sync, so the H100 number is in job 11820893 below.
+  ~60 µs per extra level. WSL2 adds latency to every sync; the H100 number is below.
 
-**3. H100 e2e** (job 11820893): pending.
+**3. H100 e2e** (job 11820893, 19 min; `v3/e2e_adapt.json`, `v3/bench_adapt.json`):
+- Setup: the held-out half (arxiv, wiki, pg19 #2) at 512K and 1M, fine-tuned drafter, FP8, fused runtime, wg verify,
+  up to 1024 new tokens.
+- exp 31: the current code from this checkout, copied into the job snapshot unmodified. Its lookup branch is needed
+  for the default arm.
+- Tests: the preamble passed 69 tests, including the new H100 lossless adaptive e2e test. `test_exp31_ext_hook.py`
+  passed 80.
+- **Every arm is `match: True` on all six documents.**
+- Pooled ms/token is total time / total tokens:
+
+| arm | 512K ms/token | 512K tpv | 1M ms/token | 1M tpv |
+|---|---|---|---|---|
+| tree k4 D8 T12 + lookup 3 (current default) | 3.692 | 5.44 | 7.440 | 4.36 |
+| tree k8 D6 T15 (Neon's baseline) | 4.122 | 4.74 | 7.829 | 4.07 |
+| **adaptive k8 τ0.20 D15 T15** | **3.309 (−10.4%)** | 6.23 | **7.240 (−2.7%)** | 4.42 |
+| adaptive k8 τ0.20 D15 T12 + lookup 3 | 3.293 (−10.8%) | 6.14 | 7.345 (−1.3%) | 4.35 |
+
+Percentages are against the current default. Per document (default → adaptive, ms/token):
+- 512K: arxiv 5.43 → 5.62 (+3.4%), **wiki 2.61 → 2.04 (−22%)**, pg19 6.41 → 6.33 (−1.2%).
+- 1M: arxiv 7.87 → 8.02 (+1.9%), wiki 7.22 → 6.86 (−5.0%), pg19 7.68 → 7.62 (−0.7%).
+- Mean depth: 5.5 / 10.2 / 4.1 (512K), 5.0 / 5.5 / 5.4 (1M).
+
+Reading:
+- **Against fixed k8 D6 the gain is what Neon predicted.** At 512K the speedup is 1.25x (predicted 1.28x); at 1M
+  ms/token drops 7.5% (predicted 9.5%).
+- **Against the current default the gain is smaller and comes from one kind of text.** Pooled it is −10% at 512K
+  and −3% at 1M. Per document it is −22% / −5% on wiki (repetitive; it also supplies 1024 of the 1500 tokens at 512K),
+  about −1% on pg19, and +2–3% on arxiv. With documents weighted equally: −3.2% at 512K and −1.2% at 1M. Three
+  documents per length cannot settle a 1–3% effect.
+- Adding lookup 3 on top of adaptive does not help. Adaptive depth already captures the long repetitive runs that
+  lookup was catching.
+- The simulator matches online tpv on this run's own trajectories within −1.3% to +1.2% for the adaptive arm
+  (`tpv_sim_self`).
+  - The plain decode in this job does not equal the recorded eval v2 continuation (`ref_equals_recorded: False`).
+    It is the newer exp 31 code with different near-tie rounding, and several documents hit EOS earlier (191–364
+    tokens), so the documents here are shorter than in Neon's split.
+- **Host-check cost on the H100**, wall time with one sync per round, forced depth vs the fixed graph:
+  - +0.019 / 0.061 / 0.109 / 0.160 / 0.252 / 0.298 ms at D = 2 / 4 / 6 / 8 / 12 / 15, about 24 µs per level after
+    the head;
+  - about 0.1 ms per round at the observed depths: ~0.3% at 1M and ~0.5% at 512K. Not worth more work.
+- Round time against `cost.py` (sim-self tpv, fused per-level cost, measured host overhead): +3% (1M pg19) to +6%
+  (512K wiki). Within the 10% bar.
+
+**4. Default-arm decision run** (job 11835657, 18 min; `v3/e2e_adapt_dev.json`):
+- Docs: all six 128K documents plus the dev half at 512K / 1M (pg19 #1, govreport, code).
+- Arms: the default k4 D8 T12 + lookup 3 vs adaptive k8 τ0.20 D15 T15. Same snapshot and exp 31 code as job 11820893.
+- Checks: 25 tests passed, including the H100 lossless adaptive test. **Both arms are `match: True` on all 12
+  documents.**
+- Prefill cache: exp 31's cache, read-only. No hits: entries are keyed on the exact prompt ids and prefill sources,
+  and the existing 16 are exp 31's bench prompts.
+
+Per document, ms/token (tpv), default → adaptive:
+
+| length | document (tokens) | default | adaptive (mean depth) | Δ |
+|---|---|---|---|---|
+| 128K | pg19 #1 (1024) | 3.822 (2.77) | 4.941 (2.05, d 2.6) | +29.3% |
+| 128K | arxiv (322) | 3.477 (3.05) | 3.255 (3.20, d 4.3) | −6.4% |
+| 128K | govreport (145) | 3.263 (3.24) | 3.353 (3.17, d 4.9) | +2.8% |
+| 128K | wiki (343) | 2.714 (3.91) | 2.759 (3.82, d 5.5) | +1.7% |
+| 128K | code (1024) | 2.673 (3.92) | 2.678 (3.84, d 5.0) | +0.2% |
+| 128K | pg19 #2 (491) | 2.829 (3.79) | 2.759 (3.87, d 5.5) | −2.5% |
+| 512K | pg19 #1 (485) | 5.969 (3.28) | 6.033 (3.20, d 4.6) | +1.1% |
+| 512K | govreport (596) | 4.754 (4.08) | 4.715 (4.12, d 6.0) | −0.8% |
+| 512K | code (1024) | 2.739 (7.24) | 2.076 (10.08, d 11.0) | −24.2% |
+| 1M | pg19 #1 (205) | 8.909 (3.57) | 8.671 (3.65, d 5.3) | −2.7% |
+| 1M | govreport (348) | 7.818 (4.07) | 7.680 (4.09, d 5.5) | −1.8% |
+| 1M | code (1024) | 7.108 (4.49) | 7.711 (4.08, d 5.5) | +8.5% |
+
+| length | equal-weight mean, default → adaptive | pooled, default → adaptive |
+|---|---|---|
+| 128K (6 docs) | 3.130 → 3.291 (**+5.1%**) | 3.154 → 3.475 (+10.2%) |
+| 512K (dev 3) | 4.487 → 4.275 (−4.7%) | 4.054 → 3.735 (−7.9%) |
+| 1M (dev 3) | 7.945 → 8.021 (**+1.0%**) | 7.499 → 7.829 (+4.4%) |
+| 512K, dev + held-out (6) | 4.652 → 4.468 (−4.0%) | |
+| 1M, dev + held-out (6) | 7.768 → 7.762 (−0.1%) | |
+
+**Decision (rule set by the reviewing agent): keep k4 D8 T12 + lookup 3 as the default; adaptive stays an option.**
+The rule needs the equal-weight mean to be faster at 512K and 1M and no worse than +2% at 128K.
+- 128K fails: +5.1%. pg19 #1 is +29%: on low-confidence prose the rule stops at depth 2.6 on average, and tpv falls
+  2.77 → 2.05.
+- 1M fails on the dev half: +1.0%, and −0.1% over all six documents.
+- Adaptive wins big only on long repetitive runs: 512K code −24%, 512K wiki −22%.
+- It loses where lookup 3 carries the default (1M code: tpv 4.49 vs 4.08).
+- Adaptive + lookup 3 was no better than adaptive alone on the held-out run.
+- A τ tuned per length, or a depth floor of about 4, could fix the 128K prose case. That would need a new dev / test
+  split before another H100 run.
+
+**Why 1M measured 7.24 ms/token when Neon predicted 6.20.** Each step changes one input of `cost.py`, fused bench,
+1M 16-row verify 29.27 ms:
+
+| step | ms/token | Δ |
+|---|---|---|
+| Neon (`dyn_tree`, recorded eval v2 trajectories) | 6.203 | |
+| this repo's sim, same recorded trajectories (`v3/adaptive_sim_test.json`) | 6.217 | +0.01 |
+| this run's own trajectories (`tpv_sim_self`, measured depths) | 6.870 | **+0.65** |
+| + measured host stop-check cost (24 µs / level) | 6.888 | +0.02 |
+| + online tpv instead of sim tpv | 6.948 | +0.06 |
+| measured | 7.240 | **+0.29** |
+
+- **~65% of the gap is different trajectories.** This job's plain decode differs from the recorded eval v2
+  continuation (newer exp 31 code).
+  - wiki's new continuation is far less repetitive: sim tpv 6.74 on the recorded one, 4.74 on this run's.
+  - arxiv and pg19 hit EOS after 316 and 364 tokens instead of 573 and 543, so the pooled number is now 60% wiki
+    tokens.
+  - The documents are the same; the text generated from them is not.
+- **~28% is per-round cost the model leaves out:** 31.96 ms measured per round vs 30.73 predicted, +1.2 ms (+4%).
+  The default arm shows the same +1.05 ms per round (32.26 vs 31.21), so this is exp 31's round (real decoder verify
+  vs the synthetic-KV bench, ext bookkeeping), not the adaptive drafter.
+- The remaining ~8% is sim vs online tpv and the host check.
 
 ## Summary against the bar
 
 - **≥ 4.5 tpv at 1M with a feasible arm:**
   - Offline, full generations: met by the dev-selected tree + lookup arm (4.58, 16 rows); k8 D8 T15 gives 4.66.
   - Offline, first 256 tokens: not met (3.60–3.66).
-  - Online, the 3 documents measured: 3.93 (k8 D6) and 4.04 (k8 D8). exp 31's hook has no lookup branch yet.
-- **Drafter round ≤ 1.5 ms:** not met. The tree round is 2.6 ms (k8 D6, FP8) and the chain γ = 3 is 1.02 ms. The
-  round is launch-bound (~0.37 ms per level).
-- **Cost:** measured 8.3 ms/token at 1M, against 18.8 for plain decode and 15.9 for exp 31's self-draft on the same
-  documents. The projection was 7.2–7.3 ms/token over the full eval v2 pool. At 128K it ties exp 31 (5.2 vs 5.3).
-- **H100 time:** 31,637 s ≈ 8.8 H100-hours over 22 jobs, failed and debug jobs included (`sacct`, list below).
+  - Online: 4.42 for the adaptive k8 arm and 4.36 for the default k4 D8 T12 + lookup 3 (held-out half, job 11820893).
+    Earlier, 3.93 for k8 D6 (job 11724657). Not met online.
+- **Drafter round ≤ 1.5 ms: met** with the fused round: 1.32 ms for k8 D6 T15, FP8 (was 2.58 ms).
+- **Cost at 1M, measured:**
+  - Adaptive k8: 7.24 ms/token. The current default is 7.44 and fixed k8 D6 is 7.83, on the held-out half.
+  - Fused k8 D6: 8.18 ms/token on the earlier three documents (job 11730886).
+  - Plain decode is 28.5–29.2 ms on the same documents (wg kernel at T = 1).
+- **Far context:** the page-selection oracle clears the 10% rule only at 128K. FOLD (training-free) loses 8–38%.
+- **H100 time:** 37,182 s ≈ 10.3 H100-hours over 27 jobs, failed and debug jobs included (`sacct`, list below).
 
 ### Fir jobs
 
@@ -547,23 +658,24 @@ what gets verified):
 | 11729448 | far-context oracle: re-prefill 18 documents with harvest + far K / V dumps, sim | 30 min |
 | 11730886 | fused round: tests, microbench, e2e at 128K / 1M (fused vs reference) | 15 min |
 | 11812897 | FOLD far memory, offline sim over the far-oracle dumps | 10 min |
+| 11820893 | adaptive-depth trees: tests, host-check bench, e2e at 512K / 1M on the held-out half | 19 min |
+| 11835657 | default vs adaptive on the dev half + all 128K docs (decision run) | 18 min |
 
 The e2e and debug jobs ran from `/scratch/dwjj/exp33_snap`, a read-only snapshot of this checkout. That kept the
 local exp 31 hook code away from the shared Fir repo copy, which other exp 31 jobs use.
 
 ## Recommended next step
 
-1. **Ship the measured path:** exp 31 `attach_drafter` + this drafter (ckpt/final), tree k8 D6 T15, FP8, wg verify.
-   It is lossless and gives 2.2–2.3x over plain at 1M (8.3 ms/token).
-2. **Cheap wins on the same path (no retraining):**
-   - Fuse exp 31's per-round tree bookkeeping (`tree_paths`, `accept_tree`, `_kv_compact`): ~1 ms/round.
-   - Add the lookup branch to `_round_external` (+0.2 tpv offline at 1M, e.g. 4.37 → 4.58).
-   - Fuse the drafter's per-level step (0.37 → ~0.15 ms/level), which meets the 1.5 ms round bar.
-   - Together, about 7.0 ms/token predicted at 1M.
-3. **For tpv: the far-context oracle test (R2 above), not more data, epochs or soft targets.** All three saturated
-   here. If oracle page selection gives < 10%, stop on the drafter and spend on the verify kernel: at 1M the 29 ms
-   verify is ~88% of the round.
-
+1. **Default arm: keep k4 D8 T12 + lookup 3** (decided on job 11835657, above).
+   - Adaptive k8 τ0.20 D15 T15 (`fused_round.AdaptiveTree` + `generate_adaptive`) stays an option for
+     repetitive / code-heavy long outputs. It needs no exp 31 change.
+   - If revisited, tune a per-length τ or a depth floor on the dev half first. The 128K prose loss (pg19 +29%)
+     is the case to fix.
+2. **Drafter-quality work is done at 512K / 1M.** Better data, epochs and soft targets saturated. Far-context pages give
+   < 10% there, and FOLD hurts. The only far-context lever left is page selection at ≤ 128K (−14% estimated, not
+   built).
+3. **The remaining lever is the verify kernel.** At 1M the 29 ms verify is ~85–90% of a round. Any further drafter win
+   is capped at a few percent.
 
 ## Hook spec: the drafter's tree in exp 31's wg tree verify
 

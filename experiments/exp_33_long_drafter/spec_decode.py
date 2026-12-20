@@ -142,9 +142,16 @@ def run_e2e(model, tok, trajs, drafter, a):
             rd.install(model, "vs", **PREFILL_ATTN)
             rd_on = True
         max_new = i_last - i0 + 1
+        kw = {}
+        pc_mode = getattr(a, "prefill_cache", "off")
+        if pc_mode != "off":                         # exp 31's on-disk prefill cache: read = reuse a hit, never save
+            from experiments.exp_31_fast_spec.prefill_cache import PrefillCache
+            from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN as _PA
+            kw["prefill_cache"] = PrefillCache("bench", attn_tag={"rd": "vs", **_PA} if rd_on else None,
+                                               tokenizer=getattr(tok, "name_or_path", None), save=pc_mode == "on")
         dec, prefill_s = FastSpecDecoder.from_prefill(
             model, torch.tensor(pre, device="cuda")[None], n_tail + 2 * max_new + 64, gammas=(15,), k_ws=16,
-            read_kernel=a.read_kernel, tile_mode="v8" if a.read_kernel == "cuda" else "auto")
+            read_kernel=a.read_kernel, tile_mode="v8" if a.read_kernel == "cuda" else "auto", **kw)
         sess = TapSession(dec, n_tail + max_new + 32)
         pending = sess.extend(tail)
         torch.cuda.synchronize()
@@ -158,7 +165,7 @@ def run_e2e(model, tok, trajs, drafter, a):
         own = {"fed": fed, "pred": pred_rows, "taps": taps}            # this run's plain trajectory
         row = {"source": t["meta"]["source"], "L": t["meta"]["L"], "prompt_tokens": len(pid), "gen": len(ref),
                "prefill_s": round(prefill_s, 1), "plain_ms": round(plain_ms, 3), "ref_equals_recorded": same_as_recorded,
-               "arms": {}}
+               "prefill_cache": dict(kw["prefill_cache"].last) if kw else None, "arms": {}}
         # offline simulator on the RECORDED trajectory, same drafter / window / chain: the sim-vs-online check
         from experiments.exp_33_long_drafter.sim import drafter_accept, lookup_accept, rounds_tpv
 
@@ -240,6 +247,27 @@ def run_e2e(model, tok, trajs, drafter, a):
     return rows
 
 
+def pick_docs(trajs, lengths, slots, per_length):
+    """Per length L, the trajectories in load order. slots: "" = the first per_length non-NIAH documents; "1,3,5" =
+    those load-order slots at every length; "131072:0,1;524288:0,2" = slots per length (lengths not listed: none)."""
+    by_len = {}
+    if slots and ":" in slots:
+        for part in slots.split(";"):
+            if part:
+                L, idx = part.split(":")
+                by_len[int(L)] = [int(i) for i in idx.split(",")]
+    picked = []
+    for L in lengths:
+        docs = [t for t in trajs if t["meta"]["L"] == L]
+        if by_len:
+            picked += [docs[i] for i in by_len.get(L, []) if i < len(docs)]
+        elif slots:
+            picked += [docs[int(i)] for i in slots.split(",") if int(i) < len(docs)]
+        else:
+            picked += [t for t in docs if t["meta"]["source"] != "niah_doc"][:per_length]
+    return picked
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--drafter", required=True)
@@ -252,7 +280,10 @@ def main(argv=None):
     ap.add_argument("--adaptive", default="", help="k,Dmax,T,tau,dmin[,n_lookup];... adaptive-depth tree arms "
                                                    "(fused_round.AdaptiveTree; --fused 1 only)")
     ap.add_argument("--slots", default="", help="per length, the documents at these load-order slots (e.g. 1,3,5 = "
-                                                "dyn_tree.py's held-out half) instead of the first --per-length")
+                                                "dyn_tree.py's held-out half; or 131072:0,1,2;524288:0,2 per length) "
+                                                "instead of the first --per-length")
+    ap.add_argument("--prefill-cache", default="off", choices=["off", "read", "on"],
+                    help="exp 31 prefill_cache.PrefillCache('bench'): read = reuse hits only, on = also save")
     ap.add_argument("--fp8", type=int, nargs="*", default=[1])
     ap.add_argument("--window", type=int, default=1024)
     ap.add_argument("--fused", type=int, nargs="*", default=[0], help="1 = fused_round.FusedDraftRuntime")
@@ -274,13 +305,7 @@ def main(argv=None):
     trajs = []
     for f in sorted(glob.glob(str(Path(a.eval) / "*.pt"))):
         trajs += [t for t in torch.load(f, weights_only=False) if t["meta"]["L"] in a.lengths]
-    picked = []
-    for L in a.lengths:
-        docs = [t for t in trajs if t["meta"]["L"] == L]
-        if a.slots:
-            picked += [docs[int(i)] for i in a.slots.split(",") if int(i) < len(docs)]
-        else:
-            picked += [t for t in docs if t["meta"]["source"] != "niah_doc"][:a.per_length]
+    picked = pick_docs(trajs, a.lengths, a.slots, a.per_length)
     del trajs
     tok = load_tok()
     model = load_model()

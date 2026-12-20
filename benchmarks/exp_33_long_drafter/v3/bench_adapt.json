@@ -1,0 +1,101 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "draft": [
+  {
+   "fp8": true,
+   "fused": true,
+   "window": 1024,
+   "k": 8,
+   "D": 6,
+   "T": 15,
+   "round_ms": 1.316,
+   "advance_ms": 0.1994,
+   "kind": "tree"
+  },
+  {
+   "fp8": true,
+   "fused": true,
+   "window": 1024,
+   "k": 4,
+   "D": 8,
+   "T": 12,
+   "round_ms": 1.7221,
+   "advance_ms": 0.1997,
+   "kind": "tree"
+  }
+ ],
+ "adaptive": [
+  {
+   "fp8": true,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 2,
+   "d_max": 15,
+   "fixed_graph_ms": 0.4771,
+   "fixed_wall_ms": 0.4852,
+   "adaptive_wall_ms": 0.5044,
+   "overhead_ms": 0.0192
+  },
+  {
+   "fp8": true,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 4,
+   "d_max": 15,
+   "fixed_graph_ms": 0.9054,
+   "fixed_wall_ms": 0.9141,
+   "adaptive_wall_ms": 0.9755,
+   "overhead_ms": 0.0614
+  },
+  {
+   "fp8": true,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 6,
+   "d_max": 15,
+   "fixed_graph_ms": 1.3378,
+   "fixed_wall_ms": 1.3482,
+   "adaptive_wall_ms": 1.4572,
+   "overhead_ms": 0.109
+  },
+  {
+   "fp8": true,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 8,
+   "d_max": 15,
+   "fixed_graph_ms": 1.7714,
+   "fixed_wall_ms": 1.7823,
+   "adaptive_wall_ms": 1.9428,
+   "overhead_ms": 0.1605
+  },
+  {
+   "fp8": true,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 12,
+   "d_max": 15,
+   "fixed_graph_ms": 2.6553,
+   "fixed_wall_ms": 2.665,
+   "adaptive_wall_ms": 2.917,
+   "overhead_ms": 0.252
+  },
+  {
+   "fp8": true,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 15,
+   "d_max": 15,
+   "fixed_graph_ms": 3.3258,
+   "fixed_wall_ms": 3.3338,
+   "adaptive_wall_ms": 3.6313,
+   "overhead_ms": 0.2975
+  }
+ ]
+}
