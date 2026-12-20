@@ -273,3 +273,112 @@ def test_stop_inside_a_round_leaves_the_drafter_at_the_cut_cuda():
             want = emb(torch.tensor([first if cut == 1 else toks[cut - 2]], device=dec.dev))[0, :4].float()
         assert torch.equal(rt.last[0], want), (max_new, eos, cut)
     assert overshoot >= 1                                              # some case did stop inside a round
+
+
+class _RecDrafter:
+    """Records every advance(taps, ids_next, valid) call (prime_drafter's tapped rows)."""
+
+    def __init__(self, dev):
+        self.n = torch.zeros(1, dtype=torch.long, device=dev)
+        self.last = torch.zeros(1, 4, device=dev)
+        self.Kc, self.Vc = torch.zeros(1, device=dev), torch.zeros(1, device=dev)
+        self.slot_pos = torch.zeros(1, dtype=torch.long, device=dev)
+        self.calls = []
+
+    def advance(self, taps, ids_next, valid):
+        v = int(valid)
+        self.n.add_(v)
+        self.last.copy_(taps[v - 1:v, 0, :4].float())
+        self.calls.append((taps[:v].clone(), ids_next[:v].tolist()))
+
+
+def _target_snapshot(dec, n):
+    kv = [[x[:, :n].clone() for x in xs] for xs in (dec.kc, dec.kn, dec.vc, dec.vn)]
+    return kv, [x.clone() for x in dec._state()], tuple(t.clone() for t in dec._lookup0), int(dec.token)
+
+
+def _assert_target_equal(a, b):
+    (kva, sta, la, ta), (kvb, stb, lb, tb) = a, b
+    assert all(torch.equal(x, y) for xs, ys in zip(kva, kvb) for x, y in zip(xs, ys)), "KV differs"
+    assert len(sta) == len(stb) and all(torch.equal(x, y) for x, y in zip(sta, stb)), "decoder state differs"
+    assert all(torch.equal(x, y) for x, y in zip(la, lb)), "lookup snapshot differs"
+    assert ta == tb
+
+
+def _check_prime(dec, ids, tail_len, fake_taps):
+    """prime_drafter on the prompt tail: the drafter sees the tail's rows paired with (tail[1:] + [first]); the
+    target (KV, counters, tables, views, outputs) is exactly the prefill's afterwards."""
+    n = ids.shape[1]
+    before = _target_snapshot(dec, n)
+    rt = _RecDrafter(dec.dev)
+    if fake_taps:                                        # torch backend: no taps, attach_drafter needs wg
+        orig = dec._forward
+
+        def fwd(toks, *, is_draft, harvest=False, taps=None, **kw):
+            pred = orig(toks, is_draft=is_draft, harvest=harvest, **kw)
+            if taps is None:
+                return pred
+            emb = dec.model.model.embed_tokens(toks.view(-1)).float()[:, None, :]
+            return pred, emb.expand(-1, len(taps), -1).contiguous()
+
+        dec._forward = fwd
+        dec._rt, dec._rt_taps = rt, (0, 1)
+    else:
+        dec.attach_drafter(rt, tap_layers=(0, 1))
+    tail = ids[0, -tail_len:].tolist()
+    agrees = dec.prime_drafter(tail)
+    rows = [r for _, ids_next in rt.calls for r in ids_next]
+    assert rows == tail[1:] + [before[3]] and int(rt.n) == tail_len
+    if fake_taps:
+        emb = dec.model.model.embed_tokens(torch.tensor(tail, device=dec.dev)).float()
+        assert torch.equal(torch.cat([t[:, 0] for t, _ in rt.calls]), emb)
+        del dec._forward
+        dec._rt, dec._rt_taps = None, ()
+    else:
+        dec.detach_drafter()
+    _assert_target_equal(_target_snapshot(dec, n), before)
+    return agrees
+
+
+def test_prime_drafter_leaves_the_target_untouched_cpu():
+    """The full-stack gate (11837099 / 11838676) failed because the drafter path prefilled ids[:-1024] and extend()ed
+    the tail: a different target state from the gated plain prefill. prime_drafter keeps the full prefill's state."""
+    from transformers import LlamaConfig, LlamaForCausalLM
+    torch.manual_seed(0)
+    cfg = LlamaConfig(vocab_size=256, hidden_size=512, intermediate_size=1024, num_hidden_layers=2,
+                      num_attention_heads=8, num_key_value_heads=2, max_position_embeddings=4096, rms_norm_eps=1e-5)
+    m = LlamaForCausalLM(cfg).eval()
+    g = torch.Generator().manual_seed(1)
+    ids = torch.randint(0, 256, (1, 400), generator=g)
+    kw = dict(max_new=48, gammas=(7,), k_ws=2, sink=128, window=128, backend="torch")
+    with torch.inference_mode():
+        ref, _ = FastSpecDecoder.from_prefill(m, ids, **kw)
+        plain_ref, _ = ref.generate(40, gamma=0, graph=False)
+        dec, _ = FastSpecDecoder.from_prefill(m, ids, **kw)
+        for tail_len in (2, 17, 40):                     # 17 / 40: several TPAD chunks, a harvest-sized last chunk
+            _check_prime(dec, ids, tail_len, fake_taps=True)
+        plain, _ = dec.generate(40, gamma=0, graph=False)
+    assert plain == plain_ref
+
+
+@h100
+def test_prime_drafter_leaves_the_target_untouched_cuda():
+    """Real tapped wg extend(): target state restored bit for bit, plain decode unchanged, then drafter rounds after
+    priming still emit the plain tokens."""
+    dec, first, p2, p1 = _tiny_wg_decoder(0)
+    ref, _, _, _ = _tiny_wg_decoder(0)
+    plain_ref, _ = ref.generate(64, gamma=0, graph=False)
+    g = torch.Generator(device="cpu").manual_seed(0)
+    ids = torch.randint(0, 256, (1, 1500), generator=g).cuda()      # _tiny_wg_decoder(0)'s prompt
+    with torch.inference_mode():
+        for tail_len in (2, 33, 1024):
+            assert _check_prime(dec, ids, tail_len, fake_taps=False)
+    plain, _ = dec.generate(64, gamma=0, graph=False)
+    assert plain == plain_ref
+    rt = _OracleTreeDrafter(plain_ref, dec.dev, seed=0)
+    dec.attach_drafter(rt, tap_layers=(0, 1))
+    for graph in (False, True):
+        dec.rewind_to(0, first, prev2=p2, prev1=p1, reset_lookup=True)
+        rt.n.zero_()
+        toks, _ = dec.generate(64, ext=(4, 8, 12, 3), graph=graph)
+        assert toks == plain_ref

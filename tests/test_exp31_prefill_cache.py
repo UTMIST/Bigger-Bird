@@ -33,7 +33,8 @@ def _state(dec, n):
 def _equal(a, b):
     (kva, sta, eva), (kvb, stb, evb) = a, b
     assert all(torch.equal(x, y) for x, y in zip(kva, kvb)), "KV differs"
-    assert all(torch.equal(x, y) for x, y in zip(sta, stb)), "decoder state differs"
+    bad = [i for i, (x, y) in enumerate(zip(sta, stb)) if not torch.equal(x, y)]
+    assert not bad, f"decoder state differs at _state() items {bad}"
     assert (eva is None) == (evb is None) and (eva is None or torch.equal(eva, evb)), "evicted view differs"
 
 
@@ -133,3 +134,39 @@ def test_key_covers_the_prefill_kernels_cpu():
     for name in ("modal_rd.attention", "modal_rd.turbo_kv", "modal_rd.fp8", "kernels.bigger_bird_flash",
                  "kernels.bigger_bird_flash_ref", "kernels.turbo_decode", "kernels.fp8_gemv"):
         assert src.get(name), name
+
+
+def test_async_save_writes_in_background_and_reloads_cpu(tmp_path):
+    """async_save: from_prefill returns before the disk write; flush() completes it and the entry reloads."""
+    m = _tiny()
+    ids = _prompt(300)
+    kw = dict(max_new=16, gammas=(7,), k_ws=2, sink=128, window=128, backend="torch")
+    with torch.inference_mode():
+        pc = PrefillCache("test", root=tmp_path, async_save=True)
+        a, _ = FastSpecDecoder.from_prefill(m, ids, prefill_cache=pc, **kw)
+        pc.flush()
+        assert (tmp_path / "test" / pc.last["key"] / "meta.pt").exists()
+        pc2 = PrefillCache("test", root=tmp_path)
+        b, _ = FastSpecDecoder.from_prefill(m, ids, prefill_cache=pc2, **kw)
+        assert pc2.last["hit"] and int(a.token) == int(b.token)
+        _equal(_state(a, ids.shape[1]), _state(b, ids.shape[1]))
+
+
+def test_legacy_entries_migrate_to_the_new_key_cpu(tmp_path):
+    """Entries saved while the key still hashed from_prefill (before the capacity fix) are found under their
+    legacy key, renamed to the new key and loaded: no recompute."""
+    m = _tiny()
+    ids = _prompt(300)
+    kw = dict(max_new=16, gammas=(7,), k_ws=2, sink=128, window=128, backend="torch")
+    with torch.inference_mode():
+        old = PrefillCache("test", root=tmp_path)
+        real_key = old.key
+        old.key = lambda *a, **k: (real_key(*a, **k), old._legacy[real_key(*a, **k)])[1]   # save as legacy
+        a, _ = FastSpecDecoder.from_prefill(m, ids, prefill_cache=old, **kw)
+        legacy = old.last["key"]
+        assert (tmp_path / "test" / legacy / "meta.pt").exists()
+        new = PrefillCache("test", root=tmp_path)
+        b, _ = FastSpecDecoder.from_prefill(m, ids, prefill_cache=new, **kw)
+        assert new.last["hit"] and new.last["key"] != legacy
+        assert not (tmp_path / "test" / legacy).exists() and (tmp_path / "test" / new.last["key"] / "meta.pt").exists()
+        _equal(_state(a, ids.shape[1]), _state(b, ids.shape[1]))

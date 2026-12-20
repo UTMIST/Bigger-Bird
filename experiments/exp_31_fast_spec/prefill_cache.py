@@ -63,11 +63,19 @@ def prefill_sources(roots=PREFILL_ROOTS):
     return dict(sorted(out.items()))
 
 
-def _src_hash(h):
-    """from_prefill / _prefill_forward + prefill_sources()."""
+LEGACY_FROM_PREFILL = Path(__file__).with_name("prefill_cache_legacy_from_prefill.txt")
+
+
+def _src_hash(h, legacy=False):
+    """_prefill_forward + prefill_sources(): the code that produces the cached outputs. from_prefill is glue around
+    them (capacity, decoder construction, index_prompt / index_evict / start run after a load too), so it is no
+    longer hashed. Entries saved before 2026-12-19 15:40 hashed it too: legacy=True rebuilds that key from the
+    from_prefill source they were saved with (LEGACY_FROM_PREFILL), so _load can migrate them (rename) instead of
+    recomputing ~60 1M-class prefills. Delete the legacy path once no legacy entries remain."""
     from experiments.exp_31_fast_spec import fast_spec
-    for fn in (fast_spec.FastSpecDecoder.from_prefill, fast_spec.FastSpecDecoder._prefill_forward):
-        h.update(inspect.getsource(fn).encode())
+    if legacy:
+        h.update(LEGACY_FROM_PREFILL.read_text().encode())
+    h.update(inspect.getsource(fast_spec.FastSpecDecoder._prefill_forward).encode())
     for name, src in prefill_sources().items():
         h.update(name.encode() + (src if src is not None else b"missing"))
 
@@ -92,22 +100,25 @@ def _weights_fingerprint(h, model):
 
 
 class PrefillCache:
-    def __init__(self, set_name, attn_tag=None, tokenizer=None, root=None, enabled=True, save=True):
+    def __init__(self, set_name, attn_tag=None, tokenizer=None, root=None, enabled=True, save=True, async_save=False):
         if set_name not in ("bench", "facts", "test"):
             raise ValueError("set_name must be 'bench', 'facts' or 'test'")
         self.set_name, self.attn_tag, self.tokenizer = set_name, attn_tag, tokenizer
         self.root = Path(root or CACHE_ROOT) / set_name
         self.enabled, self.save_new = enabled, save
         self._model_hash = {}
+        self._legacy = {}                                # key -> the pre-15:40 key of the same entry
         self.last = {}                                   # what the last from_prefill did: hit, load_s, save_s, key
+        self.async_save, self._pending = async_save, None
+        self._writer = ThreadPoolExecutor(1) if async_save else None
 
-    def _model_part(self, model):
-        mid = id(model)
+    def _model_part(self, model, legacy=False):
+        mid = (id(model), legacy)
         if mid not in self._model_hash:
             h = hashlib.sha256()
             h.update(model.config.to_json_string(use_diff=False).encode())
             _weights_fingerprint(h, model)
-            _src_hash(h)
+            _src_hash(h, legacy=legacy)
             h.update(json.dumps(_versions(), sort_keys=True).encode())
             dev = model.lm_head.weight.device
             h.update((torch.cuda.get_device_name(dev) if dev.type == "cuda" else "cpu").encode())
@@ -115,9 +126,16 @@ class PrefillCache:
         return self._model_hash[mid]
 
     def key(self, model, input_ids, *, bits, position_offset, ev_obs):
+        k = self._key(model, input_ids, bits=bits, position_offset=position_offset, ev_obs=ev_obs)
+        if LEGACY_FROM_PREFILL.exists():
+            self._legacy[k] = self._key(model, input_ids, bits=bits, position_offset=position_offset, ev_obs=ev_obs,
+                                        legacy=True)
+        return k
+
+    def _key(self, model, input_ids, *, bits, position_offset, ev_obs, legacy=False):
         h = hashlib.sha256()
         h.update(self.set_name.encode())
-        h.update(self._model_part(model).encode())
+        h.update(self._model_part(model, legacy=legacy).encode())
         attn = model.model.layers[0].self_attn
         h.update(f"{type(attn).__module__}.{type(attn).__name__}".encode())
         h.update(json.dumps(self.attn_tag, sort_keys=True, default=str).encode())
@@ -147,6 +165,13 @@ class PrefillCache:
         """Fill `layers` (TurboLayer list, GPU buffers with capacity >= n) from entry `key`. Returns (n, first,
         logits, qcap dict) or None on a miss."""
         d = self.root / key
+        old = self.root / self._legacy[key] if key in self._legacy else None
+        if self.enabled and not (d / "meta.pt").exists() and old is not None and (old / "meta.pt").exists():
+            try:
+                os.rename(old, d)                                       # migrate a pre-15:40 entry (same content)
+                print(f"[prefill_cache] migrated legacy entry {old.name} -> {key}", flush=True)
+            except OSError as e:
+                print(f"[prefill_cache] legacy migrate failed ({e})", flush=True)
         if not self.enabled or not (d / "meta.pt").exists():
             return None
         meta = torch.load(d / "meta.pt", map_location="cpu", weights_only=True)
@@ -169,26 +194,46 @@ class PrefillCache:
         return n, int(meta["first"]), meta["logits"].to(dev), qcap
 
     def _save(self, key, layers, n, first, logits, qcap):
+        """Device -> host copies now (the prompt rows are never rewritten by decoding, but the caller may free the
+        decoder); the disk write runs inline, or in the background with async_save (one pending write at a time:
+        a new save first waits for the previous one; flush() waits for the last)."""
         if not (self.enabled and self.save_new) or (self.root / key / "meta.pt").exists():
             return False
+        host = [{name: getattr(layer, name)[:, :n].contiguous().cpu() for name in ("kc", "kn", "vc", "vn")}
+                for layer in layers]
+        meta = {"n": n, "n_layers": len(layers), "first": int(first), "logits": logits.float().cpu(),
+                "qcap": [qcap[i].cpu() for i in range(len(layers))], "versions": _versions(),
+                "set": self.set_name, "attn_tag": json.dumps(self.attn_tag, default=str),
+                "created": time.strftime("%Y-%m-%d %H:%M:%S")}
+        if self.async_save:
+            self.flush()
+            self._pending = self._writer.submit(self._write_logged, key, host, meta)
+            return True
+        return self._write(key, host, meta)
+
+    def flush(self):
+        """Wait for a pending background write (async_save)."""
+        if self._pending is not None:
+            self._pending.result()
+            self._pending = None
+
+    def _write_logged(self, key, host, meta):
+        try:
+            return self._write(key, host, meta)
+        except Exception as e:                                          # noqa: BLE001
+            print(f"[prefill_cache] background save {key} failed ({type(e).__name__}: {e})", flush=True)
+            return False
+
+    def _write(self, key, host, meta):
         self.root.mkdir(parents=True, exist_ok=True)
         tmp = self.root / f".{key}.tmp.{os.getpid()}"
         shutil.rmtree(tmp, ignore_errors=True)
         tmp.mkdir()
         try:
             with ThreadPoolExecutor(IO_THREADS) as ex:
-                futs = []
-                for i, layer in enumerate(layers):
-                    x = {name: getattr(layer, name)[:, :n].contiguous().cpu() for name in ("kc", "kn", "vc", "vn")}
-                    futs.append(ex.submit(torch.save, x, tmp / f"layer_{i:03d}.pt"))
-                    if len(futs) >= IO_THREADS:                         # bound the host copies in flight
-                        futs.pop(0).result()
-                for f in futs:
+                for f in [ex.submit(torch.save, x, tmp / f"layer_{i:03d}.pt") for i, x in enumerate(host)]:
                     f.result()
-            torch.save({"n": n, "n_layers": len(layers), "first": int(first), "logits": logits.float().cpu(),
-                        "qcap": [qcap[i].cpu() for i in range(len(layers))], "versions": _versions(),
-                        "set": self.set_name, "attn_tag": json.dumps(self.attn_tag, default=str),
-                        "created": time.strftime("%Y-%m-%d %H:%M:%S")}, tmp / "meta.pt")
+            torch.save(meta, tmp / "meta.pt")
             try:
                 tmp.rename(self.root / key)
             except OSError:                              # another writer won the race: keep theirs

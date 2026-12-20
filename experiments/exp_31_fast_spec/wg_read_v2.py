@@ -10,6 +10,12 @@ write-path change). Two builds, chosen at import time by env WG_V2_FAST:
     exact max); V norm folded into the V tile at unpack. Row invariant and well inside the reference tolerance,
     but NOT bit-identical to `wg_read` (|d| ~ 2e-6 at 1M), so it needs a facts gate before it replaces `wg_read`.
 
+  * WG_V2_KT=1 (experimental, off by default): the keys-on-M "kt" read (see _KT_SRC) for plain causal calls only.
+    Not row-invariant; exact-build-level error; fastest at T <= 4 (1M T = 1: 424 us), slower than FAST at T = 16.
+  * WG_V2_WG3=1 (experimental, off by default; checked before WG_V2_KT): the "wg3" read (see _W3_SRC) for plain causal
+    and PATHS calls: Q / P in SMEM, bulk-copy (TMA engine) K / V rings, <= 168 registers, 3 CTAs / SM. Same KV layout.
+    Not row-invariant; exact-build-level error; ~25-31% slower than FAST (1M T = 16: 943 vs 721 us). Closed.
+
 Schedule (one 128-thread warpgroup per (split, KV head), 64 rows x 64 keys per step, 255 regs, 2 CTAs / SM; FA3-style
 intra-warpgroup overlap). `wg_read` serialised S wgmma -> wait -> softmax -> O wgmma -> barrier. Here, step j:
 
@@ -92,6 +98,9 @@ _CUDA_SRC = r"""
 #ifndef WG2_WS_REG_O
 #define WG2_WS_REG_O 120
 #endif
+#ifndef WG2_MAINADDR
+#define WG2_MAINADDR 1     // PATHS: main-tile K / V prefetch addressed without the path remap (0 = the generic remap;
+#endif                     // same slots either way, so bit-identical; 0 only for the identity test)
 #ifndef WG2_ROWSKIP
 #define WG2_ROWSKIP 1      // skip the softmax of warps whose 16 rows are all padding (exact for real rows)
 #endif
@@ -291,7 +300,14 @@ wg2_kernel(const __half* __restrict__ Q, const uint8_t* __restrict__ KC, const _
   uint4 rk[2][2], rv[2][2];
   unsigned short rn[2], rvn[2];      // rvn: FAST only (V norm loaded with the V codes by both halves)
   const unsigned short* vnb = reinterpret_cast<const unsigned short*>(VN + kv * svn0);
-  auto slot_of = [&](int vi, int& sl) -> bool {          // cache slot of this thread's key in virtual iteration vi
+  // cache slot of this thread's key in virtual iteration vi. am (compile-time): the caller guarantees vi < itb (a
+  // main tile, keys < L0), so the slot is the key itself: the PATHS remap (vmap's divide, PI loads) is skipped. Same
+  // slot and predicate as the generic path for such tiles (so the loads, and the result, are bit-identical).
+  auto slot_of = [&](auto am, int vi, int& sl) -> bool {
+    if constexpr (decltype(am)::value) {
+      sl = j0 + vi * BN + un;
+      return vi < nv && sl < j1;
+    }
     int it, p;
     vmap(vi, it, p);
     const int key = j0 + it * BN + un;
@@ -304,22 +320,24 @@ wg2_kernel(const __half* __restrict__ Q, const uint8_t* __restrict__ KC, const _
     }
     return vi < nv && key < j1 && sl >= 0;
   };
-  auto loadk = [&](int vi, uint4 (&k)[2], unsigned short& nn) {
+  auto loadk_a = [&](auto am, int vi, uint4 (&k)[2], unsigned short& nn) {
     int sl;
-    const bool ok = slot_of(vi, sl);
+    const bool ok = slot_of(am, vi, sl);
     // codes of an invalid key are read from slot 0 (finite garbage; its S is masked and its p is exactly 0, so the
     // result is bit-identical to zero codes); its norm is a predicated 0
     const int64_t o64 = static_cast<int64_t>(ok ? sl : 0) * 64;
     k[0] = ldg_nc(kcb + o64); k[1] = ldg_nc(kcb + o64 + 16);
     ldg_pred_u16(nn, nbu + (ok ? sl : 0), ok);
   };
-  auto loadv = [&](int vi, uint4 (&v)[2], unsigned short& vnn) {
+  auto loadv_a = [&](auto am, int vi, uint4 (&v)[2], unsigned short& vnn) {
     int sl;
-    const bool ok = slot_of(vi, sl);
+    const bool ok = slot_of(am, vi, sl);
     const int64_t o64 = static_cast<int64_t>(ok ? sl : 0) * 64;
     v[0] = ldg_nc(vcb + o64); v[1] = ldg_nc(vcb + o64 + 16);
     if (WG2_FAST) ldg_pred_u16(vnn, vnb + (ok ? sl : 0), ok);
   };
+  auto loadk = [&](int vi, uint4 (&k)[2], unsigned short& nn) { loadk_a(BoolC<false>{}, vi, k, nn); };
+  auto loadv = [&](int vi, uint4 (&v)[2], unsigned short& vnn) { loadv_a(BoolC<false>{}, vi, v, vnn); };
   uint32_t saddr[4];                 // per-thread swizzled chunk addresses within a tile (fixed for the whole kernel)
 #pragma unroll
   for (int i = 0; i < 4; ++i) saddr[i] = un * 128 + (((4 * uh + i) ^ (un & 7)) << 4);
@@ -760,7 +778,8 @@ wg2_kernel(const __half* __restrict__ Q, const uint8_t* __restrict__ KC, const _
   //   rescale O | issue S_{vi+1}, O += P_vi V_vi | unpack K_{vi+2}, V_{vi+1} | wait S | softmax_{vi+1} | wait O |
   //   pack P_{vi+1} | barrier.  P / O registers are only defined while no wgmma is in flight (no serialization).
   // PAR = vi & 1 (static register slots). MAIN: vi + 1 < itb (PATHS), so softmax_{vi+1} has path index -1.
-  auto step = [&](auto par_c, auto main_c, int vi) {
+  // AM: vi + 4 < itb (PATHS), so the K_{vi+4} / V_{vi+3} prefetch addresses main tiles (slot = key, no remap).
+  auto step = [&](auto par_c, auto main_c, auto am_c, int vi) {
     constexpr int PAR = decltype(par_c)::value;
     const bool more = vi + 1 < nv;
     // (r) O *= alpha of block vi (exact no-op for rows whose max did not grow)
@@ -792,9 +811,9 @@ wg2_kernel(const __half* __restrict__ Q, const uint8_t* __restrict__ KC, const _
     // (e) unpack K_{vi+2} (into K_vi's buffer, free since S_vi retired before the last barrier) and V_{vi+1}
     //     (into V_{vi-1}'s buffer, O_{vi-1} retired before the last barrier); prefetch K_{vi+4}, V_{vi+3}
     if (vi + 2 < nv) stage_k(PAR, rk[PAR], rn[PAR]);
-    loadk(vi + 4, rk[PAR], rn[PAR]);
+    loadk_a(am_c, vi + 4, rk[PAR], rn[PAR]);
     if (more) stage_v(PAR ^ 1, rv[PAR ^ 1], rvn[PAR ^ 1]);
-    loadv(vi + 3, rv[PAR ^ 1], rvn[PAR ^ 1]);
+    loadv_a(am_c, vi + 3, rv[PAR ^ 1], rvn[PAR ^ 1]);
     // (b) S_{vi+1} retired; (c) its softmax overlaps O_vi on the tensor pipe
     wg_wait<1>();
 #pragma unroll
@@ -818,18 +837,22 @@ wg2_kernel(const __half* __restrict__ Q, const uint8_t* __restrict__ KC, const _
   };
   int vi = 0;
   if constexpr (PATHS) {
+    for (; WG2_MAINADDR && vi + 5 < itb; vi += 2) {  // both steps' prefetches (up to K_{vi+5}) are main tiles
+      step(IntC<0>{}, BoolC<true>{}, BoolC<true>{}, vi);
+      step(IntC<1>{}, BoolC<true>{}, BoolC<true>{}, vi + 1);
+    }
     for (; vi + 2 < itb; vi += 2) {
-      step(IntC<0>{}, BoolC<true>{}, vi);
-      step(IntC<1>{}, BoolC<true>{}, vi + 1);
+      step(IntC<0>{}, BoolC<true>{}, BoolC<false>{}, vi);
+      step(IntC<1>{}, BoolC<true>{}, BoolC<false>{}, vi + 1);
     }
     for (; vi < nv; vi += 2) {
-      step(IntC<0>{}, BoolC<false>{}, vi);
-      if (vi + 1 < nv) step(IntC<1>{}, BoolC<false>{}, vi + 1);
+      step(IntC<0>{}, BoolC<false>{}, BoolC<false>{}, vi);
+      if (vi + 1 < nv) step(IntC<1>{}, BoolC<false>{}, BoolC<false>{}, vi + 1);
     }
   } else {
     for (; vi < nv; vi += 2) {
-      step(IntC<0>{}, BoolC<true>{}, vi);
-      if (vi + 1 < nv) step(IntC<1>{}, BoolC<true>{}, vi + 1);
+      step(IntC<0>{}, BoolC<true>{}, BoolC<false>{}, vi);
+      if (vi + 1 < nv) step(IntC<1>{}, BoolC<true>{}, BoolC<false>{}, vi + 1);
     }
   }
   wg_wait<0>();
@@ -1507,20 +1530,521 @@ def kt_enabled():
     return os.environ.get("WG_V2_KT", "0") == "1"
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# "wg3" read (env WG_V2_WG3=1; plain causal and PATHS calls; tree-mask / harvest calls, and caches whose code / norm
+# rows are not 16-byte aligned, fall back to the build above). Same KV layout and writers as every other build.
+# Not row-invariant and not bit-identical to wg_read (stale-max softmax, as FAST). Same math: exact softmax over every
+# key, FP16 operands, FP32 accumulation, p * vnorm formed in FP32 and rounded once to FP16 (as the exact build).
+# The wg2 schedule (64 rows x 64 keys per step, rows on M) cut to <= 168 registers so 3 CTAs (12 warps) fit per SM:
+#   * Q and P are SMEM operands (SS-form wgmma for both GEMMs): no Q / P A-fragment registers.
+#   * raw K codes + both norms and V codes stream through 2-stage rings filled by the bulk-copy (TMA) engine
+#     (cp.async.bulk + mbarrier, one thread issues), so no global-load registers or address math per key. Tiles that
+#     hold a key >= L0 (the last 1-2 per head; one virtual iteration per path with PATHS) are filled by per-thread
+#     loads instead (remapped slots; invalid keys zeroed) and masked.
+#   * single K / V FP16 tiles: per step, S_j and O_{j-1} issue together and softmax_j runs under O_{j-1}; the P_j
+#     store and the K_{j+1} / V_j unpacks run after both retire (two barriers per step). The other two CTAs on the SM
+#     fill the tensor-pipe gaps.
+#   * overflow guard of the stale running max: a row recomputes its tile with the exact max when its partial sum
+#     times the tile's max V norm could leave FP16 (> 2^15), or is inf / NaN.
+# ---------------------------------------------------------------------------------------------------------------
+_W3_SRC = r"""
+__device__ __forceinline__ void mbar_init(uint32_t a, uint32_t n) {
+  asm volatile("mbarrier.init.shared::cta.b64 [%0], %1;\n" :: "r"(a), "r"(n) : "memory");
+}
+__device__ __forceinline__ void mbar_fence_init() { asm volatile("fence.mbarrier_init.release.cluster;\n" ::: "memory"); }
+__device__ __forceinline__ void mbar_expect(uint32_t a, uint32_t tx) {
+  asm volatile("{\n.reg .b64 st;\nmbarrier.arrive.expect_tx.shared::cta.b64 st, [%0], %1;\n}\n" :: "r"(a), "r"(tx) : "memory");
+}
+__device__ __forceinline__ void mbar_arrive(uint32_t a) {
+  asm volatile("{\n.reg .b64 st;\nmbarrier.arrive.shared::cta.b64 st, [%0];\n}\n" :: "r"(a) : "memory");
+}
+__device__ __forceinline__ void mbar_wait(uint32_t a, uint32_t ph) {
+  asm volatile("{\n.reg .pred P1;\nW3W:\nmbarrier.try_wait.parity.shared::cta.b64 P1, [%0], %1;\n@P1 bra W3D;\n"
+               "bra W3W;\nW3D:\n}\n" :: "r"(a), "r"(ph) : "memory");
+}
+__device__ __forceinline__ void bulk_g2s(uint32_t dst, const void* src, uint32_t bytes, uint32_t mb) {
+  asm volatile("cp.async.bulk.shared::cluster.global.mbarrier::complete_tx::bytes [%0], [%1], %2, [%3];\n"
+               :: "r"(dst), "l"(src), "r"(bytes), "r"(mb) : "memory");
+}
+__device__ __forceinline__ uint4 lds128(uint32_t a) {
+  uint4 r;
+  asm volatile("ld.shared.v4.u32 {%0,%1,%2,%3}, [%4];\n" : "=r"(r.x), "=r"(r.y), "=r"(r.z), "=r"(r.w) : "r"(a));
+  return r;
+}
+__device__ __forceinline__ unsigned short lds16(uint32_t a) {
+  unsigned short r; asm volatile("ld.shared.u16 %0, [%1];\n" : "=h"(r) : "r"(a)); return r;
+}
+__device__ __forceinline__ void sts16(uint32_t a, unsigned short v) {
+  asm volatile("st.shared.u16 [%0], %1;\n" :: "r"(a), "h"(v) : "memory");
+}
+
+// SMEM (from a 1024-aligned base): Q, K, V FP16 tiles (16 KB each, 128B swizzle), P tile (8 KB), K ring (2 stages of
+// codes [BN][64 B] + K norms [BN] + V norms [BN], raw fp16), V ring (2 x codes), staged norms, max V norms, mbarriers.
+constexpr int W3_Q = 0, W3_K = TILE, W3_V = 2 * TILE, W3_P = 3 * TILE;
+constexpr int W3_KRS = BN * 64 + 4 * BN;
+constexpr int W3_KR = W3_P + PT;
+constexpr int W3_VR = W3_KR + 2 * W3_KRS;
+constexpr int W3_N = W3_VR + 2 * BN * 64;       // float [2 parity][2][BN]: K norm * kscale (>= 1e-30), V norm
+constexpr int W3_VM = W3_N + 2 * 2 * BN * 4;    // uint [2 parity][4 warps]: max |V norm| (float bits; NaN is largest)
+constexpr int W3_MB = W3_VM + 2 * 4 * 4;        // mbarriers: K ring [2], V ring [2]
+constexpr int W3_SMEM = W3_MB + 4 * 8 + 1024;
+static_assert(W3_SMEM <= 76800, "wg3: 3 CTAs / SM need <= 75 KB of SMEM each");
+
+template <bool PATHS>
+__global__ void __launch_bounds__(NTHR, 3)
+wg3_kernel(const __half* __restrict__ Q, const uint8_t* __restrict__ KC, const __half* __restrict__ KN,
+           const uint8_t* __restrict__ VC, const __half* __restrict__ VN, const int* __restrict__ PI,
+           float* __restrict__ PM, float* __restrict__ PL, float* __restrict__ PO, const int64_t* __restrict__ LP,
+           int64_t skc0, int64_t skn0, int64_t svc0, int64_t svn0, int T, int split_len, int NS, int G,
+           float kscale, float vscale) {
+  extern __shared__ __align__(1024) uint8_t smem_raw[];
+  const uint32_t sraw = static_cast<uint32_t>(__cvta_generic_to_shared(smem_raw));
+  const uint32_t sbase = (sraw + 1023u) & ~1023u;
+  uint8_t* gsm = smem_raw + (sbase - sraw);
+  float* sN = reinterpret_cast<float*>(gsm + W3_N);
+  uint32_t* sVm = reinterpret_cast<uint32_t*>(gsm + W3_VM);
+  const uint32_t mbK = sbase + W3_MB, mbV = mbK + 16;
+
+  const int split = blockIdx.x, kv = blockIdx.y;
+  const int tid = threadIdx.x, w = tid >> 5, lane = tid & 31, g = lane >> 2, q = lane & 3;
+  const int L0 = static_cast<int>(LP[0]);
+  const int j0 = split * split_len;
+  const int j1 = min(j0 + split_len, L0 + T);
+  const int nst = j1 > j0 ? (j1 - j0 + BN - 1) / BN : 0;
+  const int r0 = 16 * w + g, r1 = r0 + 8;
+  const int t0 = r0 / G, t1 = r1 / G;
+  const int lim0 = L0 + t0, lim1 = L0 + t1;
+  const bool wact = !WG2_ROWSKIP || (16 * w) / G < T;     // warp-uniform: does this warp own any real row?
+  // tiles [0, itb) hold only keys < L0 (bulk-copied, unmasked); each later tile runs once per path with PATHS
+  const int itb = min(nst, L0 >= j0 ? (L0 - j0) / BN : 0);
+  const int nv = PATHS ? itb + (nst - itb) * __ldg(PI) : nst;
+  auto vmap = [&](int v, int& it, int& p) {
+    if (!PATHS || v < itb) { it = v; p = -1; }
+    else { const int np = __ldg(PI), w2 = v - itb; it = itb + w2 / np; p = w2 - (w2 / np) * np; }
+  };
+
+  // ---- ring producers. Thread (un, uh) = key un, code bytes [32 uh, 32 uh + 32) (and uh = 0: K norm, 1: V norm).
+  const int un = tid >> 1, uh = tid & 1;
+  const uint8_t* kcb = KC + kv * skc0;
+  const uint8_t* vcb = VC + kv * svc0;
+  const unsigned short* knb = reinterpret_cast<const unsigned short*>(KN + kv * skn0);
+  const unsigned short* vnb = reinterpret_cast<const unsigned short*>(VN + kv * svn0);
+  auto slot_of = [&](int vi, int& sl) -> bool {          // cache slot of key un in virtual iteration vi
+    int it, p;
+    vmap(vi, it, p);
+    const int key = j0 + it * BN + un;
+    sl = key;
+    if constexpr (PATHS) {
+      if (p >= 0 && key >= L0) {
+        const int rel = key - L0;
+        sl = rel < __ldg(PI + 33 + p) ? L0 + __ldg(PI + 49 + 16 * p + rel) : -1;
+      }
+    }
+    return key < j1 && sl >= 0;
+  };
+  auto fill_k = [&](int vi) {                            // block vi -> K ring stage vi & 1
+    const uint32_t st = sbase + W3_KR + (vi & 1) * W3_KRS, mb = mbK + 8 * (vi & 1);
+    if (vi < itb) {
+      if (tid == 0) {
+        const int64_t key = j0 + static_cast<int64_t>(vi) * BN;
+        mbar_expect(mb, W3_KRS);
+        bulk_g2s(st, kcb + key * 64, BN * 64, mb);
+        bulk_g2s(st + BN * 64, knb + key, BN * 2, mb);
+        bulk_g2s(st + BN * 66, vnb + key, BN * 2, mb);
+      }
+    } else {
+      int sl;
+      const bool ok = slot_of(vi, sl);
+      uint4 c0 = make_uint4(0u, 0u, 0u, 0u), c1 = c0;
+      unsigned short nn = 0;
+      if (ok) {
+        c0 = ldg_nc(kcb + static_cast<int64_t>(sl) * 64 + 32 * uh);
+        c1 = ldg_nc(kcb + static_cast<int64_t>(sl) * 64 + 32 * uh + 16);
+        nn = __ldg((uh ? vnb : knb) + sl);
+      }
+      sts128(st + un * 64 + 32 * uh, c0);
+      sts128(st + un * 64 + 32 * uh + 16, c1);
+      sts16(st + BN * 64 + uh * BN * 2 + un * 2, nn);
+      if (tid == 0) mbar_arrive(mb);       // read only after the step's closing barrier
+    }
+  };
+  auto fill_v = [&](int vi) {                            // block vi -> V ring stage vi & 1
+    const uint32_t st = sbase + W3_VR + (vi & 1) * (BN * 64), mb = mbV + 8 * (vi & 1);
+    if (vi < itb) {
+      if (tid == 0) {
+        mbar_expect(mb, BN * 64);
+        bulk_g2s(st, vcb + (j0 + static_cast<int64_t>(vi) * BN) * 64, BN * 64, mb);
+      }
+    } else {
+      int sl;
+      const bool ok = slot_of(vi, sl);
+      uint4 c0 = make_uint4(0u, 0u, 0u, 0u), c1 = c0;
+      if (ok) {
+        c0 = ldg_nc(vcb + static_cast<int64_t>(sl) * 64 + 32 * uh);
+        c1 = ldg_nc(vcb + static_cast<int64_t>(sl) * 64 + 32 * uh + 16);
+      }
+      sts128(st + un * 64 + 32 * uh, c0);
+      sts128(st + un * 64 + 32 * uh + 16, c1);
+      if (tid == 0) mbar_arrive(mb);
+    }
+  };
+
+  // ---- ring consumers: unpack to the FP16 tiles (as the main kernel), stage the norms of block vi in parity vi & 1
+  uint32_t saddr[4];
+#pragma unroll
+  for (int i = 0; i < 4; ++i) saddr[i] = un * 128 + (((4 * uh + i) ^ (un & 7)) << 4);
+  auto unpack_k = [&](int vi) {
+    const uint32_t st = sbase + W3_KR + (vi & 1) * W3_KRS;
+    mbar_wait(mbK + 8 * (vi & 1), (vi >> 1) & 1);
+    uint4 c[2];
+    c[0] = lds128(st + un * 64 + 32 * uh);
+    c[1] = lds128(st + un * 64 + 32 * uh + 16);
+    const unsigned short nr = lds16(st + BN * 64 + uh * BN * 2 + un * 2);
+    unpack_store(sbase + W3_K, saddr, c);
+    float nf = __half2float(__ushort_as_half(nr));
+    if (!uh) nf = fmaxf(__fmul_rn(nf, kscale), 1.0e-30f);  // -inf * k stays -inf for masked keys (zeroed norms)
+    sN[(vi & 1) * 2 * BN + uh * BN + un] = nf;
+    const uint32_t mx = __reduce_max_sync(0xffffffffu, uh ? __float_as_uint(fabsf(nf)) : 0u);
+    if (lane == 0) sVm[(vi & 1) * 4 + w] = mx;
+  };
+  auto unpack_v = [&](int vi) {
+    const uint32_t st = sbase + W3_VR + (vi & 1) * (BN * 64);
+    mbar_wait(mbV + 8 * (vi & 1), (vi >> 1) & 1);
+    uint4 c[2];
+    c[0] = lds128(st + un * 64 + 32 * uh);
+    c[1] = lds128(st + un * 64 + 32 * uh + 16);
+    unpack_store(sbase + W3_V, saddr, c);
+  };
+
+  float o[64];
+#pragma unroll
+  for (int i = 0; i < 64; ++i) o[i] = 0.f;
+  float s[32];
+  uint32_t pa[4][4];                 // P (p * vnorm, FP16) of the softmax'ed block, A-fragment order
+  float m0 = -1.0e20f, m1 = -1.0e20f, l0 = 0.f, l1 = 0.f;
+  float a0 = 1.f, a1 = 1.f;          // O rescale of the softmax'ed block (applied before its O wgmma)
+
+  auto issue_s = [&]() {
+    const uint64_t dQ = gdesc(sbase + W3_Q, 16, 1024), dK = gdesc(sbase + W3_K, 16, 1024);
+#pragma unroll
+    for (int ks = 0; ks < 8; ++ks) {
+      const uint64_t off = static_cast<uint64_t>(((ks >> 2) * (BN * 128) + (ks & 3) * 32) >> 4);
+      wgmma_s_ss(s, dQ + off, dK + off, ks > 0);
+    }
+  };
+  auto issue_o = [&]() {
+    const uint64_t dP = gdesc(sbase + W3_P, 16, 1024), dV = gdesc(sbase + W3_V, BN * 128, 1024);
+#pragma unroll
+    for (int ks = 0; ks < 4; ++ks)
+      wgmma_o_ss(o, dP + static_cast<uint64_t>((ks * 32) >> 4), dV + static_cast<uint64_t>((ks * 2048) >> 4), 1);
+  };
+  auto rescale_o = [&]() {
+    if (__any_sync(0xffffffffu, a0 != 1.f || a1 != 1.f)) {
+#pragma unroll
+      for (int j = 0; j < 16; ++j) {
+        o[4 * j + 0] = __fmul_rn(o[4 * j + 0], a0); o[4 * j + 1] = __fmul_rn(o[4 * j + 1], a0);
+        o[4 * j + 2] = __fmul_rn(o[4 * j + 2], a1); o[4 * j + 3] = __fmul_rn(o[4 * j + 3], a1);
+      }
+    }
+  };
+
+  // softmax of virtual iteration vj (S in s): p = ex2(fma(s, k, -m)) with the running max m; P = FP16(p * vnorm)
+  auto softmax = [&](auto main_c, int vj) {
+    constexpr bool MAIN = decltype(main_c)::value;      // block below L0: every key visible to every row
+    a0 = 1.f; a1 = 1.f;
+    if (!wact) {
+#pragma unroll
+      for (int i = 0; i < 16; ++i) pa[i >> 2][i & 3] = 0u;
+      return;
+    }
+    const float* nK = sN + (vj & 1) * 2 * BN;
+    const float* nV = nK + BN;
+    if constexpr (!MAIN) {
+      int it, pp;
+      vmap(vj, it, pp);
+      const int jb = j0 + it * BN;
+      const bool full = (!PATHS || pp < 0) && jb + BN - 1 <= L0 && jb + BN - 1 < j1;
+      if (!full) {
+#pragma unroll
+        for (int j = 0; j < 8; ++j)
+#pragma unroll
+          for (int e = 0; e < 2; ++e) {
+            const int pos = jb + 8 * j + 2 * q + e;
+            bool v0, v1;
+            if (PATHS && pp >= 0) {
+              const int own0 = t0 < T ? __ldg(PI + 1 + t0) : -1, own1 = t1 < T ? __ldg(PI + 1 + t1) : -1;
+              const int dep0 = t0 < T ? __ldg(PI + 17 + t0) : 0, dep1 = t1 < T ? __ldg(PI + 17 + t1) : 0;
+              v0 = own0 == pp && pos < j1 && pos - L0 <= dep0;
+              v1 = own1 == pp && pos < j1 && pos - L0 <= dep1;
+            } else {
+              v0 = pos <= lim0 && pos < j1;
+              v1 = pos <= lim1 && pos < j1;
+            }
+            if (!v0) s[4 * j + e] = -INFINITY;
+            if (!v1) s[4 * j + 2 + e] = -INFINITY;
+          }
+      }
+    }
+    const uint4 vm4 = *reinterpret_cast<const uint4*>(sVm + (vj & 1) * 4);
+    const float vmax = __uint_as_float(max(max(vm4.x, vm4.y), max(vm4.z, vm4.w)));
+    float ta0 = 0.f, tb0 = 0.f, ta1 = 0.f, tb1 = 0.f;
+#pragma unroll
+    for (int j = 0; j < 8; ++j) {
+      const float2 kk = *reinterpret_cast<const float2*>(nK + 8 * j + 2 * q);
+      const float2 vv = *reinterpret_cast<const float2*>(nV + 8 * j + 2 * q);
+      const float p00 = ex2(__fmaf_rn(s[4 * j + 0], kk.x, -m0)), p01 = ex2(__fmaf_rn(s[4 * j + 1], kk.y, -m0));
+      const float p10 = ex2(__fmaf_rn(s[4 * j + 2], kk.x, -m1)), p11 = ex2(__fmaf_rn(s[4 * j + 3], kk.y, -m1));
+      ta0 = __fadd_rn(ta0, p00); tb0 = __fadd_rn(tb0, p01);
+      ta1 = __fadd_rn(ta1, p10); tb1 = __fadd_rn(tb1, p11);
+      pa[j >> 1][(j & 1) * 2 + 0] = pack(__fmul_rn(p00, vv.x), __fmul_rn(p01, vv.y));
+      pa[j >> 1][(j & 1) * 2 + 1] = pack(__fmul_rn(p10, vv.x), __fmul_rn(p11, vv.y));
+    }
+    float ts0 = __fadd_rn(ta0, tb0), ts1 = __fadd_rn(ta1, tb1);
+    // every p * vnorm of a row is <= its partial sum times the tile's max V norm: keep that <= 2^15 (finite FP16)
+    constexpr float PMAX = 32768.f;
+    int f0 = !(__fmul_rn(ts0, vmax) <= PMAX), f1 = !(__fmul_rn(ts1, vmax) <= PMAX);
+    if (__any_sync(0xffffffffu, f0 | f1)) {
+      float mx0 = -INFINITY, mx1 = -INFINITY;
+#pragma unroll
+      for (int j = 0; j < 8; ++j) {
+        const float2 kk = *reinterpret_cast<const float2*>(nK + 8 * j + 2 * q);
+        mx0 = fmaxf(mx0, fmaxf(__fmul_rn(s[4 * j + 0], kk.x), __fmul_rn(s[4 * j + 1], kk.y)));
+        mx1 = fmaxf(mx1, fmaxf(__fmul_rn(s[4 * j + 2], kk.x), __fmul_rn(s[4 * j + 3], kk.y)));
+      }
+      mx0 = fmaxf(mx0, __shfl_xor_sync(0xffffffffu, mx0, 1));
+      mx1 = fmaxf(mx1, __shfl_xor_sync(0xffffffffu, mx1, 1));
+      mx0 = fmaxf(mx0, __shfl_xor_sync(0xffffffffu, mx0, 2));
+      mx1 = fmaxf(mx1, __shfl_xor_sync(0xffffffffu, mx1, 2));
+      f0 |= __shfl_xor_sync(0xffffffffu, f0, 1); f1 |= __shfl_xor_sync(0xffffffffu, f1, 1);
+      f0 |= __shfl_xor_sync(0xffffffffu, f0, 2); f1 |= __shfl_xor_sync(0xffffffffu, f1, 2);
+      // one row (r) of this thread with the tile's exact max: p <= 1, so p * vnorm <= vnorm (finite)
+      auto row = [&](auto r_c, float nm) -> float {
+        constexpr int r = decltype(r_c)::value;
+        float ta = 0.f, tb = 0.f;
+#pragma unroll
+        for (int j = 0; j < 8; ++j) {
+          const float2 kk = *reinterpret_cast<const float2*>(nK + 8 * j + 2 * q);
+          const float2 vv = *reinterpret_cast<const float2*>(nV + 8 * j + 2 * q);
+          const float x0 = ex2(__fmaf_rn(s[4 * j + 2 * r + 0], kk.x, nm));
+          const float x1 = ex2(__fmaf_rn(s[4 * j + 2 * r + 1], kk.y, nm));
+          ta = __fadd_rn(ta, x0); tb = __fadd_rn(tb, x1);
+          pa[j >> 1][(j & 1) * 2 + r] = pack(__fmul_rn(x0, vv.x), __fmul_rn(x1, vv.y));
+        }
+        return __fadd_rn(ta, tb);
+      };
+      if (f0) {
+        const float n0 = fmaxf(fmaxf(m0, mx0), -1.0e20f);
+        a0 = ex2(__fsub_rn(m0, n0)); m0 = n0;
+        ts0 = row(IntC<0>{}, -m0);
+      }
+      if (f1) {
+        const float n1 = fmaxf(fmaxf(m1, mx1), -1.0e20f);
+        a1 = ex2(__fsub_rn(m1, n1)); m1 = n1;
+        ts1 = row(IntC<1>{}, -m1);
+      }
+    }
+    l0 = __fadd_rn(__fmul_rn(l0, a0), ts0);
+    l1 = __fadd_rn(__fmul_rn(l1, a1), ts1);
+  };
+  auto store_p = [&]() {             // P fragments -> P tile (128B swizzle, K-major A operand of the O wgmma)
+    const int mi = lane >> 3, rr = lane & 7;
+    const uint32_t rowa = sbase + W3_P + (16 * w + (mi & 1) * 8 + rr) * 128;
+#pragma unroll
+    for (int kk = 0; kk < 4; ++kk)
+      stsm4(rowa + (((2 * kk + (mi >> 1)) ^ rr) << 4), pa[kk][0], pa[kk][1], pa[kk][2], pa[kk][3]);
+  };
+
+  // ---- prologue: barriers; blocks 0, 1 in flight; Q tile; V / P tiles zeroed (step 0 runs O += 0 * 0); K_0 unpacked
+  if (tid == 0) {
+    mbar_init(mbK, 1); mbar_init(mbK + 8, 1); mbar_init(mbV, 1); mbar_init(mbV + 8, 1);
+    mbar_fence_init();
+  }
+  __syncthreads();
+  if (nv > 0) { fill_k(0); fill_v(0); }
+  if (nv > 1) { fill_k(1); fill_v(1); }
+  {
+    const __half* qb = Q + static_cast<int64_t>(kv) * ROWS * D;
+    for (int c = tid; c < ROWS * 16; c += NTHR) {
+      const int row = c >> 4, ch = c & 15;
+      sts128(sbase + W3_Q + (ch >> 3) * (ROWS * 128) + row * 128 + (((ch & 7) ^ (row & 7)) << 4),
+             *reinterpret_cast<const uint4*>(qb + row * D + ch * 8));
+    }
+    const uint4 z = make_uint4(0u, 0u, 0u, 0u);
+    for (int c = tid; c < (TILE + PT) / 16; c += NTHR) sts128(sbase + W3_V + c * 16, z);
+  }
+  __syncthreads();
+  if (nv > 0) unpack_k(0);
+  fence_async_smem();
+  __syncthreads();
+
+  // step vi (K_vi in the K tile + norms vi staged; P_{vi-1}, V_{vi-1} in the P / V tiles):
+  //   O *= alpha_{vi-1} | issue S_vi, O += P_{vi-1} V_{vi-1} | refill rings (K block vi + 2, V block vi + 1) |
+  //   wait S | softmax_vi | wait O | barrier | store P_vi, unpack K_{vi+1} (+ norms), V_vi | fence + barrier
+  // Each warp's wgmma.wait only covers its own 16 rows, while every warp's slice reads all of the K / V tiles: the
+  // first barrier keeps a fast warp from overwriting them under a slower warp's GEMM.
+  auto step = [&](auto main_c, int vi) {
+    rescale_o();
+#pragma unroll
+    for (int i = 0; i < 64; ++i) freg(o[i]);
+#pragma unroll
+    for (int i = 0; i < 32; ++i) freg(s[i]);
+    wg_fence();
+    issue_s();
+    wg_commit();
+    issue_o();
+    wg_commit();
+    // ring stages of blocks vi (K) and vi - 1 (V) were consumed before the last barrier
+    if (vi + 2 < nv) fill_k(vi + 2);
+    if (vi >= 1 && vi + 1 < nv) fill_v(vi + 1);
+    wg_wait<1>();
+#pragma unroll
+    for (int i = 0; i < 32; ++i) freg(s[i]);
+    softmax(main_c, vi);
+    wg_wait<0>();
+#pragma unroll
+    for (int i = 0; i < 64; ++i) freg(o[i]);
+    __syncthreads();
+    store_p();
+    if (vi + 1 < nv) unpack_k(vi + 1);
+    unpack_v(vi);
+    fence_async_smem();
+    __syncthreads();
+  };
+  int vi = 0;
+  for (; vi < itb; ++vi) step(BoolC<true>{}, vi);
+  for (; vi < nv; ++vi) step(BoolC<false>{}, vi);
+  rescale_o();
+#pragma unroll
+  for (int i = 0; i < 64; ++i) freg(o[i]);
+  wg_fence();
+  issue_o();                         // O += P_{nv-1} V_{nv-1} (nv = 0: the zeroed tiles)
+  wg_commit();
+  wg_wait<0>();
+#pragma unroll
+  for (int i = 0; i < 64; ++i) freg(o[i]);
+
+  l0 = __fadd_rn(l0, __shfl_xor_sync(0xffffffffu, l0, 1));
+  l1 = __fadd_rn(l1, __shfl_xor_sync(0xffffffffu, l1, 1));
+  l0 = __fadd_rn(l0, __shfl_xor_sync(0xffffffffu, l0, 2));
+  l1 = __fadd_rn(l1, __shfl_xor_sync(0xffffffffu, l1, 2));
+  const int64_t ob = (static_cast<int64_t>(kv) * NS + split) * ROWS;
+  float* p0 = PO + (ob + r0) * D;
+  float* p1 = PO + (ob + r1) * D;
+#pragma unroll
+  for (int j = 0; j < 16; ++j) {
+    *reinterpret_cast<float2*>(p0 + 8 * j + 2 * q) = make_float2(__fmul_rn(o[4 * j], vscale), __fmul_rn(o[4 * j + 1], vscale));
+    *reinterpret_cast<float2*>(p1 + 8 * j + 2 * q) = make_float2(__fmul_rn(o[4 * j + 2], vscale),
+                                                                 __fmul_rn(o[4 * j + 3], vscale));
+  }
+  if (q == 0) {
+    PM[ob + r0] = m0; PL[ob + r0] = l0;
+    PM[ob + r1] = m1; PL[ob + r1] = l1;
+  }
+}
+
+template <bool PATHS>
+void w3_launch(torch::Tensor qh, torch::Tensor kc, torch::Tensor kn, torch::Tensor vc, torch::Tensor vn, const int* pi,
+               torch::Tensor pm, torch::Tensor pl, torch::Tensor po, torch::Tensor length, int T, int split_len,
+               int NS, int G, float ks, float vs) {
+  auto kern = wg3_kernel<PATHS>;
+  static bool attr = false;
+  if (!attr) {
+    C10_CUDA_CHECK(cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, W3_SMEM));
+    C10_CUDA_CHECK(cudaFuncSetAttribute(kern, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
+    attr = true;
+  }
+  dim3 grid(NS, kc.size(0));
+  kern<<<grid, NTHR, W3_SMEM, c10::cuda::getCurrentCUDAStream()>>>(
+      reinterpret_cast<const __half*>(qh.data_ptr()), kc.data_ptr<uint8_t>(),
+      reinterpret_cast<const __half*>(kn.data_ptr()), vc.data_ptr<uint8_t>(),
+      reinterpret_cast<const __half*>(vn.data_ptr()), pi, pm.data_ptr<float>(), pl.data_ptr<float>(),
+      po.data_ptr<float>(), length.data_ptr<int64_t>(), kc.stride(0), kn.stride(0), vc.stride(0), vn.stride(0), T,
+      split_len, NS, G, ks, vs);
+  C10_CUDA_KERNEL_LAUNCH_CHECK();
+}
+
+}  // namespace
+
+void wg3_partial(torch::Tensor qh, torch::Tensor kc, torch::Tensor kn, torch::Tensor vc, torch::Tensor vn,
+                 c10::optional<torch::Tensor> paths_opt, torch::Tensor pm, torch::Tensor pl, torch::Tensor po,
+                 torch::Tensor length, int64_t T, int64_t split_len, int64_t NS, int64_t G, double kscale,
+                 double vscale) {
+  const c10::cuda::CUDAGuard guard(qh.device());
+  const float ks = static_cast<float>(kscale), vs = static_cast<float>(vscale);
+  const auto al = [](const void* p) { return (reinterpret_cast<uintptr_t>(p) & 15) == 0; };
+  TORCH_CHECK(al(kc.data_ptr()) && al(vc.data_ptr()) && al(kn.data_ptr()) && al(vn.data_ptr()) &&
+              kn.stride(0) % 8 == 0 && vn.stride(0) % 8 == 0 && split_len % BN == 0, "wg3_partial: alignment");
+  if (paths_opt.has_value())
+    w3_launch<true>(qh, kc, kn, vc, vn, paths_opt.value().data_ptr<int>(), pm, pl, po, length, T, split_len, NS, G,
+                    ks, vs);
+  else
+    w3_launch<false>(qh, kc, kn, vc, vn, nullptr, pm, pl, po, length, T, split_len, NS, G, ks, vs);
+}
+"""
+
+_W3_CPP = """
+#include <torch/extension.h>
+void wg3_partial(torch::Tensor qh, torch::Tensor kc, torch::Tensor kn, torch::Tensor vc, torch::Tensor vn,
+                 c10::optional<torch::Tensor> paths_opt, torch::Tensor pm, torch::Tensor pl, torch::Tensor po,
+                 torch::Tensor length, int64_t T, int64_t split_len, int64_t NS, int64_t G, double kscale,
+                 double vscale);
+"""
+
+W3_CTAS = 3
+
+
+def wg3_source():
+    head = _CUDA_SRC.split("template <bool B> struct BoolC")[0].replace(
+        "@@WGMMA_FNS@@", _wg_fn_ss("wgmma_s_ss", 64, 0) + _wg_fn_ss("wgmma_o_ss", 128, 1))
+    return (head + "template <bool B> struct BoolC { static constexpr bool value = B; };\n"
+            "template <int I> struct IntC { static constexpr int value = I; };\n" + _W3_SRC)
+
+
+_W3_EXT = {}
+_W3_WARNED = []
+
+
+def _w3_ext(device):
+    cap = torch.cuda.get_device_capability(device)
+    if cap not in _W3_EXT:
+        if cap != (9, 0):
+            raise RuntimeError("wg_read_v2 wg3 needs sm_90 (Hopper wgmma / bulk copy)")
+        from torch.utils.cpp_extension import load_inline
+        verbose = bool(os.environ.get("WG_V2_VERBOSE"))
+        flags = ["-O3", "-std=c++17", "-gencode=arch=compute_90a,code=sm_90a", "-fmad=false", "-lineinfo"]
+        if verbose:
+            flags.append("--ptxas-options=-v")
+        _W3_EXT[cap] = load_inline(name="bb_wg_read_v2_wg3_1", cpp_sources=_W3_CPP, cuda_sources=wg3_source(),
+                                   functions=["wg3_partial"], extra_cuda_cflags=flags, verbose=verbose)
+    return _W3_EXT[cap]
+
+
+def wg3_enabled():
+    return os.environ.get("WG_V2_WG3", "0") == "1"
+
+
+def wg3_layout_ok(kc, kn, vc, vn):
+    """The bulk copies need 16-byte aligned code / norm rows: base pointers, and norm head strides (elements) % 8."""
+    return (all(x.data_ptr() % 16 == 0 for x in (kc, kn, vc, vn)) and kn.stride(0) % 8 == 0
+            and vn.stride(0) % 8 == 0)
+
+
 def _build_flags():
-    """Compile-time switches (dev / ablation): WG_V2_FAST, WG_V2_WS, WG_V2_LAZY, WG_V2_ROWSKIP, WG_V2_ONLY_PLAIN."""
+    """Compile-time switches (dev / ablation): WG_V2_FAST, WG_V2_WS, WG_V2_LAZY, WG_V2_ROWSKIP, WG_V2_ONLY_PLAIN,
+    WG_V2_MAINADDR (default 1; 0 = PATHS main tiles use the generic remapped prefetch, for the identity test)."""
     fast = int(os.environ.get("WG_V2_FAST", 0))
     lazy = int(os.environ.get("WG_V2_LAZY", 0))
     rowskip = int(os.environ.get("WG_V2_ROWSKIP", 1))
     only = int(os.environ.get("WG_V2_ONLY_PLAIN", 0))
     ws = os.environ.get("WG_V2_WS", "0")           # "0", "1" or "1:<regs softmax WG>:<regs O WG>"
-    return fast, lazy, rowskip, only, ws
+    mainaddr = int(os.environ.get("WG_V2_MAINADDR", 1))
+    return fast, lazy, rowskip, only, ws, mainaddr
 
 
 def _ext(device):
     cap = torch.cuda.get_device_capability(device)
-    fast, lazy, rowskip, only, ws = _build_flags()
-    key = (cap, fast, lazy, rowskip, only, ws)
+    fast, lazy, rowskip, only, ws, mainaddr = _build_flags()
+    key = (cap, fast, lazy, rowskip, only, ws, mainaddr)
     if key not in _EXT:
         if cap != (9, 0):
             raise RuntimeError("wg_read_v2 needs sm_90 (Hopper wgmma)")
@@ -1532,10 +2056,11 @@ def _ext(device):
         wsp = ws.split(":")
         wsdef = f"#define WG2_WS {int(wsp[0])}\n" + (
             f"#define WG2_WS_REG_S {int(wsp[1])}\n#define WG2_WS_REG_O {int(wsp[2])}\n" if len(wsp) == 3 else "")
-        src = (f"#define WG2_FAST {fast}\n#define WG2_LAZY {lazy}\n#define WG2_ROWSKIP {rowskip}\n" + wsdef
+        src = (f"#define WG2_FAST {fast}\n#define WG2_LAZY {lazy}\n#define WG2_ROWSKIP {rowskip}\n"
+               f"#define WG2_MAINADDR {mainaddr}\n" + wsdef
                + ("#define WG2_ONLY_PLAIN 1\n" if only else "") + cuda_source())
         name = (f"bb_wg_read_v2_p3_f{fast}l{lazy}r{rowskip}" + ("_p" if only else "")
-                + ("" if ws == "0" else "_ws" + ws.replace(":", "_")))
+                + ("" if ws == "0" else "_ws" + ws.replace(":", "_")) + ("" if mainaddr else "_m0"))
         _EXT[key] = load_inline(name=name, cpp_sources=_CPP_SRC, cuda_sources=src,
                                 functions=["wg2_partial", "wg2_prep_q", "wg2_merge"], extra_cuda_cflags=flags,
                                 verbose=verbose)
@@ -1634,6 +2159,25 @@ def wg_causal_decode(q, kc, kn, vc, vn, codebook, rot, *, scale, length, anc=Non
         q = q.contiguous()
     kscale = step * scale * 1.4426950408889634 / math.sqrt(d)
     vscale = step / math.sqrt(d)
+    if wg3_enabled() and anc is None and not harvest:
+        if wg3_layout_ok(kc, kn, vc, vn):
+            # flagged "wg3" read (not row-invariant; see _W3_SRC); plain causal or PATHS
+            qh = torch.empty(hk, ROWS, d, device=q.device, dtype=torch.float16)
+            ext.wg2_prep_q(q, rq, qh, g)
+            ns, split_len = plan(cap, hk, q.device, W3_CTAS)
+            pm = torch.empty(hk * ns * ROWS, device=q.device, dtype=torch.float32)
+            pl = torch.empty_like(pm)
+            po = torch.empty(hk * ns * ROWS, d, device=q.device, dtype=torch.float32)
+            _w3_ext(q.device).wg3_partial(qh, kc, kn, vc, vn, paths.contiguous() if paths is not None else None, pm,
+                                          pl, po, length, t, split_len, ns, g, kscale, vscale)
+            out = torch.empty(t, h, d, device=q.device, dtype=q.dtype)
+            lse = torch.empty(t, h, device=q.device, dtype=torch.float32) if return_lse else None
+            ext.wg2_merge(pm, pl, po, ru, out, lse, ns, g)
+            return (out, lse) if return_lse else out
+        if not _W3_WARNED:
+            import warnings
+            warnings.warn("wg_read_v2: WG_V2_WG3=1 but the KV rows are not 16-byte aligned; using the default build")
+            _W3_WARNED.append(1)
     if kt_enabled() and anc is None and paths is None and not harvest:
         # flagged "kt" read (not row-invariant; see _KT_SRC). prep / merge are the build-independent glue kernels.
         qh = torch.empty(hk, ROWS, d, device=q.device, dtype=torch.float16)
@@ -1735,7 +2279,8 @@ def _cli():
     ap.add_argument("--arms", nargs="+", default=["old", "v8", "new", "fast"],
                     help="old = wg_read; v8 = exp25 fast_read tile v8; new = this kernel, exact build (WG_V2_FAST=0); "
                          "fast = this kernel, WG_V2_FAST=1 build; ws / wsfast = the warp-specialized builds "
-                         "(WG_V2_WS, default 1) exact / FAST; kt = the keys-on-M read (WG_V2_KT=1, not row-invariant)")
+                         "(WG_V2_WS, default 1) exact / FAST; kt = the keys-on-M read (WG_V2_KT=1, not row-invariant); "
+                         "wg3 = the 3-CTA / SM bulk-copy read (WG_V2_WG3=1, not row-invariant)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     from modal_rd.turbo_kv import TurboQuantizer
@@ -1762,11 +2307,12 @@ def _cli():
     ws_env = os.environ.get("WG_V2_WS", "0")
     ws_on = ws_env if ws_env != "0" else "1"
 
-    def with_build(fast, fn, ws="0", kt=0):
+    def with_build(fast, fn, ws="0", kt=0, w3=0):
         def run():
             os.environ["WG_V2_FAST"] = str(fast)
             os.environ["WG_V2_WS"] = ws
             os.environ["WG_V2_KT"] = str(kt)
+            os.environ["WG_V2_WG3"] = str(w3)
             return fn()
         return run
 
@@ -1811,6 +2357,7 @@ def _cli():
                         "ws": with_build(0, mine, ws_on),
                         "wsfast": with_build(1, mine, ws_on),
                         "kt": with_build(0, mine, kt=1),
+                        "wg3": with_build(0, mine, w3=1),
                     }
                     if "v8" in a.arms:
                         from experiments.exp_25_self_spec.fast_read import fast_causal_decode
@@ -1868,25 +2415,26 @@ def _numerics(a, hk, h, d, scale):
                         o = torch.einsum("thgn,hnd->thgd", torch.softmax(sc, -1), yv).reshape(t, h, d) @ quant.rot.float().T
                         lse = torch.logsumexp(sc, -1).reshape(t, h) / math.log(2.0)
                     else:
-                      try:
-                        os.environ["WG_V2_FAST"] = "1" if arm in ("fast", "wsfast") else "0"
-                        os.environ["WG_V2_KT"] = "1" if arm == "kt" else "0"
-                        os.environ["WG_V2_WS"] = (os.environ.get("WG_V2_WS_CFG", "1")
-                                                  if arm in ("ws", "wsfast") else "0")
-                        if arm == "old":
-                            from experiments.exp_31_fast_spec import wg_read
-                            o, lse = wg_read.wg_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=scale,
-                                                              length=length, return_lse=True)
-                        elif arm == "v8":
-                            from experiments.exp_25_self_spec.fast_read import fast_causal_decode
-                            o, lse = fast_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=scale,
-                                                        length=length, return_lse=True, tile_mode="v8")
-                        else:
-                            o, lse = wg_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=scale,
-                                                      length=length, return_lse=True)
-                      except Exception as e:      # noqa: BLE001 (report and keep the other arms)
-                        print(f"  {arm}: {type(e).__name__}: {e}", flush=True)
-                        continue
+                        try:
+                            os.environ["WG_V2_FAST"] = "1" if arm in ("fast", "wsfast") else "0"
+                            os.environ["WG_V2_KT"] = "1" if arm == "kt" else "0"
+                            os.environ["WG_V2_WG3"] = "1" if arm == "wg3" else "0"
+                            os.environ["WG_V2_WS"] = (os.environ.get("WG_V2_WS_CFG", "1")
+                                                      if arm in ("ws", "wsfast") else "0")
+                            if arm == "old":
+                                from experiments.exp_31_fast_spec import wg_read
+                                o, lse = wg_read.wg_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=scale,
+                                                                  length=length, return_lse=True)
+                            elif arm == "v8":
+                                from experiments.exp_25_self_spec.fast_read import fast_causal_decode
+                                o, lse = fast_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=scale,
+                                                            length=length, return_lse=True, tile_mode="v8")
+                            else:
+                                o, lse = wg_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=scale,
+                                                          length=length, return_lse=True)
+                        except Exception as e:      # noqa: BLE001 (report and keep the other arms)
+                            print(f"  {arm}: {type(e).__name__}: {e}", flush=True)
+                            continue
                     err = (o.double() - ref).abs()
                     lerr = (lse.double() - rlse).abs()
                     row[arm] = {"max": err.max().item(), "mean": err.mean().item(), "lse_max": lerr.max().item()}

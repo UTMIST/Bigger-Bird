@@ -224,6 +224,11 @@ def load_prompts(tok, a):
 
 
 def main(argv=None, loaded=None):
+    try:                                 # exp 31: Triton autotune choices identical across processes (every decoder)
+        from experiments.exp_31_fast_spec.autotune_pin import enable as _pin_autotune
+        _pin_autotune()
+    except Exception as e:               # noqa: BLE001  (never block an eval on it)
+        print(f"[eval_facts] autotune_pin not enabled: {e}", flush=True)
     p = argparse.ArgumentParser()
     p.add_argument("--arm", required=True, choices=["evict", "turbo"])
     p.add_argument("--keep", type=int, default=65536)   # 1M default: 85 vs 62 of 100 facts for 16384
@@ -333,6 +338,13 @@ def main(argv=None, loaded=None):
               "facts": {x: [] for x in arms}, "long": {x: [] for x in arms}}
     path = OUT / f"{a.tag}.json"
     jobs = [("facts", r) for r in prompts] + [("long", r) for r in prompts if "long_ids" in r]
+    pcache = None                    # exp 31 prefill cache (fastspec decoders), one object: its background writer
+    if a.prefill_cache != "off" and spec is not None and spec["decoder"] in ("fastspec", "fastspec-plain"):
+        from experiments.exp_31_fast_spec.prefill_cache import PrefillCache
+        pcache = PrefillCache("facts", attn_tag={"rd": "vs", "attn": attn, "arm": a.arm, "keep": a.keep,
+                                                 "evict": EVICT if a.arm == "evict" else None},
+                              tokenizer=getattr(tok, "name_or_path", None), save=a.prefill_cache == "on",
+                              async_save=True)                    # the disk write overlaps the decode
     dec = out = chat = None
     for test, row in jobs:
         # free the previous prompt's decoder (also held by `chat`) and logits before reading the next ~1M prompt
@@ -354,13 +366,7 @@ def main(argv=None, loaded=None):
                            rb=64, fp8_draft_head=True, residual_tail=spec["residual_tail"],
                            read_kernel=spec["read_kernel"], tile_mode=spec["tile_mode"], draft_view=spec["draft_view"],
                            ev_keep=spec["ev_keep"], linears=spec["linears"])
-                pcache = None
-                if a.prefill_cache != "off":
-                    from experiments.exp_31_fast_spec.prefill_cache import PrefillCache
-                    tag = {"rd": "vs", "attn": attn, "arm": a.arm, "keep": a.keep,
-                           "evict": EVICT if a.arm == "evict" else None}
-                    pcache = PrefillCache("facts", attn_tag=tag, tokenizer=getattr(tok, "name_or_path", None),
-                                          save=a.prefill_cache == "on")
+                if pcache is not None:
                     fkw["prefill_cache"] = pcache
                 if spec.get("drafter"):
                     from experiments.exp_31_fast_spec.drafter_glue import prefill_with_drafter
@@ -419,7 +425,7 @@ def main(argv=None, loaded=None):
                            "correct": final_number(textout) == row["answer"]}
                 res.update(idx=row["idx"], tokens=n, prefill_s=prefill_s, peak_gb=torch.cuda.max_memory_allocated() / 1e9,
                            kept=dec.length.item() if a.arm == "evict" else None)
-                if spec is not None and spec["decoder"] in ("fastspec", "fastspec-plain") and pcache is not None:
+                if pcache is not None:
                     res.update(prefill_cache=dict(pcache.last))
                 if spec is not None:
                     res.update(decode=chat.stats, capture_s=capture_s, **decode_summary(chat.stats))
@@ -436,6 +442,8 @@ def main(argv=None, loaded=None):
                           flush=True)
         report["elapsed_s"] = report.get("elapsed_s", 0) + time.perf_counter() - t0
         path.write_text(json.dumps(report, indent=1))
+    if pcache is not None:
+        pcache.flush()                                                  # the last background cache write
     for name in arms:
         f = report["facts"][name]
         if spec is not None:

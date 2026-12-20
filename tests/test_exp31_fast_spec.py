@@ -202,7 +202,9 @@ def test_fast_spec_evict_view_lossless_cuda(tail, view_kw):
                                           backend="triton", read_kernel="wg", draft_view="evict",
                                           ev_keep=32 * nkeep, residual_tail=tail, **view_kw)
     assert int((dec.ev_blocks[:, :, :dec.ev_ns] >= 0).sum()) == dec.L * dec.hk * nkeep
-    assert dec.ev_ngen == ((-(-dec.capacity // 32) - 4000 // 32) if view_kw.get("ev_gen", True) else 0)
+    gen_cap = min(dec.gen_capacity, dec.capacity)       # the tight budget, not the canonical capacity (capacity_for)
+    assert gen_cap == 4000 + 80 + FastSpecDecoder.round_slack_max(11) < dec.capacity
+    assert dec.ev_ngen == ((-(-gen_cap // 32) - 4000 // 32) if view_kw.get("ev_gen", True) else 0)
     assert dec.ev_blocks.shape[-1] == nkeep + dec.ev_ngen + 4 * view_kw.get("ev_dyn", 0)
     first = int(dec.token)
     p2, p1 = int(ids[0, -2]), int(ids[0, -1])
@@ -229,3 +231,97 @@ def test_ev_dyn_update_dedupes_against_static_and_generated_blocks():
     assert tail[0] == [8, -1, 10, 11, -1, -1, -1, -1]                  # 9 static; 100..103 generated
     assert tail[1] == [0, -1, -1, -1, -1, -1, -1, -1]                  # 1, 2, 3 static; empty slot
     assert dec.ev_blocks[0, :, :5].tolist() == [[4, 9, 20, -7, -7], [1, 2, 3, -7, -7]]
+
+
+def test_kernel_split_plan_is_independent_of_max_new_and_gamma_cpu():
+    """The wg / wg2 reads plan their splits from the allocated capacity (kc.shape[1]). It used to be n + max_new +
+    round_slack_max(gmax): long gate idx 14 (n = 979,504, max_new 400) got split_len 14,848 for plain / drafter
+    decoders and 14,976 for self-draft g12, a different reduction order (151 vs 172 tokens). capacity_for depends
+    on the prompt length only (for max_new + slack <= CAP_PAD)."""
+    from experiments.exp_31_fast_spec import wg_read
+    dev = torch.device("cuda", 0)                        # plan() reads only device.index and the SM count
+    old = dict(wg_read._SMS)
+    wg_read._SMS[0] = 132                                # H100 SXM
+    try:
+        n = 979504
+        old_caps = {g: n + 400 + FastSpecDecoder.round_slack_max(g) for g in (0, 12)}
+        assert wg_read.plan(old_caps[0], 8, dev) != wg_read.plan(old_caps[12], 8, dev)     # the bug
+        for n in (979504, 131072 - 1024, 524288 + 17, 1048096, 4000):
+            caps = {FastSpecDecoder.capacity_for(n, m) for m in (0, 16, 400, 672, 1088, 8000)}
+            assert len(caps) == 1 and min(caps) >= n + 8000 + FastSpecDecoder.round_slack_max(16)
+            assert len({wg_read.plan(c, 8, dev) for c in caps}) == 1
+    finally:
+        wg_read._SMS.clear()
+        wg_read._SMS.update(old)
+
+
+def test_plain_output_and_capacity_independent_of_max_new_and_gammas_cpu():
+    """from_prefill's capacity (hence the target's kernel plan) and its plain decode do not depend on max_new or
+    the draft config; gen_capacity (the evicted view's generated-token blocks) keeps the tight budget."""
+    m = _tiny_llama()
+    ids = torch.randint(0, 256, (1, 400), generator=torch.Generator().manual_seed(1))
+    outs, caps = [], set()
+    with torch.inference_mode():
+        for max_new, gammas in ((48, (0,)), (48, (12,)), (300, (7, 12)), (1000, (15,))):
+            dec, _ = FastSpecDecoder.from_prefill(m, ids, max_new, gammas=gammas, k_ws=2, sink=128, window=128,
+                                                  backend="torch")
+            caps.add(dec.capacity)
+            assert dec.gen_capacity == 400 + max_new + FastSpecDecoder.round_slack_max(max(gammas))
+            outs.append(dec.generate(40, gamma=0, graph=False)[0])
+    assert len(caps) == 1 and all(o == outs[0] for o in outs)
+
+
+def test_lookup_tables_keep_the_last_write_for_repeated_keys_cpu():
+    """index_prompt / _lww_copy: duplicate keys get the value of their LAST occurrence (exp 33 sim.Lookup's rule),
+    deterministically; _last_only keeps one (the last) ok row per key."""
+    g = torch.Generator().manual_seed(0)
+    keys = torch.randint(0, 50, (5000,), generator=g)
+    vals = torch.randint(0, 1000, (5000,), generator=g)
+    tab = torch.full((51,), -1, dtype=torch.long)
+    FastSpecDecoder._lww_copy(tab, keys, vals)
+    want = {}
+    for k, v in zip(keys.tolist(), vals.tolist()):
+        want[k] = v
+    assert all(int(tab[k]) == v for k, v in want.items()) and int((tab >= 0).sum()) == len(want)
+    k = torch.tensor([3, 5, 3, 9, 5, 3])
+    ok = torch.tensor([True, True, True, True, True, False])
+    assert FastSpecDecoder._last_only(k, ok).tolist() == [False, False, True, True, True, False]
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
+@pytest.mark.parametrize("block", [1, 3])
+def test_fast_host_check_matches_the_blocking_reads_cuda(block):
+    """generate()'s host check (one pinned async read + one event wait per block) gives the same tokens, round log
+    and decoder state as the old blocking reads, for plain / chain / hierarchical rounds, with a stop on max_tokens
+    and on an EOS that lands inside a round."""
+    from modal_rd.fp8 import install_fp8
+    m = _tiny_llama("cuda", torch.bfloat16)
+    install_fp8(m)
+    g = torch.Generator().manual_seed(3)
+    unit = torch.randint(0, 256, (29,), generator=g)
+    ids = torch.cat([torch.randint(0, 256, (1, 400), generator=g), unit.repeat(6)[None]], 1).cuda()
+    dec, _ = FastSpecDecoder.from_prefill(m, ids, max_new=96, gammas=(4, 8), k_ws=2, sink=128, window=128,
+                                          rb=64, backend="triton")
+    first, p2, p1 = int(dec.token), int(ids[0, -2]), int(ids[0, -1])
+    plain, _ = dec.generate(60, gamma=0)
+    eos = plain[37]
+    try:
+        for kw in (dict(gamma=0), dict(gamma=8), dict(gamma=8, n_dfwd=2, hier_k=4)):
+            for stop in (dict(max_tokens=53), dict(max_tokens=60, eos=(eos,))):
+                got = []
+                for fast in (False, True):
+                    FastSpecDecoder.FAST_HOST_CHECK = fast
+                    dec.rewind_to(0, first, prev2=p2, prev1=p1, reset_lookup=True)
+                    with torch.inference_mode():                 # run counters: rewind_to keeps them
+                        for c in (dec.rounds, dec.acc_log, dec.sib_hits):
+                            c.zero_()
+                    toks, info = dec.generate(block=block, **stop, **kw)
+                    info.pop("seconds")
+                    got.append((toks, info, [x.clone() for x in dec._state()]))
+                (t0, i0, s0), (t1, i1, s1) = got
+                assert t0 == t1 and i0 == i1, (kw, stop)
+                assert t1 == plain[:len(t1)]
+                bad = [i for i, (a, b) in enumerate(zip(s0, s1)) if not torch.equal(a, b)]
+                assert not bad, (kw, stop, bad)
+    finally:
+        FastSpecDecoder.FAST_HOST_CHECK = True

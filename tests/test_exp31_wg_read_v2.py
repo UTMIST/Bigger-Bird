@@ -251,6 +251,72 @@ def test_wg_read_v2_bit_equal_wg_read_tree_harvest_paths():
             assert torch.equal(x, y), f"differs from wg_read with {sorted(kw)}"
 
 
+# production-like DEFAULT_EXT tree (k4 D8 T12 + lookup 3 shape: 6 paths), for the main-tile addressing identity test
+TREE_PROD = [-1, 0, 0, 0, 0, 1, 5, 6, 7, 8, 9, 10, 5, 0, 13, 14]
+
+
+def _paths_both_addr(monkeypatch, *args, **kw):
+    """(default build, WG_V2_MAINADDR=0 build) results of one call (same FAST setting)."""
+    from experiments.exp_31_fast_spec.wg_read_v2 import wg_causal_decode
+    a = wg_causal_decode(*args, **kw)
+    monkeypatch.setenv("WG_V2_MAINADDR", "0")
+    try:
+        b = wg_causal_decode(*args, **kw)
+    finally:
+        monkeypatch.delenv("WG_V2_MAINADDR")
+    return a, b
+
+
+@h100
+@pytest.mark.parametrize("tree", ["chain16", "prod", "bushy16"])
+@pytest.mark.parametrize("cap_extra", [32, 8192 + 1154])
+def test_paths_main_addressing_bit_identical(monkeypatch, tree, cap_extra):
+    """PATHS main tiles prefetched without the path remap (default) == the generic remapped prefetch
+    (WG_V2_MAINADDR=0), output and LSE bit for bit (also with harvest), for L0 sweeping the boundary tile position
+    within a split (itb = 0..7 + the loop edge vi + 5 < itb) at L0 % 64 = 0 / 32 / 56, and two capacities."""
+    from experiments.exp_31_fast_spec.wg_read_v2 import paths_from_parents, plan
+    parents = TREE_PROD if tree == "prod" else TREES[tree]
+    t = len(parents)
+    d, hk, h = 128, 8, 32
+    scale = d ** -0.5
+    pi = paths_from_parents(parents, "cuda")
+    q = torch.randn(t, h, d, generator=torch.Generator().manual_seed(7)).cuda().bfloat16()
+    _, split_len = plan(40000 + cap_extra, hk, torch.device("cuda"))
+    base = (40000 // split_len - 2) * split_len      # a split start: L0 = base + 64 k + off gives itb = k
+    l0s = [base + 64 * k + off for k in (0, 1, 2, 3, 4, 5, 6, 7) for off in (0, 32, 56)] + [39960]
+    quant, kc, kn, vc, vn = _make_cache(hk, 40000 + cap_extra, d, 40000 + t, seed=21)
+    rot = quant.rot.float().contiguous()
+    for l0 in l0s:
+        length = torch.tensor([l0], dtype=torch.int64, device="cuda")
+        for kw in (dict(paths=pi, return_lse=True), dict(paths=pi, harvest=True, return_lse=True)):
+            a, b = _paths_both_addr(monkeypatch, q, kc, kn, vc, vn, quant.c_list, rot, scale=scale, length=length,
+                                    **kw)
+            for x, y in zip(a, b):
+                assert torch.equal(x, y), f"{tree} L0={l0} cap+{cap_extra} {sorted(kw)}: main addressing differs"
+
+
+@h100
+def test_paths_main_addressing_bit_identical_1m(monkeypatch):
+    """Same identity at the production shape: 1M, L0 = 1048096 (% 64 = 32), capacity 1049250, the 6-path tree."""
+    from experiments.exp_31_fast_spec.wg_read_v2 import paths_from_parents
+    d, hk, h, t = 128, 8, 32, 16
+    l0, cap = 1048096, 1049250
+    g = torch.Generator(device="cuda").manual_seed(4)
+    from modal_rd.turbo_kv import TurboQuantizer
+    quant = TurboQuantizer(d, 4, "cuda", seed=0)
+    kc = torch.randint(0, 256, (hk, cap, d // 2), dtype=torch.uint8, device="cuda", generator=g)
+    vc = torch.randint(0, 256, (hk, cap, d // 2), dtype=torch.uint8, device="cuda", generator=g)
+    kn = (torch.rand(hk, cap, device="cuda", generator=g) * 3 + 1).half()
+    vn = (torch.rand(hk, cap, device="cuda", generator=g) * 3 + 1).half()
+    rot = quant.rot.float().contiguous()
+    q = torch.randn(t, h, d, device="cuda", generator=g).bfloat16()
+    length = torch.tensor([l0], dtype=torch.int64, device="cuda")
+    pi = paths_from_parents(TREE_PROD, "cuda")
+    a, b = _paths_both_addr(monkeypatch, q, kc, kn, vc, vn, quant.c_list, rot, scale=d ** -0.5, length=length,
+                            paths=pi, return_lse=True)
+    assert torch.equal(a[0], b[0]) and torch.equal(a[1], b[1])
+
+
 # ---- flagged "kt" read (WG_V2_KT=1): keys on M, NOT row-invariant; same math, so accuracy is checked against the
 # reference with the exact build's tolerance and its error is compared with the exact build's on the same inputs.
 def test_kt_perm_cpu():
@@ -333,6 +399,174 @@ def test_kt_falls_back_for_tree_harvest_paths(monkeypatch):
     for kw in ({"anc": anc}, {"paths": paths}, {"harvest": True}):
         a = wg_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=d ** -0.5, length=length, **kw)
         b = _kt_call(monkeypatch, q, kc, kn, vc, vn, quant.c_list, rot, scale=d ** -0.5, length=length, **kw)
+        a = a[0] if isinstance(a, tuple) else a
+        b = b[0] if isinstance(b, tuple) else b
+        assert torch.equal(a, b)
+
+
+# ---- flagged "wg3" read (WG_V2_WG3=1): 3 CTAs / SM, bulk-copy K / V rings, Q / P in SMEM; plain causal and PATHS.
+# NOT row-invariant (stale-max softmax); same math, so it is checked against the reference with the exact build's
+# tolerance, against the exact build's outputs, and PATHS rows against the default build's PATHS rows.
+def test_wg3_layout_ok_cpu():
+    from experiments.exp_31_fast_spec.wg_read_v2 import wg3_layout_ok
+    kc = torch.zeros(4, 64, 64, dtype=torch.uint8)
+    kn = torch.ones(4, 64, dtype=torch.float16)
+    assert wg3_layout_ok(kc, kn, kc, kn)
+    kn_odd = torch.ones(4, 61, dtype=torch.float16)
+    assert not wg3_layout_ok(kc[:, :61], kn_odd, kc[:, :61], kn_odd)
+
+
+def _w3_call(monkeypatch, *args, **kw):
+    """Run wg_causal_decode with WG_V2_WG3=1; returns (result, number of wg3 kernel launches)."""
+    from experiments.exp_31_fast_spec import wg_read_v2 as w
+    calls = []
+    real = w._w3_ext
+
+    class Spy:
+        def __init__(self, ext):
+            self.ext = ext
+
+        def wg3_partial(self, *a):
+            calls.append(1)
+            return self.ext.wg3_partial(*a)
+
+    monkeypatch.setattr(w, "_w3_ext", lambda dev: Spy(real(dev)))
+    monkeypatch.setenv("WG_V2_WG3", "1")
+    try:
+        return w.wg_causal_decode(*args, **kw), len(calls)
+    finally:
+        monkeypatch.setenv("WG_V2_WG3", "0")
+        monkeypatch.setattr(w, "_w3_ext", real)
+
+
+def _cap64(n):
+    return -(-n // 64) * 64
+
+
+@h100
+@pytest.mark.parametrize("l0", [5, 70, 150, 700, 4096, 20000])
+@pytest.mark.parametrize("qs", [1.0, 16.0])
+def test_wg3_matches_reference(monkeypatch, l0, qs):
+    from experiments.exp_31_fast_spec.wg_read_v2 import wg_causal_decode
+    from tests.test_exp31_kernels import _dense_causal_ref
+
+    d, hk, h = 128, 8, 32
+    scale = d ** -0.5
+    for t in (1, 2, 3, 5, 8, 12, 16):
+        cap = _cap64(l0 + t + 40)
+        quant, kc, kn, vc, vn = _make_cache(hk, cap, d, l0 + t, seed=l0 + t)
+        rot = quant.rot.float().contiguous()
+        q = (torch.randn(t, h, d, generator=torch.Generator().manual_seed(7 + t)) * qs).cuda().bfloat16()
+        length = torch.tensor([l0], dtype=torch.int64, device="cuda")
+        (out, lse), n3 = _w3_call(monkeypatch, q, kc, kn, vc, vn, quant.c_list, rot, scale=scale, length=length,
+                                  return_lse=True)
+        assert n3 == 1
+        ex, ex_lse = wg_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=scale, length=length,
+                                      return_lse=True)
+        ref, s_ref = _dense_causal_ref(quant, q, kc, kn, vc, vn, l0, scale)
+        err = (out.float() - ref.float()).abs().max().item()
+        err_ex = (ex.float() - ref.float()).abs().max().item()
+        assert torch.isfinite(out).all() and err < 2e-2, (t, err, err_ex)
+        ref_lse = torch.logsumexp(s_ref, dim=-1).view(t, h) * 1.4426950408889634
+        assert (lse - ref_lse).abs().max().item() < 6e-2
+        assert (out.float() - ex.float()).abs().max().item() < 2e-2
+        assert (lse - ex_lse).abs().max().item() < 1e-3, t
+
+
+@h100
+def test_wg3_g1_g2(monkeypatch):
+    from tests.test_exp31_kernels import _dense_causal_ref
+
+    d, hk, l0 = 128, 8, 1024
+    scale = d ** -0.5
+    for g in (1, 2):
+        for t in (1, 3, 8, 16):
+            cap = _cap64(l0 + t + 32)
+            quant, kc, kn, vc, vn = _make_cache(hk, cap, d, l0 + t, seed=31 + t)
+            rot = quant.rot.float().contiguous()
+            length = torch.tensor([l0], dtype=torch.int64, device="cuda")
+            q = torch.randn(t, hk * g, d, generator=torch.Generator().manual_seed(13 + g)).cuda().bfloat16()
+            out, n3 = _w3_call(monkeypatch, q, kc, kn, vc, vn, quant.c_list, rot, scale=scale, length=length)
+            assert n3 == 1
+            ref, _ = _dense_causal_ref(quant, q, kc, kn, vc, vn, l0, scale)
+            assert (out.float() - ref.float()).abs().max().item() < 2e-2, (g, t)
+
+
+@h100
+def test_wg3_overflow_guard_large_v_norms(monkeypatch):
+    """V norms in the thousands with peaked scores: the stale-max P (p * vnorm in FP16) must stay finite, and the error
+    must stay at the exact build's (both round Q to FP16, which dominates here: logits are in the hundreds)."""
+    from experiments.exp_31_fast_spec.wg_read_v2 import wg_causal_decode
+    from tests.test_exp31_kernels import _dense_causal_ref
+
+    d, hk, h, l0, t = 128, 8, 32, 9000, 16
+    scale = d ** -0.5
+    quant, kc, kn, vc, vn = _make_cache(hk, _cap64(l0 + t + 40), d, l0 + t, seed=77)
+    vn[:, :l0 + t] = (vn[:, :l0 + t].float() * 1500).half()
+    kn[:, 4000:4100] = 30.0          # a late block of large keys: the running max jumps mid-split
+    rot = quant.rot.float().contiguous()
+    length = torch.tensor([l0], dtype=torch.int64, device="cuda")
+    q = (torch.randn(t, h, d, generator=torch.Generator().manual_seed(3)) * 8).cuda().float()
+    out, n3 = _w3_call(monkeypatch, q, kc, kn, vc, vn, quant.c_list, rot, scale=scale, length=length)
+    assert n3 == 1
+    ex = wg_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=scale, length=length)
+    ref, _ = _dense_causal_ref(quant, q, kc, kn, vc, vn, l0, scale)
+    assert torch.isfinite(out).all()
+    rel = lambda x: ((x.double() - ref.double()).abs().max() / ref.double().abs().max()).item()
+    print(f"rel err wg3 {rel(out):.3g} exact {rel(ex):.3g}")
+    assert rel(out) < 1.5 * rel(ex) + 1e-4, (rel(out), rel(ex))
+
+
+@h100
+@pytest.mark.parametrize("tree", list(TREES))
+@pytest.mark.parametrize("l0_mode", ["tile_straddle", "split_straddle", "mid"])
+def test_wg3_paths_match_default_build(monkeypatch, tree, l0_mode):
+    """Tree verify (PATHS) through wg3 == the default build's PATHS rows (which equal each node's committed-chain
+    step bit for bit) within the cross-build tolerance, for boundaries straddling a tile and a split."""
+    from experiments.exp_31_fast_spec.wg_read_v2 import W3_CTAS, paths_from_parents, plan, wg_causal_decode
+    parents = TREES[tree]
+    t = len(parents)
+    d, hk, h = 128, 8, 32
+    cap = 40000
+    _, split_len = plan(cap, hk, torch.device("cuda"), W3_CTAS)
+    l0 = {"tile_straddle": 5 * 64 + 60, "split_straddle": split_len - 7, "mid": 2 * split_len + 1000}[l0_mode]
+    scale = d ** -0.5
+    quant, kc, kn, vc, vn = _make_cache(hk, cap, d, l0 + t, seed=l0 + t)
+    rot = quant.rot.float().contiguous()
+    q = torch.randn(t, h, d, generator=torch.Generator().manual_seed(11)).cuda().bfloat16()
+    length = torch.tensor([l0], dtype=torch.int64, device="cuda")
+    pi = paths_from_parents(parents, "cuda")
+    (out, lse), n3 = _w3_call(monkeypatch, q, kc, kn, vc, vn, quant.c_list, rot, scale=scale, length=length,
+                              paths=pi, return_lse=True)
+    assert n3 == 1
+    ex, ex_lse = wg_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=scale, length=length, paths=pi,
+                                  return_lse=True)
+    assert torch.isfinite(out).all()
+    assert (out.float() - ex.float()).abs().max().item() < 2e-2
+    assert (lse - ex_lse).abs().max().item() < 1e-3
+    # the chain: same as PATHS with the chain tree
+    (oc, _), _ = _w3_call(monkeypatch, q, kc, kn, vc, vn, quant.c_list, rot, scale=scale, length=length,
+                          paths=paths_from_parents(TREES["chain16"][:t], "cuda"), return_lse=True)
+    (op, _), _ = _w3_call(monkeypatch, q, kc, kn, vc, vn, quant.c_list, rot, scale=scale, length=length,
+                          return_lse=True)
+    assert (oc.float() - op.float()).abs().max().item() < 2e-2
+
+
+@h100
+def test_wg3_falls_back_for_tree_harvest_and_unaligned(monkeypatch):
+    """wg3 serves plain causal and PATHS calls on 16-byte aligned rows; anything else runs the default build."""
+    from experiments.exp_31_fast_spec.wg_read_v2 import wg_causal_decode
+
+    d, hk, h, l0, t = 128, 8, 32, 3000, 5
+    quant, kc, kn, vc, vn = _make_cache(hk, l0 + 61, d, l0 + t, seed=3)      # cap % 8 != 0: unaligned norm rows
+    rot = quant.rot.float().contiguous()
+    q = torch.randn(t, h, d, generator=torch.Generator().manual_seed(5)).cuda().bfloat16()
+    length = torch.tensor([l0], dtype=torch.int64, device="cuda")
+    anc = torch.tensor([1, 3, 5, 9, 17], dtype=torch.int64, device="cuda")
+    for kw in ({"anc": anc}, {"harvest": True}, {}):
+        a = wg_causal_decode(q, kc, kn, vc, vn, quant.c_list, rot, scale=d ** -0.5, length=length, **kw)
+        b, n3 = _w3_call(monkeypatch, q, kc, kn, vc, vn, quant.c_list, rot, scale=d ** -0.5, length=length, **kw)
+        assert n3 == 0
         a = a[0] if isinstance(a, tuple) else a
         b = b[0] if isinstance(b, tuple) else b
         assert torch.equal(a, b)

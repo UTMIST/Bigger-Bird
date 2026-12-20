@@ -19,6 +19,7 @@ class _Dec:
     _h3 = staticmethod(FastSpecDecoder._h3)
     accept_tree = staticmethod(FastSpecDecoder.accept_tree)
     _learn = FastSpecDecoder._learn
+    _last_only = staticmethod(FastSpecDecoder._last_only)
 
     def __init__(self, seed):
         g = torch.Generator().manual_seed(seed)
@@ -156,3 +157,42 @@ def test_fused_drafter_trees_feed_ext_round(k, dd, total, nl):
             x.copy_(y)
         tok2, par2, _ = fu.tree(k, dd, total)
         assert torch.equal(tok2, tok) and torch.equal(par2, par)
+
+
+@cuda
+@pytest.mark.parametrize("seed,td,acc", [(0, 8, 5), (1, 12, 12), (2, 4, 2), (3, 15, 9)])
+def test_duplicate_table_keys_keep_the_last_write(seed, td, acc):
+    """A round whose accepted rows repeat a token / n-gram writes each table key once, from its LAST row, in the
+    fused kernel and in the torch reference alike (a vector store or index_copy_ with duplicate addresses leaves the
+    winner unspecified on CUDA, which made lookup tables, and so acceptance, differ between processes)."""
+    from experiments.exp_31_fast_spec.ext_round import ExtBuffers, accept_torch, ext_accept, ext_prep, prep_torch
+    from experiments.exp_31_fast_spec.wg_read import PATHS_LEN
+    with torch.inference_mode():
+        dtok = torch.full((td,), 7, device="cuda")                      # a chain of the same token
+        dpar = torch.arange(td, device="cuda")                          # node i -> parent i - 1 (0 = root)
+        ref, fus = _Dec(seed), _Dec(seed)
+        recent0 = fus.recent.tolist()
+        toks, parents, pi, depth, anc = prep_torch(ref, dtok, dpar, 0)
+        buf = ExtBuffers(1 + td, PATHS_LEN, fus.dev)
+        ext_prep(fus, buf, dtok, dpar, 0)
+        pred = torch.full((1 + td,), 500, device="cuda")
+        pred[:acc] = 7                                                  # rows 0 .. acc-1 predict 7: accept acc
+        pred[acc] = 99 + seed                                           # the bonus token after the last accepted
+        path, emit, nacc, src, dst = accept_torch(ref, toks, parents, pred, depth, anc)
+        ext_accept(fus, buf, pred)
+        assert int(nacc) == acc + 1 and torch.equal(buf.emit, emit)
+        rows = recent0[:2] + toks[:acc + 1].tolist()      # (v0, v1, v2) of accepted row r: rows[r .. r+2] (toks[0] = root)
+        want = {}
+        for r in range(acc + 1):                                         # last write wins, row order
+            want[("tr", rows[r + 2])] = int(emit[r])
+            want[("bi", int(fus._h2(rows[r + 1], rows[r + 2])))] = int(emit[r])
+            want[("tri", int(fus._h3(rows[r], rows[r + 1], rows[r + 2])))] = int(emit[r])
+        for d in (ref, fus):
+            for (tab, k), v in want.items():
+                assert int(getattr(d, tab + "_next")[k]) == v, (tab, k)
+        assert int(fus.tr_next[7]) == 99 + seed
+        a, b = ref.clone_state(), fus.clone_state()
+        for k in a:
+            if k in ("tr_next", "bi_next", "tri_next"):
+                a[k], b[k] = a[k][:-1], b[k][:-1]
+            assert torch.equal(a[k], b[k]), k

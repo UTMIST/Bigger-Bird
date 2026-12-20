@@ -4,9 +4,9 @@
     dec, prefill_s, prime_s, first = prefill_with_drafter(model, ids, rt, max_new, **from_prefill_kwargs)
     toks, info = dec.generate(n, eos, ext=default_ext(n_ctx))
 
-The prompt is prefilled except its last `tail` tokens. Those are appended with extend(): tapped target rows (the
-plain step's kernels, row-invariant) that also advance the drafter's ring, so the drafter starts with the last
-`tail` rows of context, as exp 33's e2e primed it. The drafter state is snapshot after priming:
+The whole prompt is prefilled (the plain path's target state). The drafter is primed on the last `tail` prompt tokens by
+FastSpecDecoder.prime_drafter: tapped decode-path rows advance its ring, then the target is restored bit for bit. The
+drafter state is snapshot after priming:
 rewind_to(step0, ..., reset_lookup=True, reset_drafter=True) puts every benchmark arm back at the same state.
 
 Default (David, 2026-12-19): the drafter at EVERY length (128K included); self-drafting (fast_spec.DEFAULT_ARM, no
@@ -51,17 +51,22 @@ def tap_layers(n_layers):
 
 @torch.inference_mode()
 def prefill_with_drafter(model, ids, rt, max_new, tail=PRIME_TAIL, **kw):
-    """FastSpecDecoder.from_prefill(ids[:, :-tail]) + attach_drafter(rt) + extend(tail) (tapped; primes the drafter;
-    re-indexes the evicted draft view from the prompt's true last rows, so the self-draft arm on this decoder sees the
-    view a full-prompt prefill gives) + snapshot_drafter(). Returns (dec, prefill_s, prime_s, pending token). kw: from_prefill's keyword arguments."""
+    """FastSpecDecoder.from_prefill(ids) (the WHOLE prompt: the target state is exactly the plain prefill's, the
+    gated path) + attach_drafter(rt) + prime_drafter(the last `tail` prompt tokens: tapped rows advance the
+    drafter's ring, then the target is restored bit for bit) + snapshot_drafter(). Returns (dec, prefill_s,
+    prime_s, pending token). kw: from_prefill's keyword arguments.
+
+    Jobs before 2026-12-19 evening prefilled ids[:, :-tail] and extend()ed the tail, which encoded the question with
+    the decode kernels instead of the prefill: lossless against its own plain, but not the gated target state (the
+    full-stack gate 11837099 / 11838676 failed on it)."""
     from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
     tail = max(2, min(int(tail), ids.shape[1] - 2))
-    dec, prefill_s = FastSpecDecoder.from_prefill(model, ids[:, :-tail], max_new + tail, **kw)
+    dec, prefill_s = FastSpecDecoder.from_prefill(model, ids, max_new, **kw)
     rt.reset()
     dec.attach_drafter(rt, tap_layers(dec.L))
     torch.cuda.synchronize()
     t0 = time.perf_counter()
-    first = dec.extend(ids[0, -tail:].tolist(), reindex_evict=True)   # evicted view scored by the true last rows
+    dec.prime_tail_agrees = dec.prime_drafter(ids[0, -tail:].tolist())
     torch.cuda.synchronize()
     dec.snapshot_drafter()
-    return dec, prefill_s, time.perf_counter() - t0, first
+    return dec, prefill_s, time.perf_counter() - t0, int(dec.token)

@@ -106,6 +106,64 @@ def exp33_prompts(tok, lengths, cache):
     return {L: allp.get(L, []) for L in lengths}
 
 
+# Question templates outside exp 33's training pools (data.GENERIC / SPECIFIC / FOLLOW): the review found six of the
+# eight bench prompts per length use the templates the drafter was fine-tuned on (documents are held out, the
+# question shapes are not). ood_prompts puts these on the SAME held-out documents, so only the template changes.
+OOD_TASKS = [
+    "Translate the first few sentences of the {kind} above into French, then list five hard words from it with "
+    "English definitions.",
+    "Write a poem of about twelve lines inspired by the {kind} above.",
+    "List the people, places and organisations named in the {kind} above, one per line, each with a one-line note.",
+    "Write a dialogue in which two experts argue about the strengths and weaknesses of the {kind} above.",
+    "Write a numbered timeline of the events, steps or sections of the {kind} above.",
+    "Write a letter to a friend saying whether you would recommend the {kind} above, and why.",
+]
+
+
+def ood_check(tasks=OOD_TASKS):
+    """No OOD template shares its wording with a training template (first 5 words, any pool)."""
+    from experiments.exp_33_long_drafter import data as D
+    train = [t for t, _ in D.GENERIC + D.FOLLOW] + [t for v in D.SPECIFIC.values() for t, _ in v]
+    head = lambda t: " ".join(t.split()[:5]).lower()
+    bad = [t for t in tasks if any(head(t) == head(u) or t == u for u in train)]
+    if bad:
+        raise ValueError(f"OOD templates overlap the drafter's training templates: {bad}")
+
+
+def ood_prompts(tok, lengths, cache):
+    """{length: [(source, ids)]}: exp33_prompts' held-out documents with OOD_TASKS questions (rotating per length so
+    every source meets several templates across lengths). Cached."""
+    ood_check()
+    path = Path(cache) / "honest_ood_evalv2.pt"
+    if path.exists():
+        allp = torch.load(path)
+    else:
+        from experiments.exp_33_long_drafter import data as D
+        ids_of = lambda x: tok(x, add_special_tokens=False)["input_ids"]
+        pre_t, suf_t, _, _ = D.chat_template_parts(tok)
+        pre, suf, sep = ids_of(pre_t), ids_of(suf_t), ids_of("\n\n")
+        allp = {}
+        ref = Path(cache) / "honest_exp33_evalv2.pt"
+        ref = torch.load(ref) if ref.exists() else None
+        seen = {}
+        for i, t in enumerate(D.eval_plan_v2(tok, max_new=1024)):      # same documents as exp33_prompts
+            li = D.EVAL2_LENGTHS.index(t.target_len)
+            q = OOD_TASKS[(i + li) % len(OOD_TASKS)].replace("{kind}", t.kind)
+            ids = pre + list(t.doc_ids) + sep + ids_of(q) + suf
+            j = seen[t.target_len] = seen.get(t.target_len, -1) + 1
+            if ref is not None:                                         # the documents must be exp33_prompts' own
+                r = ref[t.target_len][j]
+                k = len(pre) + len(t.doc_ids) + len(sep)
+                if r["source"] != t.source or r["ids"][:k].tolist() != ids[:k]:
+                    raise RuntimeError(f"OOD document {t.target_len}/{j} differs from exp33_prompts'")
+            allp.setdefault(t.target_len, []).append({"source": t.source, "question": q,
+                                                      "ids": torch.tensor(ids, dtype=torch.int32)})
+            print(f"built OOD prompt {t.source} L={t.target_len}: {len(ids)} tokens: {q[:60]}", flush=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(allp, path)
+    return {L: allp.get(L, []) for L in lengths}
+
+
 def gen(dec, first, p2, p1, eos, n, kw, s0=0):
     dec.rewind_to(s0, first, prev2=p2, prev1=p1, reset_lookup=True, reset_drafter=dec._rt0 is not None)
     toks, info = dec.generate(n, eos=eos, graph=True, **kw)
@@ -124,7 +182,8 @@ def run_prompt(model, eos, ids_cpu, length, label, old, a, rt=None):
     gc.collect()
     torch.cuda.empty_cache()
     kw = dict(gammas=(11, 12), k_ws=16, sink=128, window=256, ema_decay=0.85, rb=64, fp8_draft_head=True,
-              read_kernel=a.read_kernel, capture_evict_q=True, linears=a.linears, **view)
+              read_kernel=a.read_kernel, capture_evict_q=True, linears=a.linears,
+              suffix_lookup=bool(a.lsfx) and rt is not None, **view)
     pc = None
     if a.prefill_cache != "off":
         from experiments.exp_31_fast_spec.prefill_cache import PrefillCache
@@ -139,11 +198,16 @@ def run_prompt(model, eos, ids_cpu, length, label, old, a, rt=None):
         dec, prefill_s = FastSpecDecoder.from_prefill(model, ids, max(a.lens) + 64, **kw)
         first = int(dec.token)
     s0 = int(dec.step_i)                                             # every arm starts here
+    fp = lambda x: hashlib.sha256(x.detach().contiguous().cpu().numpy().tobytes()).hexdigest()[:16] \
+        if x is not None else None
+    view_sha = {"ev_blocks": fp(getattr(dec, "ev_blocks", None)), "ws_blocks": fp(dec.ws_blocks),
+                "kv_last_layer": fp(dec.kc[-1][:, :int(dec.length)])}    # self-draft state fingerprints
     row = {"label": label, "length": length, "prompt_tokens": n, "prefill_s": round(prefill_s, 2),
            "index_evict_s": round(dec.ev_index_s, 2), "view": view, "arms": {},
            "prime_tail": a.prime_tail if rt is not None else 0,
            "prime_s": round(prime_s, 2) if prime_s is not None else None,
-           "prefill_cache": dict(pc.last) if pc is not None else None}
+           "prime_tail_agrees": getattr(dec, "prime_tail_agrees", None),   # decode-path tail re-derived `first`
+           "prefill_cache": dict(pc.last) if pc is not None else None, "state_sha": view_sha}
     key = ("tree", FIXED["gamma"], FIXED["n_dfwd"], FIXED["hier_k"], FIXED["tree_sib"])
     for k in (0, key):                                               # capture first, then reset the tables
         dec.capture(k)
@@ -151,7 +215,7 @@ def run_prompt(model, eos, ids_cpu, length, label, old, a, rt=None):
     plain_ms = 1000.0 * pinfo["seconds"] / max(len(plain), 1)
     row.update(plain_tokens=len(plain), plain_ms_per_token=round(plain_ms, 3), first_token=first,
                plain_sha256={str(m): hashlib.sha256(str(plain[:m]).encode()).hexdigest()[:16]
-                             for m in sorted({*a.lens, 256}) if m <= len(plain)})
+                             for m in sorted({*a.lens, 256})})          # prefix up to m (or to EOS)
     print(f"\n[{label} n={n}] prefill={prefill_s:.1f}s index_evict={dec.ev_index_s:.2f}s "
           f"plain={plain_ms:.2f} ms/tok over {len(plain)}", flush=True)
 
@@ -170,6 +234,14 @@ def run_prompt(model, eos, ids_cpu, length, label, old, a, rt=None):
 
     for n_new in a.lens:
         arm(f"fixed_{n_new}", n_new, FIXED)
+    if a.host_check_ab:                             # plain + self-draft with the old blocking host reads
+        FastSpecDecoder.FAST_HOST_CHECK = False
+        try:
+            arm(f"plain_{max(a.lens)}_oldhost", max(a.lens), dict(gamma=0))
+            arm(f"fixed_{max(a.lens)}_oldhost", max(a.lens), FIXED)
+        finally:
+            FastSpecDecoder.FAST_HOST_CHECK = True
+        arm(f"plain_{max(a.lens)}_newhost", max(a.lens), dict(gamma=0))
     for vname in a.extra_views:                                     # same arm, other draft view, same prefill
         dec.configure_view(**DUMP_VIEWS[vname][0])
         dec.capture(key)
@@ -185,9 +257,25 @@ def run_prompt(model, eos, ids_cpu, length, label, old, a, rt=None):
             name = "ext_k{}_D{}_T{}_l{}".format(*ext)
             for n_new in a.lens:
                 arm(f"{name}_{n_new}", n_new, dict(ext=ext))
+            if a.host_check_ab:                     # same arm, old blocking host reads (generate's loop A/B)
+                FastSpecDecoder.FAST_HOST_CHECK = False
+                try:
+                    arm(f"{name}_{max(a.lens)}_oldhost", max(a.lens), dict(ext=ext))
+                finally:
+                    FastSpecDecoder.FAST_HOST_CHECK = True
             dec.rewind_to(s0, first, prev2=p2, prev1=p1, reset_lookup=True, reset_drafter=True)
             row["ext_parts"][name] = dec.time_ext_parts(ext, iters=10)
             print(f"  ext parts {name} {row['ext_parts'][name]}", flush=True)
+        if a.lsfx:                                  # hit-gated suffix round (HANDOFF 0000L), same state
+            lz = tuple(int(x) for x in a.lsfx.split(","))
+            name = "ext_k{}_D{}_T15_lsfx{}".format(a.lsfx_tree[0], a.lsfx_tree[1], "_".join(map(str, lz)))
+            for n_new in a.lens:
+                try:                                # new path: a failure must not cost the rest of the bench
+                    arm(f"{name}_{n_new}", n_new, dict(ext=(a.lsfx_tree[0], a.lsfx_tree[1], 15, 0), lsfx=lz))
+                except Exception as e:
+                    row["arms"][f"{name}_{n_new}"] = {"error": repr(e)[:500]}
+                    print(f"  {name}_{n_new} FAILED: {e!r}", flush=True)
+                    break
     dec.rewind_to(s0, first, prev2=p2, prev1=p1, reset_lookup=True, reset_drafter=rt is not None)
     row["parts"] = dec.time_parts([FIXED["gamma"]], iters=10, rounds=[key])
     print(f"  parts {row['parts']}", flush=True)
@@ -231,6 +319,9 @@ def build_parser():
     ap.add_argument("--lens", type=int, nargs="+", default=[256, 1024])
     ap.add_argument("--max-exp33", type=int, default=6)
     ap.add_argument("--no-niah", action="store_true")
+    ap.add_argument("--prompt-set", default="exp33", choices=["exp33", "ood", "both"],
+                    help="exp33: exp 33 eval_plan_v2 prompts (drafter training templates, held-out documents); ood: "
+                         "the same documents with OOD_TASKS questions (labels ood_*); both")
     ap.add_argument("--linears", default="exp31", choices=["exp31", "splitk"])
     ap.add_argument("--read-kernel", default="wg2", choices=["wg", "wg2"],
                     help="wg2 (default, = fast_spec.DEFAULT_READ_KERNEL): wg_read_v2; env WG_V2_FAST=1: its FAST build")
@@ -246,7 +337,13 @@ def build_parser():
     ap.add_argument("--prime-tail", type=int, default=1024, help="--drafter: prompt tokens appended tapped")
     ap.add_argument("--prefill-cache", default="on", choices=["on", "read", "off"],
                     help="prefill_cache.PrefillCache('bench'): on = reload or compute + save; read = never save")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--lsfx", default="", help="g_long,n_long,g_short,n_short: also run the hit-gated suffix "
+                    "drafter round (needs --drafter; e.g. 6,5,2,3 = lookup_gate_sim's dev pick)")
+    ap.add_argument("--lsfx-tree", type=int, nargs=2, default=[4, 8], help="drafter k, depth of the lsfx round")
+    ap.add_argument("--host-check-ab", action="store_true",
+                    help="also time plain / self-draft / drafter arms with generate's old blocking host reads")
+    ap.add_argument("--build-only", action="store_true", help="build and cache the prompt sets (CPU job), then exit")
+    ap.add_argument("--out", default=None)
     return ap
 
 
@@ -262,7 +359,13 @@ def main():
     from modal_rd.fp8 import install_fp8
     tok = load_tok()
     a._tok_name, a._attn_tag = getattr(tok, "name_or_path", None), None
-    ex33 = exp33_prompts(tok, a.tokens, "benchmarks/exp_31_fast_spec/prompts")
+    ex33 = exp33_prompts(tok, a.tokens, "benchmarks/exp_31_fast_spec/prompts") if a.prompt_set != "ood" else {}
+    exood = ood_prompts(tok, a.tokens, "benchmarks/exp_31_fast_spec/prompts") if a.prompt_set != "exp33" else {}
+    if a.build_only:
+        print({L: (len(ex33.get(L, [])), len(exood.get(L, []))) for L in a.tokens}, flush=True)
+        return
+    if not a.out:
+        raise SystemExit("--out is required")
     model = load_model()
     install_fp8(model)
     rt = None
@@ -277,7 +380,8 @@ def main():
     rd_on = False
     t0 = time.time()
     for L in a.tokens:
-        jobs = [(f"{p['source']}{i}", p["ids"], None) for i, p in enumerate(ex33[L][:a.max_exp33])]
+        jobs = [(f"{p['source']}{i}", p["ids"], None) for i, p in enumerate(ex33.get(L, [])[:a.max_exp33])]
+        jobs += [(f"ood_{p['source']}{i}", p["ids"], None) for i, p in enumerate(exood.get(L, [])[:a.max_exp33])]
         if not a.no_niah:
             jobs += [(f"niahdoc{i}", ids, OLD_BEST[L]) for i, ids in
                      enumerate(build_prompts(tok, L, 2, 4.0, "benchmarks/exp_25_self_spec/prompts"))]

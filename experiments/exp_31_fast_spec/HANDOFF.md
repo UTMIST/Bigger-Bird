@@ -79,7 +79,537 @@ Both FAILED, so there are no numbers yet:
   with drafter-shaped trees of up to 15 leaves and the production call (no harvest, no LSE). Each row must equal
   the committed-chain plain step, for wg and wg2. On CPU, `tree_paths` == both kernels' `paths_from_parents` on
   3001 random trees.
-- Rerun: stackS 11820917 / stackM 11820918 (pending).
+- Review fixes (parent, 2026-12-19), all in the rerun:
+  1. **Fused drafter runtime:** `drafter_glue.load_drafter` now returns exp 33's `FusedDraftRuntime` (same
+     interface and state; k4 D8 ~3.4 → ~1.7 ms per draft). `fused=False` gives the reference runtime. On Fir,
+     bbdev2 takes the exp 33 files from `/scratch/dwjj/exp33_snap` (fused_round.py exists only there and on the
+     Mac). New test `test_fused_drafter_trees_feed_ext_round` (3080): its trees feed the fused bookkeeping
+     (PATHS == `paths_from_parents`), and `_rt_state` save / restore replays the same tree. exp 33's own
+     `test_tree_agrees_with_reference[True]` fails on the 3080 (28/80 same node sets); that is draft side only and
+     exp 33's file.
+  2. **Self-draft bias:** `prefill_with_drafter` prefilled `ids[:, :-1024]`, so the evicted view was scored by
+     queries 1024 tokens before the question, and the paired self-draft arm used that view.
+     `extend(..., reindex_evict=True)` now captures the pre-RoPE q rows of the last ev_obs appended rows and reruns
+     `index_evict` over the full prompt.
+     - Prompt-block overlap with a full-prompt prefill's view: 0.88–0.94 (3080, random tiny model), against
+       0.09–0.28 for the stale view.
+     - Not bit-equal: the tail's K / q come from the decode path. That is draft side only.
+     - `index_evict_s` now includes both indexings.
+  3. **Stop inside an ext round:** `generate` only did `rt.n -= drop`, which left `rt.last` (the next tree's root
+     state) at a dropped row. Each round now keeps its drafter rows (`_ext_last`), and `_rewind_drafter` undoes the
+     round and re-advances the kept rows. Tests: `test_rewind_drafter_redoes_the_last_round_cpu`, and
+     `test_stop_inside_a_round_leaves_the_drafter_at_the_cut_cuda` (H100; checks `last` is the cut row's).
+  4. **Prefill-cache key:** the source hash is now transitive over kernels.* / modal_rd.* imports from
+     turbo_kv / attention / fp8. It adds kernels.bigger_bird_flash(_ref) and kernels.turbo_decode.
+- Rerun: stackS 11832136 / stackM 11832137.
+
+> **SUPERSEDED: do not quote these numbers (3.00 / 5.27 / 8.05 etc.).** They ran with the old split priming: the
+> last 1024 prompt tokens were encoded by the decode kernels, a target that scored 17 / 89 / 0 on the gate (0000D2).
+> They also predate the capacity fix (0000F), so their kernel split plan depended on max_new and gamma. The
+> re-baseline on the correct target is in 0000G. Files moved to `benchmarks/exp_31_fast_spec/stack/v1_split_prime/`.
+
+**Results (superseded): stackS 11832136 (128K + 512K) and stackM 11832137 (1M).** Setup: full stack (exp 33 fused drafter +
+wg2 FAST + splitk), 8 held-out prompts per length, every arm match=True. H100 tests: 220/220 on the exact build,
+16/16 on the FAST build (ext hook, PATHS at 1M, prefill cache, stop inside a round). Files:
+`benchmarks/exp_31_fast_spec/stack/`.
+
+ms/token (mean over 8 prompts), 256 / 1024 tokens; drafter = default k4 D8 T12 + lookup 3:
+
+| length | plain | self-draft | drafter | drafter vs stock | drafter vs best plain | drafter vs self-draft | drafter slower on |
+|---|---|---|---|---|---|---|---|
+| 128K | 7.20 | 5.09 / 4.96 | **3.07 / 3.00** | 3.81x / 3.90x (11.7) | 2.30x / 2.35x (7.05) | 1.66x / 1.65x | pg190 |
+| 512K | 14.07 | 7.72 / 7.27 | **5.62 / 5.27** | 4.23x / 4.51x (23.8) | 2.14x / 2.28x (12.03) | 1.37x / 1.38x | none |
+| 1M | 23.44 | 10.43 / 9.03 | **8.95 / 8.05** | 4.53x / 5.05x (40.6) | 2.10x / 2.34x (18.84) | 1.17x / 1.12x | code4, niahdoc0, niahdoc1 |
+
+- **Drafter as default:** it wins at every length on the mean. Per prompt it loses at 128K on pg190 (self-draft
+  tpv ~9.8 on a verbatim continuation) and at 1M on code4 and the two NIAH documents.
+- **Pure tree k8 D6 T15 (1024 tokens):** 3.14 / 5.46 / 8.06, against the default's 3.00 / 5.27 / 8.05. The
+  default stays.
+- **Predicted vs measured** (pred_stack: exp 33 offline tpv × graph-timed fused round, on the 6 documents in the
+  sim), default arm:
+
+  | length | 256 tokens | 1024 tokens | tpv sim vs measured (256) |
+  |---|---|---|---|
+  | 128K | +8.6% | +0.6% | −10.9% (a finding: the sim under-predicts) |
+  | 512K | +2.2% | −2.3% | |
+  | 1M | −4.9% | −6.7% | |
+
+  Per-prompt gaps reach 11–29%, because the recorded trajectories differ from this run's.
+- **Round parts (graph-timed, ms), k4 D8 T12 + l3:**
+
+  | length | round (fused) | round (torch) | verify | drafter tree | advance | bookkeeping (fused) | bookkeeping (torch) |
+  |---|---|---|---|---|---|---|---|
+  | 128K | 10.35 | 10.98 | 8.34 | 1.55 | 0.29 | 0.014 | 0.66 |
+  | 1M | 30.04 | 30.34 | 28.35 | 1.58 | 0.30 | 0.014 | 0.68 |
+
+  The verify is ~93% of a 1M round. The fused drafter's tree is 1.55 ms (exp 33 measured ~3.4 unfused).
+- **Prefill cache at scale:**
+  - Reload of a 1M prompt: 9.2–9.5 s, against 72–87 s to compute it (~9x). The one-time save is 22–49 s.
+  - The reloaded runs match the computed ones in first token, plain length, and every drafter arm's per-round
+    acceptance log.
+  - Open: the self-draft arms (still match=True) accept differently after round 5–6 in the reloaded process.
+    Within one process they are deterministic (fixed_256 and fixed_1024 agree at every length). On the 3080,
+    computed / miss / hit processes agree. Suspect: `index_evict`'s float32 GEMM + top-k block choice at 1M varying
+    across processes. Bench rows now carry `state_sha` (ev_blocks / ws_blocks / KV fingerprints) to settle it on
+    the next paired run. Draft side only.
+
+### 0000D2. Full-stack 1M facts gate: PASSED with `prime_drafter` (failed on the old priming)
+
+Config for both runs: exp 33 drafter k4 D8 T12 + lookup 3, wg2 FAST, splitk.
+
+| run | jobs | needle | facts | long |
+|---|---|---|---|---|
+| old split priming | 11837099 GA (41 min) / 11838676 GB (35 min) | 17/25 (6/10 + 11/15) | 89/100 (35/40 + 54/60) | 0/10 |
+| **`prime_drafter`** | **11846252 GA / 11846254 GB** | **19/25** | **90/100** | **3/10** |
+| combo gate (splitk + wg2 FAST, self-draft g12 d4 s3) | 11720735 / 11720736 | 19/25 | 90/100 | 3/10 |
+| pass bar | | ≥ 19 | ≥ 90 | ≥ 3 |
+
+Files are in `benchmarks/exp_31_fast_spec/gate_stack/`: `v1_split_prime/` (failed run) and `v2_prime/` (passing run,
+facts JSONs + logs). The H100 ext-hook tests at the start of each gate job: 8 passed (both jobs).
+
+**Old run: why it failed.** `drafter_glue.prefill_with_drafter` prefilled `ids[:, :-1024]` and appended the last
+1024 prompt tokens (the question) with `extend()`, so the decode kernels encoded them instead of the prefill
+attention. Spec decoding stayed lossless against that state's own plain decode, but that state is not the gated
+target (the gate's plain path prefills the whole prompt). Its answers differed from the combo gate's at many items;
+long items 5, 11 and 14 flipped from right to wrong.
+
+**Fix (`fast_spec.prime_drafter`; `prefill_with_drafter` uses it):**
+1. Prefill the WHOLE prompt, as the plain path does.
+2. Rewind length / position by `tail` and rerun the tail as tapped `extend()` chunks; their taps advance the
+   drafter's ring. The last row pairs with the prefill's first token (`extend(..., last_next=)`).
+3. Restore the target bit for bit: the tail's K / V slots, every `_state()` buffer (counters, tables, ws / ev views,
+   outputs), `_lookup0`, `_ev_q` and `ev_index_s`.
+
+Only the drafter's context comes from decode-path hidden states, which is draft side. `dec.prime_tail_agrees`
+(bench rows: `prime_tail_agrees`) records whether the decode path re-derived `first`.
+
+**Passing run vs the combo gate, output by output:**
+- All 25 facts / needle outputs are identical.
+- 9 of 10 long outputs are identical. Long idx 14 differs (151 vs 172 tokens; both correct). Two lossless decoders
+  of the same target should not differ. Ruled out: `tile_mode` (v8 vs auto; both wg kernels ignore it) and the wg2
+  kernel version (bbdev2's `wg_read_v2.py` dates from 00:25, before the combo gate at 01:08).
+- Diag job 11860059 (PART=D) runs idx 14 four ways: plain from the gate's cached prefill, plain from a fresh prefill
+  (prefill determinism across processes), the drafter, and the combo gate's self-draft config.
+
+**Decode speed inside the gate** (ms/token at tokens/verify):
+
+| | facts chat | long answers |
+|---|---|---|
+| drafter (this gate) | 6.83 at 4.37 (GA), 6.86 at 4.31 (GB) | 9.07 at 3.23 |
+| self-draft (combo gate) | 5.81 at 9.34 (A), 6.03 at 9.18 (B) | 9.49 at 4.90 |
+
+- On the short facts answers the self-draft is ~15% faster: its lookup chain copies the planted values from the
+  prompt (9.3 tokens/verify).
+- The drafter is ~4% faster on the long answers.
+
+**Prefill cache in the gate:** all 35 prompts missed (new full-prompt keys); compute 65–85 s, async save ~16 s,
+overlapped with decoding. They are now cached for set "facts".
+
+**Tests:** in `tests/test_exp31_ext_hook.py`.
+- `test_prime_drafter_leaves_the_target_untouched_cpu` (torch backend, fake taps):
+  - KV, state, tables and the pending token are restored exactly.
+  - The drafter's rows are `tail[1:] + [first]`.
+  - Plain decode afterwards equals a fresh prefill's.
+  - Mac CPU passes, and fails if the KV restore or `last_next` is removed.
+- `..._cuda` (H100, in the gate jobs): the same with real wg taps, plus drafter rounds after priming equal plain.
+
+**The 0000D bench numbers used the old split priming** (a different target state), so they are superseded by the
+rerun below.
+
+### 0000D3. Review item 5, step 1: suffix-match lookup vs the trigram chain (offline, standalone)
+
+`suffix_lookup_sim.py` scores both on the 24 held-out bench_honest dumps (128K / 512K / 1M, 109–1024 generated
+tokens each; Mac CPU, 2.4 min). It finds the context's longest earlier-seen suffix and proposes the n tokens after
+its most recent occurrence; with fewer than g matching tokens it proposes nothing (the drafter alone).
+Output: `benchmarks/exp_31_fast_spec/stack/suffix_lookup_step1.json`.
+
+Pooled standalone tokens/verify (lookup only, no drafter):
+
+| arm | n=3 | n=8 | n=16 | fires | accepted when it fires (n=16) | fires but 0 accepted |
+|---|---|---|---|---|---|---|
+| trigram chain (today's branch, l=3) | 1.69 | 1.88 | 1.96 | always | | |
+| suffix g ≥ 2 | 1.76 | 1.99 | 2.09 | 77% | 8.1 | 30% |
+| suffix g ≥ 4 | 1.56 | 1.73 | 1.80 | 52% | 11.5 | 11% |
+| suffix g ≥ 8 | 1.44 | 1.57 | 1.62 | 41% | 13.7 | 2.8% |
+
+- The suffix structure alone is no better than the chain at equal length. Its value is the gate: with a ≥ 8-token
+  match it is right 97% of the time and averages 13.7 of 16 tokens.
+- The gain sits in a few docs whose continuations repeat the context (512K / 1M code4 and wiki3, 512K govreport2 and
+  pg195): the chain at n=16 reaches 4.6–9.2 tokens/verify there, against 2.8–3.5 at today's n=3. Elsewhere matches are
+  rare (fires < 10%).
+- So the candidate is a hit-gated LONG branch: with a ≥ g match, give most of the 16 verify rows to the copied span;
+  otherwise keep the drafter tree + 3-token chain.
+- Step 2 (GPU, not run): the combined per-root score max(drafter A, lookup A) using exp 33's `drafter_accept` on the
+  same held-out trajectories. That decides whether it beats the current arm.
+
+### 0000F. Capacity fix: the target's kernel plan depended on max_new and gamma (review A1)
+
+**Bug.**
+- `from_prefill` allocated `cap = n + max_new + round_slack_max(gmax)`: 48 slots of slack for plain and drafter
+  decoders, 66 for self-draft g12.
+- The wg / wg2 reads plan their splits from the allocated capacity (`plan(kc.shape[1])`:
+  `split_len = ceil(ceil(cap / splits) / 128) * 128`, 66 splits on an H100). Each split keeps its own running max
+  and partial sums, so another `split_len` is another floating-point reduction order.
+- So the target's own plain output depended on max_new and the draft config, not only on the prompt.
+
+**What it caused.** Long gate idx 14 (n = 979,504, max_new 400):
+- cap 979,952 (plain / drafter) → split_len 14,848; cap 979,970 (self-draft g12) → 14,976. The boundary is
+  979,968 = 66 × 14,848.
+- Diag 11860059 (before the fix): plain from the cached prefill, plain from a fresh prefill and the drafter all
+  give 151 tokens; the combo self-draft config gives 172. Both are correct.
+- So the 1M prefill is deterministic across processes, and the difference is the capacity.
+- It is the only one of the 35 gate prompts whose two capacities straddle a boundary, and the only differing
+  output.
+- `match=True` could not see it: it compares a decoder with its own plain decode, at the same capacity.
+
+**Fix (`FastSpecDecoder.capacity_for`).**
+- `cap = n + 8192 * ceil((max_new + round_slack_max(16)) / 8192)`, the slack sized for any gamma ≤ 16 (the verify
+  caps gamma at 15).
+- So one plan per prompt length for every max_new + slack ≤ 8192: every bench and gate run.
+- `gen_capacity` keeps the tight budget for the evicted view's generated-token blocks, so the self-draft view does
+  not grow by 256 blocks.
+- Cost: ≤ 8K extra KV slots (~0.25 GB at 32 KB / token).
+
+**What changes, exactly.**
+- The kernels and the `plan` function are untouched, so bit-identity with `wg_read` holds as before: same capacity
+  → same plan → same bits.
+- What changes is the capacity each decoder allocates, so every prompt's split plan moves from
+  `n + max_new + 48..66` to `n + 8192`: another reduction order for every target, of the same kind the plan
+  already varied by prompt length.
+- Gate runs before the fix certified the old plans. The re-gate on the new plans: 0000G.
+
+**Tests:**
+- `test_kernel_split_plan_is_independent_of_max_new_and_gamma_cpu`: plan at 979,504 / 128K / 512K / 1M for
+  max_new 0–8000; it also asserts the old capacities split idx 14 differently.
+- `test_plain_output_and_capacity_independent_of_max_new_and_gammas_cpu`.
+
+**H100 check (job 11866241, PART=D2):** idx 14 under plain, the drafter and the combo self-draft config must now
+give the same text.
+
+**Prefill cache.** The cached content never depended on `from_prefill` (capacity, decoder setup), so the key now
+hashes only `_prefill_forward` and the prefill modules.
+- Entries saved before that change migrate on first use: `_load` tries the legacy key, rebuilt from the
+  `from_prefill` source they were saved with (`prefill_cache_legacy_from_prefill.txt`), and renames the entry.
+- This saves recomputing ~60 1M-class prefills (~1.3 GPU-hours).
+- Test: `test_legacy_entries_migrate_to_the_new_key_cpu`.
+
+**Also fixed (review A8):** `rewind_to` now clears the evicted view's harvested tail (`_ev_dyn_update`), as it
+does `ws_blocks`. Before, a later self-draft arm's first round read blocks harvested by the previous arm (≤ 512K,
+draft side). Test: `test_rewind_clears_the_evicted_views_harvested_tail_cpu`.
+
+### 0000G. Re-baseline on the correct target
+
+**Target:** `prime_drafter` + canonical capacity (0000F) + the rewind fix (A8). The NIAH group is the same 2 NIAH
+documents as before.
+
+**Groups:**
+- **in-template:** exp 33 eval_plan_v2 questions on held-out documents.
+- **OOD:** `bench_honest.OOD_TASKS`, six question templates outside the drafter's training pools, on the SAME
+  documents (checked token by token; `tests/test_exp31_bench_prompts.py` checks the templates).
+- **NIAH:** the 2 NIAH documents.
+
+**Jobs (v3, old wg2 addressing, all `match=True`):** stackS5 11888599 (128K + 512K, in-template + NIAH), stackM3
+11866243 (1M), OOD 11872124 (all three lengths). Every prefill reloaded from the cache or was saved for reuse.
+Files: `benchmarks/exp_31_fast_spec/stack/v3/` (`rebaseline_v3.json`: every arm, group, length).
+
+ms/token as **per-prompt mean / pooled** (token-weighted); tpv pooled; drafter = k4 D8 T12 + lookup 3,
+self-draft = default view g12 d4 s3:
+
+| length | group (n) | tokens | self-draft | drafter | drafter tpv | drafter vs self (mean / pooled) | drafter loses on |
+|---|---|---|---|---|---|---|---|
+| 128K | in-template (6) | 256 | 5.07 / 4.96 | 3.14 / 3.15 | 3.26 | 1.66x / 1.58x | pg190 |
+| 128K | in-template (6) | 1024 | 4.78 / 4.26 | 2.87 / 2.81 | 3.65 | 1.71x / 1.52x | pg190 |
+| 128K | OOD (6) | 256 | 5.27 / 5.21 | 3.17 / 3.13 | 3.28 | 1.67x / 1.67x | code4 |
+| 128K | OOD (6) | 1024 | 4.82 / 4.18 | 2.90 / 2.66 | 3.86 | 1.67x / 1.57x | code4 |
+| 128K | NIAH (2) | 256 / 1024 | 4.76 / 4.79 | 2.42 / 2.43 | 4.18 | 1.97x / 1.97x | none |
+| 512K | in-template (6) | 256 | 8.46 / 8.47 | 6.02 / 6.03 | 3.17 | 1.45x / 1.41x | pg195 |
+| 512K | in-template (6) | 1024 | 6.28 / 5.82 | 4.96 / 4.93 | 3.87 | 1.32x / 1.18x | pg195 |
+| 512K | OOD (6) | 256 | 8.17 / 8.06 | 6.33 / 6.23 | 3.06 | 1.46x / 1.29x | wiki3 |
+| 512K | OOD (6) | 1024 | 7.08 / 6.25 | 5.49 / 4.79 | 3.98 | 1.44x / 1.31x | wiki3 |
+| 512K | NIAH (2) | 256 / 1024 | 7.22 / 7.21 | 4.72 / 4.86 | 3.91 | 1.53x / 1.49x | none |
+| 1M | in-template (6) | 256 | 10.43 / 10.38 | 8.83 / 8.73 | 3.60 | 1.20x / 1.19x | wiki3, code4 |
+| 1M | in-template (6) | 1024 | 9.87 / 8.13 | 8.29 / 7.00 | 4.49 | 1.20x / 1.16x | wiki3, code4 |
+| 1M | **OOD (6)** | 256 | 10.12 / 9.98 | 10.29 / 9.85 | 3.18 | **1.03x / 1.01x** | govreport2, wiki3, code4, pg195 |
+| 1M | **OOD (6)** | 1024 | 9.59 / 8.45 | 9.52 / 7.81 | 4.00 | **1.07x / 1.08x** | govreport2, wiki3 |
+| 1M | NIAH (2) | 256 / 1024 | 9.15 / 9.16 | 9.55 / 9.63 | 3.24 | **0.96x / 0.95x** | both |
+
+All 14 prompts per length:
+
+| length | plain | self-draft 256 / 1024 (mean) | drafter 256 / 1024 (mean) | drafter pooled 256 / 1024 | drafter vs stock (mean, 256 / 1024) | vs best plain (mean) | drafter vs self (mean) |
+|---|---|---|---|---|---|---|---|
+| 128K | 7.35 | 5.11 / 4.80 | 3.05 / 2.82 | 3.07 / 2.72 | 3.84x / 4.15x (11.7) | 2.31x / 2.50x (7.05) | 1.71x / 1.73x |
+| 512K | 14.15 | 8.16 / 6.76 | 5.97 / 5.17 | 5.99 / 4.87 | 3.99x / 4.60x (23.8) | 2.02x / 2.33x (12.03) | 1.47x / 1.40x |
+| 1M | 23.87 | 10.11 / 9.65 | 9.56 / 9.01 | 9.31 / 7.58 | 4.25x / 4.51x (40.6) | 1.97x / 2.09x (18.84) | 1.09x / 1.11x |
+
+**What the OOD split shows (review A5):**
+- At 128K and 512K the drafter's margin holds out of template (1.67x / 1.45x OOD against 1.66–1.71x / 1.32–1.45x
+  in-template).
+- At **1M it nearly vanishes**: 1.03–1.07x by mean on OOD questions (it loses on 4 of 6 at 256 tokens), and 0.95x
+  on the NIAH documents. The 1M in-template margin (1.20x) is partly the training templates.
+- Together with the gate's facts chat (self-draft 5.8–6.0 against the drafter's 6.8 ms/token), the drafter is not a
+  clear win at 1M. The default stays the drafter at every length as instructed, but this is the length where a
+  better method would replace it: self-draft is within noise or ahead at 1M on everything but in-template prompts.
+
+**Caveats on these v3 numbers.**
+- They predate the lookup-table determinism fix (0000H), so self-draft and drafter acceptance carried a small
+  process-to-process noise. Outputs are unaffected.
+- They predate the kernel agent's main-tile addressing (bit-identical; −1.39 ms / round at 1M, −0.49 at 512K). A
+  timing rerun on the final build (cache hits, cheap) follows the gate.
+- "x stock" divides by constants measured on other prompts (11.7 / 23.8 / 40.6).
+- "best plain" is the exact-build plain decode (7.05 / 12.03 / 18.84). The plain column here is the FAST + splitk
+  build's own plain step.
+
+### 0000H. Lookup tables: deterministic last-write-wins
+
+**Found from the flaky reload test.** `test_reloaded_prefill_evict_view_bit_identical_cuda` failed once in each of
+stackS4 11871723 and stackS5 11888599 (H100); it passed in S3 and 6 / 6 on the 3080. With the per-item
+diagnostic, the differing `_state()` item is 15: `tr_next`.
+
+**Cause.**
+- `index_prompt` filled the trigram / bigram / Token Recycling tables with `index_copy_`.
+- The round updates (`_learn`, the tree round, and the fused ext-accept kernel's vector store) wrote them the same
+  way.
+- With duplicate keys, the winning write is unspecified on CUDA, and prompts repeat tokens and n-grams constantly.
+  So two prefills of one prompt could build different tables.
+- Draft side only, outputs unaffected. But self-draft / lookup acceptance varied across processes: this is the
+  likely cause of the open "self-draft acceptance diverges after round 5–6 in the reloaded process" (0000D).
+- The fused ext-accept kernel also disagreed with the torch reference on duplicate keys; the old test avoided this
+  by sampling distinct tokens.
+
+**Fix: last write wins, deterministically** (the rule exp 33's `sim.Lookup` and `sim_accept` assume):
+- `index_prompt`: `FastSpecDecoder._lww_copy` (stable sort; the last occurrence of each key is written).
+- Round updates: `_last_only` (graph-safe pairwise check; earlier duplicates go to the never-read dump slot).
+- The Triton kernel masks the same rows.
+
+**Tests:**
+- `test_lookup_tables_keep_the_last_write_for_repeated_keys_cpu`.
+- `test_duplicate_table_keys_keep_the_last_write` (fused kernel and torch reference against an independent
+  oracle). 3080: 224 passed; with the old kernel store the duplicate test fails 4 / 4.
+
+### 0000I. Autotune choices identical across processes (`autotune_pin.py`)
+
+**Risk** (flagged by the exp 33 / 35 agent): Triton autotuning picks a tile config by timing in each process.
+Configs that change the reduction order can make the target's arithmetic, and so its greedy text, differ between
+jobs. This is the same class of problem as the capacity-dependent split (0000F).
+
+**Audit of the target's decode path** (the stack: wg2 + splitk):
+
+| kernel | autotuned? | changes the target's arithmetic? |
+|---|---|---|
+| exp 32 split-K FP8 linears | no: fixed per-shape table (`plan`) | — |
+| wg / wg2 attention reads | no: CUDA extension, `plan(capacity)` (fixed by 0000F) | — |
+| `rms_rows`, `fused_rope_split`, `fused_quant_write` | no | — |
+| **`fused_rows._fused_lin_kernel`** | **yes**: BN 32 / 64 × BK 128 / 256 × warps × stages | **yes**: BK is the reduction tile |
+
+- **`fused_rows._fused_lin_kernel` is the target's LM head even in the split-K stack:** `install_fp8` converts only
+  the decoder layers, so `lm_head` stays BF16 and `_lin(..., s=None)` goes to it. With `linears="exp31"` it and
+  `_fused_gate_up_silu_kernel` are every linear.
+- **Other autotuned kernels** (exp 25 `causal_kernel`, `turbo_decode`, `verify_kernel`, `fp8_rows`,
+  `kernels/fp8_gemv`, `w4_rows`) run on other read-kernel configs, the stock / plain baselines, or the draft side.
+- **Prefill:** FP8Linear multi-row is an elementwise dequant (autotuned, arithmetic-neutral) + cuBLAS; attention is
+  `bigger_bird_flash`, not autotuned.
+- **Control on the 3080:** three fresh processes without pinning picked different `_fused_lin_kernel` configs
+  (num_stages 3 vs 4). BK matched in that run, so the logits agreed, but nothing guaranteed it.
+
+**Fix: `autotune_pin.enable()`.**
+- Called at `fast_spec` import and at the start of `eval_facts`; `BB_AUTOTUNE_PIN=0` disables it.
+- It turns on Triton's own autotune disk cache for every autotuner, keyed by kernel source, GPU backend, tuning key
+  and configs, in the Triton cache dir.
+- It runs tune-or-load under an exclusive file lock. So the first process's timings decide, and every later process
+  (including one starting at the same moment) loads the same choice.
+- Kernels whose configs carry pre_hooks cannot be cached; it warns about them. None are on the target path.
+
+**Test:** `tests/test_exp31_determinism.py`.
+- Two fresh processes with an empty shared Triton cache decode the same prompt.
+- It checks bit-identical plain tokens, bit-identical LM-head logits, the same LM-head autotune choice, and that the
+  choice was cached on disk.
+- 3080: passed. The H100 run is in the next S job.
+
+**Caveat:** jobs before this (all gates and benches until 2026-12-19 evening) autotuned per process. Their target
+could differ between jobs in the LM head's BK. Within one decoder (`match=True`) nothing changes.
+
+### 0000J. Hit-gated lookup branch (follow-up A, offline; `lookup_gate_sim.py`)
+
+**Question.** Today's drafter round always gives 3 of its 16 verify rows to the trigram / bigram / Token Recycling
+chain (k4 D8 T12 + lookup 3). Can a per-round gate decide when those rows should go to the lookup?
+- **Cost.** On a miss, the 3 rows go to the drafter tree instead (k4 D8 T15). Both choices fill the same 16 rows, so
+  the verify (flat in T up to 16) and the drafter cost are unchanged. A gate changes only tokens per verify.
+- **The parent's +1 ms/round term** is in the model, but it moves every arm equally.
+
+**Data.**
+- **Traces:** exp 33's per-root drafter traces (`/scratch/dwjj/results/exp_33/dyn_tree/traces.pt`). For every root
+  they hold beam_k4's accepted length at T = 10 / 11 / 12 / 15, the chain's accepted length and hit level, and the
+  tree's expected acceptance.
+- **Trajectories:** the eval v2 trajectories behind those traces (`.../exp_33/evalv2/`), used for the suffix-match
+  features.
+- **Not the bench dumps:** the 24 bench dumps follow other greedy trajectories after a few tokens, so they cannot be
+  joined with the traces.
+- **Split:** exp 33's. Per length, the even document slots (pg19 #1, govreport, code) are dev and the odd slots
+  (arxiv, wiki, pg19 #2) are test. The gate is chosen on dev and reported unchanged on test.
+- **No eval_facts prompts are used.**
+- **Check:** the simulator reproduces dyn_tree's own numbers for base and T15 (test 1M: 4.505 / 4.642 tpv).
+
+**Gate inputs** (all known before the verify):
+- the chain's hit level;
+- the context's longest earlier-seen suffix (a suffix-match lookup);
+- the tree's expected acceptance;
+- an EMA of the chain's first-token hits over visited rounds.
+
+The suffix copy repeats periodically past the context's end, so it never reads the future (review A9).
+
+**Result (Mac CPU, 2.5 min).** Tokens per verify and ms/token. The ms/token uses the measured end-to-end v3 drafter
+round (10.22 / 19.05 / 31.29 ms); the round from parts + 1 ms (11.36 / 19.62 / 31.95) gives the same ratios.
+
+| arm | half | 128K tpv / ms | 512K tpv / ms | 1M tpv / ms |
+|---|---|---|---|---|
+| today: T12 + chain 3 always | dev | 3.44 / 2.97 | 3.82 / 4.98 | 4.71 / 6.65 |
+| | **test** | 3.51 / 2.91 | 4.98 / 3.82 | 4.50 / 6.95 |
+| never lookup (T15) | dev | 2.58 / 3.96 | 3.87 / 4.93 | 4.67 / 6.71 |
+| | test | 3.60 / 2.84 | 5.12 / 3.72 | 4.64 / 6.74 |
+| **gate picked on dev, `lsfx_6_5_2`** | dev | 4.25 / 2.40 | 4.05 / 4.71 | 5.04 / 6.21 |
+| | **test** | 3.60 / **2.84** | 5.05 / **3.77** | 4.81 / **6.51** |
+| `sfx_2` (runner-up on dev) | test | 3.58 / 2.85 | 5.07 / 3.76 | 4.74 / 6.61 |
+
+What `lsfx_6_5_2` does:
+- Suffix match of 6 or more tokens: copy 5 tokens, and the tree gets T10.
+- Match of 2 to 5: copy 3 tokens, and the tree gets T12.
+- No match: the tree gets all 15 rows.
+
+- **Prediction on test:** −2.4% / −1.3% / −6.3% ms/token at 128K / 512K / 1M.
+- **Long answers keep their gain.** Never-lookup loses 15% at 128K dev (2.58 vs 3.44 tpv: the repetitive dev pg19 and
+  code documents), and the gate keeps and extends the lookup's gain there.
+- **Hit level, tree confidence and EMA gates are worth ≤ 2%.** Most of the gain comes from swapping the trigram chain
+  for a suffix copy, plus giving the rows back to the tree on a miss.
+- **Small sample:** 3 documents per half and length. Dev and test disagree on the never-lookup arm.
+
+**Not answered: facts-chat at 1M** (drafter 6.83 vs self-draft 5.8–6.0 ms/token in the gate).
+- No facts-style dev trajectory with drafter traces exists, and the gate test set may not be used.
+- A facts answer repeats its planted context sentence, which is the suffix copy's best case. The size of the gain is
+  unmeasured.
+- **Proposal (H100, after the gate is scored, ~10 min):** collect dev facts trajectories with dyn_tree's collector.
+  Use haystack indices outside the test range (eval_facts uses `--start 5 --n 25`) and dev-only fact templates, then
+  score the same gate on them.
+
+**Built since then: the online suffix match (0000L).** The parent approved `lsfx_6_5_2`.
+
+Files:
+- `experiments/exp_31_fast_spec/lookup_gate_sim.py`;
+- `benchmarks/exp_31_fast_spec/stack/lookup_gate_sim.json` (every arm, dev / test / all, both round models).
+
+### 0000L. Hit-gated suffix round, online (`suffix_lookup.py`; flag, off by default until H100-confirmed)
+
+**Use.** Build the decoder with `FastSpecDecoder(..., suffix_lookup=True)` (passed through `from_prefill`), then call
+`generate(..., ext=(4, 8, 15, 0), lsfx=(6, 5, 2, 3))`. In the bench it is `bench_honest --lsfx 6,5,2,3`: arm
+`ext_k4_D8_T15_lsfx6_5_2_3_{256,1024}`, wrapped so that a failure records an error instead of stopping the bench.
+
+**Index (`SuffixIndex`).** All integer and deterministic.
+- `ctx` (int32 per cache slot) holds the context tokens.
+- Per order (32 / 16 / 12 / 8 / 6 / 5 / 4 / 3 / 2) there is a 2^22-bucket table from the hash of the k tokens ending
+  at e to the largest such e.
+- Hash: sum of (tok + 7) * 1000003^j mod (2^31 − 1). No int64 overflow, so torch and Triton give the same values.
+- Memory: 151 MB of tables + 4 bytes per slot.
+- Maintenance:
+  - Built at `from_prefill` by scatter-amax, so the most recent end wins whatever the launch order.
+  - Extended by every `extend()` turn and by each committed round. The round commit is a Triton kernel after
+    `ext_accept` that inserts in increasing slot order.
+  - Rebuilt from the post-prompt / post-turn context by `rewind_to(reset_lookup=True)`.
+  - Part of `_state()`, so graph warmup / capture restores it.
+
+**Round (`_round_external(..., gate)`).**
+1. The fused drafter runtime builds its k4 D8 tree once. Its `select()` re-ranks the same candidates for the top-15,
+   top-12 and top-10 subtrees (two extra single-kernel selections).
+2. `_lsfx_prep_kernel` queries the index at the root:
+   - It takes the highest order whose stored end is earlier than the root and whose k tokens equal the context's
+     suffix (a hash collision is a miss, never a wrong copy).
+   - Gate: order ≥ 6 gives a 5-token copy + top-10 tree; order ≥ 2 gives a 3-token copy + top-12; otherwise the
+     top-15.
+   - It writes the 16-row tree. The copy reads slots e + 1 .. root and repeats them with period root − e, so it never
+     reads the future.
+3. ext_round's own prep kernel builds depths and PATHS.
+
+Draft side only: output == plain greedy for any index state.
+
+**Checks.**
+- **CPU (Mac):** `tests/test_exp31_suffix_lookup.py` checks, against a brute-force oracle:
+  - the query at every root of random sequences with planted and self-overlapping repeats, committed online in
+    random chunks;
+  - boundary cases: context shorter than the order, a match ending right before the root (period-1 copy), a match at
+    the very start, no match;
+  - that the copy equals lookup_gate_sim's `periodic_copy`;
+  - that `reset()` equals a fresh build, and online commits equal one bulk build.
+- **3080:** the prep kernel equals the reference (order, e, copy length and the whole 16-row tree, all three gate
+  modes seen), and the commit kernel equals the reference (context and tables, keys repeated within one commit).
+  13 passed. A mutation that lets the copy read past the root fails 3 / 3.
+- **H100 only** (wg PATHS verify), in the next S job:
+  - gated rounds emit the plain tokens, eager and graph, with both copy modes firing;
+  - an EOS or max_tokens stop inside a gated round gives the plain prefix, and a following generate continues the
+    plain sequence.
+- **Sim with the exact online index** (`lookup_gate_sim --online-bits 22`, hashed tables, collision misses):
+  identical to the ideal sim on test (2.84 / 3.77 / 6.51 ms/token). On dev: 128K 2.408 vs 2.403, 1M 6.191 vs 6.210.
+  The gate pick is unchanged. File: `benchmarks/exp_31_fast_spec/stack/lookup_gate_sim_online22.json`.
+
+**Facts-style dev set (`facts_dev.py`, sbatch PART=FD, H100 ~10 min).**
+- Data: eval_facts-style single-question chats on exp 33's eval v2 dev-half 1M documents (pg19 #1, govreport,
+  code). Four facts are planted with dev-only templates (pallet / desk / padlock / case; fruits / cities / metals /
+  instruments) at depths 0.2 / 0.4 / 0.6 / 0.85.
+- `tests/test_exp31_facts_dev.py` checks that no object word, frame noun, sentence or depth is shared with
+  eval_facts.
+- Pipeline: trajectories from exp 33's `run_doc` (taps), then `dyn_tree collect`, then `lookup_gate_sim --facts`.
+  The sim scores every arm and reports the dev pick against the best arm on these chats (refit), before any e2e.
+
+### 0000K. Per-round host overhead (follow-up B)
+
+**The "~1 ms/round" figure is stale** (review A10).
+- v3 bench, end-to-end drafter round minus graph-timed round, mean over 8 prompts: −0.05 / +0.27 / +0.45 ms at
+  128K / 512K / 1M. Per prompt it ranges from −0.6 to +0.95 ms at 1M and is negative on most 128K prompts.
+- So it is mostly GPU-time spread between the timed round and the real rounds, not a fixed host cost.
+- Fused bookkeeping is 0.014 ms.
+
+**Measured on the 3080.**
+- Setup: synthetic 8B-shaped Llama with 16 layers, FP8 linears, 32K context.
+- Isolation: `generate(block=1)` (one host check per round) against `block=4` (4 rounds per check), same output.
+- Plain step: 17.34 vs 17.12 ms/round, so the host check costs ~0.2 ms per round (1.3%).
+- Hierarchical self-draft round: 59.84 vs 59.50 ms (0.6%).
+- The drafter round's wg PATHS verify is Hopper-only, so it is not runnable on the 3080. It shares the same host
+  loop.
+
+**Where the host time went (torch profiler, 6 plain rounds).**
+- 29 `cudaStreamSynchronize` from 22 `.item()` calls, so 3–4 blocking device reads per round: `int(self.length)`
+  for the capacity check, `int(self.step_i)`, and a `.tolist()` of every token emitted so far (growing each round).
+- `cudaGraphLaunch` is ~0.5 ms of host time per plain-graph launch.
+- There are no other host-side kernels or Python of note inside the loop: the round itself is one CUDA graph, with
+  bookkeeping fused.
+
+**Fix (`FastSpecDecoder.generate`, bit-identical).**
+- After each block: three async copies (step_i, length, the block's new output slots) into a pinned buffer behind
+  the block, then one event wait.
+- New tokens are appended. The capacity check uses the length read back.
+- `FastSpecDecoder.FAST_HOST_CHECK = False` restores the old reads.
+
+| 3080, ms/round (3 reps, warm) | old reads, block 1 | new, block 1 | new, block 4 (floor) |
+|---|---|---|---|
+| plain | 17.32 / 17.36 | 17.15 / 17.36 / 17.36 | 17.03 / 17.03 / 17.28 |
+| hierarchical self-draft | 59.96 / 59.83 / 59.86 | 59.70 / 59.59 / 59.57 | 59.50 / 59.49 / 59.51 |
+
+- So the fix saves ~0.25 ms per self-draft round and ~0.05 ms per plain step. It closes most of the gap to the
+  4-rounds-per-check floor.
+- **Projected H100 gain: ≤ 0.1–0.3 ms per round, about 1% at 128K and < 1% at 1M.** The H100 launches and syncs
+  faster than WSL.
+- The remaining gap would need launching round r + 1 before reading round r. With an EOS set, that means rolling back
+  lookup-table learning and the drafter for an overrun round, a state change not worth ~0.1 ms.
+
+**Bit-identity.**
+- `test_fast_host_check_matches_the_blocking_reads_cuda[block 1, 3]` compares the old and new host checks for plain,
+  chain and hierarchical rounds, stopping on max_tokens or on an EOS inside a round. Tokens, round logs and the full
+  `_state()` must be identical.
+- The profile script also checks that the output is the same.
+- 3080: 100 passed (exp 31 fast_spec / leaks / prefill_cache / ext_hook / determinism). The only failure is the known
+  `[cuda]` read-kernel build, which needs ninja.
+- Mac CPU: 92 passed.
+
+**H100 confirmation, bundled into the post-gate S / M timing rerun.** `bench_honest --host-check-ab` re-runs plain,
+self-draft and each drafter arm at 1024 tokens with the old reads. The arms are `*_oldhost` and
+`plain_1024_newhost`, each with match=True against plain.
 
 ### 0000E. Prefill cache (`prefill_cache.py`)
 
@@ -110,7 +640,10 @@ I/O is parallel (8 threads).
 **Users:**
 - `bench_honest --prefill-cache on|read|off` (default on): rows carry `prefill_cache` (hit, load_s or compute_s +
   save_s) and `plain_sha256` / `first_token`.
-- `eval_facts --prefill-cache` (default off; the stack gate passes `on`, set "facts").
+- `eval_facts --prefill-cache` (default off; the stack gate passes `on`, set "facts"). It uses `async_save`: the
+  host copy is synchronous (a few seconds), and the disk write runs on a background thread while decoding
+  continues, one pending write at a time, with `flush()` at the end. The first gate run with synchronous saves
+  (11837099 / 11838676) took ~2.8 min per prompt, against ~1.8 for the cache-free combined gate.
 
 **Tests:** `tests/test_exp31_prefill_cache.py`.
 - A reloaded decoder equals a fresh one in KV, state and evicted view, and decodes the same plain and spec tokens.
@@ -355,7 +888,16 @@ gate is needed.
 | wg_read_v2 FAST, −4.2 ms verify (round 26.8) | 8.94 | 6.71 | 5.36 | 4.47 |
 | FAST −3.4 ms: vs stock / vs best plain | 4.41× / 2.05× | 5.88× / 2.73× | 7.35× / 3.41× | 8.82× / 4.09× |
 
-- **wg_read_v2 at 1M** (the kernel agent's numbers, 32 layers):
+> **Measured, supersedes the FAST rows above (review A3, 2026-12-19).** The FAST tree verify at 1M (T = 16, PATHS,
+> splitk, in the decoder, graph-timed) is **28.35 ms** (28.24–28.48 across prompts, stackS / stackM 11832136 / 7),
+> not 24.4–25.9. The fused drafter round is 30.04 ms graph-timed and 30.5–30.6 ms end to end. So the FAST rows
+> predicted ~3 ms per 1M round too little; use round ≈ 30.5 ms: 10.2 / 7.6 / 6.1 / 5.1 ms/token at tpv 3 / 4 / 5 / 6.
+> 23.3 ms is the plain T = 1 step, not the verify. Where the gap sits: the chain verify at T = 13 measures 26.35 ms
+> (= the microbench's 680 µs/layer × 32 + ~4.6 ms of linears); the PATHS verify at T = 16 is 2.0 ms above it and
+> ~2.2 ms above the T = 16 microbench (no PATHS cell). At 512K the gap is ~0.4 ms, at 128K ~0. Unexplained: FAST
+> spills in 2 of 6 variants, or power capping at 1M T = 16.
+
+- **wg_read_v2 at 1M** (the kernel agent's numbers, 32 layers; predicted, see the measured note above):
   - FAST saves 80–130 µs/layer at T = 16, so **2.6–4.2 ms per verify** (~28.5 → ~24.4–25.9 ms). With a 1.4 ms
     drafter that cuts ms/token by 8–14%. It needs the combined facts gate (jobs 11720735 / 11720736).
   - The exact build saves ~0 at T = 16 (verify) and ~2.9 ms per plain T = 1 step. That speeds the `fastspec-plain`
@@ -1157,7 +1699,7 @@ which ran 730–779 and 596–679 µs in the same runs):
   |---|---:|---:|---:|---|
   | `WG_V2_WS=2:104:152` exact | 675 µs | 704 µs | 810 µs | 128 regs, no spills, bit-equal to `wg_read` (T = 1, 16) |
   | default exact build, same runs | 645 µs | 698 µs | 819 µs | |
-  | `WG_V2_WS=2:112:144` exact | @@WS112@@ | | | |
+  | `WG_V2_WS=2:112:144` exact | not measured: its extension build was still running when the job hit its 30-min limit | | | |
 
   Iteration 2's ncu (136/120): 996 µs, 348M instructions (exact: 316M), issue 37%, barrier 3.6 and long_scoreboard
   2.8 stalls per issue (4.5M local loads from spills). Iteration 3 removes the spills but only reaches the exact
@@ -1232,3 +1774,189 @@ Not continued (no PATHS / harvest; text-agreement and facts gates not run).
   code prefetch 32 + per-column m / l / partial 48. The published fix (a TMA producer warp + 2 consumer warpgroups) splits
   batch rows that have their own KV. Here all 64 rows share one KV head, so splitting rows across warpgroups
   duplicates the K unpack, and splitting keys keeps 64 O registers per thread.
+
+**Small-verify-budget check (offline, CPU job `11832551`, 4.5 min): kt closed.** The question was whether kt's cheap
+small-T reads pay for the smaller tree.
+- **Method.** Re-collected exp 33 dyn_tree traces, with the code unchanged, for the 12 trajectories at 512K / 1M, at
+  node budgets 3 / 5 / 7 / 15 (4 / 6 / 8 / 16 verify rows).
+  - Draft: fused FP8 round cost (`bench_fused.json`).
+  - Verify: exp 33's wg verify bench (`bench_zs.json`) with the `wg_read` read swapped for each kernel's
+    same-run µs from `11824977` (T = 6 interpolated).
+  - Arm (beam / best-first × fixed / bnb / cost-aware) picked on even_dev, reported on Neon's held-out half
+    (arxiv / wiki / pg19).
+  - The pipeline reproduces Neon's fused `fixed_k8_D6_T15` exactly (4.658 tpv / 3.961 ms at 512K, 4.486 / 6.852 at
+    1M).
+- Driver: `/scratch/dwjj/wgv2dev/kt_smallT.py`; output: `/scratch/dwjj/wgv2dev/ktsim/summary.json`.
+
+| held-out, ms/token (tpv) | 512K | 1M |
+|---|---:|---:|
+| T15 + FAST (16 rows) | **2.896** (6.00) | **5.378** (5.02) |
+| T15 + `wg_read` (today) | 3.154 (5.98) | 6.138 (5.06) |
+| T7 + kt (8 rows) | 3.324 (4.54) | 5.971 (3.96) |
+| T5 + kt (6 rows) | 3.519 (3.92) | 6.061 (3.53) |
+| T3 + kt (4 rows) | 4.050 (3.06) | 6.799 (2.81) |
+| T7 + FAST | 3.576 (4.50) | 6.407 (3.97) |
+
+> **Corrected with the measured verify (review A3).** This sim used a 25.3 ms T15 + FAST verify at 1M; measured in
+> the decoder it is 28.35 ms (+3.05 ms per round), and ~0.4 ms more than the microbench at 512K. Corrected T15 +
+> FAST: **~5.99 ms/token at 1M** (a tie with T7 + kt's 5.97, not an 11% win) and ~2.96 at 512K (still 11% ahead of
+> T7 + kt). kt stays closed for another reason: it has no PATHS layout, so it cannot verify the drafter's tree.
+> The T7 + kt row also comes from microbench µs and may be optimistic in the same way.
+
+The best small-budget kt arm is 11% (1M) to 15% (512K) slower than T15 + FAST (before the correction above). Shrinking the tree costs more
+tokens per verify than kt's faster read saves (verify 22.3 ms at T7 + kt against 25.3 ms at T15 + FAST at 1M). **kt
+is closed**; the code stays behind `WG_V2_KT` (off) for reference. FAST at T = 16 remains the fast-verify candidate.
+
+### wg_read_v2 `wg3`: 3 CTAs / SM, bulk-copy K / V rings (`WG_V2_WG3=1`), 2026-12-19: negative (stop rule)
+
+Request: a T = 16 (PATHS) 4-bit verify read near bandwidth at 1M, with a write-time KV layout change allowed behind a
+flag. Gate 2 stop rule: stop if T = 16 is < 15% faster than FAST after the first serious attempt. **It is ~30%
+slower.** Gates 3 (text) and 4 (facts) were not run.
+
+**No layout change.** The existing layout is already bulk-copy friendly: per head, a 64-key block is 4 KB of
+contiguous codes (K and V each) and 128 B of contiguous norms. ncu showed FAST is issue-bound (531 SASS per warp per
+64-key step, 47% issue, 255 registers, 8 warps / SM), not load-bound, so the lever was occupancy, not placement. No
+writer (prefill, decode append, `_kv_compact`, prefill cache) was touched.
+
+**Design** (`_W3_SRC` in wg_read_v2.py; separate extension `bb_wg_read_v2_wg3_1`): the wg2 rows-on-M schedule cut
+to <= 168 registers so 3 CTAs (12 warps) fit per SM.
+- Q and P are SMEM operands (SS-form wgmma for both GEMMs).
+- Raw K codes + both norms and V codes come through 2-stage rings filled by `cp.async.bulk` + mbarrier (one thread
+  issues). Blocks holding a key >= L0 (1-2 per head; one virtual iteration per path with PATHS) are filled by
+  per-thread loads with remapped slots instead, and masked.
+- Single FP16 K / V tiles (SMEM 75.3 KB / CTA, the 3-CTA limit).
+- Softmax: stale running max as FAST, but P = FP16(p * vnorm) formed in FP32 as the exact build. A row recomputes
+  its block with the exact max when its partial sum times the block's max V norm exceeds 2^15 (or is inf / NaN).
+- Plain causal and PATHS; tree-mask (`anc`) and harvest calls fall back to the default build. Needs 16-byte aligned
+  norm rows (`cap % 8 == 0`), else it warns and falls back. fast_spec's capacity (`n + max_new + slack`) is
+  usually not, so it would rarely engage there; a 144-byte aligned-window variant that removes this is at
+  `/scratch/dwjj/wgv2dev/archive/wg_read_v2_normwin_untested.py`, never run on a GPU.
+- Correctness detail: each warp's `wgmma.wait_group` covers only its own 16 rows, while every warp's slice reads all
+  of the K / V tiles. Overwriting them after a per-warp wait races slower warps, so each step needs a CTA barrier
+  after both GEMMs retire, before the unpacks (two barriers per step).
+
+**Job 11841226** (12 min). ptxas: 168 registers, 36 B (plain) / 72 B (PATHS) spills, only in the per-thread
+boundary-fill branch; no C75xx. Smoke vs the default build: 1M T = 16 max |d out| 3.8e-6; PATHS call 1.5e-5.
+pytest: 25 passed, 1 failed, the large-V-norm overflow test against my guessed 2e-3 relative bound. Job 11842936:
+the exact build's error on that input is the same, 5.86e-3 both, so the bound was wrong; the test now compares
+against the exact build and passes. Default build still bit-identical to
+`wg_read` at 1M T = 1 / 16.
+
+Gate 1, numerics vs FP64 at 1M (max / mean |error|, fp32 queries):
+
+| cell | exact | FAST | wg3 |
+|---|---|---|---|
+| T=1, qs 1 | 1.43e-7 / 3.02e-8 | 1.96e-7 / 4.22e-8 | 1.43e-7 / 3.01e-8 |
+| T=1, qs 16 | 1.42e-4 / 1.39e-5 | 1.38e-4 / 1.51e-5 | 1.42e-4 / 1.40e-5 |
+| T=4, qs 16 | 2.26e-4 / 1.49e-5 | 2.48e-4 / 1.66e-5 | 2.23e-4 / 1.52e-5 |
+| T=16, qs 1 | 1.70e-7 / 2.99e-8 | 2.38e-7 / 4.30e-8 | 1.67e-7 / 3.07e-8 |
+| T=16, qs 16 | 3.10e-4 / 1.63e-5 | 3.08e-4 / 1.83e-5 | 3.10e-4 / 1.65e-5 |
+
+At 1M the wg3 mean error is the exact build's +0..3%. At 128K one cell is above it: T = 1, qs 16, max 3.24e-4 vs
+2.78e-4 and mean +6%. Output: `/scratch/dwjj/logs/wgv2_wg3_11841226_numerics.json`.
+
+Gate 2, interleaved bench (µs, mean of 2 reps of 5 runs, same harness and job; arm = build):
+
+| N, T | old (`wg_read`) | exact v2 | FAST v2 | wg3 | wg3 vs FAST |
+|---|---:|---:|---:|---:|---:|
+| 512K, 1 | 387.2 | 337.9 | 320.1 | 396.8 | +24% |
+| 512K, 8 | 390.9 | 369.0 | 334.9 | 415.4 | +24% |
+| 512K, 16 | 414.2 | 413.0 | 365.1 | 465.6 | +28% |
+| 1M, 1 | 747.7 | 648.0 | 612.7 | 766.8 | +25% |
+| 1M, 8 | 761.4 | 715.7 | 646.8 | 813.2 | +26% |
+| 1M, 16 | 813.9 | 805.5 | 721.1 | 942.9 | +31% |
+
+(FAST at 1M T = 16 was 678 µs in job 11824977; spread here is ±30-40 µs.)
+
+ncu, 1M T = 16: 811 µs; 338.5M instructions = **646 per warp per step** (FAST 531); issue 44.9% (FAST 47%) with 12
+warps / SM; DRAM 41.6%; tensor 35.7%. Stalls per issue: short_scoreboard 2.02, wait 1.15, not_selected 0.53, barrier
+0.52, long_scoreboard 0.44. At T = 1: 747 µs, 504 instructions per warp-step, barrier 1.95 (three warps idle at the
+barrier while the one real-row warp runs its softmax).
+
+Why the estimate (445-530 µs) was wrong:
+1. More instructions, not fewer (+22% vs FAST). The register cuts moved work rather than removing it: the ring adds
+   SMEM loads before every unpack, norm staging adds redux and max-V-norm work, P goes through `stmatrix`, there are
+   mbarrier waits, and there is a per-element FP32 `p * vnorm`.
+2. Three warps per scheduler did not raise issue. The unpack now starts from SMEM loads of the ring (load, then
+   lop3, then hfma2, then store: short_scoreboard 2.0) in the same phase for all warps. FAST's register prefetch
+   from global hid that latency a step ahead.
+3. The mid-step barrier (required, see above) removes the planned overlap of the K unpack with O_{j-1}. Each CTA
+   serializes GEMMs, then softmax, then unpack. Double FP16 tiles would remove it, but they need about 32 KB more
+   SMEM, which means 2 CTAs / SM, which is FAST's occupancy again.
+
+Verdict: the read is issue-bound at about 530-650 instructions per 64-key step in every 1-warpgroup or
+warp-specialized form tried (exact, FAST, WS, kt, wg3). No layout change alters that count, since the unpack and
+softmax work per key is fixed. **wg3 is closed; the code stays behind `WG_V2_WG3` (off).** FAST at T = 16 remains the
+fast-verify candidate. Gate-3 driver (exact vs wg3 text on the exp 33 held-out docs, with teacher-forced margins),
+never run: `/scratch/dwjj/wgv2dev/archive/wg3_text.py`.
+
+### wg_read_v2 FAST: PATHS verify gap and zero-P tiles (measurement only), 2026-12-19
+
+Job 11866433 (`scripts/fir/wgv2_paths.sbatch`, shared checkout read-only, WG_V2_FAST=1; scripts outside the repo:
+`/scratch/dwjj/wgv2dev/wg_real.py`, `wg_paths_bench.py`; results `/scratch/dwjj/logs/wgv2_paths_11866433_*`). Real
+1M decoder: pg19 prompt 0, n = 1048096, prefill-cache hit, capacity 1049250, DEFAULT_EXT tree T = 16, npath 6.
+
+**PATHS gap.** Graph-timed, two runs each:
+
+| part | ms |
+|---|---:|
+| verify, PATHS + taps (production) | 28.32 / 28.83 |
+| verify, PATHS, no taps | 29.07 / 28.75 |
+| verify, chain T = 16 | 27.89 / 27.64 |
+| verify, chain T = 13 | 26.72 / 27.12 |
+| 32 reads, PATHS (real q) | 25.67 / 25.10 |
+| 32 reads, chain 16 | 23.81 / 23.92 |
+| 32 reads, chain 13 | 23.49 / 23.49 |
+
+- Per layer, the PATHS read is about 749 µs and the chain read about 692 µs, so PATHS costs +57 µs per layer, about 1.8 ms per round.
+- The rest of the forward is about 3.1 ms: linears, norms, RoPE, KV write. Taps cost nothing measurable.
+- Synthetic cell (1M, eager, median µs): chain16 725, chain13 727, PATHS 786–796. The PATHS time is the same for npath 1 (chain tree) as for npath 6 (production) and npath 15 (bushy), at L0 % 64 of 0, 32 and 56, and at cap L0 + 32 or the production cap.
+- So the cost is not the boundary virtual iterations, alignment or capacity.
+- ncu, kernel only (wg2<0,0,0> vs wg2<0,0,1>, same DRAM bytes, no local memory):
+
+  | | chain16 | PATHS |
+  |---|---:|---:|
+  | time | 649.6 µs | 692.7 µs |
+  | instructions | 275.9M | 292.3M (+6%) |
+  | SM active cycles, avg | 1.104M | 1.206M (+9%) |
+
+- Max/avg SM active cycles is 1.009 for both, so there is no tail imbalance. Production `<PATHS=1, HARVEST=0>` does not spill.
+- Conclusion: the PATHS template costs about 30 extra instructions per warp per main tile, plus some latency, on every tile.
+- Likely source: the main-loop steps (MAIN = true) still call the generic `slot_of` → `vmap` (runtime `v < itb`, divide by npath, PI check) for the K / V prefetch of vi + 1 / vi + 2.
+
+**Zero-P tiles.** Real tree queries, all 32 layers × 8 KV heads. These are 64-key tiles below L0 whose FP16 P is 0 for all 64 rows, under FAST's simulated per-split stale max.
+- Fraction: 0.09%. It is also 0.09% under an exact running max, and 0.03% if a 2-bit margin is required.
+- The worst head is 2.3% (layer 12, head 6).
+- Saving: under 1 µs per read even if the V DRAM read could be skipped. Not worth building.
+
+### wg_read_v2 PATHS main-tile addressing (default on), 2026-12-19: positive, bit-identical
+
+- **Cause.** The SASS diff (CPU nvcc, `/scratch/dwjj/wgv2dev/sass_br.py`) shows the PATHS main-tile loop of the FAST `wg2<0,0,1>` had 2018 static instructions against the chain kernel's 1796.
+  - 202 of the 222 extra come from the K / V prefetch addressing: `vmap` (the `v < itb` test, the divide by npath, `__ldg(PI)`) and the remap branch of `slot_of`.
+  - Main steps call these for the `vi + 4` / `vi + 3` prefetch even when those tiles are main tiles.
+- **Fix.**
+  - `slot_of` / `loadk_a` / `loadv_a` take a compile-time `am`. When it is set, the slot is the key itself, with the same predicate as the generic path for tiles below `itb`.
+  - `step` takes `am_c`. The PATHS main loop is split: `vi + 5 < itb` runs with `am`, the remaining main steps and the virtual iterations run as before. Softmax flags and step order are unchanged.
+  - The chain kernels pass `am` = false; their SASS is byte-identical to before.
+  - The new PATHS main loop is 1775 instructions (chain: 1796).
+  - `WG_V2_MAINADDR=0` (dev only) builds the old addressing for the identity test.
+  - ptxas: production `<0,0,1>` FAST uses 255 regs with no spills. FAST `<0,1,1>` (PATHS + harvest, not on the production verify path) spills a bit more: 60 / 180 B, was 52 / 124. The exact build has no spills.
+- **Tests** (job 11873105).
+  - FAST: 24 passed, 1 skipped (the exact-only wg_read test). Exact: 25 passed.
+  - New: `test_paths_main_addressing_bit_identical` and its `_1m` variant. They check that output and LSE (also with harvest) are bit-identical to the `WG_V2_MAINADDR=0` build for chain16, the production-like tree and bushy16; `itb` = 0..7 and L0 % 64 = 0 / 32 / 56; two capacities; and the 1M production shape.
+  - PATHS rows still equal the committed chain bit for bit, and the exact build is still bit-equal to wg_read.
+- **Real decoder** (job 11890016, `scripts/fir/wgv2_mainaddr.sbatch`, shared stack with the dev wg_read_v2 swapped in, FAST, graph-timed, 3 interleaved rounds).
+  - The 32 real PATHS reads are bit-identical new vs old at both lengths.
+
+| ms | 1M (npath 6) | 512K (npath 4) |
+|---|---:|---:|
+| tree verify, production, OLD | 28.89 / 29.06 / 28.89 | 16.68 / 16.83 / 16.81 |
+| tree verify, production, NEW | 27.44 / 27.59 / 27.66 | 16.15 / 16.34 / 16.34 |
+| chain T = 16 verify | 27.97 / 27.85 / 27.67 | 16.37 / 16.18 / 16.28 |
+| 32 PATHS reads, OLD | 25.10 / 25.09 / 25.02 | 13.13 / 13.28 / 13.18 |
+| 32 PATHS reads, NEW | 23.92 / 24.08 / 24.18 | 12.87 / 12.99 / 12.88 |
+| 32 chain-16 reads | 24.17 / 24.15 / 24.17 | 12.47 / 12.50 / 12.56 |
+
+- **Result.**
+  - At 1M the tree verify drops by 1.39 ms per round (−4.8%) and the 32 reads by 1.01 ms. The PATHS reads now match the chain reads.
+  - At 512K the verify drops by 0.49 ms and the reads by 0.28 ms; the reads remain about 0.4 ms above chain.

@@ -49,6 +49,8 @@ try:
         fused_rope_split,
     )
     from experiments.exp_31_fast_spec.w4_rows import w4_gate_up_silu, w4_linear
+    from experiments.exp_31_fast_spec.autotune_pin import enable as _pin_autotune
+    _pin_autotune()                      # autotune choices identical across processes (the BF16 LM head's BK)
     _HAS_CUDA_KERNELS = True
 except ModuleNotFoundError as e:
     if e.name != "triton":
@@ -137,7 +139,8 @@ class FastSpecDecoder:
                  sink=128, window=256, ema_decay=0.85, rb=64, skip_mlp=(), skip_layer=(),
                  fp8_draft_head=True, residual_tail=True, head_dense=None, read_kernel="triton",
                  tile_mode="auto", backend="auto", draft_int4=None, fused_draft_glue=True, draft_view="ws",
-                 ev_keep=0, ev_blk=32, ev_gen=True, ev_dyn=0, ev_refresh=1, linears="exp31"):
+                 ev_keep=0, ev_blk=32, ev_gen=True, ev_dyn=0, ev_refresh=1, linears="exp31", suffix_lookup=False,
+                 sfx_bits=22):
         """draft_int4: None (FP8 draft linears), "all" (INT4 RTN g128 copies of every draft linear + lm_head) or
         "mlp" (INT4 gate/up/down + lm_head, q/k/v/o stay FP8). fused_draft_glue: draft attention via
         ws_attend_fused (2 fused glue kernels). Both touch only the draft; verify / plain stay FP8 + exact.
@@ -151,7 +154,10 @@ class FastSpecDecoder:
         128-token blocks per head (EMA top-k, the "ws" selection, minus blocks already in the view), harvested every
         ev_refresh-th round only (the other rounds run a harvest-free verify graph).
         linears: "exp31" (fused_rows) or "splitk" (exp 32's row-invariant split-K FP8 GEMM) for every FP8 linear of
-        draft AND verify (a different K summation order: the target's numerics change, still row-invariant)."""
+        draft AND verify (a different K summation order: the target's numerics change, still row-invariant).
+        suffix_lookup: keep a suffix_lookup.SuffixIndex of the context (prompt, extend() turns, committed ext rows)
+        for the hit-gated drafter round (generate(ext=(k, D, 15, 0), lsfx=(g_long, n_long, g_short, n_short)));
+        ~(9 * 2^sfx_bits + capacity) * 4 bytes. Draft side only."""
         cfg = model.config
         self.model = model
         self.layers = model.model.layers
@@ -162,6 +168,7 @@ class FastSpecDecoder:
         self.d = getattr(getattr(attn0, "_rd_base", attn0), "head_dim", None) or cfg.hidden_size // self.h
         self.dev = dev = model.lm_head.weight.device
         self.capacity = capacity
+        self.gen_capacity = capacity     # slots the decode may use (from_prefill: the tight budget, < capacity)
         self.k_ws = int(k_ws)
         self.sink = int(sink)
         self.window = int(window)
@@ -199,6 +206,11 @@ class FastSpecDecoder:
         self._ext_bufs = {}                                              # ext_round buffers per tree size
         self._ext_last = {}                                              # last ext round's drafter rows per size
         self.ext_fused = dev.type == "cuda"                              # fused Triton round bookkeeping
+        self.sfx = None                                                  # suffix-match index (suffix_lookup=True)
+        if suffix_lookup:
+            from experiments.exp_31_fast_spec.suffix_lookup import SuffixIndex
+            self.sfx = SuffixIndex(capacity + TPAD + 32, dev, bits=sfx_bits)
+        self._lsfx_bufs = None
         self.ev_index_s = 0.0
         self._ev_q = None                                                # (q rows per layer, n, position offset)
         self.skip_mlp = set(int(x) for x in skip_mlp)
@@ -331,6 +343,21 @@ class FastSpecDecoder:
         (n_dfwd <= gamma, hier_k <= 4), plus one."""
         return max(2 * TPAD, 4 * gmax + 2) + 16
 
+    CAP_PAD = 8192
+    SLACK_GMAX = 16
+    FAST_HOST_CHECK = True               # generate(): one pinned async read + one wait per host check
+
+    @classmethod
+    def capacity_for(cls, n, max_new):
+        """KV slots allocated for an n-token prompt: n + CAP_PAD * ceil((max_new + slack) / CAP_PAD), the slack sized
+        for any gamma <= SLACK_GMAX. The wg / wg2 read kernels plan their splits from the allocated capacity
+        (kc.shape[1]), so it must not depend on the draft config or on max_new: before this, cap = n + max_new +
+        round_slack_max(gmax) put long gate idx 14 (n = 979,504) on split_len 14,848 for plain / drafter decoders and
+        14,976 for self-draft g12 (another reduction order: 151 vs 172 tokens). Now one plan per prompt length for
+        every max_new + slack <= CAP_PAD (all bench and gate runs)."""
+        need = int(max_new) + cls.round_slack_max(cls.SLACK_GMAX)
+        return n + cls.CAP_PAD * max(1, -(-need // cls.CAP_PAD))
+
     @classmethod
     @torch.inference_mode()
     def from_prefill(cls, model, input_ids, max_new, *, gammas=(4, 8, 12), bits=4, stage_above=262144,
@@ -341,7 +368,9 @@ class FastSpecDecoder:
         the reload time on a hit (the forward's time on a miss)."""
         n = input_ids.shape[1]
         gmax = max((gammas,) if isinstance(gammas, int) else tuple(gammas) or (0,))
-        cap = n + max_new + cls.round_slack_max(gmax)
+        if gmax > cls.SLACK_GMAX:
+            raise ValueError(f"gamma {gmax} > SLACK_GMAX {cls.SLACK_GMAX}: capacity_for's slack would not cover it")
+        cap = cls.capacity_for(n, max_new)
         sync = torch.cuda.synchronize if input_ids.is_cuda else (lambda: None)
         pc, ent = prefill_cache, None
         if pc is not None:
@@ -375,7 +404,10 @@ class FastSpecDecoder:
         bufs = ([x.kc for x in cache.layers], [x.kn for x in cache.layers],
                 [x.vc for x in cache.layers], [x.vn for x in cache.layers])
         dec = cls(model, cap, cache.layers[0].q, buffers=bufs, gammas=gammas, **kw)
+        dec.gen_capacity = n + max_new + cls.round_slack_max(gmax)      # the evicted view's generated-token blocks
         dec.index_prompt(input_ids)
+        if dec.sfx is not None:
+            dec.sfx.append(input_ids.view(-1), 0)
         if qcap:
             dec._ev_q = ([qcap[i] for i in range(dec.L)], n, position_offset)
             if dec.draft_view == "evict":
@@ -421,16 +453,36 @@ class FastSpecDecoder:
         cache.after_prefill()
         return prefill_s, first, qcap, logits
 
+    @staticmethod
+    def _lww_copy(table, keys, vals):
+        """table[keys] = vals, the LAST write winning for duplicate keys. index_copy_ with duplicate indices leaves
+        the winner unspecified on CUDA, and prompts repeat tokens / n-grams: the tables (and so self-draft / lookup
+        acceptance) differed between processes (stackS4 11871723: tr_next differed between two prefills of one
+        prompt in one process). A stable sort keeps the last occurrence of every key."""
+        ks, order = torch.sort(keys, stable=True)
+        last = torch.ones_like(ks, dtype=torch.bool)
+        last[:-1] = ks[1:] != ks[:-1]
+        sel = order[last]
+        table.index_copy_(0, keys.index_select(0, sel), vals.index_select(0, sel))
+
+    @staticmethod
+    def _last_only(keys, ok):
+        """ok & no later ok row with the same key (graph-safe, small n: a round's rows). Rows dropped here go to the
+        tables' dump slot, so each real key is written once, by its last row: deterministic last-write-wins."""
+        i = torch.arange(keys.shape[0], device=keys.device)
+        later = (keys[None, :] == keys[:, None]) & (i[None, :] > i[:, None]) & ok[None, :]
+        return ok & ~later.any(1)
+
     @torch.inference_mode()
     def index_prompt(self, input_ids):
         """Populate GPU-native trigram/bigram/unigram lookup tables from prompt tokens (~1 ms for 1M tokens)."""
         ids1 = input_ids.view(-1).to(device=self.dev, dtype=torch.long)
         if ids1.numel() >= 2:
-            self.tr_next.index_copy_(0, ids1[:-1], ids1[1:])
+            self._lww_copy(self.tr_next, ids1[:-1], ids1[1:])
         if ids1.numel() >= 3:
-            self.bi_next.index_copy_(0, self._h2(ids1[:-2], ids1[1:-1]), ids1[2:])
+            self._lww_copy(self.bi_next, self._h2(ids1[:-2], ids1[1:-1]), ids1[2:])
         if ids1.numel() >= 4:
-            self.tri_next.index_copy_(0, self._h3(ids1[:-3], ids1[1:-2], ids1[2:-1]), ids1[3:])
+            self._lww_copy(self.tri_next, self._h3(ids1[:-3], ids1[1:-2], ids1[2:-1]), ids1[3:])
         self._lookup0 = tuple(t.clone() for t in (self.tr_next, self.bi_next, self.tri_next))
 
     @torch.inference_mode()
@@ -445,7 +497,7 @@ class FastSpecDecoder:
         nfull = n // bs                                  # whole prompt blocks; a partial last block goes to "gen"
         kk = min(self.ev_nb, max(nfull - nsb, 1))
         g0 = nfull
-        ngen = (-(-self.capacity // bs) - g0) if self.ev_gen else 0
+        ngen = (-(-min(self.gen_capacity, self.capacity) // bs) - g0) if self.ev_gen else 0
         tot = kk + ngen + (HARVEST_BLK // bs) * self.ev_dyn
         self.ev_blocks = torch.full((self.L, hk, max(tot, 1)), -1, dtype=torch.int32, device=self.dev)
         self.ev_ns, self.ev_ngen, self.ev_g0 = kk, ngen, g0
@@ -579,11 +631,16 @@ class FastSpecDecoder:
             self.ema_scores.fill_(-1.0e20)
             self.lse_tail.fill_(-1.0e20)
             self.v_tail.zero_()
+            ev = getattr(self, "ev_blocks", None)
+            if self.draft_view == "evict" and ev is not None and self.ev_dyn > 0:
+                ev[:, :, self.ev_ns + self.ev_ngen:].fill_(-1)          # the harvested part (_ev_dyn_update)
         if reset_lookup:
             if self._lookup0 is None:
                 raise ValueError("reset_lookup: index_prompt() was never called")
             for t, t0 in zip((self.tr_next, self.bi_next, self.tri_next), self._lookup0):
                 t.copy_(t0)
+            if self.sfx is not None:
+                self.sfx.reset()
         if reset_drafter:
             if self._rt0 is None:
                 raise ValueError("reset_drafter: snapshot_drafter() was never called")
@@ -617,13 +674,15 @@ class FastSpecDecoder:
             torch.cuda.synchronize()
 
     @torch.inference_mode()
-    def extend(self, ids, graph=True, reindex_evict=False):
+    def extend(self, ids, graph=True, reindex_evict=False, last_next=None):
         """Append follow-up turn token ids (teacher-forced in row-invariant chunks of up to TPAD=16 tokens,
         bit-identical to 1-token plain steps while reading the 1M cache ~12x fewer times), refresh GPU prompt-lookup
         tables, and harvest exact working-set + 1-vector residual tail on the final chunk. Returns new pending token.
         reindex_evict (evicted draft view, triton): rebuild the view with index_evict from the last ev_obs appended
         rows' queries, as if the whole sequence had been one prompt (drafter_glue appends the prompt's tail this
-        way; without it the view was scored by queries `tail` tokens before the question). Draft side only."""
+        way; without it the view was scored by queries `tail` tokens before the question). Draft side only.
+        last_next (attached drafter): the next id the drafter's last primed row pairs with, instead of this pass's
+        own prediction (prime_drafter passes the prefill's first token, so the drafter matches the gated target)."""
         ids = [int(x) for x in ids]
         if not ids:
             return int(self.token)
@@ -633,6 +692,8 @@ class FastSpecDecoder:
         if len(ids) >= 2:
             self.index_prompt(torch.tensor(ids, dtype=torch.long, device=self.dev))
         ids_t = torch.tensor(ids, dtype=torch.long, device=self.dev)
+        if self.sfx is not None:                         # the turn's tokens take slots length .. length + len - 1
+            self.sfx.append(ids_t, int(self.length))
         reindex = reindex_evict and self.draft_view == "evict" and self.backend == "triton"
         ev_obs = self._ev_q[0][0].shape[0] if self._ev_q is not None else 64
         qrows = {} if reindex else None
@@ -657,7 +718,13 @@ class FastSpecDecoder:
             qk = {"qrows": qrows} if reindex and pos + tc > total - ev_obs else {}
             if self._rt is not None:                     # attached drafter: tapped rows advance its ring
                 pred, taps = self._forward(chunk, is_draft=False, harvest=is_last_harv, taps=self._rt_taps, **qk)
-                nxt = torch.cat([chunk[1:], ids_t[pos + tc:pos + tc + 1] if pos + tc < total else pred[-1:]])
+                if pos + tc < total:
+                    tail1 = ids_t[pos + tc:pos + tc + 1]
+                elif last_next is not None:
+                    tail1 = torch.tensor([int(last_next)], dtype=torch.long, device=self.dev)
+                else:
+                    tail1 = pred[-1:].view(-1).long()
+                nxt = torch.cat([chunk[1:], tail1])
                 self._rt.advance(taps, nxt, torch.tensor([tc], dtype=torch.long, device=self.dev))
             else:
                 pred = self._forward(chunk, is_draft=False, harvest=is_last_harv, **qk)
@@ -1044,9 +1111,10 @@ class FastSpecDecoder:
 
     def _learn(self, rows_ok, toks, h2, h3, pred):
         """Token Recycling / bigram / trigram update; rows without a real input go to the tables' dump slot."""
-        self.tr_next.index_copy_(0, torch.where(rows_ok, toks, self.vocab), pred)
-        self.bi_next.index_copy_(0, torch.where(rows_ok, h2, self.HASH_SZ), pred)
-        self.tri_next.index_copy_(0, torch.where(rows_ok, h3, self.HASH_SZ), pred)
+        lo = self._last_only
+        self.tr_next.index_copy_(0, torch.where(lo(toks, rows_ok), toks, self.vocab), pred)
+        self.bi_next.index_copy_(0, torch.where(lo(h2, rows_ok), h2, self.HASH_SZ), pred)
+        self.tri_next.index_copy_(0, torch.where(lo(h3, rows_ok), h3, self.HASH_SZ), pred)
 
     # ------------------------------------------------------------------------------------------------ CUDA graphs
     def _tree_template(self, gamma, nsib):
@@ -1121,10 +1189,12 @@ class FastSpecDecoder:
         cp = pred[:gamma + 1]
         vseq = torch.cat([self.recent0[:2], cv], dim=0)
         rv = torch.cat([valid[:1], valid])                              # chain rows; row 0 (root) is real
-        self.tr_next.index_copy_(0, torch.where(torch.cat([rv, sib_ok]), vtoks, self.vocab), pred)
-        self.bi_next.index_copy_(0, torch.where(rv, self._h2(vseq[1:2 + gamma], vseq[2:3 + gamma]), self.HASH_SZ), cp)
-        self.tri_next.index_copy_(0, torch.where(rv, self._h3(vseq[0:1 + gamma], vseq[1:2 + gamma],
-                                                              vseq[2:3 + gamma]), self.HASH_SZ), cp)
+        lo = self._last_only
+        k2 = self._h2(vseq[1:2 + gamma], vseq[2:3 + gamma])
+        k3 = self._h3(vseq[0:1 + gamma], vseq[1:2 + gamma], vseq[2:3 + gamma])
+        self.tr_next.index_copy_(0, torch.where(lo(vtoks, torch.cat([rv, sib_ok])), vtoks, self.vocab), pred)
+        self.bi_next.index_copy_(0, torch.where(lo(k2, rv), k2, self.HASH_SZ), cp)
+        self.tri_next.index_copy_(0, torch.where(lo(k3, rv), k3, self.HASH_SZ), cp)
         self.length.copy_(self.L0 + n_acc)
         self.position.copy_(self.P0 + n_acc)
         self.step_i.copy_(self.S0 + n_acc)
@@ -1152,6 +1222,40 @@ class FastSpecDecoder:
     def detach_drafter(self):
         self._rt, self._rt_taps, self._rt0 = None, (), None
         self.graphs.clear()
+
+    @torch.inference_mode()
+    def prime_drafter(self, tail_ids):
+        """Prime the attached drafter on the prompt's last len(tail_ids) tokens WITHOUT changing the target: the
+        decoder (prefilled on the whole prompt, tail_ids = its last tokens) re-runs the tail as tapped extend()
+        chunks from length - len(tail) (their taps advance the drafter's ring), then its K / V slots, counters,
+        tables, views and outputs are restored bit for bit. So the target's state is exactly the plain prefill's
+        (the gated path), and only the drafter's context comes from decode-path hidden states (draft side).
+        Before this, drafter_glue prefilled all but the tail and appended it with extend(): the tail (the question)
+        was then encoded by the decode kernels instead of the prefill, a different target state than the gate's."""
+        tail_ids = [int(x) for x in tail_ids]
+        t, n = len(tail_ids), int(self.length)
+        if self._rt is None or not 2 <= t <= n:
+            raise ValueError("prime_drafter needs an attached drafter and 2 <= len(tail) <= length")
+        rt_n = len(self._rt_state())
+        tgt = self._state()[:len(self._state()) - rt_n] if rt_n else self._state()
+        saved = [x.clone() for x in tgt]
+        kv = [[x[:, n - t:n].clone() for x in xs] for xs in (self.kc, self.kn, self.vc, self.vn)]
+        lookup0, ev_q, ev_s = self._lookup0, self._ev_q, self.ev_index_s
+        pend = int(self.token)
+        try:
+            self.length.sub_(t)
+            self.position.sub_(t)
+            self.recent[0].fill_(tail_ids[0])                            # (unused: tables are restored below)
+            got = self.extend(tail_ids, last_next=pend)
+        finally:
+            for x, y in zip(tgt, saved):
+                x.copy_(y)
+            for xs, ys in zip((self.kc, self.kn, self.vc, self.vn), kv):
+                for x, y in zip(xs, ys):
+                    x[:, n - t:n].copy_(y)
+            self._lookup0, self._ev_q, self.ev_index_s = lookup0, ev_q, ev_s
+            self.graphs.clear()
+        return got == pend                               # the decode path re-derived the prefill's next token
 
     def snapshot_drafter(self):
         """Remember the attached drafter's state (e.g. right after priming it on the prompt tail); rewind_to(...,
@@ -1199,7 +1303,7 @@ class FastSpecDecoder:
         src = torch.where(d <= a, self.L0 + path[1:t], dst)
         kv_move_seq(self._kv_ptrs, self.kc[0], self.kn[0], src, dst, self.L)
 
-    def _round_external(self, k, dd, total, nl=0):
+    def _round_external(self, k, dd, total, nl=0, gate=None):
         """One round with the attached drafter: draft tree (total nodes + root) plus an optional lookup branch (nl
         tokens of the trigram / bigram / Token Recycling chain under the root, exp 33's "+lookup_n" arms), tree
         verify with taps, accept the deepest correct path, compact its K / V, commit tokens and lookup tables,
@@ -1209,6 +1313,22 @@ class FastSpecDecoder:
         from experiments.exp_31_fast_spec.verify_kernel import kv_move_seq
         t = total + nl + 1
         tok, par, _ = self._rt.tree(k, dd, total)
+        if gate:                                         # hit-gated suffix round: the 16-row tree is chosen per round
+            from experiments.exp_31_fast_spec.suffix_lookup import lsfx_prep
+            n_long, n_short = gate[1], gate[3]
+            lb = self._lsfx_bufs
+            if lb is None:
+                z = lambda n: torch.zeros(n, dtype=torch.long, device=self.dev)
+                lb = self._lsfx_bufs = {"full": (z(15), z(15)), "short": (z(15), z(15)), "long": (z(15), z(15)),
+                                        "atok": z(16), "apar": z(16), "info": z(3)}
+            # select() rewrites the runtime's output views: copy each selection before the next
+            for name, nn in (("full", 15), ("short", 15 - n_short), ("long", 15 - n_long)):
+                x = (tok, par) if name == "full" else self._rt.select(k, dd, nn)
+                lb[name][0][:nn].copy_(x[0].view(-1))
+                lb[name][1][:nn].copy_(x[1].view(-1))
+            lsfx_prep(self.sfx, self, lb["atok"], lb["apar"], lb["info"], lb["long"], lb["short"], lb["full"],
+                      gate)
+            tok, par = lb["atok"][1:], lb["apar"][1:]
         if self._kv_ptrs is None:
             mk = lambda xs: torch.tensor([x.data_ptr() for x in xs], dtype=torch.int64, device=self.dev)
             self._kv_ptrs = (mk(self.kc), mk(self.kn), mk(self.vc), mk(self.vn))
@@ -1222,6 +1342,9 @@ class FastSpecDecoder:
             pred, taps = self._forward(buf.toks, is_draft=False, harvest=False, depth=buf.depth, paths=buf.paths,
                                        taps=self._rt_taps)
             ext_accept(self, buf, pred)
+            if gate:
+                from experiments.exp_31_fast_spec.suffix_lookup import sfx_commit
+                sfx_commit(self.sfx, self, buf)
             path, emit, n_acc, src, dst = buf.path, buf.emit, buf.nacc, buf.src, buf.dst
         else:
             from experiments.exp_31_fast_spec.ext_round import accept_torch, prep_torch
@@ -1267,7 +1390,7 @@ class FastSpecDecoder:
         return (self.length, self.position, self.step_i, self.token, self.recent, self.rounds, self.ws_blocks,
                 self.ema_scores, self.lse_tail, self.v_tail, self.out, self.out2, self.marg, self.acc_log,
                 self.sib_hits, self.tr_next, self.bi_next, self.tri_next, self.ev_blocks, self.recent0) + \
-            self._rt_state()
+            (self.sfx.state() if self.sfx is not None else ()) + self._rt_state()
 
     def _rt_state(self):
         """The attached drafter's mutable buffers (exp 33 DraftRuntime: KV ring, slot positions, next position,
@@ -1301,7 +1424,7 @@ class FastSpecDecoder:
             _, gamma, n_dfwd, hier_k, nsib = key
             return lambda: self._round_tree(gamma, n_dfwd, hier_k, nsib)
         if isinstance(key, tuple) and key[0] == "ext":
-            return lambda: self._round_external(*key[1:])
+            return lambda: self._round_external(*key[1:5], gate=key[6:] if len(key) > 5 else None)
         if isinstance(key, tuple):
             gamma, n_dfwd, hier_k = key
             return lambda: self._round_hier(gamma, n_dfwd, hier_k)
@@ -1333,20 +1456,32 @@ class FastSpecDecoder:
 
     @torch.inference_mode()
     def generate(self, max_tokens, eos=(), gamma=0, n_dfwd=None, hier_k=1, block=None, graph=True, tree_sib=0,
-                 ext=None):
+                 ext=None, lsfx=None):
         """ext=(k, depth, total[, n_lookup]): rounds of the attached external tree drafter (attach_drafter), plus an
         n_lookup-token lookup branch; total + n_lookup + 1 <= 16 nodes. A stop inside a round also rewinds the
-        drafter's ring by the rows emitted past it."""
+        drafter's ring by the rows emitted past it.
+        lsfx=(g_long, n_long, g_short, n_short) with ext=(k, depth, 15, 0): the hit-gated suffix round
+        (suffix_lookup.py; needs suffix_lookup=True and the fused drafter runtime): per round, an earlier
+        occurrence of the context's suffix of order >= g_long gives n_long copy rows + the drafter's top-(15 -
+        n_long) nodes, order >= g_short gives n_short + top-(15 - n_short), else the drafter's top-15."""
         if ext is not None:
             ext = tuple(int(x) for x in ext) + ((0,) if len(ext) == 3 else ())
             if self._rt is None or ext[2] + ext[3] + 1 > self.vrows:
                 raise ValueError("ext rounds need attach_drafter() and total + n_lookup + 1 <= 16 nodes")
+        if lsfx is not None:
+            from experiments.exp_31_fast_spec.suffix_lookup import ORDERS
+            lsfx = tuple(int(x) for x in lsfx)
+            if (ext is None or ext[2:] != (15, 0) or self.sfx is None or not hasattr(self._rt, "select")
+                    or not self.ext_fused or len(lsfx) != 4 or lsfx[0] not in ORDERS or lsfx[2] not in ORDERS
+                    or not 0 < lsfx[3] <= lsfx[1] < 15 or lsfx[0] < lsfx[2]):
+                raise ValueError("lsfx needs ext=(k, D, 15, 0), suffix_lookup=True, the fused drafter runtime, "
+                                 "ext_fused, g_long >= g_short in suffix_lookup.ORDERS and 0 < n_short <= n_long < 15")
             gamma, n_dfwd, hier_k, tree_sib = ext[2] + ext[3], None, 1, 0
         elif gamma > 0 and gamma not in self.gammas:
             raise ValueError(f"gamma {gamma} not in {self.gammas}")
         key = (gamma, n_dfwd, hier_k) if (gamma > 0 and n_dfwd is not None and hier_k > 1) else gamma
         if ext is not None:
-            key = ("ext",) + ext
+            key = ("ext",) + ext + ((("lsfx",) + lsfx) if lsfx is not None else ())
         if tree_sib:
             if not self.wg_family or n_dfwd is None or 1 + gamma + tree_sib > self.vrows:
                 raise ValueError("tree verify needs read_kernel 'wg' / 'wg2', hierarchical drafting and 1+gamma+sib <= 16")
@@ -1362,7 +1497,6 @@ class FastSpecDecoder:
         # one round (or plain step) per host check: a check costs ~0.1 ms against 8-55 ms rounds, and larger blocks
         # ran up to block-1 wasted rounds past EOS / max_tokens inside the timed region
         block = block or 1
-        room = lambda: self.capacity - int(self.length)
         sync = torch.cuda.synchronize if self.dev.type == "cuda" else (lambda: None)
         periodic = (gamma > 0 and self.draft_view == "evict" and self.k_ws > 0 and self.ev_refresh > 1
                     and self.head_dense is None)
@@ -1371,23 +1505,46 @@ class FastSpecDecoder:
             for k_ in dict.fromkeys((key, key_noh)):
                 if k_ not in self.graphs:
                     self.capture(k_)
+        # host check after each block: ONE wait per check. step_i, length and the block's new output slots go to a
+        # pinned buffer in three async copies behind the block, then one event wait (was 3-4 blocking reads:
+        # int(length) for room(), int(step_i), and a .tolist() of every token so far). Same tokens, same state.
+        win = block * slack + 1                          # a block emits at most block * slack tokens
+        fast = self.FAST_HOST_CHECK and self.dev.type == "cuda" and start + win <= self.out.shape[0]
+        if fast:
+            hb = torch.empty(win + 2, dtype=torch.long, pin_memory=True)
+            ev = torch.cuda.Event()
+        length = int(self.length)
         sync()
         t0 = time.perf_counter()
         toks = []
         nrun = 0
         while len(toks) < max_tokens:
-            if room() < slack:
+            if self.capacity - length < slack:
                 raise ValueError("FastSpecDecoder capacity exceeded")
             left = max_tokens - len(toks)
-            b = max(1, min(block, -(-left // per) if gamma > 0 else left, room() // slack))
+            b = max(1, min(block, -(-left // per) if gamma > 0 else left, (self.capacity - length) // slack))
             if periodic:                                 # harvest + view refresh on every ev_refresh-th round
                 b = 1
                 self.run(1, key if nrun % self.ev_refresh == 0 else key_noh, graph)
             else:
                 self.run(b, key, graph)
             nrun += b
-            toks = self.out[start:int(self.step_i)].tolist()
-            if eos.intersection(toks):
+            s0 = start + len(toks)
+            if fast and s0 + win <= self.out.shape[0]:
+                hb[0:1].copy_(self.step_i, non_blocking=True)
+                hb[1:2].copy_(self.length, non_blocking=True)
+                hb[2:].copy_(self.out[s0:s0 + win], non_blocking=True)
+                ev.record()
+                ev.synchronize()
+                step, length = int(hb[0]), int(hb[1])
+                if step - s0 > win:
+                    raise RuntimeError("generate: a block emitted more tokens than its window")
+                new = hb[2:2 + step - s0].tolist()
+            else:
+                step, length = int(self.step_i), int(self.length)
+                new = self.out[s0:step].tolist()
+            toks += new
+            if eos.intersection(new):
                 break
         sync()
         secs = time.perf_counter() - t0

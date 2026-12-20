@@ -1,0 +1,17 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 1980 MHz, 700.00 W
+     +  where 5 = <experiments.exp_31_fast_spec.fast_spec.FastSpecDecoder object at 0x153dc528ea20>.ev_ngen
+/scratch/dwjj/bbdev2/tests/test_exp31_fast_spec.py:205: assert 5 == 256
+=============================== warnings summary ===============================
+tests/test_exp31_ext_hook.py::test_kv_move_seq_applies_moves_in_order
+  /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_exp31_fast_spec.py::test_fast_spec_evict_view_lossless_cuda[True-view_kw0]
+FAILED tests/test_exp31_fast_spec.py::test_fast_spec_evict_view_lossless_cuda[False-view_kw1]
+FAILED tests/test_exp31_fast_spec.py::test_fast_spec_evict_view_lossless_cuda[False-view_kw3]
+FAILED tests/test_exp31_fast_spec.py::test_fast_spec_evict_view_lossless_cuda[False-view_kw4]
+FAILED tests/test_exp31_fast_spec.py::test_fast_spec_evict_view_lossless_cuda[False-view_kw5]
+5 failed, 236 passed, 1 warning in 478.11s (0:07:58)

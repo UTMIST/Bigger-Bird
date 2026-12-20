@@ -175,3 +175,23 @@ def test_drafter_is_the_default_at_every_length():
     from experiments.exp_31_fast_spec import pred_stack
     assert pred_stack.DEFAULT_EXT_NAME == "ext_k{}_D{}_T{}_l{}".format(*drafter_glue.DEFAULT_EXT)
 
+
+
+def test_rewind_clears_the_evicted_views_harvested_tail_cpu():
+    """rewind_to (without keep_view) clears ev_blocks' dynamic part (_ev_dyn_update's harvest), like ws_blocks: the
+    review found a later arm's first draft round reading blocks harvested by the previous arm. Static and
+    generated-token parts stay."""
+    from types import SimpleNamespace
+    z = lambda *s: torch.zeros(*s, dtype=torch.long)
+    ev = torch.arange(2 * 2 * 10, dtype=torch.int32).view(2, 2, 10)
+    d = SimpleNamespace(step_i=torch.tensor([9]), length=torch.tensor([109]), position=torch.tensor([109]),
+                        token=z(1, 1), recent=z(3), out=z(32), out2=z(32), marg=torch.zeros(32),
+                        ws_blocks=z(2, 2, 4), ema_scores=torch.zeros(2, 2, 8), lse_tail=torch.zeros(2, 2),
+                        v_tail=torch.zeros(2, 2, 4), draft_view="evict", ev_blocks=ev.clone(), ev_dyn=2, ev_ns=4,
+                        ev_ngen=2)
+    FastSpecDecoder.rewind_to(d, 0, 5)
+    assert torch.equal(d.ev_blocks[:, :, :6], ev[:, :, :6]) and (d.ev_blocks[:, :, 6:] == -1).all()
+    d.ev_blocks = ev.clone()
+    d.step_i.fill_(9)
+    FastSpecDecoder.rewind_to(d, 0, 5, keep_view=True)
+    assert torch.equal(d.ev_blocks, ev)

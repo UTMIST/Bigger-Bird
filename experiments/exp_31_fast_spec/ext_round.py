@@ -155,9 +155,17 @@ def _ext_accept_kernel(toks_ptr, par_ptr, depth_ptr, pred_ptr,
     tl.store(step_ptr, S + nacc)
     tl.store(acclog_ptr + R, a)
     tl.store(rounds_ptr, R + 1)
-    tl.store(tr_ptr + v2, emit, mask=rows)
-    tl.store(bi_ptr + _h2(v1, v2, MASK), emit, mask=rows)
-    tl.store(tri_ptr + _h3(v0, v1, v2, MASK), emit, mask=rows)
+    # last-write-wins per key: a vector store with duplicate addresses leaves the winning lane unspecified, so each
+    # key is stored only by its last accepted row (FastSpecDecoder._last_only, the torch reference's rule)
+    k2 = _h2(v1, v2, MASK)
+    k3 = _h3(v0, v1, v2, MASK)
+    later = (jj > ii) & rows[None, :]
+    dup1 = tl.max(((v2[None, :] == v2[:, None]) & later).to(tl.int32), 1) > 0
+    dup2 = tl.max(((k2[None, :] == k2[:, None]) & later).to(tl.int32), 1) > 0
+    dup3 = tl.max(((k3[None, :] == k3[:, None]) & later).to(tl.int32), 1) > 0
+    tl.store(tr_ptr + v2, emit, mask=rows & (dup1 == 0))
+    tl.store(bi_ptr + k2, emit, mask=rows & (dup2 == 0))
+    tl.store(tri_ptr + k3, emit, mask=rows & (dup3 == 0))
     tl.store(path_ptr + i, path, mask=valid)
     tl.store(emit_ptr + i, emit, mask=valid)
     tl.store(nacc_ptr, nacc)
