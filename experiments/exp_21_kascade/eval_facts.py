@@ -137,9 +137,10 @@ class FastSpecChat(Chat):
     """The same conversation on exp 31's FastSpecDecoder: gamma 0 = its plain one-token step, else
     single-pass verify-harvested working-set + 1-vector residual-tail self-speculation (chain or hierarchical)."""
 
-    def __init__(self, dec, tok, eos, gamma, n_dfwd=None, hier_k=1, tree_sib=0, ext=None):
+    def __init__(self, dec, tok, eos, gamma, n_dfwd=None, hier_k=1, tree_sib=0, ext=None, lsfx=None):
         super().__init__(dec, tok, eos)
         self.ext = tuple(ext) if ext else None                # exp 33 drafter rounds (dec.attach_drafter)
+        self.lsfx = tuple(lsfx) if lsfx else None             # exp 31 hit-gated suffix round (needs ext=(k, D, 15, 0))
         self.gamma = int(gamma)
         self.n_dfwd = n_dfwd if (self.gamma > 0 and n_dfwd and n_dfwd > 0 and hier_k > 1) else None
         self.hier_k = int(hier_k) if self.n_dfwd is not None else 1
@@ -151,7 +152,7 @@ class FastSpecChat(Chat):
     def answer(self, first, max_new):
         self.dec.feed(first)
         if self.ext:
-            toks, info = self.dec.generate(max_new - 1, self.eos, graph=True, ext=self.ext)
+            toks, info = self.dec.generate(max_new - 1, self.eos, graph=True, ext=self.ext, lsfx=self.lsfx)
         else:
             toks, info = self.dec.generate(max_new - 1, self.eos, gamma=self.gamma,
                                            n_dfwd=self.n_dfwd, hier_k=self.hier_k, graph=True, tree_sib=self.tree_sib)
@@ -197,6 +198,21 @@ def conversation(chat, row, facts, first):
         last = ids[-1]
     res["needle_output"] = chat.tok.decode(out["q1"], skip_special_tokens=True)
     return res
+
+
+def drafter_arm(ext, lsfx=""):
+    """(ext, lsfx) for the exp 33 drafter rounds from --ext "k,D,T,n_lookup" and --lsfx "g_long,n_long,g_short,n_short".
+    On (the default since 2026-12-20, --lsfx 6,5,2,3): the hit-gated suffix round of exp 31 HANDOFF 0000L, as
+    bench_honest's ext_k{k}_D{D}_T15_lsfx arm: ext=(k, D, 15, 0), where the suffix copy rows replace the n_lookup
+    branch and the tree fills the rest of the 16 rows. Off ("", --no-lsfx): ext as given, lsfx None (the drafter-only
+    arm the facts gate certified before, jobs 11893587 / 11893606). Lossless either way."""
+    e = tuple(int(x) for x in str(ext).split(","))
+    if not lsfx:
+        return e, None
+    lz = tuple(int(x) for x in str(lsfx).split(","))
+    if len(e) < 2 or len(lz) != 4:
+        raise ValueError(f"--lsfx needs --ext k,D[,...] and g_long,n_long,g_short,n_short, got {ext!r} / {lsfx!r}")
+    return (e[0], e[1], 15, 0), lz
 
 
 def load_prompts(tok, a):
@@ -260,7 +276,12 @@ def main(argv=None, loaded=None):
     p.add_argument("--linears", default="exp31", choices=["exp31", "splitk"], help="--decoder fastspec: FP8 linears")
     p.add_argument("--drafter", default=None, help="--decoder fastspec*: exp 33 EAGLE-3 checkpoint dir; the prompt's "
                    "last --prime-tail tokens are appended tapped to prime it (also for fastspec-plain, same state)")
-    p.add_argument("--ext", default="4,8,12,3", help="--drafter: k,D,T,n_lookup drafter tree arm")
+    p.add_argument("--ext", default="4,8,12,3", help="--drafter: k,D,T,n_lookup drafter tree arm (with lsfx on, "
+                   "only k,D are used: the round is ext=(k, D, 15, 0))")
+    p.add_argument("--lsfx", default=None, help="--drafter: g_long,n_long,g_short,n_short of the hit-gated suffix "
+                   "round (exp 31 HANDOFF 0000L). Default with --drafter: 6,5,2,3 (drafter_glue.DEFAULT_LSFX)")
+    p.add_argument("--no-lsfx", dest="lsfx", action="store_const", const="", default=None,
+                   help="--drafter: no suffix round, the drafter arm is --ext as given")
     p.add_argument("--prime-tail", type=int, default=1024)
     p.add_argument("--prefill-cache", default="off", choices=["on", "read", "off"],
                    help="--decoder fastspec*: reload / save the prompt prefill (exp 31 prefill_cache.PrefillCache, "
@@ -295,7 +316,15 @@ def main(argv=None, loaded=None):
                     "tree_sib": a.tree_sib if is_fs_spec else 0, "draft_view": a.draft_view,
                     "ev_keep": a.ev_keep if a.draft_view == "evict" else 0, "residual_tail": not a.no_tail,
                     "linears": a.linears, "drafter": a.drafter, "prime_tail": a.prime_tail if a.drafter else 0,
-                    "ext": [int(x) for x in a.ext.split(",")] if (a.drafter and is_fs_spec) else None}
+                    "ext": None, "lsfx": None}
+            if a.drafter and is_fs_spec:
+                if a.lsfx is None:
+                    from experiments.exp_31_fast_spec.drafter_glue import DEFAULT_LSFX
+                    a.lsfx = ",".join(map(str, DEFAULT_LSFX))
+                ext, lsfx = drafter_arm(a.ext, a.lsfx)
+                spec["ext"], spec["lsfx"] = list(ext), (list(lsfx) if lsfx else None)
+            elif a.lsfx:
+                p.error("--lsfx needs --decoder fastspec and --drafter")
     tok = loaded[0] if loaded else load_tok(MODEL)
     prompts, prompt_path = load_prompts(tok, a)
     if a.build_only:
@@ -321,6 +350,8 @@ def main(argv=None, loaded=None):
         elif spec["decoder"] in ("fastspec", "fastspec-plain"):
             if spec.get("ext"):
                 spec_tag = "_fastspec_ext_k{}_D{}_T{}_l{}".format(*spec["ext"])
+                if spec.get("lsfx"):
+                    spec_tag += "_lsfx" + "_".join(map(str, spec["lsfx"]))
             elif spec["gamma"]:
                 spec_tag = (f"_fastspec_g{spec['gamma']}" + (f"_d{spec['n_dfwd']}" if spec["n_dfwd"] else "")
                             + (f"_s{spec['tree_sib']}" if spec["tree_sib"] else ""))
@@ -368,6 +399,8 @@ def main(argv=None, loaded=None):
                            ev_keep=spec["ev_keep"], linears=spec["linears"])
                 if pcache is not None:
                     fkw["prefill_cache"] = pcache
+                if spec.get("lsfx"):
+                    fkw["suffix_lookup"] = True      # online suffix index over prompt + output (exp 31 0000L)
                 if spec.get("drafter"):
                     from experiments.exp_31_fast_spec.drafter_glue import prefill_with_drafter
                     dec, prefill_s, prime_s, first = prefill_with_drafter(model, ids, drafter_rt, max_new,
@@ -378,7 +411,8 @@ def main(argv=None, loaded=None):
                 t1 = time.perf_counter()
                 dec.capture(0)
                 if spec.get("ext"):
-                    dec.capture(("ext",) + tuple(spec["ext"]))
+                    dec.capture(("ext",) + tuple(spec["ext"])
+                                + ((("lsfx",) + tuple(spec["lsfx"])) if spec.get("lsfx") else ()))
                 elif spec["gamma"]:
                     key = (spec["gamma"], spec["n_dfwd"], spec["hier_k"]) if spec["n_dfwd"] else spec["gamma"]
                     if spec["tree_sib"]:
@@ -409,7 +443,7 @@ def main(argv=None, loaded=None):
             for name in arms:
                 if spec is not None and spec["decoder"] in ("fastspec", "fastspec-plain"):
                     chat = FastSpecChat(dec, tok, eos, spec["gamma"], spec["n_dfwd"], spec["hier_k"], spec["tree_sib"],
-                                        ext=spec.get("ext"))
+                                        ext=spec.get("ext"), lsfx=spec.get("lsfx"))
                 elif spec is not None:
                     chat = SpecChat(dec, tok, eos, spec["gamma"])
                 else:
@@ -422,7 +456,9 @@ def main(argv=None, loaded=None):
                     ids_out = chat.answer(first, a.long_max)
                     textout = tok.decode(ids_out, skip_special_tokens=True)
                     res = {"output": textout[-200:], "gen_tokens": len(ids_out),
-                           "correct": final_number(textout) == row["answer"]}
+                           "correct": final_number(textout) == row["answer"],
+                           # output keeps the last 200 characters; the hash pins the whole answer for exact diffs
+                           "ids_sha256": hashlib.sha256(str(list(map(int, ids_out))).encode()).hexdigest()[:16]}
                 res.update(idx=row["idx"], tokens=n, prefill_s=prefill_s, peak_gb=torch.cuda.max_memory_allocated() / 1e9,
                            kept=dec.length.item() if a.arm == "evict" else None)
                 if pcache is not None:

@@ -5,8 +5,10 @@ simulator on its recorded trajectory of the same document and task (accept_v2.js
 prompts are eval_plan_v2's, in the same order). The recorded continuation can differ from this run's (another
 prefill split), so per-prompt gaps include that; exp 33 saw -12% to +4% from it on chains.
 
-The drafter (drafter_glue.DEFAULT_EXT) is the default at every length (David, 2026-12-19); each length reports it
-against the self-draft opt-out (fixed_*) on the same prompts and flags a length where the drafter loses.
+The drafter is the default at every length (David, 2026-12-19), with the gated suffix lookup since 2026-12-20
+(drafter_glue.DEFAULT_EXT + DEFAULT_LSFX); each length reports the default arm (the drafter-only LOOKUP_EXT arm for
+runs without it) against the self-draft opt-out (fixed_*) on the same prompts and flags a length where it loses.
+Simulator predictions exist only for the drafter-only arms (the exp 33 simulator has no suffix round).
 
     python -m experiments.exp_31_fast_spec.pred_stack S.json M.json --accept benchmarks/exp_33_long_drafter/v2/accept_v2.json
 """
@@ -16,7 +18,8 @@ from statistics import mean
 
 STOCK = {131072: 11.7, 524288: 23.8, 1048576: 40.6}
 BEST_PLAIN = {131072: 7.05, 524288: 12.03, 1048576: 18.84}
-DEFAULT_EXT_NAME = "ext_k4_D8_T12_l3"                               # bench_honest's name for drafter_glue.DEFAULT_EXT
+LOOKUP_EXT_NAME = "ext_k4_D8_T12_l3"                                # bench_honest's name for drafter_glue.LOOKUP_EXT
+DEFAULT_ARM_NAME = "ext_k4_D8_T15_lsfx6_5_2_3"                      # ... for DEFAULT_EXT + DEFAULT_LSFX
 
 
 def sim_key(name):
@@ -77,7 +80,9 @@ def main():
             lines.append(f"  parts {base}: " + ", ".join(f"{k} {mean(p[k] for p in ps):.3f}" for k in ps[0]))
         # the default (the drafter at every length) vs the self-draft opt-out, same prompts, paired
         for n_new in ("256", "1024"):
-            ext_nm, self_nm = DEFAULT_EXT_NAME + "_" + n_new, "fixed_" + n_new
+            self_nm = "fixed_" + n_new
+            ext_nm = next((nm + "_" + n_new for nm in (DEFAULT_ARM_NAME, LOOKUP_EXT_NAME)
+                           if any(nm + "_" + n_new in r["arms"] for r in rs)), LOOKUP_EXT_NAME + "_" + n_new)
             pair = [(r["arms"][ext_nm], r["arms"][self_nm], r["label"]) for r in rs
                     if ext_nm in r["arms"] and self_nm in r["arms"]]
             if not pair:
@@ -85,10 +90,10 @@ def main():
             me, msd = mean(e["ms_per_token"] for e, _, _ in pair), mean(d["ms_per_token"] for _, d, _ in pair)
             lose = [lb for e, d, lb in pair if e["ms_per_token"] > d["ms_per_token"]]
             ok = all(e["match"] for e, _, _ in pair)
-            lines.append(f"  drafter vs self-draft ({n_new}): {me:.2f} vs {msd:.2f} ms/tok ({msd / me:.2f}x), "
+            lines.append(f"  {ext_nm} vs self-draft ({n_new}): {me:.2f} vs {msd:.2f} ms/tok ({msd / me:.2f}x), "
                          f"drafter slower on {len(lose)}/{len(pair)} {lose}, drafter match {ok}"
                          + ("  ** DRAFTER LOSES AT THIS LENGTH **" if me > msd or not ok else ""))
-            out[f"{L}:drafter_vs_self_{n_new}"] = {"drafter_ms": me, "self_ms": msd, "slower_on": lose, "match": ok}
+            out[f"{L}:drafter_vs_self_{n_new}"] = {"arm": ext_nm, "drafter_ms": me, "self_ms": msd, "slower_on": lose, "match": ok}
     print("\n".join(lines))
     if a.out:
         json.dump(out, open(a.out, "w"), indent=1)

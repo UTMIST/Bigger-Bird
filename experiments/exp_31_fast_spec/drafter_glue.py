@@ -2,7 +2,7 @@
 
     rt = load_drafter(model)                                   # DraftRuntime, FP8, window 1024
     dec, prefill_s, prime_s, first = prefill_with_drafter(model, ids, rt, max_new, **from_prefill_kwargs)
-    toks, info = dec.generate(n, eos, ext=default_ext(n_ctx))
+    toks, info = dec.generate(n, eos, **default_arm(n_ctx))    # from_prefill(..., suffix_lookup=True) for lsfx
 
 The whole prompt is prefilled (the plain path's target state). The drafter is primed on the last `tail` prompt tokens by
 FastSpecDecoder.prime_drafter: tapped decode-path rows advance its ring, then the target is restored bit for bit. The
@@ -11,24 +11,32 @@ rewind_to(step0, ..., reset_lookup=True, reset_drafter=True) puts every benchmar
 
 Default (David, 2026-12-19): the drafter at EVERY length (128K included); self-drafting (fast_spec.DEFAULT_ARM, no
 drafter attached) stays available as an option but is no longer the default anywhere, until a better method beats
-the drafter. Its arm is exp 33's dev-selected tree + lookup arm (tree k4 D8 T12 + lookup 3, picked on 8K + 32K
-only). bench_honest still runs the self-draft arm next to it at every length, so a length where the drafter loses
-shows up.
+the drafter. bench_honest still runs the self-draft arm next to it at every length, so a length where the drafter
+loses shows up.
+
+Default round (David, 2026-12-20, after the lsfx facts gate, Rorqual jobs 29864960 / 29864961 / 29865969 /
+29865971): drafter + gated suffix lookup, ext=DEFAULT_EXT (k4 D8, 15 tree nodes) with lsfx=DEFAULT_LSFX (6, 5, 2, 3:
+exp 31 HANDOFF 0000L, lookup_gate_sim's dev pick). It needs from_prefill(..., suffix_lookup=True). The opt-out
+(lsfx=False, the scripts' --no-lsfx) is the previous default LOOKUP_EXT: exp 33's dev-selected tree k4 D8 T12 +
+lookup 3 (picked on 8K + 32K only).
 """
 import time
 
 import torch
 
 DRAFTER_CKPT = "/scratch/dwjj/results/exp_33/ckpt/final"   # also fir:~/keep/exp33_ckpt/final
-DEFAULT_EXT = (4, 8, 12, 3)                                 # tree k4 D8 T12 + lookup 3 (exp 33, dev-selected)
+DEFAULT_EXT = (4, 8, 15, 0)                                 # the default round's drafter tree: k4 D8, 15 nodes ...
+DEFAULT_LSFX = (6, 5, 2, 3)                                 # ... + the hit-gated suffix copy rows (HANDOFF 0000L)
+LOOKUP_EXT = (4, 8, 12, 3)                                  # --no-lsfx: tree k4 D8 T12 + lookup 3 (exp 33, dev-selected)
 TREE_EXT = (8, 6, 15, 0)                                    # exp 33's dev-selected pure tree (measured e2e)
 PRIME_TAIL = 1024                                           # = the drafter's attention window
 
 
-def default_ext(n_ctx):
-    """External-drafter arm for an n_ctx-token prompt: DEFAULT_EXT at every length. Self-draft (no drafter,
-    generate(**fast_spec.DEFAULT_ARM)) is the opt-out, not a length-gated default."""
-    return DEFAULT_EXT
+def default_arm(n_ctx, lsfx=True):
+    """generate() keywords of the external-drafter round for an n_ctx-token prompt, the same at every length:
+    drafter + gated suffix lookup (needs from_prefill(..., suffix_lookup=True)); lsfx=False: LOOKUP_EXT. Self-draft
+    (no drafter, generate(**fast_spec.DEFAULT_ARM)) is the other opt-out, not a length-gated default."""
+    return dict(ext=DEFAULT_EXT, lsfx=DEFAULT_LSFX) if lsfx else dict(ext=LOOKUP_EXT, lsfx=None)
 
 
 def load_drafter(model, ckpt=DRAFTER_CKPT, window=1024, fp8=True, fused=True):

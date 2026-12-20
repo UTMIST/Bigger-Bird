@@ -79,6 +79,17 @@ class SuffixIndex:
                 self.tabs[o].scatter_reduce_(0, h, e.to(torch.int32), "amax")
         self.n0 = at + n
 
+    def truncate(self, n):
+        """Back to the index of ctx[:n]: drop every window ending at slot n or later (rows a generate() emitted past
+        its EOS / max_tokens cut). Same tables as inserting ctx[:n] one slot at a time (amax = most recent end). A
+        stale entry could only miss (the query checks the window against ctx below P), but it shadows an older valid
+        occurrence in its bucket. The reset point stays, unless it lies past n."""
+        n0 = self.n0
+        self.tabs.fill_(-1)
+        if n:
+            self.append(self.ctx[:n].clone(), 0)
+        self.n0 = min(n0, n)
+
     def reset(self):
         """Back to the index of ctx[:n0] (the state after the last append: prompt / extend)."""
         self.tabs.fill_(-1)

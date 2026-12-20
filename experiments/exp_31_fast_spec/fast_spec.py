@@ -50,7 +50,7 @@ try:
     )
     from experiments.exp_31_fast_spec.w4_rows import w4_gate_up_silu, w4_linear
     from experiments.exp_31_fast_spec.autotune_pin import enable as _pin_autotune
-    _pin_autotune()                      # autotune choices identical across processes (the BF16 LM head's BK)
+    _pin_autotune()                      # autotune choices identical across processes (BK itself is pinned in fused_rows)
     _HAS_CUDA_KERNELS = True
 except ModuleNotFoundError as e:
     if e.name != "triton":
@@ -60,8 +60,10 @@ except ModuleNotFoundError as e:
     _HAS_CUDA_KERNELS = False
 
 
-# exp 31 default lossless config. Drafting: exp 33's trained drafter at EVERY length (David, 2026-12-19):
-# drafter_glue.prefill_with_drafter + generate(ext=drafter_glue.default_ext(n_ctx)). Self-drafting is the opt-out:
+# exp 31 default lossless config. Drafting: exp 33's trained drafter at EVERY length (David, 2026-12-19), with the
+# gated suffix lookup (David, 2026-12-20): drafter_glue.prefill_with_drafter(..., suffix_lookup=True) +
+# generate(**drafter_glue.default_arm(n_ctx)); default_arm(n_ctx, lsfx=False) is the drafter-only (tree + lookup 3)
+# opt-out. Self-drafting is the other opt-out:
 # no drafter attached, generate(**DEFAULT_ARM) (tree verify g12 / 4 hierarchical draft forwards of 4 / 3 siblings)
 # over the self-draft view default_view(n_ctx): evicted draft view (8192 prompt tokens by eviction score + every
 # generated token), no residual tail. Both use the wg_read_v2 (exact) read kernel; default_view also goes to
@@ -1468,6 +1470,11 @@ class FastSpecDecoder:
             ext = tuple(int(x) for x in ext) + ((0,) if len(ext) == 3 else ())
             if self._rt is None or ext[2] + ext[3] + 1 > self.vrows:
                 raise ValueError("ext rounds need attach_drafter() and total + n_lookup + 1 <= 16 nodes")
+            if block not in (None, 1):                  # a stop before a block's last round cannot be rewound
+                raise ValueError("ext rounds need block=1 (the drafter rewind redoes only the last round)")
+            gamma, n_dfwd, hier_k, tree_sib = ext[2] + ext[3], None, 1, 0
+        elif gamma > 0 and gamma not in self.gammas:
+            raise ValueError(f"gamma {gamma} not in {self.gammas}")
         if lsfx is not None:
             from experiments.exp_31_fast_spec.suffix_lookup import ORDERS
             lsfx = tuple(int(x) for x in lsfx)
@@ -1476,9 +1483,6 @@ class FastSpecDecoder:
                     or not 0 < lsfx[3] <= lsfx[1] < 15 or lsfx[0] < lsfx[2]):
                 raise ValueError("lsfx needs ext=(k, D, 15, 0), suffix_lookup=True, the fused drafter runtime, "
                                  "ext_fused, g_long >= g_short in suffix_lookup.ORDERS and 0 < n_short <= n_long < 15")
-            gamma, n_dfwd, hier_k, tree_sib = ext[2] + ext[3], None, 1, 0
-        elif gamma > 0 and gamma not in self.gammas:
-            raise ValueError(f"gamma {gamma} not in {self.gammas}")
         key = (gamma, n_dfwd, hier_k) if (gamma > 0 and n_dfwd is not None and hier_k > 1) else gamma
         if ext is not None:
             key = ("ext",) + ext + ((("lsfx",) + lsfx) if lsfx is not None else ())
@@ -1554,6 +1558,8 @@ class FastSpecDecoder:
             self.rewind_to(start + cut, seq[cut + 2], prev2=seq[cut], prev1=seq[cut + 1], keep_view=True)
             if ext is not None:                          # drafter rows past the cut: redo the last round's advance
                 self._rewind_drafter(ext[2] + ext[3] + 1, len(toks) - cut)
+            if lsfx is not None:                         # suffix windows past the cut (draft side only; untimed)
+                self.sfx.truncate(int(self.length))
         acc = self.acc_log[r0:int(self.rounds)].tolist() if gamma > 0 else []
         return toks[:cut], {"rounds": len(acc) if gamma > 0 else len(toks), "accepted": acc,
                             "seconds": secs, "emitted": len(toks), "sib_hits": int(self.sib_hits) - h0}

@@ -1,7 +1,8 @@
 """Exp 31: the target is identical across processes. Two fresh Python processes (sharing an EMPTY Triton cache, so
 the first one autotunes) decode the same prompt and must give bit-identical plain tokens, bit-identical target
-LM-head logits, and the same autotune choice for the target's BF16 LM head (`_fused_lin_kernel`, BK 128 / 256
-changes its reduction order). autotune_pin makes the second process load the first one's choice."""
+LM-head logits, and the same autotune choice for the target's BF16 LM head (`_fused_lin_kernel`). BK sets the
+reduction order and is pinned in fused_rows (never tuned); autotune_pin makes the second process load the first one's
+choice of the rest (BN / warps / stages)."""
 import json
 import os
 import subprocess
@@ -40,6 +41,13 @@ def _worker():
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
+def test_reduction_tile_is_pinned_cuda():
+    from experiments.exp_31_fast_spec import fused_rows
+    assert {c.kwargs["BK"] for c in fused_rows._fused_lin_kernel.configs} == {256}
+    assert {c.kwargs["BK"] for c in fused_rows._fused_gate_up_silu_kernel.configs} == {128}
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
 def test_two_processes_give_a_bit_identical_target_cuda(tmp_path):
     env = {**os.environ, "TRITON_CACHE_DIR": str(tmp_path / "triton"), "PYTHONPATH": str(ROOT),
            "BB_AUTOTUNE_PIN": "1"}
@@ -53,6 +61,7 @@ def test_two_processes_give_a_bit_identical_target_cuda(tmp_path):
     a, b = out
     assert a["w_lm_bf16"] and a["lm_configs"], a                        # the BF16 LM head went through autotune
     assert a["lm_configs"] == b["lm_configs"]
+    assert {c["BK"] for c in a["lm_configs"].values()} == {256}, a["lm_configs"]
     assert a["lm_logits"] == b["lm_logits"] and a["tokens"] == b["tokens"]
     assert list((tmp_path / "triton").rglob("*.autotune.json")), "autotune choices were not cached on disk"
 

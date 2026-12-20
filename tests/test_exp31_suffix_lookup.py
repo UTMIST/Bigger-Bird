@@ -98,6 +98,23 @@ def test_reset_rebuilds_the_append_state_cpu():
     assert torch.equal(sfx.tabs, ref.tabs) and torch.equal(sfx.ctx[:120], ref.ctx[:120])
 
 
+def test_truncate_is_a_fresh_index_of_the_kept_slots_cpu():
+    """truncate(n) (generate's EOS / max_tokens cut) leaves exactly the index of ctx[:n]: no window ending at a
+    dropped slot, and the older occurrences a dropped window had shadowed are back. The reset point stays unless it
+    lies past n."""
+    rng = random.Random(3)
+    seq = _seq(rng, 400)
+    for n in (399, 260, 150, 120, 37, 0):
+        sfx, p = _index(seq, 120, True, rng)
+        assert p == 400
+        sfx.truncate(n)
+        ref = S.SuffixIndex(len(seq) + 64, "cpu")
+        if n:
+            ref.append(torch.tensor(seq[:n]), 0)
+        assert torch.equal(sfx.tabs, ref.tabs), n
+        assert sfx.n0 == min(120, n)
+
+
 def test_online_commits_equal_one_bulk_append_cpu():
     """Commits in increasing slot (latest end wins) leave the same tables as indexing the whole sequence at once."""
     rng = random.Random(2)
@@ -267,3 +284,59 @@ def test_gated_suffix_stop_inside_a_round_cuda():
     rt.n.zero_()
     toks, _ = dec.generate(37, ext=(4, 6, 15, 0), lsfx=(6, 5, 2, 3))
     assert toks == plain[:37]
+
+
+def _fresh_tabs(sfx, n):
+    ref = S.SuffixIndex(sfx.ctx.shape[0], sfx.ctx.device, bits=sfx.bits)
+    ref.append(sfx.ctx[:n].clone(), 0)
+    return ref.tabs
+
+
+@pytest.mark.skipif(not H100, reason="Hopper sm_90 required (wg PATHS read)")
+def test_gated_suffix_multi_turn_after_a_stop_inside_a_round_cuda():
+    """Multi-turn with lsfx: an EOS inside a gated round, extend() a follow-up turn, generate again. Both turns are
+    the plain decoder's, and the suffix index after the cut and after the extend equals a fresh index of the kept
+    slots (review #11: the cut left the dropped rows' windows in the tables; draft side only, but they shadowed
+    older valid occurrences)."""
+    ext, lz = (4, 6, 15, 0), (6, 5, 2, 3)
+    ref, first, p2, p1 = _tiny_sfx_decoder(0)
+    plain, _ = ref.generate(150, gamma=0, graph=False)
+    dec, *_ = _tiny_sfx_decoder(0)
+    rt = _oracle(plain, dec.dev, 0)
+    dec.attach_drafter(rt, tap_layers=(0, 1))
+
+    def turn1(eos):
+        dec.rewind_to(0, first, prev2=p2, prev1=p1, reset_lookup=True)
+        rt.n.zero_()
+        return dec.generate(150, eos=(eos,), ext=ext, lsfx=lz)
+
+    # the tiny random model's output repeats one token or a short loop, so few tokens are new: try each first
+    # occurrence as the EOS, from the first token on (i < 130: the oracle's 214-slot truth buffer holds turn 1, the
+    # fed turn and turn 2). A stop at i = 0 is still inside the first round when the round emits more rows.
+    firsts = [i for i in range(0, 130) if plain.index(plain[i]) == i]
+    tried = []
+    for i in firsts:
+        toks, info = turn1(plain[i])
+        assert toks == plain[:i + 1], (i, len(toks))
+        tried.append((i, info["emitted"]))
+        if info["emitted"] > len(toks):
+            break
+    else:
+        pytest.fail(f"no EOS inside a round: (eos index, emitted) {tried}")
+    eos, X = plain[i], plain[10:33]                                    # the turn repeats earlier output: hits
+    ref.rewind_to(0, first, prev2=p2, prev1=p1, reset_lookup=True)
+    assert ref.generate(150, eos=(eos,), gamma=0, graph=False)[0] == plain[:i + 1]
+    ref_pend = ref.extend([eos] + X)
+    want, _ = ref.generate(40, gamma=0, graph=False)
+    truth = plain[:i + 1] + [eos] + X + want                           # the oracle's row n = the n-th fed / emitted id
+    with torch.inference_mode():
+        rt.truth[:len(truth)].copy_(torch.tensor(truth, device=dec.dev))
+    toks, info = turn1(eos)
+    assert toks == plain[:i + 1] and info["emitted"] > len(toks), (i, len(toks), info["emitted"])
+    assert torch.equal(dec.sfx.tabs, _fresh_tabs(dec.sfx, int(dec.length))), "after the cut"
+    assert dec.extend([eos] + X) == ref_pend
+    assert torch.equal(dec.sfx.tabs, _fresh_tabs(dec.sfx, int(dec.length))), "after extend"
+    got, info = dec.generate(40, ext=ext, lsfx=lz)
+    bad = next((j for j, (x, y) in enumerate(zip(got, want)) if x != y), None)
+    assert got == want, (i, bad, got[:12], want[:12])
+    assert max(info["accepted"]) >= 2, info["accepted"]

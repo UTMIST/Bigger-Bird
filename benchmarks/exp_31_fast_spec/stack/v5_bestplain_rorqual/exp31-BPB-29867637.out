@@ -1,0 +1,45 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 1980 MHz, 700.00 W
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=14 needle=False facts=3/4 prefill=73s peak=55.1GB
+   decode 6.46 ms/tok over 64 tokens, 4.40 tok/verify
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=14 correct=True gen=172
+   decode 9.08 ms/tok over 171 tokens, 3.11 tok/verify
+== turbo4u_fastspec_ext_k4_D8_T12_l3: decode 8.37 ms/tok over 235 tokens, 3.39 tok/verify [facts: 6.46 ms/tok, long: 9.08 ms/tok]
+== turbo4u_fastspec_ext_k4_D8_T12_l3: needle 0/1  facts 3/4  long 1/1
+SMOKE idx14 facts outputs identical to Fir D2: True
+SMOKE idx14 long output + gen_tokens identical to Fir D2: True 172 tokens
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[pg190 n=1048096] prefill=76.1s index_evict=2.88s plain=23.88 ms/tok over 184
+  best plain (cuda/v8) 18.61 ms/tok over 171 match_wg2_plain=False
+[arxiv1 n=1048025] prefill=77.0s index_evict=2.86s plain=23.93 ms/tok over 235
+  best plain (cuda/v8) 18.83 ms/tok over 254 match_wg2_plain=False
+[govreport2 n=1048030] prefill=75.7s index_evict=2.85s plain=23.84 ms/tok over 367
+  best plain (cuda/v8) 18.57 ms/tok over 371 match_wg2_plain=False
+[wiki3 n=1048035] prefill=76.7s index_evict=2.87s plain=23.87 ms/tok over 1024
+  best plain (cuda/v8) 18.85 ms/tok over 1024 match_wg2_plain=False
+[code4 n=1048072] prefill=75.8s index_evict=2.87s plain=23.75 ms/tok over 220
+  best plain (cuda/v8) 18.65 ms/tok over 1024 match_wg2_plain=False
+[pg195 n=1048030] prefill=75.0s index_evict=2.87s plain=23.85 ms/tok over 392
+  best plain (cuda/v8) 18.57 ms/tok over 349 match_wg2_plain=False
+[ood_pg190 n=1048028] prefill=76.7s index_evict=2.87s plain=23.86 ms/tok over 389
+  best plain (cuda/v8) 18.55 ms/tok over 521 match_wg2_plain=False
+[ood_arxiv1 n=1048030] prefill=76.9s index_evict=2.87s plain=23.83 ms/tok over 267
+  best plain (cuda/v8) 18.62 ms/tok over 269 match_wg2_plain=False
+[ood_govreport2 n=1048035] prefill=76.9s index_evict=2.87s plain=23.83 ms/tok over 206
+  best plain (cuda/v8) 18.86 ms/tok over 212 match_wg2_plain=False
+[ood_wiki3 n=1048025] prefill=75.7s index_evict=2.87s plain=23.88 ms/tok over 123
+  best plain (cuda/v8) 18.82 ms/tok over 152 match_wg2_plain=False
+[ood_code4 n=1048036] prefill=76.8s index_evict=2.87s plain=23.76 ms/tok over 1024
+  best plain (cuda/v8) 18.57 ms/tok over 1024 match_wg2_plain=False
+[ood_pg195 n=1048030] prefill=75.7s index_evict=2.86s plain=23.83 ms/tok over 920
+  best plain (cuda/v8) 18.61 ms/tok over 721 match_wg2_plain=False
+[niahdoc0 n=1044471] prefill=76.7s index_evict=2.86s plain=23.80 ms/tok over 158
+  best plain (cuda/v8) 18.80 ms/tok over 159 match_wg2_plain=False
+[niahdoc1 n=1045112] prefill=76.5s index_evict=2.87s plain=23.69 ms/tok over 198
+  best plain (cuda/v8) 18.49 ms/tok over 189 match_wg2_plain=False
+=== HONEST SUMMARY (fixed config; mean over prompts; total = sum time / sum tokens) ===
+1048576: 14 prompts, plain 23.83 ms/tok, prefill 76.3s, index_evict 2.87s (stock 40.6 ms)
+  best plain (cuda/v8): mean 18.67 ms/tok over 14 prompts, same text as the wg2 plain on 0

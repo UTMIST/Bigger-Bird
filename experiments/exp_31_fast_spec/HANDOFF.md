@@ -37,8 +37,9 @@ Details:
   same primed state. `detach_drafter()` is also new.
 - **`drafter_glue.py`:** `load_drafter` (exp 33 ckpt → FP8 `DraftRuntime`, W = 1024) and `prefill_with_drafter`.
   The latter prefills all but the last 1024 prompt tokens, then `extend()`s those tapped, which primes the drafter
-  on its full window. `default_ext(n_ctx)` gives `DEFAULT_EXT = (4, 8, 12, 3)`, exp 33's dev-selected tree+lookup
-  arm, at every length (see Default drafting below).
+  on its full window. `default_ext(n_ctx)` gave `DEFAULT_EXT = (4, 8, 12, 3)`, exp 33's dev-selected tree+lookup
+  arm, at every length (see Default drafting below). Since 2026-12-20 it is `default_arm(n_ctx)`: ext (4, 8, 15, 0)
+  + lsfx (6, 5, 2, 3); the old arm is `LOOKUP_EXT`, `default_arm(n, lsfx=False)` (0000O).
 - **`bench_honest`** runs drafter arms by default (`--drafter` defaults to `DRAFTER_CKPT`; `--drafter none` = self-draft
   only). They start from the same state as plain and self-draft, and add `ext_parts` per prompt.
 - **`eval_facts --drafter CKPT --ext k,D,T,n`** runs the facts chat with drafter rounds.
@@ -296,6 +297,282 @@ hashes only `_prefill_forward` and the prefill modules.
 **Also fixed (review A8):** `rewind_to` now clears the evicted view's harvested tail (`_ev_dyn_update`), as it
 does `ws_blocks`. Before, a later self-draft arm's first round read blocks harvested by the previous arm (≤ 512K,
 draft side). Test: `test_rewind_clears_the_evicted_views_harvested_tail_cpu`.
+
+### 0000O. Default = drafter + gated suffix lookup; best-plain baseline; review fixes (2026-12-20)
+
+**Default changed (David, 2026-12-20, after the lsfx facts gate 0000N: Rorqual jobs 29864960 / 29864961 / 29865969 /
+29865971).** The default drafting is now the exp 33 drafter with the hit-gated suffix round: ext (4, 8, 15, 0) +
+lsfx (6, 5, 2, 3). The drafter-only arm (k4 D8 T12 + lookup 3, the default before) is the opt-out.
+- `drafter_glue`: `DEFAULT_EXT = (4, 8, 15, 0)`, `DEFAULT_LSFX = (6, 5, 2, 3)`, `LOOKUP_EXT = (4, 8, 12, 3)`;
+  `default_arm(n_ctx, lsfx=True)` gives generate()'s keywords (replaces `default_ext`). The decoder needs
+  `suffix_lookup=True`.
+- `bench_honest`: `--lsfx` defaults to 6,5,2,3 and its arm `ext_k4_D8_T15_lsfx6_5_2_3` is the default; `--no-lsfx`
+  drops it. `--ext-arms` (4,8,12,3 and 8,6,15,0) still run next to it.
+- `eval_facts --drafter`: lsfx 6,5,2,3 unless `--no-lsfx` (or another `--lsfx`).
+- `exp31_stack.sbatch`: the facts parts (R1-R4, GA / GB) run the default; `LSFX=off` gives `--no-lsfx`. SMOKE, D and
+  D2 compare against the drafter-only Fir reference, so they pass `--no-lsfx`.
+- `pred_stack` / `rebaseline` report the default arm (`DEFAULT_ARM_NAME`, `DRAFTERS["default"]`) and the
+  drafter-only arm side by side.
+- Tests updated: `test_drafter_is_the_default_at_every_length` (leaks), `test_exp31_eval_facts_lsfx.py` (parser
+  defaults, `--no-lsfx`, no lsfx without a drafter).
+
+**Baseline correction (review #2).** The "plain" column of 0000G / 0000M is the spec decoder with drafting off
+(gamma 0, wg2 read, the lossless reference of every arm). It is not the fastest plain decoder: wg2 is built to verify
+16 rows at once. Fir's gamma 0 step (7.34 / 14.15 / 23.87, v3) and Rorqual's (7.44 / 14.29 / 24.04, v4r) agree within
+~1%, so Rorqual is not slower. The best plain decoder is exp 25's tile-aligned CUDA read at T = 1 (`read_kernel
+"cuda"`, tile v8; exp 32 `dense_direct` and exp 34 "ours" use it), with split-K linears and a CUDA graph. Fir measured it
+at 7.05 / 12.03 / 18.84 on other prompts.
+- New `bench_honest --best-plain` times it on the same prefilled state (switches the read kernel, recaptures the
+  plain graph, restores); `--plain-only` skips every other arm.
+- Rorqual, same 14 prompts per length, 1024 tokens (jobs 29867636 `PART=BPA` 128K + 512K, 29867637 `PART=BPB` 1M; ms/token, mean / token-weighted):
+
+| length | best plain (cuda/v8) | drafting off (gamma 0, wg2), same job | drafter only (v4r) | default (v4r) | default x best plain | drafter only x best plain |
+|---|---|---|---|---|---|---|
+| 128K | 6.76 / 6.75 | 7.46 | 2.89 | 2.69 | **2.51x** (token-weighted 2.72x) | 2.34x |
+| 512K | 11.85 / 11.84 | 14.24 | 5.10 | 4.74 | **2.50x** (2.72x) | 2.32x |
+| 1M | 18.67 / 18.66 | 23.83 | 8.64 | 8.43 | **2.22x** (2.64x) | 2.16x |
+
+- Per prompt the best plain step is flat: 6.74-6.78 / 11.75-11.97 / 18.49-18.86 ms.
+- Its greedy text differs from the wg2 plain step on 41 of 42 prompts (another reduction order). Both are exact
+  greedy decodes of the 4-bit-cache model; the spec arms are lossless against the wg2 step they verify with.
+- The default and drafter-only columns are the v4r jobs (same prompts, same cluster, other jobs); the drafting-off
+  step agrees across the two runs within 0.4% (7.44 / 14.29 / 24.04 in v4r).
+
+- Speedups below are against best plain; "x drafting off" keeps the old ratio under its correct name.
+- Files: `benchmarks/exp_31_fast_spec/stack/v5_bestplain_rorqual/`.
+
+**Review fixes (code).**
+- **#11 suffix index on an early stop.** A stop inside a round (EOS or max_tokens) rewound the target and the drafter
+  but left the dropped rows' windows in the suffix tables. That was draft-side only: the query checks the candidate
+  window against ctx below P, so a stale entry can only miss. But it shadowed an older valid occurrence in its
+  bucket. Now `SuffixIndex.truncate(n)` rebuilds the tables from ctx[:n] after the cut (outside the timed region).
+  Test (CPU): `test_truncate_is_a_fresh_index_of_the_kept_slots_cpu`. Test (H100):
+  `test_gated_suffix_multi_turn_after_a_stop_inside_a_round_cuda` (EOS inside a gated round, extend() a turn,
+  generate again: both turns equal plain, tables equal a fresh index after the cut and after the extend).
+- **#11 ext with block > 1.** `generate(ext=...)` now refuses `block` other than 1: a stop before a block's last
+  round could not be rewound on the drafter (`_rewind_drafter` raised). No caller used block > 1 with ext.
+- **#11 test for the gamma bug.** `test_ext_rounds_without_lsfx_under_the_fast_host_check_cuda` runs ext rounds
+  without lsfx (k4 D8 T12 + lookup 3, and T15) under FAST_HOST_CHECK and the old reads, with stops on max_tokens and
+  inside a round: same tokens, round log, drafter row count and state. It would have caught the f2a5ea4 gamma bug.
+- **#4 BK pinned.** `fused_rows._fused_lin_kernel` autotuned BK over (128, 256), which sets the K reduction order;
+  the BF16 LM head's two BK options timed within 0.6% on Rorqual. BK is now fixed: 256 for `_fused_lin_kernel` and
+  128 for `_fused_gate_up_silu_kernel`. Those are the values autotune chose for every production shape in Rorqual's
+  cache, so certified outputs do not move: gate item 14 (drafter only) is still byte-identical to Fir D2 (job
+  29867637). BN / warps / stages stay tuned (they tile N only). Test: `test_reduction_tile_is_pinned_cuda`, plus a
+  BK == 256 check in the two-process test.
+- **#7 ratio of means.** `rebaseline.py` reported drafter vs self-draft as the mean of per-prompt ratios. It now
+  reports mean(self) / mean(drafter), for both the default and the drafter-only arm, and prints "x best plain" on Fir.
+  `rebaseline_v3.json` and `rebaseline_v4r.json` / `.txt` were regenerated; the 0000M table above is corrected. 1M,
+  drafter only vs self-draft: in-template 1.23x / 1.24x, OOD 1.02x / 1.04x, NIAH 0.98x (256 / 1024 tokens).
+- **#9 logs.** Cleaned logs of the v4r jobs (S, MA, MB, SO, MO, FD) are in `benchmarks/exp_31_fast_spec/stack/
+  v4_rorqual/`; Fir job 11890016 (wg2 main-tile addressing A/B) is in `benchmarks/exp_31_fast_spec/wgv2_mainaddr/`.
+- **H100 tests (BPA 29867636):** determinism (with the BK pin), suffix_lookup, ext_hook, eval_facts_lsfx and leaks:
+  119 passed, 1 failed. The failure was the new multi-turn test's own EOS search: the tiny random model's greedy
+  output repeats one token, so no token makes its first appearance past index 0 (jobs 29868835 / 29869170 /
+  29869383 narrowed this down). The test now tries the first token too; a stop there is still inside the first
+  round, which it asserts. Rerun 29869526: suffix_lookup 18 passed (exact build), multi-turn + stop-inside 2 passed
+  (FAST build). Host check: 2 passed.
+
+**lsfx selection caveat (review #6).** The gate was picked on 3 of the 14 prompts per length (in-template pg190,
+govreport2, code4). On the other 11, at 1024 tokens, ratio of means against drafter only: −5.3% / −7.7% / −2.4% at
+128K / 512K / 1M, and −42% to +1.8% per prompt. Over all 14: −7.0% / −7.1% / −2.5%.
+
+### 0000N. 1M facts gate with the hit-gated suffix round ON (Rorqual): PASSED, same text as lsfx off
+
+**What ran.**
+- `eval_facts --lsfx 6,5,2,3` (opt-in at the time; the default since 2026-12-20, 0000O) with
+  `--ext 4,8,12,3`. That gives the bench's lsfx arm, ext=(4, 8, 15, 0) + lsfx `6_5_2`: the suffix copy rows (5 or 3)
+  replace the 3-token lookup branch, and the drafter's top-(15 - copy) tree fills the rest.
+- Same 25 prompts (`--start 5`), same R1-R4 split, same build as 0000M's Rorqual gate.
+- No prefill cache: on Rorqual it would reload more slowly than it computes (scripts/clusters/README.md), and the
+  1 TB /project cannot hold one.
+- Jobs: R1 29864960, R2 29864961, R3 29865969, R4 29865971, all on `def-guerzhoy`, 11-21 min each.
+- Tests: `tests/test_exp31_eval_facts_lsfx.py`, 3 passed on Rorqual. They cover `drafter_arm` (default unchanged,
+  lsfx opt-in) and FastSpecChat handing lsfx to `generate`.
+
+**Score, counted from the 4 result JSONs:** needle **19/25**, facts **91/100**, long **3/10**. That passes, and it is
+the same score as lsfx off.
+
+**Against the lsfx-off Rorqual gate (0000M, R1-R4):**
+- All 25 needle answers and all 100 fact answers are byte-identical.
+- All 10 long answers have the same token count, the same correctness and the same last 200 characters.
+- eval_facts kept only the last 200 characters of a long answer, so full-text identity of the long answers is not
+  proven by these files. It now also records `ids_sha256` of the whole answer, for future diffs. The same caveat
+  applies to the Fir-vs-Rorqual long-answer comparison in 0000M.
+- No divergence was found.
+
+**Timing (Rorqual; same prompts, tokens and cluster):**
+
+| | lsfx off | lsfx on | change |
+|---|---|---|---|
+| facts answers (1602 tokens) | 6.66 ms/token, tpv 4.25-4.40 | 6.21 ms/token, tpv 4.51-4.68 | −6.8% |
+| long answers (1411 tokens) | 8.91 ms/token | 8.67 ms/token | −2.7% |
+
+- The facts-dev sim predicted 0.81x; measured is 0.93x. The answers are short, and the first rounds of each are
+  drafter-only until the suffix index has a hit.
+- Files: `benchmarks/exp_31_fast_spec/gate_stack/v5_lsfx_rorqual/` (4 JSONs, cleaned logs).
+- The default was not changed by this run (`--lsfx` was opt-in then). On this evidence David made it the default on
+  2026-12-20 (0000O): eval_facts, bench_honest and drafter_glue now default to it, with `--no-lsfx` to turn it off.
+
+### 0000M. 1M facts gate on the capacity-fix build: PASSED (Fir 11893587 + 11893606); work moves to Rorqual
+
+**Gate (Fir, both halves started 22:43 after about 4 h in the queue).** The build is bbdev2: the capacity fix (0000F),
+`prime_drafter`, last-write-wins tables (0000H), the autotune pin (0000I) and wg2 main-tile addressing. It does not
+include the host-check, lsfx or facts-dev code. Drafter k4 D8 T12 + lookup 3.
+
+| half | needle | facts | long | time |
+|---|---|---|---|---|
+| GA3 11893587 (idx 5-14 + 10 long) | 6/10 | 35/40 | 3/10 | 12.5 min (prefill cache reloads, ~11 s per item) |
+| GB3 11893606 (idx 15-29) | 13/15 | 56/60 | n/a | 11 min |
+| **total** | **19/25** (bar 19) | **91/100** (bar 90) | **3/10** (bar 3) | |
+
+- Tests in both halves: ext_hook prime / stop_inside / external_tree 8 passed, ext_round 127 passed.
+- Diff against the pre-fix gate (v2_prime, 11846252 / 11846254):
+  - Scores are the same, except one more fact correct (idx 21, 4/4 against 3/4).
+  - Long idx 11 and 12 swap (correct before / now), so long stays 3/10.
+  - Long idx 5, 6, 10 and 14 keep their score with different text.
+  - All of this is the capacity fix moving every split plan (0000F). Long idx 14 gives 172 tokens, the same as the
+    D2 check, where plain, the drafter and self-draft agree.
+- Files: `benchmarks/exp_31_fast_spec/gate_stack/v3_capfix/` (both JSONs, cleaned logs).
+
+**Bug found by the first Rorqual smoke run, now fixed.**
+- What it was: in `generate`, the `gamma = ext total + lookup` assignment had moved into the `lsfx` branch (0000L
+  edit), which is in commit f2a5ea4. A plain drafter call (`ext` without `lsfx`) then ran with gamma 0.
+- The new host check caught it at once: window 2 tokens, so a round emitting more raised "a block emitted more tokens
+  than its window".
+- Before the host check, the same bug would have sized `slack` for 1 token per round, which risks a capacity
+  overrun near the end of the KV allocation.
+- None of the CPU or 3080 tests run ext rounds (they need the Hopper verify). The H100 ext tests in the smoke job
+  cover it.
+- Fix: the assignment is back under `if ext is not None:`, and the lsfx branch only validates.
+
+**Clusters.** Timings from here on are per cluster and are never mixed with Fir numbers. Setup and differences are in
+`scripts/clusters/README.md`. In short, Rorqual /scratch reads compressible files at 25-50 MB/s, so the model,
+venv, drafter checkpoint and repo live on /project behind symlinks, and the gate runs with no prefill cache
+(`PFC=off`, parts R1-R4).
+
+**Rorqual smoke run (job 29826855, 13 min, current build with the fix): PASSED.**
+- Gate item 14 with the drafter, prefilled fresh: the needle answer, all 4 fact answers and the 172-token long
+  answer are byte-identical to Fir's D2 run (job 11888599).
+- This holds across clusters even though Rorqual picked its own autotune configs: Fir has no saved autotune entries
+  to copy, because the pin had not run in a job there yet.
+- Tests: ext_hook + ext_round + suffix_lookup + determinism, 228 passed. FAST_HOST_CHECK block 1 / 3, 2 passed.
+- Item 14 timing on Rorqual (not comparable with Fir): facts 6.42 ms/token, long 9.04 ms/token, prefill 86 s.
+
+**Rorqual 1M facts gate on the current build: PASSED, byte-identical to Fir.**
+
+| part | job | items | needle | facts | long | time |
+|---|---|---|---|---|---|---|
+| R1 | 29828045 | idx 5-9 + long | 3/5 | 17/20 | 1/5 | 15.6 min |
+| R2 | 29828046 | idx 10-14 + long | 3/5 | 18/20 | 2/5 | 14.3 min |
+| R3 | 29828964 | idx 15-22 | 7/8 | 29/32 | n/a | 11.4 min |
+| R4 | 29828979 | idx 23-29 | 6/7 | 27/28 | n/a | 11.6 min |
+| **total** | | | **19/25** | **91/100** | **3/10** | |
+
+- Every needle answer, every fact answer and every long answer (text and token count) equals the Fir GA3 / GB3
+  output, for all 25 items and all 10 long items.
+- So these all leave the drafter path's arithmetic unchanged: the move to Rorqual, the build change (bbdev2 → current:
+  FAST_HOST_CHECK, the lsfx code with its flag off, the gamma fix above), and fresh prefill instead of the reloaded
+  cache. Rorqual also ran without Fir's autotune choices.
+- Prefill without the cache: 68-86 s per 1M item. Rorqual decode ms/token (facts 6.5-6.8, long 8.7-9.1) are not
+  compared with Fir here.
+- Files: `benchmarks/exp_31_fast_spec/gate_stack/v4_rorqual/` (4 part JSONs, the smoke JSON, cleaned logs).
+
+**Rorqual re-baseline (v4r), first attempt discarded.**
+- Jobs 29830060 (S), 29830065 (M), 29831497 (SO) and 29831664 (MO) ran on a degraded prompt set:
+  - Rorqual had no copy of the exp 33 source documents (`EXP33_DATA`, Fir `/scratch/<user>/data/exp33`).
+  - exp 33's `eval_plan_v2` silently skipped every source but code, so the bench cached 1 of 6 documents per length
+    (code0, plus the 2 NIAH documents).
+- Those results are set aside on Rorqual (`results/exp_31/degraded_promptset/`) and not used.
+- What still counts from S 29830060: its H100 tests (paths_long + prefill_cache + fast_spec, 37 passed; the FAST-build
+  rerun, 16 passed).
+- Fix:
+  - Fir's built prompt files were copied to Rorqual and Nibi, md5-identical to the v3 prompt sets.
+  - So were the eval-split source documents (548 MB, md5-identical), which facts_dev builds from. The first FD job,
+    29834281, stopped on the new check before this copy, as intended.
+  - `bench_honest.check_six_docs` now refuses to cache a set with fewer than 6 documents per length, in both
+    bench_honest and facts_dev. Test: `test_short_prompt_sets_are_refused_cpu`.
+- Rerun on the full set, chained 2 at a time with no prefill cache (`PFC=off`):
+  - S 29832047: 128K + 512K, bench only, `NO_TESTS=1`.
+  - MA 29832048 and MB: 1M, split by labels.
+  - Then MO, SO and FD.
+
+**Rorqual re-baseline v4r (all timings Rorqual H100; not comparable with the Fir v3 table in 0000G).**
+- Jobs: S 29832047 (128K + 512K), MA 29832048 + MB 29832586 (1M), SO 29833545, MO 29833461.
+- Same 14 prompts per length as v3: 6 in-template, 6 OOD, 2 NIAH. Every arm on every prompt `match=True`, no errors.
+- Build: current, with FAST_HOST_CHECK on, main-tile addressing and the 0000H tables. No prefill cache.
+- Files: `benchmarks/exp_31_fast_spec/stack/v4_rorqual/` (`rebaseline_v4r.json` / `.txt`).
+
+ms/token, per-prompt mean / pooled:
+- self = self-draft g12 d4 s3 (default view).
+- drafter = k4 D8 T12 + lookup 3 (the default until 2026-12-20; now the `--no-lsfx` arm, 0000O).
+- lsfx = k4 D8 T15 + hit-gated suffix `lsfx_6_5_2` (0000L; the default since 2026-12-20, 0000O).
+- "x plain" = this run's own plain step on Rorqual (FAST + splitk build, gamma 0: the spec decoder with drafting
+  off): 7.44 / 14.29 / 24.04 ms. It is not the fastest plain decoder; the best-plain baseline on the same prompts and
+  cluster is in 0000O. Fir's stock and best-plain constants are not used here.
+- Ratios between arms are ratios of means (corrected 2026-12-20, review #7; this table first printed means of
+  per-prompt ratios, which gave 1.07x / 1.11x for 1M OOD).
+
+| length | group (n) | tokens | self | drafter | lsfx | drafter vs self | lsfx vs drafter |
+|---|---|---|---|---|---|---|---|
+| 128K | in-template (6) | 256 / 1024 | 5.35 / 5.01 | 3.18 / 2.95 | 2.96 / 2.73 | 1.68x / 1.70x | −6.9% / −7.5% |
+| 128K | OOD (6) | 256 / 1024 | 5.35 / 4.94 | 3.30 / 2.99 | 3.01 / 2.73 | 1.62x / 1.65x | −8.8% / −8.5% |
+| 128K | NIAH (2) | 256 / 1024 | 4.91 / 4.91 | 2.45 / 2.45 | 2.43 / 2.43 | 2.01x / 2.01x | −0.6% / −0.6% |
+| 512K | in-template (6) | 256 / 1024 | 7.93 / 6.36 | 6.03 / 4.93 | 5.46 / 4.34 | 1.32x / 1.29x | −9.5% / −12.0% |
+| 512K | OOD (6) | 256 / 1024 | 8.28 / 7.21 | 6.20 / 5.39 | 5.99 / 5.17 | 1.34x / 1.34x | −3.4% / −4.1% |
+| 512K | NIAH (2) | 256 / 1024 | 7.42 / 7.42 | 4.71 / 4.74 | 4.58 / 4.65 | 1.58x / 1.57x | −2.8% / −1.8% |
+| 1M | in-template (6) | 256 / 1024 | 10.36 / 9.78 | 8.40 / 7.91 | 8.12 / 7.65 | 1.23x / 1.24x | −3.3% / −3.3% |
+| 1M | **OOD (6)** | 256 / 1024 | 10.12 / 9.57 | 9.92 / 9.17 | 9.74 / 8.99 | **1.02x / 1.04x** | −1.8% / −1.9% |
+| 1M | **NIAH (2)** | 256 / 1024 | 9.03 / 9.04 | 9.26 / 9.26 | 8.98 / 9.09 | **0.98x / 0.98x** | −3.0% / −1.8% |
+
+All 14 prompts, 1024 tokens (mean; "plain" = gamma 0, drafting off):
+
+| length | plain (gamma 0) | self | drafter | lsfx | drafter x plain | lsfx x plain | drafter vs self |
+|---|---|---|---|---|---|---|---|
+| 128K | 7.44 | 4.96 | 2.89 | 2.69 | 2.57x | 2.77x | 1.72x |
+| 512K | 14.29 | 6.88 | 5.10 | 4.74 | 2.80x | 3.01x | 1.35x |
+| 1M | 24.04 | 9.58 | 8.64 | 8.43 | 2.78x | 2.85x | 1.11x |
+
+- **The Fir picture holds on Rorqual:** the drafter's margin over self-draft shrinks to 1.02–1.04x at 1M on OOD and
+  to 0.98x on NIAH (1.23–1.24x in-template).
+- **lsfx (H100 confirmation of 0000J / 0000L):**
+  - Lossless on every prompt, and faster than the default drafter by more than 1% in 16 of 18 (length, group,
+    tokens) cells, and faster in all 18. The other two are 128K NIAH, at −0.6%. Per prompt it is slower on a few
+    (up to +2.2%), e.g. ood_govreport2 at 128K.
+  - The sim picked it on the dev half of the in-template documents (pg190, govreport2, code4); arxiv1, wiki3 and
+    pg195 are its test half. On the test half alone:
+    - 128K: −1.4% / −1.7%. The dev half's −12% is mostly pg190, at −29%.
+    - 512K: −14% / −19%.
+    - 1M: −4.3% / −4.7%.
+  - OOD and NIAH, never seen by the sim: −0.6% to −8.8%.
+  - The sim predicted −2.4 / −1.3 / −6.3% on test. On the H100, 512K gains much more than predicted and 1M less.
+  - The default since 2026-12-20 (0000O), after the facts-dev refit (FD, below) and the facts gate with lsfx on
+    (0000N) both passed.
+- **FAST_HOST_CHECK A/B (`--host-check-ab`, 1024 tokens, mean over 8 in-template + NIAH prompts per length; new
+  host check against the old blocking reads, negative = new is faster):**
+
+  | arm | 128K | 512K | 1M |
+  |---|---|---|---|
+  | plain | −0.27% | −0.10% | −0.08% |
+  | self-draft | −0.06% | −0.09% | −0.02% |
+  | drafter | −0.17% | −0.20% | −0.13% |
+  | pure tree k8 D6 T15 | −0.17% | −0.12% | +0.30% |
+
+  It gives the same tokens (`match=True`). The gain is within noise on the H100 and far below the ~0.2 ms/round seen
+  on the 3080, so most of the host check was already hidden behind the GPU. It stays on: it costs nothing and does
+  one wait per block.
+- **Facts-style dev refit (FD, job 29835163, Rorqual, 20 min).**
+  - Data: facts_dev.py on the 3 dev documents at 1M (pg19, govreport, code), with dev-only fact templates; 12 answers,
+    168 tokens. Then exp 33 drafter traces and `lookup_gate_sim --facts --online-bits 22`.
+  - Result: base drafter tpv 3.17, against 3.91 for `lsfx_6_5_2` (and for sfx_2 / sfx_3 / lsfx_4_*, all tied). The
+    sim's e2e model predicts 0.81x the ms/token.
+  - So the facts-style answers, which copy from the context, confirm the dev pick with no change. Pure T15 is worse
+    (tpv 2.75).
+  - Caveats: the sample is small, and the sim's ms come from the Fir round model (relative numbers only).
+  - Files: `benchmarks/exp_31_fast_spec/stack/v4_rorqual/lookup_gate_facts_v4r.json`. Trajectories (82 MB) stay on
+    Rorqual (`results/exp_31/facts_dev_v4r/`).
+- **lsfx in the facts gate:** done, see 0000N. It passed, with the same answers as lsfx off. It became the default
+  on 2026-12-20 (0000O).
 
 ### 0000G. Re-baseline on the correct target
 

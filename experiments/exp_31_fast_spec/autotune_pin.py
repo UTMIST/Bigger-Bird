@@ -1,10 +1,10 @@
 """Exp 31: Triton autotune choices identical across processes.
 
-Autotuned kernels pick a tile config by timing, per process. When configs differ in reduction order (fused_rows'
-`_fused_lin_kernel`: BK 128 / 256; it is the TARGET's LM head even with linears="splitk", since lm_head stays BF16),
-two processes can compute different logits for the same state, and so different greedy text, like the
-capacity-dependent split plan (HANDOFF 0000F). exp 32's split-K linears and the wg / wg2 reads use fixed configs and
-are not affected.
+Autotuned kernels pick a tile config by timing, per process. When configs differ in reduction order, two processes
+can compute different logits for the same state, and so different greedy text, like the capacity-dependent split plan
+(HANDOFF 0000F). fused_rows now pins BK (the reduction tile) in its config lists, so its autotuned fields (BN, warps,
+stages) only tile N; exp 32's split-K linears and the wg / wg2 reads use fixed configs. This module stays as a second
+guard for any autotuned kernel whose config list still mixes reduction orders.
 
 enable() makes every triton Autotuner deterministic across processes:
   * Triton's own autotune disk cache is switched on for every autotuner (`cache_results`): the timings of the first

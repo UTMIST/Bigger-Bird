@@ -75,6 +75,8 @@ def main(argv=None):
     pre_t, suf_t, _, _ = parts
     pre_ids, suf_ids, sep = ids_of(tok, pre_t), ids_of(tok, suf_t), ids_of(tok, "\n\n")
     tasks = D.eval_plan_v2(tok, max_len=max(a.lengths))
+    from experiments.exp_31_fast_spec.bench_honest import check_six_docs
+    check_six_docs({L: sum(t.target_len == L for t in tasks) for L in a.lengths}, "facts_dev", a.lengths)
     writer = ShardWriter(a.out, "evalfdev", per_shard=8)
     args = argparse.Namespace(read_kernel=a.read_kernel, topk=0, extra_taps="")
     log = {"args": vars(a), "docs": []}

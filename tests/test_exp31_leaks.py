@@ -165,15 +165,23 @@ def test_benchmarks_use_the_default_config():
 
 
 def test_drafter_is_the_default_at_every_length():
-    """David, 2026-12-19: exp 33's trained drafter is the default drafting at every length (self-draft = opt-out)."""
-    from experiments.exp_31_fast_spec import bench_honest, drafter_glue
+    """David, 2026-12-19: exp 33's trained drafter is the default drafting at every length (self-draft = opt-out);
+    2026-12-20: with the gated suffix lookup (lsfx 6,5,2,3 on a k4 D8 15-node tree); --no-lsfx = the drafter-only
+    tree + lookup 3 arm that was the default before."""
+    from experiments.exp_31_fast_spec import bench_honest, drafter_glue, pred_stack
     for n in (8192, 130519, 131072, 524288, 524289, 1048096, 1048576):
-        assert drafter_glue.default_ext(n) == drafter_glue.DEFAULT_EXT == (4, 8, 12, 3)
-    ap_defaults = {act.dest: act.default for act in bench_honest.build_parser()._actions}
+        assert drafter_glue.default_arm(n) == dict(ext=(4, 8, 15, 0), lsfx=(6, 5, 2, 3))
+        assert drafter_glue.default_arm(n, lsfx=False) == dict(ext=(4, 8, 12, 3), lsfx=None)
+    p = bench_honest.build_parser()
+    ap_defaults = {act.dest: act.default for act in p._actions}
     assert ap_defaults["drafter"] == drafter_glue.DRAFTER_CKPT
     assert ap_defaults["ext_arms"].split(";")[0] == "4,8,12,3"
-    from experiments.exp_31_fast_spec import pred_stack
-    assert pred_stack.DEFAULT_EXT_NAME == "ext_k{}_D{}_T{}_l{}".format(*drafter_glue.DEFAULT_EXT)
+    a = p.parse_args([])
+    assert a.lsfx == "6,5,2,3" and a.lsfx_tree == [4, 8]
+    assert p.parse_args(["--no-lsfx"]).lsfx == ""
+    lz = tuple(int(x) for x in a.lsfx.split(","))                  # bench_honest's name for the lsfx arm
+    assert pred_stack.DEFAULT_ARM_NAME == "ext_k{}_D{}_T15_lsfx{}".format(*a.lsfx_tree, "_".join(map(str, lz)))
+    assert pred_stack.LOOKUP_EXT_NAME == "ext_k{}_D{}_T{}_l{}".format(*drafter_glue.LOOKUP_EXT)
 
 
 

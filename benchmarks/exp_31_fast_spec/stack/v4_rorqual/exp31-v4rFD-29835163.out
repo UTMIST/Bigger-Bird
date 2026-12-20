@@ -1,0 +1,42 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 1980 MHz, 700.00 W
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[  3.6 min] pg19 L=1048576 prefill=91.0s gen=[[14], [13], [15], [14]]
+[  5.2 min] govreport L=1048576 prefill=85.0s gen=[[13], [14], [14], [14]]
+[  6.9 min] code L=1048576 prefill=78.4s gen=[[15], [13], [15], [14]]
+done: 12 trajectories, 168 generated tokens, 6.9 min
+[ 1/12   2.5s] L=1048576 pg19      gen=  14  k8_D6=2.00  bf_B4_S14=2.00
+[ 2/12   3.3s] L=1048576 pg19      gen=  13  k8_D6=2.60  bf_B4_S14=2.60
+[ 3/12   4.0s] L=1048576 pg19      gen=  15  k8_D6=3.00  bf_B4_S14=3.75
+[ 4/12   4.6s] L=1048576 pg19      gen=  14  k8_D6=2.80  bf_B4_S14=3.50
+[ 5/12   5.9s] L=1048576 govreport gen=  13  k8_D6=2.60  bf_B4_S14=2.60
+[ 6/12   6.5s] L=1048576 govreport gen=  14  k8_D6=2.80  bf_B4_S14=3.50
+[ 7/12   7.2s] L=1048576 govreport gen=  14  k8_D6=2.80  bf_B4_S14=2.33
+[ 8/12   7.8s] L=1048576 govreport gen=  14  k8_D6=2.80  bf_B4_S14=3.50
+[ 9/12   8.4s] L=1048576 code      gen=  15  k8_D6=3.00  bf_B4_S14=3.75
+[10/12   9.1s] L=1048576 code      gen=  13  k8_D6=2.60  bf_B4_S14=3.25
+[11/12   9.7s] L=1048576 code      gen=  15  k8_D6=3.00  bf_B4_S14=3.75
+[12/12  10.4s] L=1048576 code      gen=  14  k8_D6=2.80  bf_B4_S14=3.50
+Saved 12 trajectory traces (part 0/1) to <scratch>/results/exp_31/facts_dev_v4r/traces.pt
+1048576 pg19 roots 14 order>=6 0.50 (1s)
+1048576 pg19 roots 13 order>=6 0.46 (1s)
+1048576 pg19 roots 15 order>=6 0.53 (1s)
+1048576 pg19 roots 14 order>=6 0.50 (2s)
+1048576 govreport roots 13 order>=6 0.38 (2s)
+1048576 govreport roots 14 order>=6 0.50 (2s)
+1048576 govreport roots 14 order>=6 0.50 (2s)
+1048576 govreport roots 14 order>=6 0.50 (3s)
+1048576 code roots 15 order>=6 0.53 (3s)
+1048576 code roots 13 order>=6 0.23 (3s)
+1048576 code roots 15 order>=6 0.53 (4s)
+1048576 code roots 14 order>=6 0.50 (4s)
+facts-dev (all trajectories): arm  rel-to-base | tpv / ms_e2e per length
+  base             1.000 | 1024K 3.17/9.87
+  t15              1.151 | 1024K 2.75/11.36
+  sfx_2            0.811 | 1024K 3.91/8.01
+  lsfx_6_5_2       0.811 | 1024K 3.91/8.01
+  sfx_3            0.811 | 1024K 3.91/8.01
+  lsfx_4_4_2       0.811 | 1024K 3.91/8.01
+  lsfx_4_4_3       0.811 | 1024K 3.91/8.01
+  lsfx_4_5_2       0.811 | 1024K 3.91/8.01

@@ -23,13 +23,19 @@ TP = 16
 
 
 if _HAS_TRITON:
-    def _lin_configs():
+    # BK fixes the K-reduction order, so it is pinned (not autotuned): two processes that timed BK 128 vs 256 the
+    # other way round would compute different logits for the same state (the BF16 LM head timed the two within
+    # 0.6%). Pinned to what autotune chose on H100 for every production shape (Rorqual cache, 2026-12): BK 256 for
+    # _fused_lin_kernel, BK 128 for _fused_gate_up_silu_kernel. BN / warps / stages only tile N and stay tuned.
+    LIN_BK, GATE_UP_BK = 256, 128
+
+    def _lin_configs(bk):
         return [
             triton.Config({"BN": bn, "BK": bk}, num_warps=w, num_stages=s)
-            for bn in (32, 64) for bk in (128, 256) for w in (4, 8) for s in (2, 3, 4)
+            for bn in (32, 64) for w in (4, 8) for s in (2, 3, 4)
         ]
 
-    @triton.autotune(configs=_lin_configs(), key=["N", "K", "FP8", "HAS_RES"])
+    @triton.autotune(configs=_lin_configs(LIN_BK), key=["N", "K", "FP8", "HAS_RES"])
     @triton.jit
     def _fused_lin_kernel(X, W, S, RES, Y, T, N, K, sxt, swn, syt,
                           FP8: tl.constexpr, NATIVE: tl.constexpr, HAS_RES: tl.constexpr,
@@ -62,7 +68,7 @@ if _HAS_TRITON:
             out = (r.to(tl.float32) + out.to(tl.float32)).to(Y.dtype.element_ty)
         tl.store(Y + ts[:, None] * syt + cols[None, :], out, tok[:, None] & cok[None, :])
 
-    @triton.autotune(configs=_lin_configs(), key=["N", "K", "FP8"])
+    @triton.autotune(configs=_lin_configs(GATE_UP_BK), key=["N", "K", "FP8"])
     @triton.jit
     def _fused_gate_up_silu_kernel(X, WG, SG, WU, SU, Y, T, N, K, sxt, swn, syt,
                                    FP8: tl.constexpr, NATIVE: tl.constexpr,

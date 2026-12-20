@@ -1,8 +1,10 @@
 """Exp 31 honest end-to-end benchmark (after the state-leak fixes).
 
-* Default drafting (David, 2026-12-19): exp 33's trained drafter at every length (drafter_glue.DEFAULT_EXT, tree
-  k4 D8 T12 + lookup 3; --drafter defaults to its checkpoint, 'none' = self-draft only). Each length also reports
-  the self-draft arm below on the same prompts, so any length where the drafter loses shows up.
+* Default drafting (David, 2026-12-19): exp 33's trained drafter at every length (--drafter defaults to its
+  checkpoint, 'none' = self-draft only). Default round since 2026-12-20: drafter + gated suffix lookup
+  (drafter_glue.DEFAULT_EXT + DEFAULT_LSFX, arm ext_k4_D8_T15_lsfx6_5_2_3; --no-lsfx drops it). The --ext-arms
+  (the drafter-only tree + lookup 3 that was the default before, and the pure tree) run next to it, and each length
+  also reports the self-draft arm below on the same prompts, so any length where the default loses shows up.
 * Self-draft arm: ONE fixed lossless config, chosen before the run (fast_spec.default_view + DEFAULT_ARM): evicted draft view (8192
   prompt tokens by Bigger Bird's eviction score, plus every generated token; up to 512K also 16 verify-harvested
   blocks refreshed every round), no residual tail, read_kernel "wg2" (exact build; jobs before 2026-12-19 used
@@ -28,7 +30,7 @@ import gc
 import hashlib
 import json
 
-from experiments.exp_31_fast_spec.drafter_glue import DEFAULT_EXT, DRAFTER_CKPT, TREE_EXT
+from experiments.exp_31_fast_spec.drafter_glue import DEFAULT_EXT, DEFAULT_LSFX, DRAFTER_CKPT, LOOKUP_EXT, TREE_EXT
 import time
 from pathlib import Path
 
@@ -101,9 +103,20 @@ def exp33_prompts(tok, lengths, cache):
             if tok.decode(ids_of(q)) != q:
                 raise RuntimeError("tokenizer round trip failed: build prompts with common.load_tok()")
             print(f"built exp33 prompt {t.source} L={t.target_len}: {len(ids)} tokens", flush=True)
+        check_six_docs({L: len(v) for L, v in allp.items()}, "exp33 prompts")
         path.parent.mkdir(parents=True, exist_ok=True)
         torch.save(allp, path)
     return {L: allp.get(L, []) for L in lengths}
+
+
+def check_six_docs(counts, what, lengths=None):
+    """eval_plan_v2 builds six documents per length but silently skips a source whose dataset does not load (an
+    node with no copy of the exp 33 source documents in EXP33_DATA). Refuse to cache a short prompt set."""
+    from experiments.exp_33_long_drafter.data import EVAL2_LENGTHS
+    short = {L: counts.get(L, 0) for L in (lengths or EVAL2_LENGTHS) if counts.get(L, 0) < 6}
+    if short:
+        raise RuntimeError(f"{what}: documents per length {short}, expected 6. Copy the exp 33 source documents "
+                           "(EXP33_DATA) or the built prompt file from a cluster that has them.")
 
 
 # Question templates outside exp 33's training pools (data.GENERIC / SPECIFIC / FOLLOW): the review found six of the
@@ -170,6 +183,27 @@ def gen(dec, first, p2, p1, eos, n, kw, s0=0):
     return toks, info
 
 
+def best_plain(dec, first, p2, p1, eos, n, s0, plain):
+    """The fastest plain (no drafting) decoder on the same prefilled state: exp 25's tile-aligned CUDA read
+    (read_kernel "cuda", tile mode v8, T = 1; exp 32's dense_direct reads with the same kernel) with this run's
+    linears, CUDA graph. Its text can differ from the wg2 plain step at near-ties (another reduction order), so
+    'match_wg2_plain' is reported, not required. The decoder's own read kernel and graph are restored after."""
+    from experiments.exp_25_self_spec.fast_read import fast_causal_decode
+    saved = (dec.read_kernel, dec.tile_mode, dec._fast_read), dec.graphs.pop(0, None)
+    dec.read_kernel, dec.tile_mode, dec._fast_read = "cuda", "v8", fast_causal_decode
+    try:
+        dec.capture(0)
+        toks, info = gen(dec, first, p2, p1, eos, n, dict(gamma=0), s0)
+    finally:
+        dec.graphs.pop(0, None)
+        dec.read_kernel, dec.tile_mode, dec._fast_read = saved[0]
+        if saved[1] is not None:
+            dec.graphs[0] = saved[1]
+    ms = 1000.0 * info["seconds"] / max(len(toks), 1)
+    return {"tokens": len(toks), "ms_per_token": round(ms, 3), "read_kernel": "cuda/v8",
+            "match_wg2_plain": toks == plain[:len(toks)], "rounds": len(toks), "accepted": []}
+
+
 @torch.inference_mode()
 def run_prompt(model, eos, ids_cpu, length, label, old, a, rt=None):
     """rt: exp 33 DraftRuntime. Then the prompt is prefilled except its last --prime-tail tokens, which are appended
@@ -209,7 +243,7 @@ def run_prompt(model, eos, ids_cpu, length, label, old, a, rt=None):
            "prime_tail_agrees": getattr(dec, "prime_tail_agrees", None),   # decode-path tail re-derived `first`
            "prefill_cache": dict(pc.last) if pc is not None else None, "state_sha": view_sha}
     key = ("tree", FIXED["gamma"], FIXED["n_dfwd"], FIXED["hier_k"], FIXED["tree_sib"])
-    for k in (0, key):                                               # capture first, then reset the tables
+    for k in ((0,) if a.plain_only else (0, key)):                  # capture first, then reset the tables
         dec.capture(k)
     plain, pinfo = gen(dec, first, p2, p1, eos, max(a.lens), dict(gamma=0), s0)
     plain_ms = 1000.0 * pinfo["seconds"] / max(len(plain), 1)
@@ -218,6 +252,12 @@ def run_prompt(model, eos, ids_cpu, length, label, old, a, rt=None):
                              for m in sorted({*a.lens, 256})})          # prefix up to m (or to EOS)
     print(f"\n[{label} n={n}] prefill={prefill_s:.1f}s index_evict={dec.ev_index_s:.2f}s "
           f"plain={plain_ms:.2f} ms/tok over {len(plain)}", flush=True)
+    if a.best_plain:
+        bp = row["arms"][f"bestplain_{max(a.lens)}"] = best_plain(dec, first, p2, p1, eos, max(a.lens), s0, plain)
+        print(f"  best plain (cuda/v8) {bp['ms_per_token']:.2f} ms/tok over {bp['tokens']} "
+              f"match_wg2_plain={bp['match_wg2_plain']}", flush=True)
+    if a.plain_only:
+        return row
 
     def arm(name, n_new, kw):
         toks, info = gen(dec, first, p2, p1, eos, n_new, kw, s0)
@@ -332,16 +372,25 @@ def build_parser():
     ap.add_argument("--drafter", default=DRAFTER_CKPT,
                     help="exp 33 EAGLE-3 checkpoint dir (the default drafting at every length); 'none' = self-draft "
                          "arms only")
-    ap.add_argument("--ext-arms", default=",".join(map(str, DEFAULT_EXT)) + ";" + ",".join(map(str, TREE_EXT)),
-                    help="k,D,T,n_lookup;... drafter arms (first = drafter_glue.DEFAULT_EXT, the default)")
+    ap.add_argument("--ext-arms", default=",".join(map(str, LOOKUP_EXT)) + ";" + ",".join(map(str, TREE_EXT)),
+                    help="k,D,T,n_lookup;... drafter-only arms next to the default (first = drafter_glue.LOOKUP_EXT, "
+                         "the --no-lsfx default)")
     ap.add_argument("--prime-tail", type=int, default=1024, help="--drafter: prompt tokens appended tapped")
     ap.add_argument("--prefill-cache", default="on", choices=["on", "read", "off"],
                     help="prefill_cache.PrefillCache('bench'): on = reload or compute + save; read = never save")
-    ap.add_argument("--lsfx", default="", help="g_long,n_long,g_short,n_short: also run the hit-gated suffix "
-                    "drafter round (needs --drafter; e.g. 6,5,2,3 = lookup_gate_sim's dev pick)")
-    ap.add_argument("--lsfx-tree", type=int, nargs=2, default=[4, 8], help="drafter k, depth of the lsfx round")
+    ap.add_argument("--lsfx", default=",".join(map(str, DEFAULT_LSFX)),
+                    help="g_long,n_long,g_short,n_short of the hit-gated suffix drafter round, the default arm (needs "
+                         "--drafter; default drafter_glue.DEFAULT_LSFX = lookup_gate_sim's dev pick)")
+    ap.add_argument("--no-lsfx", dest="lsfx", action="store_const", const="", default=",".join(map(str, DEFAULT_LSFX)),
+                    help="no suffix round: the drafter arms are --ext-arms only")
+    ap.add_argument("--lsfx-tree", type=int, nargs=2, default=list(DEFAULT_EXT[:2]),
+                    help="drafter k, depth of the lsfx round")
     ap.add_argument("--host-check-ab", action="store_true",
                     help="also time plain / self-draft / drafter arms with generate's old blocking host reads")
+    ap.add_argument("--best-plain", action="store_true",
+                    help="also time the fastest plain decoder (exp 25 cuda/v8 read, T = 1) on the same state")
+    ap.add_argument("--plain-only", action="store_true",
+                    help="plain arms only (with --best-plain: the best-plain baseline run); use with --drafter none")
     ap.add_argument("--build-only", action="store_true", help="build and cache the prompt sets (CPU job), then exit")
     ap.add_argument("--out", default=None)
     return ap
@@ -406,6 +455,10 @@ def main():
         pm = sum(r["plain_ms_per_token"] for r in rows) / len(rows)
         print(f"{L}: {len(rows)} prompts, plain {pm:.2f} ms/tok, prefill {sum(r['prefill_s'] for r in rows) / len(rows):.1f}s,"
               f" index_evict {sum(r['index_evict_s'] for r in rows) / len(rows):.2f}s (stock {STOCK_MS[L]} ms)", flush=True)
+        bps = [r["arms"][k] for r in rows for k in r["arms"] if k.startswith("bestplain")]
+        if bps:
+            print(f"  best plain (cuda/v8): mean {sum(x['ms_per_token'] for x in bps) / len(bps):.2f} ms/tok over "
+                  f"{len(bps)} prompts, same text as the wg2 plain on {sum(x['match_wg2_plain'] for x in bps)}", flush=True)
         pcs = [r["prefill_cache"] for r in rows if r.get("prefill_cache")]
         if pcs:
             ld = [p["load_s"] for p in pcs if p.get("hit")]

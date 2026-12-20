@@ -194,6 +194,44 @@ def test_extend_advances_the_attached_drafter_cuda():
 
 
 @h100
+@pytest.mark.parametrize("ext", [(4, 8, 12, 3), (4, 6, 15, 0)])
+def test_ext_rounds_without_lsfx_under_the_fast_host_check_cuda(ext):
+    """generate(ext=...) without lsfx under FAST_HOST_CHECK (the default) and under the old blocking reads: the plain
+    tokens, the same round log, drafter row count and decoder state, with stops on max_tokens and on an EOS inside a
+    round. Commit f2a5ea4 left gamma = 0 for ext rounds without lsfx, so the fast check's window (block * (gamma + 1)
+    + 1 rows) was too small ("a block emitted more tokens than its window"). ext rounds refuse block > 1 (a stop
+    before a block's last round cannot be rewound on the drafter)."""
+    dec, first, p2, p1 = _tiny_wg_decoder(0)
+    plain, _ = dec.generate(64, gamma=0, graph=False)
+    rt = _OracleTreeDrafter(plain, dec.dev, seed=0)
+    dec.attach_drafter(rt, tap_layers=(0, 1))
+    eos = plain[41]
+    try:
+        for stop in (dict(max_tokens=53), dict(max_tokens=64, eos=(eos,))):
+            got = []
+            for fast in (True, False):
+                FastSpecDecoder.FAST_HOST_CHECK = fast
+                dec.rewind_to(0, first, prev2=p2, prev1=p1, reset_lookup=True)
+                rt.n.zero_()
+                with torch.inference_mode():                     # run counters: rewind_to keeps them
+                    for c in (dec.rounds, dec.acc_log, dec.sib_hits):
+                        c.zero_()
+                toks, info = dec.generate(ext=ext, graph=True, **stop)
+                info.pop("seconds")
+                got.append((toks, info, [x.clone() for x in dec._state()]))
+            (t0, i0, s0), (t1, i1, s1) = got
+            cut = plain.index(eos) + 1 if "eos" in stop else 53
+            assert t0 == t1 == plain[:cut] and i0 == i1, stop
+            assert max(i0["accepted"]) >= 2 and int(rt.n) == cut
+            bad = [i for i, (a, b) in enumerate(zip(s0, s1)) if not torch.equal(a, b)]
+            assert not bad, (stop, bad)
+    finally:
+        FastSpecDecoder.FAST_HOST_CHECK = True
+    with pytest.raises(ValueError, match="block=1"):
+        dec.generate(8, ext=ext, block=3)
+
+
+@h100
 def test_verify_tree_taps_are_the_layer_inputs_cuda():
     """A chain 'tree' verify equals the plain multi-row verify, and its taps are the hidden states entering the
     tapped layers (layer 0's input is the embedding)."""
