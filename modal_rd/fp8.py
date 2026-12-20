@@ -5,13 +5,19 @@ Each decoder layer's q/k/v/o and MLP projections keep their weights as FP8 with 
 stay BF16.
   * one token (decode): `kernels/fp8_gemv.py` reads the FP8 weights directly, so batch-1 decode, which reads
     every weight once per token, moves half the bytes through the linear layers;
-  * more tokens (prefill, appended turns): the weight is converted to BF16 for that call and multiplied with
-    the usual BF16 GEMM, so prefill speed is about unchanged.
-Lossy (every weight rounded to 3 mantissa bits); check accuracy before use. FP8-activation GEMMs
-(`torch._scaled_mm`) were slower at batch 1: per-token activation quantization costs more than it saves.
+  * more tokens (prefill, appended turns), `prefill="bf16"` (default): the weight is converted to BF16 for that
+    call and multiplied with the usual BF16 GEMM, so prefill speed is about unchanged;
+  * `prefill="w8a8"`: at `W8A8_MIN_ROWS` tokens or more, activations are quantized to FP8 per token (one absmax
+    scale per row, kernels/fused_ops.quant_rows_fp8) and multiplied on the FP8 tensor cores with
+    `torch._scaled_mm` (row-wise scales, BF16 output): ~2x the BF16 GEMM throughput on Hopper. At batch 1 this was
+    slower than the GEMV (quantizing one token costs more than it saves), so one-token decode keeps the GEMV.
+    `fast_accum` uses Hopper's faster, lower-precision FP8 accumulation (off by default).
+Lossy (every weight rounded to 3 mantissa bits; with w8a8 every activation too); check accuracy before use
+(modal_rd/fp8_accuracy.py).
 
   from modal_rd.fp8 import install_fp8
-  install_fp8(model)
+  install_fp8(model)                                   # weight-only
+  install_fp8(model, prefill="w8a8")                   # FP8 prefill GEMMs
 """
 import torch
 import torch.nn as nn
@@ -20,6 +26,7 @@ import torch.nn.functional as F
 from kernels.fp8_gemv import fp8_dequant, fp8_gemv
 
 FP8 = torch.float8_e4m3fn
+W8A8_MIN_ROWS = 16
 FP8_MAX = torch.finfo(FP8).max
 
 
@@ -38,6 +45,7 @@ class FP8Linear(nn.Module):
         self.bias = linear.bias
         self.in_features, self.out_features = linear.in_features, linear.out_features
         self.out_dtype = linear.weight.dtype
+        self.prefill, self.fast_accum = "bf16", False
 
     def dequantized(self):
         if self.weight_fp8.is_cuda:
@@ -50,10 +58,29 @@ class FP8Linear(nn.Module):
             if self.bias is not None:
                 y = y + self.bias
             return y.view(*x.shape[:-1], self.out_features)
+        if self.prefill == "w8a8" and x.is_cuda and x.numel() >= W8A8_MIN_ROWS * self.in_features:
+            from kernels.fused_ops import quant_rows_fp8
+            xq, sx = quant_rows_fp8(x.reshape(-1, self.in_features))
+            y = torch._scaled_mm(xq, self.weight_fp8.t(), scale_a=sx, scale_b=self.weight_scale.view(1, -1),
+                                 out_dtype=self.out_dtype, use_fast_accum=self.fast_accum)
+            del xq, sx
+            if self.bias is not None:
+                y = y + self.bias
+            return y.view(*x.shape[:-1], self.out_features)
         return F.linear(x, self.dequantized(), self.bias)
 
 
-def install_fp8(model):
+def set_fp8_mode(model, prefill="bf16", fast_accum=False):
+    """Prefill path of every FP8Linear in the model: "bf16" (dequantize + BF16 GEMM) or "w8a8" (FP8 GEMM)."""
+    if prefill not in ("bf16", "w8a8"):
+        raise ValueError("prefill must be bf16 or w8a8")
+    for m in model.modules():
+        if isinstance(m, FP8Linear):
+            m.prefill, m.fast_accum = prefill, fast_accum
+    return model
+
+
+def install_fp8(model, prefill="bf16", fast_accum=False):
     """Replace every decoder layer's nn.Linear (attention and MLP projections) with FP8Linear; idempotent.
 
     Projections are swapped on the original attention module (`_rd_base` under modal_rd.attention wrappers)
@@ -68,4 +95,4 @@ def install_fp8(model):
             for name in ("q_proj", "k_proj", "v_proj", "o_proj"):
                 setattr(layer.self_attn, name, getattr(base, name))
     torch.cuda.empty_cache()
-    return model
+    return set_fp8_mode(model, prefill, fast_accum)
