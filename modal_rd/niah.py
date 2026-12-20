@@ -87,7 +87,8 @@ def prepare(tokenizer, seq_bytes, count, depth=0.5, seed=42, start=0, verify=Tru
 
 def prepare_task(tokenizer, task, seq_bytes, count, depth=0.5, seed=42, start=0, question_first=False,
                  question_offset=0):
-    """Any RULER NIAH variant. Gold answers = every value stated for the queried key(s).
+    """Any RULER NIAH variant, or "vt" (variable tracking; gold = the root digit). Gold answers = every value stated
+    for the queried key(s).
 
     Prompts whose queried key also appears with a different value elsewhere (possible
     with the distractor-needle haystack) are skipped as ambiguous; the skip count is
@@ -104,6 +105,17 @@ def prepare_task(tokenizer, task, seq_bytes, count, depth=0.5, seed=42, start=0,
     while len(rows) < count and idx < len(data):
         text = _ids_to_text(data[idx]["input_ids"]).rstrip() + " The answer is:"
         text = render_prompt(tokenizer, text)
+        if task == "vt":                                # variable tracking: the answer is the chain's root digit
+            answers = [str(int(data[idx]["labels"]))]
+            idx += 1
+            ids = tokenize_prompt(tokenizer, text, truncation=False)["input_ids"]
+            if len(ids) + 64 > MAX_CONTEXT:
+                raise ValueError(f"{task} at {seq_bytes} bytes is {len(ids)} tokens; use fewer bytes")
+            rows.append({"idx": idx - 1, "task": task, "text": text, "answers": answers, "answer": answers[0],
+                         "label": int(data[idx - 1]["labels"]), "tokens": len(ids),
+                         "token_sha256": hashlib.sha256(json.dumps(ids).encode()).hexdigest(),
+                         "depth": depth, "seed": seed, "spans": None})
+            continue
         cue = re.search(r"What (?:is the special magic (?P<one>[\w-]+)|are all values for the special magic "
                         r"(?P<multi>[\w-]+)|are the special magics for: (?P<keys>[^?]+))\?", text)
         keys = [cue["one"] or cue["multi"]] if not cue["keys"] else [k.strip() for k in cue["keys"].split(",")]

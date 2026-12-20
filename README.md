@@ -75,7 +75,7 @@ modal run modal_rd/app.py --module modal_rd.kernelcheck
 **NIAH at ~127K with the default (memory-saving) config:**
 
 ```bash
-modal run modal_rd/app.py --module modal_rd.eval_niah --args "--arm vs --attn '{\"sink\":64,\"window\":16384,\"vertical\":512,\"exact_tail\":256,\"kv_evict\":true,\"evict_pool\":8,\"evict_keep\":16384}' --mlp-chunk 8192 --cpu-embed --bytes 512000 --n 10 --tag default_127k"
+modal run modal_rd/app.py --module modal_rd.eval_niah --args "--arm vs --attn '{\"sink\":64,\"window\":16384,\"vertical\":512,\"exact_tail\":256,\"kv_evict\":true,\"evict_pool\":8,\"evict_keep\":16384}' --mlp-chunk 8192 --cpu-embed --inplace-residual --bytes 512000 --n 10 --tag default_127k"
 ```
 
 Dense baseline: same command with `--arm dense_rd` and no `--attn`. Other knobs: `--task niah_multikey_1` (and other RULER
@@ -92,7 +92,7 @@ SCRATCH=~/scratch python -m experiments.exp_20_sota_long_context.report --tag h1
 ```
 
 **Local GPU (A100/H100, model under `$SCRATCH/models`):** drop the `modal run ... --args` wrapper and call the module
-directly, e.g. `python -m modal_rd.eval_niah --arm vs --attn '{...}' --mlp-chunk 8192 --cpu-embed --bytes 512000 --n 10 --tag x`.
+directly, e.g. `python -m modal_rd.eval_niah --arm vs --attn '{...}' --mlp-chunk 8192 --cpu-embed --inplace-residual --bytes 512000 --n 10 --tag x`.
 
 **Tests:** `pytest tests/test_rd_attention_gqa.py tests/test_kv_evict.py tests/test_kv_int8.py tests/test_mlp_chunk.py tests/test_exact_memory_savers.py`
 (run them on a CUDA GPU; only some pass on CPU, e.g. `test_exact_memory_savers.py`).
@@ -121,7 +121,9 @@ Standard sparse attention models, such as Big Bird and Longformer, utilize fixed
 
 ### Original Single-Idea Methods (exp 1-4)
 
-> **Implementation note (May 2026):** Exp 1–4 kernels were refactored for efficient PyTorch (head-shared routing, no full `T×T` score tensors, BART first-token pooling). See [context/exp-1-4-fixes-may2026.md](context/exp-1-4-fixes-may2026.md) for why older benchmarks looked bad and what changed. Use `--fixed-length` for long-context tests (dynamic padding often yields ~150–200 tokens on IMDb).
+> **Encoder reruns:** Add `--encoder-baseline` to experiment 0 (for example, `python run_experiment.py --exp 0 --size small --encoder-baseline`) to match the mean-pooled encoder classifier used by experiments 1–7. Use identical lengths, training budgets, and seed settings across runs. The corrected experimental implementations have no replacement benchmark scores yet.
+
+> **Implementation note (May 2026):** Exp 1–4 kernels were refactored for efficient PyTorch (head-shared routing, no full `T×T` score tensors, an encoder-only BART classifier). See [context/exp-1-4-fixes-may2026.md](context/exp-1-4-fixes-may2026.md) for why older benchmarks looked bad and what changed. Use `--fixed-length` for long-context tests (dynamic padding often yields ~150–200 tokens on IMDb).
 
 1.  **DeepSeek-Inspired Top-K Routing (exp_1_deepseek_topk)**: Low-rank Lightning Indexer–style routing (`d_low=16`), then full-dim softmax on **K=64 keys per head** (shared across query positions for speed). Defaults: `top_k=64`, `low_rank_dim=16`.
 2.  **Lightning Hybrid Attention (exp_2_lightning_hybrid)**: Sliding-window softmax via `unfold` (no full `QK^T` matrix) plus optional linear attention when `T > 4 × block_size`. Default `block_size=128`.
@@ -398,7 +400,7 @@ The project is organized to facilitate fair and consistent benchmarking across d
 *   **shared/**: Contains standardized utility modules used by all experiments.
     *   `dataset.py`: IMDb loading (`stanfordnlp/imdb`); supports dynamic padding or `fixed_length` padding.
     *   `runner.py`: Hugging Face `Trainer` wrapper; logs F1, memory, latency, `seq_stats_train`, `fixed_length`.
-    *   `patched_model.py`: BART first-token pooling + `classification_forward` for fair exp 1–4 eval.
+    *   `patched_model.py`: Encoder-only BART classification with masked mean pooling. The stock dense BART runner used a different classifier path.
     *   `sparse_attn_utils.py`: Head-shared top-k, efficient gathers, dense fallback helpers.
 *   **exp_*/**: Individual implementation folders for each experimental architecture, containing specific model definitions and execution scripts. `exp_15_bigger_bird/` contains the proper BigBird-based Bigger Bird implementation (extends `BigBirdBlockSparseAttention` with content-aware top-k MMR, dynamic globals, and teleports).
 *   **benchmarks/**: Automated output directory for tracking performance metrics (F1 score), training latency, and memory utilization.
