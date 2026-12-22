@@ -25,6 +25,7 @@ path with the HF path (dense logits; v3_evict and v3sqrt_evict logits, kept keys
 import argparse
 import inspect
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -35,7 +36,7 @@ import torch.nn.functional as F
 from modal_rd import attention as rd
 from modal_rd import graph_decode as gd
 
-RESULTS = Path("/vol/results/budget")
+RESULTS = Path(os.environ.get("BB_RESULTS", "/vol/results")) / "budget"   # Trillium: $SCRATCH/bb-results
 V3 = {"dense": False, "sink": 64, "window": 16384, "vertical": 512, "vertical_sqrt": 0.0, "n_route": 64,
       "route_pool": "mean", "route_queries": "last", "exact_tail": 256, "vertical_scope": 0,
       "route_mode": "shared", "kv_evict": False}
@@ -357,7 +358,8 @@ def main():
     p.add_argument("--start", type=int, default=0, help="first prompt index of every plan length")
     p.add_argument("--dense-prompts", type=int, default=1 << 30, help="dense runs on the first k prompts per length")
     p.add_argument("--kernel", default="", help="block_m,block_n,num_warps,num_stages for the sparse kernel")
-    p.add_argument("--kernel-impl", default="v3", choices=["v3", "v6", "v6tma"], help="sparse prefill kernel")
+    p.add_argument("--kernel-impl", default="v8", choices=["v3", "v6", "v6tma", "v7", "v7tma", "v8"],
+                   help="sparse prefill kernel (H100: v8 (FA3 band) or v7 with --kernel 64,64,4,2; B200: v6tma/v7tma with 128,64,4,2)")
     p.add_argument("--sparse-forced", default="",
                    help="arms (comma list) followed by a teacher-forced pass of that arm (prefill vs eviction diagnosis)")
     p.add_argument("--forced-prefix", default=None, help="answer prefix for --dense-forced (default: the sparse arm's)")
@@ -367,7 +369,7 @@ def main():
     a = p.parse_args()
     if a.kernel:
         KERNEL.update(zip(("block_m", "block_n", "num_warps", "num_stages"), map(int, a.kernel.split(","))))
-    KERNEL["kernel_impl"], KERNEL["kernel_tma"] = a.kernel_impl[:2], a.kernel_impl == "v6tma"
+    KERNEL["kernel_impl"], KERNEL["kernel_tma"] = a.kernel_impl[:2], a.kernel_impl.endswith("tma")
 
     tokenizer = load_tokenizer()
     model = AutoModelForCausalLM.from_pretrained(MODEL_PATH, dtype=torch.bfloat16, attn_implementation="sdpa",

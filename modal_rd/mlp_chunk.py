@@ -34,8 +34,10 @@ def install_chunked_mlp(model, chunk=8192, norms=True):
     for layer in model.model.layers:
         _chunk(layer.mlp, chunk)
         if norms:
-            _chunk(layer.input_layernorm, chunk)
-            _chunk(layer.post_attention_layernorm, chunk)
-    if norms:
+            # Fused norms (modal_rd/fused.py) have no FP32 temporaries: chunking them would only add a copy.
+            for norm in (layer.input_layernorm, layer.post_attention_layernorm):
+                if not getattr(norm, "_fused", False):
+                    _chunk(norm, chunk)
+    if norms and not getattr(model.model.norm, "_fused", False):
         _chunk(model.model.norm, chunk)
     return model
