@@ -1,0 +1,106 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+..............................................                           [100%]
+=============================== warnings summary ===============================
+tests/test_exp33_taps.py::test_tap_session_matches_plain_step[cuda]
+  /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+46 passed, 1 warning in 182.99s (0:03:02)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:09<47:30,  9.83s/it]Loading weights:  11%|█         | 31/291 [00:10<01:05,  4.00it/s]Loading weights:  12%|█▏        | 34/291 [00:11<01:02,  4.10it/s]Loading weights:  14%|█▎        | 40/291 [00:11<00:49,  5.06it/s]Loading weights:  14%|█▍        | 42/291 [00:11<00:46,  5.37it/s]Loading weights:  16%|█▌        | 46/291 [00:12<00:41,  5.85it/s]Loading weights:  17%|█▋        | 49/291 [00:13<00:50,  4.80it/s]Loading weights:  20%|█▉        | 58/291 [00:14<00:44,  5.19it/s]Loading weights:  23%|██▎       | 67/291 [00:16<00:39,  5.72it/s]Loading weights:  26%|██▌       | 76/291 [00:31<02:34,  1.39it/s]Loading weights:  29%|██▉       | 85/291 [00:31<01:40,  2.06it/s]Loading weights:  30%|██▉       | 87/291 [00:32<01:35,  2.14it/s]Loading weights:  31%|███       | 90/291 [00:36<02:07,  1.57it/s]Loading weights:  31%|███▏      | 91/291 [00:38<02:25,  1.38it/s]Loading weights:  35%|███▌      | 103/291 [00:42<01:34,  1.98it/s]Loading weights:  36%|███▌      | 104/291 [00:43<01:36,  1.93it/s]Loading weights:  36%|███▌      | 105/291 [00:43<01:40,  1.84it/s]Loading weights:  37%|███▋      | 109/291 [00:46<01:42,  1.78it/s]Loading weights:  38%|███▊      | 110/291 [00:46<01:37,  1.86it/s]Loading weights:  38%|███▊      | 112/291 [00:51<02:56,  1.01it/s]Loading weights:  40%|████      | 117/291 [00:52<01:42,  1.69it/s]Loading weights:  41%|████      | 118/291 [00:56<03:02,  1.05s/it]Loading weights:  42%|████▏     | 121/291 [00:59<02:49,  1.00it/s]Loading weights:  42%|████▏     | 122/291 [01:00<02:57,  1.05s/it]Loading weights:  44%|████▎     | 127/291 [01:06<02:59,  1.09s/it]Loading weights:  45%|████▌     | 131/291 [01:11<03:03,  1.15s/it]Loading weights:  48%|████▊     | 141/291 [01:23<02:54,  1.16s/it]Loading weights:  51%|█████     | 148/291 [01:38<03:34,  1.50s/it]Loading weights:  51%|█████     | 149/291 [01:41<03:51,  1.63s/it]Loading weights:  52%|█████▏    | 150/291 [01:42<03:40,  1.57s/it]Loading weights:  53%|█████▎    | 154/291 [01:47<03:27,  1.51s/it]Loading weights:  54%|█████▍    | 157/291 [01:57<04:21,  1.95s/it]Loading weights:  54%|█████▍    | 158/291 [02:01<04:50,  2.19s/it]Loading weights:  57%|█████▋    | 166/291 [02:11<03:31,  1.69s/it]Loading weights:  57%|█████▋    | 167/291 [02:12<03:18,  1.60s/it]Loading weights:  58%|█████▊    | 168/291 [02:12<02:55,  1.43s/it]Loading weights:  60%|██████    | 175/291 [02:25<03:08,  1.63s/it]Loading weights:  63%|██████▎   | 184/291 [02:26<01:32,  1.15it/s]Loading weights:  65%|██████▍   | 188/291 [02:26<01:11,  1.45it/s]Loading weights:  65%|██████▍   | 189/291 [02:30<01:32,  1.10it/s]Loading weights:  73%|███████▎  | 213/291 [02:31<00:22,  3.46it/s]Loading weights:  76%|███████▋  | 222/291 [02:31<00:14,  4.68it/s]Loading weights:  77%|███████▋  | 225/291 [02:32<00:13,  5.07it/s]Loading weights:  78%|███████▊  | 227/291 [02:32<00:12,  5.02it/s]Loading weights:  79%|███████▊  | 229/291 [02:32<00:12,  5.05it/s]Loading weights:  79%|███████▉  | 231/291 [02:33<00:11,  5.43it/s]Loading weights:  82%|████████▏ | 238/291 [02:34<00:09,  5.73it/s]Loading weights:  85%|████████▍ | 247/291 [02:35<00:06,  6.92it/s]Loading weights:  85%|████████▌ | 248/291 [02:35<00:07,  5.71it/s]Loading weights:  88%|████████▊ | 256/291 [02:36<00:04,  7.72it/s]Loading weights:  90%|█████████ | 262/291 [02:36<00:03,  8.34it/s]Loading weights:  91%|█████████ | 265/291 [02:37<00:03,  7.60it/s]Loading weights:  92%|█████████▏| 267/291 [02:37<00:03,  7.72it/s]Loading weights:  93%|█████████▎| 271/291 [02:37<00:02,  9.10it/s]Loading weights:  94%|█████████▍| 274/291 [02:39<00:03,  5.11it/s]Loading weights:  95%|█████████▌| 277/291 [02:39<00:02,  6.05it/s]Loading weights:  97%|█████████▋| 283/291 [02:40<00:01,  6.28it/s]Loading weights: 100%|██████████| 291/291 [02:40<00:00,  1.81it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[   4.4 min] L=131072 doc=0 pg19 gen=1024 prefill=14.7s decode=7.8ms/tok sim=4.2s W1024_std=2.024 W1024_none=2.024 W1024_prev_F512=2.504 W1024_prev_F1024=2.165 W1024_fut_F1024=2.221 W1024_frozen_F1024=1.988 W1024_rand_F1024=2.016 W512_none=1.977 W512_prev_F512=3.012 W512_fut_F512=3.057
+[   4.8 min] L=131072 doc=1 arxiv gen=362 prefill=13.9s decode=7.6ms/tok sim=1.5s W1024_std=2.828 W1024_none=2.850 W1024_prev_F512=3.261 W1024_prev_F1024=3.261 W1024_fut_F1024=3.291 W1024_frozen_F1024=3.121 W1024_rand_F1024=2.896 W512_none=2.850 W512_prev_F512=3.321 W512_fut_F512=3.383
+[   5.1 min] L=131072 doc=2 govreport gen=159 prefill=13.9s decode=7.8ms/tok sim=0.7s W1024_std=3.698 W1024_none=3.698 W1024_prev_F512=3.786 W1024_prev_F1024=3.878 W1024_fut_F1024=3.786 W1024_frozen_F1024=3.878 W1024_rand_F1024=3.614 W512_none=3.698 W512_prev_F512=3.975 W512_fut_F512=3.878
+[   5.5 min] L=131072 doc=3 wiki gen=343 prefill=13.9s decode=7.6ms/tok sim=1.4s W1024_std=3.649 W1024_none=3.649 W1024_prev_F512=3.988 W1024_prev_F1024=3.943 W1024_fut_F1024=3.943 W1024_frozen_F1024=3.769 W1024_rand_F1024=3.611 W512_none=3.649 W512_prev_F512=3.898 W512_fut_F512=4.035
+[   6.0 min] L=131072 doc=4 code gen=1024 prefill=13.9s decode=7.4ms/tok sim=4.0s W1024_std=2.860 W1024_none=2.860 W1024_prev_F512=2.885 W1024_prev_F1024=2.901 W1024_fut_F1024=2.901 W1024_frozen_F1024=2.837 W1024_rand_F1024=2.868 W512_none=2.860 W512_prev_F512=2.917 W512_fut_F512=2.901
+[   6.5 min] L=131072 doc=5 pg19 gen=1024 prefill=13.9s decode=7.5ms/tok sim=4.0s W1024_std=4.000 W1024_none=4.016 W1024_prev_F512=4.112 W1024_prev_F1024=3.984 W1024_fut_F1024=4.146 W1024_frozen_F1024=3.938 W1024_rand_F1024=3.923 W512_none=3.908 W512_prev_F512=4.080 W512_fut_F512=4.163
+[   7.6 min] L=524288 doc=0 pg19 gen=533 prefill=49.9s decode=12.5ms/tok sim=2.2s W1024_std=3.395 W1024_none=3.395 W1024_prev_F512=3.835 W1024_prev_F1024=3.780 W1024_fut_F1024=3.919 W1024_frozen_F1024=3.530 W1024_rand_F1024=3.461 W512_none=3.395 W512_prev_F512=3.780 W512_fut_F512=3.948
+[   8.7 min] L=524288 doc=1 arxiv gen=191 prefill=49.9s decode=12.8ms/tok sim=0.9s W1024_std=3.820 W1024_none=3.820 W1024_prev_F512=3.820 W1024_prev_F1024=3.673 W1024_fut_F1024=4.244 W1024_frozen_F1024=3.537 W1024_rand_F1024=3.473 W512_none=3.820 W512_prev_F512=3.745 W512_fut_F512=4.152
+[   9.8 min] L=524288 doc=2 govreport gen=596 prefill=43.3s decode=12.7ms/tok sim=2.6s W1024_std=3.796 W1024_none=3.870 W1024_prev_F512=4.257 W1024_prev_F1024=4.197 W1024_fut_F1024=4.168 W1024_frozen_F1024=3.772 W1024_rand_F1024=3.702 W512_none=3.821 W512_prev_F512=4.319 W512_fut_F512=4.448
+[  11.1 min] L=524288 doc=3 wiki gen=1024 prefill=50.5s decode=12.4ms/tok sim=4.0s W1024_std=6.440 W1024_none=6.400 W1024_prev_F512=6.321 W1024_prev_F1024=6.321 W1024_fut_F1024=6.564 W1024_frozen_F1024=6.400 W1024_rand_F1024=6.400 W512_none=6.400 W512_prev_F512=6.282 W512_fut_F512=6.440
+[  12.4 min] L=524288 doc=4 code gen=1024 prefill=50.5s decode=12.6ms/tok sim=4.0s W1024_std=4.016 W1024_none=4.016 W1024_prev_F512=4.047 W1024_prev_F1024=3.984 W1024_fut_F1024=4.047 W1024_frozen_F1024=3.864 W1024_rand_F1024=3.969 W512_none=3.984 W512_prev_F512=4.063 W512_fut_F512=4.146
+[  13.5 min] L=524288 doc=5 pg19 gen=285 prefill=50.6s decode=12.7ms/tok sim=1.2s W1024_std=2.568 W1024_none=2.568 W1024_prev_F512=2.615 W1024_prev_F1024=2.689 W1024_fut_F1024=2.689 W1024_frozen_F1024=2.689 W1024_rand_F1024=2.568 W512_none=2.615 W512_prev_F512=2.639 W512_fut_F512=2.689
+[  15.9 min] L=1048576 doc=0 pg19 gen=205 prefill=101.7s decode=19.8ms/tok sim=1.0s W1024_std=3.417 W1024_none=3.417 W1024_prev_F512=4.020 W1024_prev_F1024=3.942 W1024_fut_F1024=4.100 W1024_frozen_F1024=4.020 W1024_rand_F1024=3.596 W512_none=3.361 W512_prev_F512=4.184 W512_fut_F512=4.184
+[  18.1 min] L=1048576 doc=1 arxiv gen=573 prefill=102.1s decode=19.6ms/tok sim=3.1s W1024_std=3.770 W1024_none=3.770 W1024_prev_F512=3.673 W1024_prev_F1024=3.673 W1024_fut_F1024=3.795 W1024_frozen_F1024=3.650 W1024_rand_F1024=3.650 W512_none=3.721 W512_prev_F512=3.770 W512_fut_F512=3.795
+[  20.1 min] L=1048576 doc=2 govreport gen=348 prefill=95.8s decode=19.8ms/tok sim=2.7s W1024_std=4.350 W1024_none=4.350 W1024_prev_F512=4.094 W1024_prev_F1024=4.047 W1024_fut_F1024=4.405 W1024_frozen_F1024=4.143 W1024_rand_F1024=4.350 W512_none=4.350 W512_prev_F512=4.047 W512_fut_F512=4.047
+[  22.5 min] L=1048576 doc=3 wiki gen=1024 prefill=101.5s decode=19.5ms/tok sim=4.1s W1024_std=5.251 W1024_none=5.251 W1024_prev_F512=5.535 W1024_prev_F1024=5.224 W1024_fut_F1024=5.278 W1024_frozen_F1024=5.224 W1024_rand_F1024=5.172 W512_none=5.020 W512_prev_F512=5.535 W512_fut_F512=5.721
+[  24.6 min] L=1048576 doc=4 code gen=1024 prefill=89.6s decode=19.4ms/tok sim=4.2s W1024_std=4.395 W1024_none=4.395 W1024_prev_F512=4.395 W1024_prev_F1024=4.376 W1024_fut_F1024=4.395 W1024_frozen_F1024=4.357 W1024_rand_F1024=4.395 W512_none=4.395 W512_prev_F512=4.414 W512_fut_F512=4.414
+[  26.8 min] L=1048576 doc=5 pg19 gen=543 prefill=101.3s decode=19.5ms/tok sim=2.2s W1024_std=4.177 W1024_none=4.177 W1024_prev_F512=4.310 W1024_prev_F1024=4.310 W1024_fut_F1024=4.145 W1024_frozen_F1024=4.114 W1024_rand_F1024=4.177 W512_none=4.145 W512_prev_F512=4.276 W512_fut_F512=4.276
+{
+ "0:1048576": {
+  "W1024_std": 4.373,
+  "W1024_none": 4.373,
+  "W1024_prev_F512": 4.446,
+  "W1024_prev_F1024": 4.373,
+  "W1024_fut_F1024": 4.436,
+  "W1024_frozen_F1024": 4.347,
+  "W1024_rand_F1024": 4.347,
+  "W512_none": 4.307,
+  "W512_prev_F512": 4.473,
+  "W512_fut_F512": 4.511
+ },
+ "0:131072": {
+  "W1024_std": 2.842,
+  "W1024_none": 2.846,
+  "W1024_prev_F512": 3.144,
+  "W1024_prev_F1024": 2.977,
+  "W1024_fut_F1024": 3.028,
+  "W1024_frozen_F1024": 2.844,
+  "W1024_rand_F1024": 2.832,
+  "W512_none": 2.807,
+  "W512_prev_F512": 3.338,
+  "W512_fut_F512": 3.373
+ },
+ "0:524288": {
+  "W1024_std": 4.109,
+  "W1024_none": 4.118,
+  "W1024_prev_F512": 4.283,
+  "W1024_prev_F1024": 4.248,
+  "W1024_fut_F1024": 4.354,
+  "W1024_frozen_F1024": 4.086,
+  "W1024_rand_F1024": 4.063,
+  "W512_none": 4.109,
+  "W512_prev_F512": 4.283,
+  "W512_fut_F512": 4.417
+ },
+ "256:1048576": {
+  "W1024_std": 3.649,
+  "W1024_none": 3.649,
+  "W1024_prev_F512": 3.788,
+  "W1024_prev_F1024": 3.685,
+  "W1024_fut_F1024": 3.779,
+  "W1024_frozen_F1024": 3.64,
+  "W1024_rand_F1024": 3.596,
+  "W512_none": 3.64,
+  "W512_prev_F512": 3.798,
+  "W512_fut_F512": 3.867
+ },
+ "256:131072": {
+  "W1024_std": 2.838,
+  "W1024_none": 2.844,
+  "W1024_prev_F512": 3.191,
+  "W1024_prev_F1024": 3.17,
+  "W1024_fut_F1024": 3.27,
+  "W1024_frozen_F1024": 2.925,
+  "W1024_rand_F1024": 2.872,
+  "W512_none": 2.844,
+  "W512_prev_F512": 3.331,
+  "W512_fut_F512": 3.347
+ },
+ "256:524288": {
+  "W1024_std": 3.291,
+  "W1024_none": 3.291,
+  "W1024_prev_F512": 3.486,
+  "W1024_prev_F1024": 3.494,
+  "W1024_fut_F1024": 3.678,
+  "W1024_frozen_F1024": 3.269,
+  "W1024_rand_F1024": 3.212,
+  "W512_none": 3.306,
+  "W512_prev_F512": 3.502,
+  "W512_fut_F512": 3.705
+ }
+}

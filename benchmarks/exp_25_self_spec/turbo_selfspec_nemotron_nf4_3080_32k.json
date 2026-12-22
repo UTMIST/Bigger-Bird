@@ -1,0 +1,272 @@
+{
+ "model": "~/scratch/models/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct",
+ "quant": "nf4",
+ "fp8": false,
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "landmark": {
+  "variant": "mean",
+  "store": "fp8",
+  "C": 32,
+  "budget": 1024,
+  "rescore": 1,
+  "tail": true,
+  "sink": 64,
+  "window": 256
+ },
+ "gammas": [
+  2,
+  3,
+  4
+ ],
+ "max_new": 192,
+ "exact_codes": false,
+ "torch": "2.13.0+cu130",
+ "rows": [
+  {
+   "target": 32768,
+   "prompt": 0,
+   "prompt_tokens": 32646,
+   "prefill": "dense",
+   "prefill_s": 14.212381061999963,
+   "capture_s": 2.3750390989999914,
+   "plain_tokens": 71,
+   "plain_ms_per_token": 16.125866999999918,
+   "plain_text": " essay excerpts present a series of nonsensical phrases and sentences that do not convey a coherent message. They include references to boxing wizards, sphinxes, and various animals, but they lack any clear meaning or context. The phrases are repetitive and do not provide any significant information",
+   "min_margin": 0.0,
+   "step_ms": {
+    "plain": 16.225843811035155,
+    "draft": 14.41976318359375,
+    "verify3": 22.47869415283203,
+    "verify4": 26.507418823242187,
+    "verify5": 29.776535034179688
+   },
+   "spec": {
+    "2": {
+     "tokens": 84,
+     "rounds": 32,
+     "tokens_per_verify": 2.8125,
+     "draft_forwards_per_verify": 2,
+     "accept_hist": [
+      2,
+      2,
+      28
+     ],
+     "ms_per_token": 19.62948511904761,
+     "speedup": 0.8215124799352005,
+     "match": false,
+     "diverge_at": 35,
+     "margin_at_divergence": 0.0,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.12437744217459112,
+      "per_layer": [
+       0.0,
+       0.0145089291036129,
+       0.08180803805589676,
+       0.08906249701976776,
+       0.11489955335855484,
+       0.17416295409202576,
+       0.14135044813156128,
+       0.1417410671710968,
+       0.15870535373687744,
+       0.17505580186843872,
+       0.17003348469734192,
+       0.17628347873687744,
+       0.14151786267757416,
+       0.20837053656578064,
+       0.16328124701976776,
+       0.17393973469734192,
+       0.13761161267757416,
+       0.1439732164144516,
+       0.12377232313156128,
+       0.12092634290456772,
+       0.11484374850988388,
+       0.11116071790456772,
+       0.11612723022699356,
+       0.11450892686843872,
+       0.10948660969734192,
+       0.1071428582072258,
+       0.11110491305589676,
+       0.11294642835855484,
+       0.10329241305589676,
+       0.10675223171710968,
+       0.12109375,
+       0.10061383992433548
+      ],
+      "tokens": 35
+     },
+     "divergence": {
+      "plain_tok": 719,
+      "spec_tok": 3235,
+      "plain_margin": 0.0,
+      "gap_plain": 0.0,
+      "gap_verify": 0.0,
+      "gap_fp32_attn": -0.125,
+      "fp32_attn_argmax": 3235
+     }
+    },
+    "3": {
+     "tokens": 84,
+     "rounds": 24,
+     "tokens_per_verify": 3.6666666666666665,
+     "draft_forwards_per_verify": 3,
+     "accept_hist": [
+      1,
+      1,
+      3,
+      19
+     ],
+     "ms_per_token": 19.7040533214287,
+     "speedup": 0.8184035404767502,
+     "match": false,
+     "diverge_at": 35,
+     "margin_at_divergence": 0.0,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.12149832642171532,
+      "per_layer": [
+       0.0,
+       0.01350446417927742,
+       0.07991071790456772,
+       0.0837053582072258,
+       0.11328125,
+       0.16618303954601288,
+       0.1342075914144516,
+       0.12963169813156128,
+       0.14960937201976776,
+       0.1688058078289032,
+       0.16584821045398712,
+       0.17109374701976776,
+       0.13710936903953552,
+       0.20234374701976776,
+       0.1646205335855484,
+       0.17460937798023224,
+       0.14430803060531616,
+       0.13962054252624512,
+       0.12159598618745804,
+       0.11986607313156128,
+       0.11339285969734192,
+       0.10870535671710968,
+       0.1121651828289032,
+       0.11311384290456772,
+       0.10736607015132904,
+       0.10608258843421936,
+       0.109375,
+       0.11261160671710968,
+       0.10385044664144516,
+       0.10418526828289032,
+       0.11986607313156128,
+       0.0973772332072258
+      ],
+      "tokens": 35
+     },
+     "divergence": {
+      "plain_tok": 719,
+      "spec_tok": 3235,
+      "plain_margin": 0.375,
+      "gap_plain": -0.375,
+      "gap_verify": -0.125,
+      "gap_fp32_attn": -0.125,
+      "fp32_attn_argmax": 3235
+     }
+    },
+    "4": {
+     "tokens": 109,
+     "rounds": 28,
+     "tokens_per_verify": 4.285714285714286,
+     "draft_forwards_per_verify": 4,
+     "accept_hist": [
+      2,
+      1,
+      4,
+      1,
+      20
+     ],
+     "ms_per_token": 22.171949853210823,
+     "speedup": 0.7273093754388343,
+     "match": false,
+     "diverge_at": 4,
+     "margin_at_divergence": 0.125,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.06109619140625,
+      "per_layer": [
+       0.0,
+       0.01611328125,
+       0.04345703125,
+       0.052734375,
+       0.07763671875,
+       0.107421875,
+       0.0673828125,
+       0.0703125,
+       0.07177734375,
+       0.07958984375,
+       0.0830078125,
+       0.08740234375,
+       0.072265625,
+       0.10009765625,
+       0.07666015625,
+       0.08642578125,
+       0.06689453125,
+       0.06005859375,
+       0.0576171875,
+       0.0517578125,
+       0.0556640625,
+       0.0517578125,
+       0.0595703125,
+       0.0537109375,
+       0.0537109375,
+       0.05029296875,
+       0.05126953125,
+       0.0595703125,
+       0.048828125,
+       0.046875,
+       0.0517578125,
+       0.04345703125
+      ],
+      "tokens": 4
+     },
+     "divergence": {
+      "plain_tok": 4101,
+      "spec_tok": 70205,
+      "plain_margin": 0.125,
+      "gap_plain": -0.125,
+      "gap_verify": -0.125,
+      "gap_fp32_attn": -0.125,
+      "fp32_attn_argmax": 70205
+     }
+    }
+   },
+   "noise": {
+    "max": 0.427734375,
+    "per_point": [
+     {
+      "step": 0,
+      "max_abs_dlogit": 0.21484375,
+      "margin": 0.25,
+      "same_argmax": true
+     },
+     {
+      "step": 16,
+      "max_abs_dlogit": 0.427734375,
+      "margin": 0.5,
+      "same_argmax": true
+     },
+     {
+      "step": 33,
+      "max_abs_dlogit": 0.26220703125,
+      "margin": 1.6875,
+      "same_argmax": true
+     },
+     {
+      "step": 49,
+      "max_abs_dlogit": 0.203125,
+      "margin": 0.625,
+      "same_argmax": true
+     }
+    ]
+   },
+   "peak_gb": 9.182416896
+  }
+ ]
+}

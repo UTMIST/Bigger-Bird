@@ -1,0 +1,78 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "ops": {
+  "qkv": {
+   "per_forward": 32,
+   "unfused_us": {
+    "1": 13.4,
+    "4": 13.31,
+    "16": 13.63
+   },
+   "fused_us": {
+    "1": 23.25,
+    "4": 26.95,
+    "16": 28.59
+   },
+   "rms_alone_us": {
+    "1": 1.59,
+    "4": 1.57,
+    "16": 1.63
+   },
+   "row_invariant": true,
+   "bit_equal_frac_vs_unfused": 1.0,
+   "max_abs_diff_vs_unfused": 0.0
+  },
+  "gate_up": {
+   "per_forward": 32,
+   "unfused_us": {
+    "1": 49.56,
+    "4": 50.08,
+    "16": 50.37
+   },
+   "fused_us": {
+    "1": 69.76,
+    "4": 72.38,
+    "16": 72.24
+   },
+   "rms_alone_us": {
+    "1": 1.56,
+    "4": 1.74,
+    "16": 1.77
+   },
+   "row_invariant": true,
+   "bit_equal_frac_vs_unfused": 1.0,
+   "max_abs_diff_vs_unfused": 0.0
+  },
+  "lm_head": {
+   "per_forward": 1,
+   "unfused_us": {
+    "1": 176.69,
+    "4": 178.21,
+    "16": 191.08
+   },
+   "fused_us": {
+    "1": 214.87,
+    "4": 238.86,
+    "16": 263.44
+   },
+   "rms_alone_us": {
+    "1": 1.69,
+    "4": 1.67,
+    "16": 1.78
+   },
+   "row_invariant": true,
+   "bit_equal_frac_vs_unfused": 1.0,
+   "max_abs_diff_vs_unfused": 0.0
+  }
+ },
+ "saved_per_forward_ms": {
+  "1": -1.0,
+  "4": -1.211,
+  "16": -1.251
+ },
+ "rms_launch_cost_per_forward_ms": {
+  "1": 0.102,
+  "4": 0.108,
+  "16": 0.111
+ }
+}

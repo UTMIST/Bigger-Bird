@@ -1,0 +1,164 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "args": {
+  "tokens": [
+   1048576
+  ],
+  "lens": [
+   256
+  ],
+  "max_exp33": 0,
+  "no_niah": false,
+  "linears": "exp31",
+  "read_kernel": "wg2",
+  "dump": null,
+  "slice": null,
+  "extra_views": [],
+  "labels": "niahdoc0",
+  "out": "/scratch/dwjj/results/exp_31/exp31_wg2_exact_1m.json"
+ },
+ "fixed_view": "fast_spec.default_view(prompt_tokens), per row: view",
+ "fixed": {
+  "gamma": 12,
+  "n_dfwd": 4,
+  "hier_k": 4,
+  "tree_sib": 3
+ },
+ "old_best": {
+  "131072": [
+   8192,
+   {
+    "gamma": 12,
+    "n_dfwd": 4,
+    "hier_k": 4,
+    "tree_sib": 3
+   }
+  ],
+  "524288": [
+   16384,
+   {
+    "gamma": 11,
+    "n_dfwd": 3,
+    "hier_k": 4,
+    "tree_sib": 4
+   }
+  ],
+  "1048576": [
+   8192,
+   {
+    "gamma": 12,
+    "n_dfwd": 4,
+    "hier_k": 4,
+    "tree_sib": 3
+   }
+  ]
+ },
+ "rows": [
+  {
+   "label": "niahdoc0",
+   "length": 1048576,
+   "prompt_tokens": 1044471,
+   "prefill_s": 90.32,
+   "index_evict_s": 2.84,
+   "view": {
+    "draft_view": "evict",
+    "ev_keep": 8192,
+    "residual_tail": false,
+    "ev_gen": true,
+    "ev_dyn": 0
+   },
+   "arms": {
+    "fixed_256": {
+     "tokens": 134,
+     "ms_per_token": 9.277,
+     "match": true,
+     "accepted": [
+      4,
+      4,
+      3,
+      1,
+      2,
+      4,
+      5,
+      3,
+      0,
+      3,
+      5,
+      6,
+      9,
+      6,
+      4,
+      4,
+      4,
+      8,
+      7,
+      7,
+      4,
+      4,
+      5,
+      2,
+      8
+     ],
+     "tokens_per_verify": 5.48,
+     "rounds": 25,
+     "sib_hits": 7,
+     "speedup_vs_plain": 2.696,
+     "speedup_vs_stock": 4.377,
+     "tpv_windows": [
+      5.48
+     ]
+    },
+    "oldbest_ev8192_static_256": {
+     "tokens": 134,
+     "ms_per_token": 9.282,
+     "match": true,
+     "accepted": [
+      4,
+      4,
+      3,
+      1,
+      2,
+      4,
+      5,
+      3,
+      0,
+      3,
+      5,
+      6,
+      9,
+      6,
+      4,
+      4,
+      4,
+      8,
+      6,
+      6,
+      4,
+      5,
+      4,
+      4,
+      5
+     ],
+     "tokens_per_verify": 5.36,
+     "rounds": 25,
+     "sib_hits": 7,
+     "speedup_vs_plain": 2.695,
+     "speedup_vs_stock": 4.374,
+     "tpv_windows": [
+      5.36
+     ]
+    }
+   },
+   "plain_tokens": 134,
+   "plain_ms_per_token": 25.009,
+   "parts": {
+    "plain": 24.957,
+    "draft": 5.006,
+    "verify13": 28.241,
+    "draft_hier4": 5.238,
+    "round_tree_12_4_4_3": 49.533
+   }
+  }
+ ],
+ "elapsed_s": 135.7
+}

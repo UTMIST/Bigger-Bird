@@ -1,0 +1,15 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+                    del cs
+>               for k, D, T in a.tree_list:
+                               ^^^^^^^^^^^
+E               AttributeError: 'types.SimpleNamespace' object has no attribute 'tree_list'
+
+experiments/exp_33_long_drafter/spec_decode.py:184: AttributeError
+=============================== warnings summary ===============================
+tests/test_exp33_taps.py::test_tap_session_matches_plain_step[cuda]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_exp33_spec.py::test_run_e2e_reports_online_and_sim_tpv - At...
+1 failed, 39 passed, 1 warning in 209.49s (0:03:29)

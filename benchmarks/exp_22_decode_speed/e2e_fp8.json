@@ -1,0 +1,227 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "rows": [
+  {
+   "quant": "fp8",
+   "layers": 1,
+   "n": 32832,
+   "impl": "stock",
+   "nodes": 1,
+   "ms": 2.6558464050292967
+  },
+  {
+   "quant": "fp8",
+   "layers": 1,
+   "n": 32832,
+   "impl": "fused",
+   "nodes": 1,
+   "ms": 2.256025505065918
+  },
+  {
+   "quant": "fp8",
+   "layers": 1,
+   "n": 32832,
+   "impl": "tree",
+   "nodes": 16,
+   "ms": 3.031603240966797
+  },
+  {
+   "quant": "fp8",
+   "layers": 1,
+   "n": 131072,
+   "impl": "stock",
+   "nodes": 1,
+   "ms": 3.28089599609375
+  },
+  {
+   "quant": "fp8",
+   "layers": 1,
+   "n": 131072,
+   "impl": "fused",
+   "nodes": 1,
+   "ms": 2.866841506958008
+  },
+  {
+   "quant": "fp8",
+   "layers": 1,
+   "n": 131072,
+   "impl": "tree",
+   "nodes": 16,
+   "ms": 3.878144073486328
+  },
+  {
+   "quant": "fp8",
+   "layers": 2,
+   "n": 32832,
+   "impl": "stock",
+   "nodes": 1,
+   "ms": 3.516518402099609
+  },
+  {
+   "quant": "fp8",
+   "layers": 2,
+   "n": 32832,
+   "impl": "fused",
+   "nodes": 1,
+   "ms": 2.8905296325683594
+  },
+  {
+   "quant": "fp8",
+   "layers": 2,
+   "n": 32832,
+   "impl": "tree",
+   "nodes": 16,
+   "ms": 4.318003082275391
+  },
+  {
+   "quant": "fp8",
+   "layers": 2,
+   "n": 131072,
+   "impl": "stock",
+   "nodes": 1,
+   "ms": 4.863948822021484
+  },
+  {
+   "quant": "fp8",
+   "layers": 2,
+   "n": 131072,
+   "impl": "fused",
+   "nodes": 1,
+   "ms": 4.234854507446289
+  },
+  {
+   "quant": "fp8",
+   "layers": 2,
+   "n": 131072,
+   "impl": "tree",
+   "nodes": 16,
+   "ms": 5.904947280883789
+  },
+  {
+   "quant": "fp8",
+   "layers": 4,
+   "n": 32832,
+   "impl": "stock",
+   "nodes": 1,
+   "ms": 5.27375373840332
+  },
+  {
+   "quant": "fp8",
+   "layers": 4,
+   "n": 32832,
+   "impl": "fused",
+   "nodes": 1,
+   "ms": 4.201932907104492
+  },
+  {
+   "quant": "fp8",
+   "layers": 4,
+   "n": 32832,
+   "impl": "tree",
+   "nodes": 16,
+   "ms": 6.836991882324218
+  },
+  {
+   "quant": "fp8",
+   "layers": 4,
+   "n": 131072,
+   "impl": "stock",
+   "nodes": 1,
+   "ms": 7.854335784912109
+  },
+  {
+   "quant": "fp8",
+   "layers": 4,
+   "n": 131072,
+   "impl": "fused",
+   "nodes": 1,
+   "ms": 6.756350708007813
+  },
+  {
+   "quant": "fp8",
+   "layers": 4,
+   "n": 131072,
+   "impl": "tree",
+   "nodes": 16,
+   "ms": 10.229043579101562
+  }
+ ],
+ "summary": [
+  {
+   "quant": "fp8",
+   "n": 32832,
+   "impl": "stock",
+   "per_layer_ms": 0.873490333557129,
+   "fixed_ms": 1.7772287368774409,
+   "step_ms_32": 29.72891941070557,
+   "tokens_per_step": 1.0,
+   "ms_per_token": 29.72891941070557,
+   "speedup_vs_stock": 1.0
+  },
+  {
+   "quant": "fp8",
+   "n": 32832,
+   "impl": "fused",
+   "per_layer_ms": 0.6496452059064594,
+   "fixed_ms": 1.600323867797851,
+   "step_ms_32": 22.38897045680455,
+   "tokens_per_step": 1.0,
+   "ms_per_token": 22.38897045680455,
+   "speedup_vs_stock": 1.3278377167035043
+  },
+  {
+   "quant": "fp8",
+   "n": 32832,
+   "impl": "tree",
+   "per_layer_ms": 1.267181668962751,
+   "fixed_ms": 1.7721088409423826,
+   "step_ms_32": 42.321922247750415,
+   "tokens_per_step": 1.87,
+   "ms_per_token": 22.63204398275423,
+   "speedup_vs_stock": 1.3135764243547425
+  },
+  {
+   "quant": "fp8",
+   "n": 131072,
+   "impl": "stock",
+   "per_layer_ms": 1.5202961512974333,
+   "fixed_ms": 1.7857025146484369,
+   "step_ms_32": 50.4351793561663,
+   "tokens_per_step": 1.0,
+   "ms_per_token": 50.4351793561663,
+   "speedup_vs_stock": 1.0
+  },
+  {
+   "quant": "fp8",
+   "n": 131072,
+   "impl": "fused",
+   "per_layer_ms": 1.2913952146257677,
+   "fixed_ms": 1.6060934066772443,
+   "step_ms_32": 42.93074027470181,
+   "tokens_per_step": 1.0,
+   "ms_per_token": 42.93074027470181,
+   "speedup_vs_stock": 1.1748033934063489
+  },
+  {
+   "quant": "fp8",
+   "n": 131072,
+   "impl": "tree",
+   "per_layer_ms": 2.1234067371913365,
+   "fixed_ms": 1.7160959243774405,
+   "step_ms_32": 69.66511151450021,
+   "tokens_per_step": 1.87,
+   "ms_per_token": 37.254070328609735,
+   "speedup_vs_stock": 1.3538166141656196
+  }
+ ],
+ "args": {
+  "n": "32832,131072",
+  "layers": "1,2,4",
+  "impls": "stock,fused,tree",
+  "quant": "fp8",
+  "tree_size": 15,
+  "pld": 0,
+  "tree_tokens": 1.87,
+  "out": "benchmarks/exp_22_decode_speed/e2e_fp8.json"
+ }
+}

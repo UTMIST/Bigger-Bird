@@ -16,11 +16,11 @@ Nemotron-UltraLong-8B-1M (`BB_MODEL=nemotron`), Modal H100 80 GB, Oct 30–31 20
 | Method | Decode ms/token at 128K (graphs, FP8) | 128K single needle | 1M follow-up facts (of 100) | 1M needle (of 25) | 1M long answer (of 10) | Peak GPU memory at 1M | Notes |
 |---|---|---|---|---|---|---|---|
 | v3, dense decode (full cache) | 12.5 | 30/30 | — | — | — | doesn't fit | full BF16 cache at 1M is ~134 GB |
-| v3 + eviction, 16K kept (current default) | 8.8 | — | **62** | 20 | 3 | not logged | loses most facts from the first third of the document |
-| v3 + eviction, 64K kept | ~9 (not measured) | — | **85** | 19 | 4 | 65 GB | +23 vs default, p ≈ 2×10⁻⁷ |
+| v3 + eviction, 16K kept (default at ~128K) | 8.8 | — | **62** | 20 | 3 | not logged | loses most facts from the first third of the document |
+| v3 + eviction, 64K kept (default at ~1M) | ~9 (not measured) | — | **85** | 19 | 4 | 65 GB | +23 vs default, p ≈ 2×10⁻⁷ |
 | v3 + eviction, 128K kept | ~9 (not measured) | — | **86** | 21 | 5 | 74 GB | no gain over 64K |
 | Compressed full cache, 4-bit (optimal codebook) | — | — | **92** | 21 | 3 | 54 GB | +31 vs default; decode kernel 2.9 ms/layer at 1M |
-| Compressed full cache, 4-bit (evenly spaced codebook) | — | — | **91** | 19 | not run | 54.6 GB | kernel 0.98 ms/layer at 1M (BF16 attention: 1.38); ~20% more rounding error |
+| Compressed full cache, 4-bit (evenly spaced codebook, default) | — | — | **91** | 19 | not run | 54.6 GB | kernel 0.98 ms/layer at 1M (BF16 attention: 1.38); ~20% more rounding error |
 | Exp 21 (route reuse + sparse decode, full cache) | **7.7** | 30/30 | worse than eviction (5-prompt test) | — | 0/4 | needs CPU offload | 1M: follow-up fact 2/5 vs eviction 4/5, even with 8× budget |
 
 1M follow-up test: 25 held-out ~979K-token prompts, needle question then 4 planted facts at 15/35/55/80% depth, paired
@@ -69,11 +69,13 @@ the kernel's structure (4 query heads padded to 16 rows for tensor cores), not t
 6. Sparse decode over the compressed cache (v3's sink + window + top-512) was considered and dropped: picking the top 512 still
    scores every compressed key each step, so it reads only ~1.3× less data than dense compressed decode, and it needs its own accuracy test.
 
+## Defaults (Nov 3 2026)
+- Eviction at ~1M keeps 64K routed keys per KV head (`eval_facts.py --keep`, `h100_plan.py` `evict_1m`); ~128K keeps 16K (`MEMORY_DEFAULTS.md`).
+- The compressed cache uses the evenly spaced codebook (`modal_rd/turbo_kv.py`, 1M facts 91 vs 92, same within noise, 3× faster kernel); Lloyd-Max with `uniform=False` / `eval_facts.py --lloyd`.
+
 ## Next steps (parked)
-- Make the evenly spaced codebook the default for the compressed cache (1M facts 91 vs 92, same within noise, 3× faster kernel).
 - Compressed-cache kernel: restructure it so the tensor-core padding is not wasted (e.g. one block over several KV heads, or a non-tensor-core inner product with better reuse). More splits did not help on the 3080; untested on the H100.
 - Faster 1M decode with the full compressed cache needs to avoid scanning every key per step: the DeepSeek-style candidate pool below (largest accuracy risk).
-- Raise the eviction default to 64K for long-context runs (team decision).
 
 ## Ideas from DeepSeek-V4.1-Flash
 

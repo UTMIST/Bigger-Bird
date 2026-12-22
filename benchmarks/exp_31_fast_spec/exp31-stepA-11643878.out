@@ -1,0 +1,142 @@
+=== A1: fused glue, FP8 draft
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:14<1:10:23, 14.56s/it]Loading weights:  14%|█▍        | 41/291 [00:15<01:10,  3.54it/s] Loading weights:  15%|█▌        | 45/291 [00:16<01:05,  3.74it/s]Loading weights:  17%|█▋        | 49/291 [00:18<01:11,  3.38it/s]Loading weights:  18%|█▊        | 51/291 [00:18<01:07,  3.54it/s]Loading weights:  20%|█▉        | 58/291 [00:20<01:03,  3.66it/s]Loading weights:  21%|██        | 60/291 [00:20<00:58,  3.94it/s]Loading weights:  23%|██▎       | 67/291 [00:22<00:56,  4.00it/s]Loading weights:  24%|██▎       | 69/291 [00:22<00:50,  4.42it/s]Loading weights:  26%|██▌       | 76/291 [00:23<00:44,  4.83it/s]Loading weights:  26%|██▋       | 77/291 [00:23<00:44,  4.86it/s]Loading weights:  27%|██▋       | 78/291 [00:24<00:44,  4.79it/s]Loading weights:  29%|██▉       | 85/291 [00:26<00:49,  4.15it/s]Loading weights:  30%|██▉       | 87/291 [00:26<00:44,  4.62it/s]Loading weights:  32%|███▏      | 94/291 [00:32<01:40,  1.97it/s]Loading weights:  33%|███▎      | 95/291 [00:32<01:35,  2.05it/s]Loading weights:  35%|███▌      | 103/291 [00:34<01:04,  2.93it/s]Loading weights:  36%|███▌      | 104/291 [00:35<01:17,  2.42it/s]Loading weights:  36%|███▌      | 105/291 [00:36<01:27,  2.14it/s]Loading weights:  38%|███▊      | 112/291 [00:36<00:48,  3.67it/s]Loading weights:  39%|███▉      | 114/291 [00:37<00:44,  3.96it/s]Loading weights:  40%|████      | 117/291 [00:37<00:34,  5.07it/s]Loading weights:  41%|████      | 119/291 [00:37<00:30,  5.61it/s]Loading weights:  42%|████▏     | 121/291 [00:38<00:50,  3.35it/s]Loading weights:  42%|████▏     | 123/291 [00:39<00:42,  3.97it/s]Loading weights:  44%|████▎     | 127/291 [00:39<00:26,  6.24it/s]Loading weights:  45%|████▍     | 130/291 [00:45<02:05,  1.28it/s]Loading weights:  45%|████▌     | 132/291 [00:46<01:41,  1.56it/s]Loading weights:  48%|████▊     | 139/291 [00:46<00:55,  2.73it/s]Loading weights:  48%|████▊     | 140/291 [00:47<00:51,  2.93it/s]Loading weights:  48%|████▊     | 141/291 [00:48<01:13,  2.05it/s]Loading weights:  51%|█████     | 148/291 [00:49<00:46,  3.08it/s]Loading weights:  52%|█████▏    | 150/291 [00:50<00:40,  3.46it/s]Loading weights:  53%|█████▎    | 154/291 [00:50<00:32,  4.25it/s]Loading weights:  54%|█████▍    | 157/291 [00:51<00:35,  3.74it/s]Loading weights:  54%|█████▍    | 158/291 [00:52<00:38,  3.48it/s]Loading weights:  56%|█████▌    | 163/291 [00:52<00:25,  5.12it/s]Loading weights:  57%|█████▋    | 166/291 [00:54<00:36,  3.39it/s]Loading weights:  59%|█████▉    | 172/291 [00:54<00:22,  5.33it/s]Loading weights:  60%|██████    | 175/291 [00:56<00:33,  3.51it/s]Loading weights:  61%|██████    | 177/291 [00:56<00:28,  4.00it/s]Loading weights:  63%|██████▎   | 184/291 [01:01<00:53,  2.01it/s]Loading weights:  66%|██████▋   | 193/291 [01:02<00:28,  3.39it/s]Loading weights:  67%|██████▋   | 194/291 [01:05<00:44,  2.16it/s]Loading weights:  67%|██████▋   | 195/291 [01:05<00:42,  2.26it/s]Loading weights:  69%|██████▉   | 202/291 [01:06<00:29,  3.03it/s]Loading weights:  70%|███████   | 204/291 [01:07<00:26,  3.28it/s]Loading weights:  71%|███████▏  | 208/291 [01:08<00:24,  3.36it/s]Loading weights:  73%|███████▎  | 211/291 [01:09<00:22,  3.58it/s]Loading weights:  73%|███████▎  | 212/291 [01:09<00:24,  3.17it/s]Loading weights:  76%|███████▌  | 220/291 [01:11<00:19,  3.63it/s]Loading weights:  79%|███████▊  | 229/291 [01:15<00:21,  2.89it/s]Loading weights:  82%|████████▏ | 238/291 [01:18<00:19,  2.78it/s]Loading weights:  82%|████████▏ | 239/291 [01:19<00:17,  2.90it/s]Loading weights:  84%|████████▍ | 244/291 [01:20<00:15,  3.05it/s]Loading weights:  85%|████████▍ | 247/291 [01:22<00:16,  2.67it/s]Loading weights:  86%|████████▌ | 249/291 [01:23<00:17,  2.36it/s]Loading weights:  88%|████████▊ | 256/291 [01:24<00:10,  3.49it/s]Loading weights:  88%|████████▊ | 257/291 [01:24<00:09,  3.50it/s]Loading weights:  90%|█████████ | 262/291 [01:24<00:05,  5.34it/s]Loading weights:  91%|█████████ | 265/291 [01:26<00:07,  3.55it/s]Loading weights:  92%|█████████▏| 267/291 [01:26<00:05,  4.09it/s]Loading weights:  94%|█████████▍| 274/291 [01:28<00:03,  4.28it/s]Loading weights:  95%|█████████▍| 275/291 [01:28<00:03,  4.50it/s]Loading weights:  96%|█████████▌| 280/291 [01:28<00:01,  6.95it/s]Loading weights:  97%|█████████▋| 283/291 [01:39<00:08,  1.00s/it]Loading weights:  98%|█████████▊| 285/291 [01:39<00:04,  1.21it/s]Loading weights: 100%|██████████| 291/291 [01:39<00:00,  2.93it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[e2e read_kernel=wg tile_mode=v8 n=130854 p=0] prefill=19.7s plain=8.16ms/tok parts={'plain': 7.852, 'draft': 4.748, 'verify8': 8.581, 'verify12': 8.667, 'verify16': 8.747}
+  A1_chain_g 7:   9.23 ms/tok (0.89x plain,   1.3x stock) tpv=5.32 match=True
+  A1_chain_g11:  11.31 ms/tok (0.72x plain,   1.0x stock) tpv=5.88 match=True
+  A1_chain_g15:  14.74 ms/tok (0.55x plain,   0.8x stock) tpv=5.88 match=True
+  A2_hier_g 7_d2:   6.74 ms/tok (1.21x plain,   1.7x stock) tpv=3.27 match=True
+  A2_hier_g 7_d3:   6.83 ms/tok (1.20x plain,   1.7x stock) tpv=4.44 match=True
+  A2_hier_g11_d3:   6.09 ms/tok (1.34x plain,   1.9x stock) tpv=4.88 match=True
+  A2_hier_g11_d4:   5.46 ms/tok (1.50x plain,   2.1x stock) tpv=5.92 match=True
+  A2_hier_g15_d5:   7.42 ms/tok (1.10x plain,   1.6x stock) tpv=5.04 match=True
+
+[e2e read_kernel=wg tile_mode=v8 n=130774 p=1] prefill=12.6s plain=8.34ms/tok parts={'plain': 8.03, 'draft': 4.789, 'verify8': 8.597, 'verify12': 8.631, 'verify16': 8.701}
+  A1_chain_g 7:   8.32 ms/tok (1.00x plain,   1.4x stock) tpv=6.06 match=True
+  A1_chain_g11:   8.97 ms/tok (0.93x plain,   1.3x stock) tpv=8.38 match=True
+  A1_chain_g15:   9.74 ms/tok (0.86x plain,   1.2x stock) tpv=9.85 match=True
+  A2_hier_g 7_d2:   6.29 ms/tok (1.33x plain,   1.9x stock) tpv=3.81 match=True
+  A2_hier_g 7_d3:   6.01 ms/tok (1.39x plain,   1.9x stock) tpv=4.62 match=True
+  A2_hier_g11_d3:   5.43 ms/tok (1.54x plain,   2.1x stock) tpv=5.47 match=True
+  A2_hier_g11_d4:   5.76 ms/tok (1.45x plain,   2.0x stock) tpv=6.00 match=True
+  A2_hier_g15_d5:   5.04 ms/tok (1.66x plain,   2.3x stock) tpv=8.25 match=True
+
+[e2e read_kernel=wg tile_mode=v8 n=522531 p=0] prefill=46.1s plain=16.33ms/tok parts={'plain': 16.223, 'draft': 4.729, 'verify8': 17.652, 'verify12': 17.715, 'verify16': 17.754}
+  A1_chain_g 7:  11.90 ms/tok (1.37x plain,   2.0x stock) tpv=4.69 match=True
+  A1_chain_g11:  12.99 ms/tok (1.26x plain,   1.8x stock) tpv=5.86 match=True
+  A1_chain_g15:  14.96 ms/tok (1.09x plain,   1.6x stock) tpv=6.50 match=True
+  A2_hier_g 7_d2:   9.10 ms/tok (1.79x plain,   2.6x stock) tpv=3.37 match=True
+  A2_hier_g 7_d3:   9.39 ms/tok (1.74x plain,   2.5x stock) tpv=3.82 match=True
+  A2_hier_g11_d3:   8.43 ms/tok (1.94x plain,   2.8x stock) tpv=4.30 match=True
+  A2_hier_g11_d4:   8.85 ms/tok (1.85x plain,   2.7x stock) tpv=4.69 match=True
+  A2_hier_g15_d5:   8.35 ms/tok (1.96x plain,   2.9x stock) tpv=5.57 match=True
+
+[e2e read_kernel=wg tile_mode=v8 n=522008 p=1] prefill=43.9s plain=16.92ms/tok parts={'plain': 16.674, 'draft': 4.729, 'verify8': 17.98, 'verify12': 18.044, 'verify16': 18.09}
+  A1_chain_g 7:   9.82 ms/tok (1.72x plain,   2.4x stock) tpv=5.84 match=True
+  A1_chain_g11:  12.45 ms/tok (1.36x plain,   1.9x stock) tpv=6.42 match=True
+  A1_chain_g15:  13.40 ms/tok (1.26x plain,   1.8x stock) tpv=7.62 match=True
+  A2_hier_g 7_d2:   8.39 ms/tok (2.02x plain,   2.8x stock) tpv=3.92 match=True
+  A2_hier_g 7_d3:   8.76 ms/tok (1.93x plain,   2.7x stock) tpv=4.46 match=True
+  A2_hier_g11_d3:   7.44 ms/tok (2.27x plain,   3.2x stock) tpv=5.30 match=True
+  A2_hier_g11_d4:   7.83 ms/tok (2.16x plain,   3.0x stock) tpv=5.54 match=True
+  A2_hier_g15_d5:   8.05 ms/tok (2.10x plain,   3.0x stock) tpv=6.19 match=True
+
+[e2e read_kernel=wg tile_mode=v8 n=1044471 p=0] prefill=89.0s plain=27.97ms/tok parts={'plain': 27.71, 'draft': 4.741, 'verify8': 30.056, 'verify12': 30.086, 'verify16': 29.888}
+  A1_chain_g 7:  14.18 ms/tok (1.97x plain,   2.9x stock) tpv=4.93 match=True
+  A1_chain_g11:  15.76 ms/tok (1.77x plain,   2.6x stock) tpv=6.42 match=True
+  A1_chain_g15:  19.36 ms/tok (1.45x plain,   2.1x stock) tpv=5.71 match=True
+  A2_hier_g 7_d2:  12.87 ms/tok (2.17x plain,   3.1x stock) tpv=3.75 match=True
+  A2_hier_g 7_d3:  12.98 ms/tok (2.15x plain,   3.1x stock) tpv=4.25 match=True
+  A2_hier_g11_d3:  11.55 ms/tok (2.42x plain,   3.5x stock) tpv=4.81 match=True
+  A2_hier_g11_d4:  11.20 ms/tok (2.50x plain,   3.6x stock) tpv=5.71 match=True
+  A2_hier_g15_d5:  12.27 ms/tok (2.28x plain,   3.3x stock) tpv=5.75 match=True
+
+[e2e read_kernel=wg tile_mode=v8 n=1045112 p=1] prefill=89.0s plain=28.33ms/tok parts={'plain': 28.343, 'draft': 4.731, 'verify8': 30.688, 'verify12': 30.688, 'verify16': 30.511}
+  A1_chain_g 7:  14.24 ms/tok (1.99x plain,   2.9x stock) tpv=5.02 match=True
+  A1_chain_g11:  12.28 ms/tok (2.31x plain,   3.3x stock) tpv=7.53 match=True
+  A1_chain_g15:  13.18 ms/tok (2.15x plain,   3.1x stock) tpv=8.61 match=True
+  A2_hier_g 7_d2:  12.11 ms/tok (2.34x plain,   3.4x stock) tpv=3.75 match=True
+  A2_hier_g 7_d3:  12.71 ms/tok (2.23x plain,   3.2x stock) tpv=4.12 match=True
+  A2_hier_g11_d3:   9.96 ms/tok (2.85x plain,   4.1x stock) tpv=5.32 match=True
+  A2_hier_g11_d4:   9.38 ms/tok (3.02x plain,   4.3x stock) tpv=6.22 match=True
+  A2_hier_g15_d5:   8.99 ms/tok (3.15x plain,   4.5x stock) tpv=7.11 match=True
+
+=== STEP 1 E2E SUMMARY (mean over prompts) ===
+Length 131072 (plain=8.25 ms/tok):
+  A1_chain_g7         :   8.77 ms/tok | tpv= 5.69 | 0.94x plain | 1.33x stock | match=True
+  A1_chain_g11        :  10.14 ms/tok | tpv= 7.12 | 0.81x plain | 1.15x stock | match=True
+  A1_chain_g15        :  12.24 ms/tok | tpv= 7.86 | 0.67x plain | 0.96x stock | match=True
+  A2_hier_g7_d2_k4    :   6.51 ms/tok | tpv= 3.54 | 1.27x plain | 1.80x stock | match=True
+  A2_hier_g7_d3_k4    :   6.42 ms/tok | tpv= 4.53 | 1.29x plain | 1.82x stock | match=True
+  A2_hier_g11_d3_k4   :   5.76 ms/tok | tpv= 5.17 | 1.43x plain | 2.03x stock | match=True
+  A2_hier_g11_d4_k4   :   5.61 ms/tok | tpv= 5.96 | 1.47x plain | 2.09x stock | match=True
+  A2_hier_g15_d5_k4   :   6.23 ms/tok | tpv= 6.64 | 1.33x plain | 1.88x stock | match=True
+Length 524288 (plain=16.63 ms/tok):
+  A1_chain_g7         :  10.86 ms/tok | tpv= 5.26 | 1.53x plain | 2.19x stock | match=True
+  A1_chain_g11        :  12.72 ms/tok | tpv= 6.14 | 1.31x plain | 1.87x stock | match=True
+  A1_chain_g15        :  14.18 ms/tok | tpv= 7.06 | 1.17x plain | 1.68x stock | match=True
+  A2_hier_g7_d2_k4    :   8.75 ms/tok | tpv= 3.65 | 1.90x plain | 2.72x stock | match=True
+  A2_hier_g7_d3_k4    :   9.07 ms/tok | tpv= 4.14 | 1.83x plain | 2.62x stock | match=True
+  A2_hier_g11_d3_k4   :   7.94 ms/tok | tpv= 4.80 | 2.10x plain | 3.00x stock | match=True
+  A2_hier_g11_d4_k4   :   8.34 ms/tok | tpv= 5.12 | 1.99x plain | 2.85x stock | match=True
+  A2_hier_g15_d5_k4   :   8.20 ms/tok | tpv= 5.88 | 2.03x plain | 2.90x stock | match=True
+Length 1048576 (plain=28.15 ms/tok):
+  A1_chain_g7         :  14.21 ms/tok | tpv= 4.97 | 1.98x plain | 2.86x stock | match=True
+  A1_chain_g11        :  14.02 ms/tok | tpv= 6.97 | 2.01x plain | 2.90x stock | match=True
+  A1_chain_g15        :  16.27 ms/tok | tpv= 7.16 | 1.73x plain | 2.50x stock | match=True
+  A2_hier_g7_d2_k4    :  12.49 ms/tok | tpv= 3.75 | 2.25x plain | 3.25x stock | match=True
+  A2_hier_g7_d3_k4    :  12.85 ms/tok | tpv= 4.18 | 2.19x plain | 3.16x stock | match=True
+  A2_hier_g11_d3_k4   :  10.75 ms/tok | tpv= 5.07 | 2.62x plain | 3.78x stock | match=True
+  A2_hier_g11_d4_k4   :  10.29 ms/tok | tpv= 5.97 | 2.74x plain | 3.95x stock | match=True
+  A2_hier_g15_d5_k4   :  10.63 ms/tok | tpv= 6.43 | 2.65x plain | 3.82x stock | match=True
+
+Saved Step 1 report to /scratch/dwjj/results/exp_31/exp31_stepA_glue.json
+=== A2: INT4 (all) draft, 1M
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:12<59:38, 12.34s/it]Loading weights:  11%|█         | 31/291 [00:15<01:40,  2.59it/s]Loading weights:  11%|█         | 32/291 [00:15<01:36,  2.67it/s]Loading weights:  11%|█▏        | 33/291 [00:15<01:33,  2.77it/s]Loading weights:  14%|█▎        | 40/291 [00:17<01:23,  3.01it/s]Loading weights:  14%|█▍        | 41/291 [00:19<01:43,  2.41it/s]Loading weights:  17%|█▋        | 49/291 [00:20<01:16,  3.18it/s]Loading weights:  20%|█▉        | 58/291 [00:22<01:01,  3.77it/s]Loading weights:  22%|██▏       | 64/291 [00:23<00:47,  4.74it/s]Loading weights:  23%|██▎       | 67/291 [00:24<00:55,  4.03it/s]Loading weights:  23%|██▎       | 68/291 [00:24<00:53,  4.15it/s]Loading weights:  25%|██▌       | 73/291 [00:24<00:36,  5.89it/s]Loading weights:  26%|██▌       | 76/291 [00:28<01:24,  2.55it/s]Loading weights:  29%|██▉       | 85/291 [00:28<00:45,  4.53it/s]Loading weights:  31%|███       | 90/291 [00:28<00:36,  5.45it/s]Loading weights:  32%|███▏      | 92/291 [00:29<00:39,  5.05it/s]Loading weights:  32%|███▏      | 94/291 [00:34<01:56,  1.69it/s]Loading weights:  33%|███▎      | 95/291 [00:34<01:49,  1.79it/s]Loading weights:  35%|███▌      | 103/291 [00:37<01:14,  2.52it/s]Loading weights:  36%|███▌      | 104/291 [00:37<01:16,  2.43it/s]Loading weights:  37%|███▋      | 108/291 [00:37<00:52,  3.50it/s]Loading weights:  38%|███▊      | 110/291 [00:37<00:45,  4.01it/s]Loading weights:  38%|███▊      | 112/291 [00:39<01:04,  2.78it/s]Loading weights:  39%|███▉      | 113/291 [00:39<01:03,  2.82it/s]Loading weights:  42%|████▏     | 121/291 [00:41<00:42,  4.02it/s]Loading weights:  42%|████▏     | 122/291 [00:41<00:44,  3.77it/s]Loading weights:  45%|████▍     | 130/291 [00:42<00:25,  6.23it/s]Loading weights:  45%|████▌     | 131/291 [00:43<00:36,  4.34it/s]Loading weights:  47%|████▋     | 136/291 [00:43<00:23,  6.59it/s]Loading weights:  48%|████▊     | 139/291 [00:43<00:25,  5.89it/s]Loading weights:  48%|████▊     | 141/291 [00:46<00:57,  2.62it/s]Loading weights:  51%|█████     | 148/291 [00:48<00:44,  3.19it/s]Loading weights:  54%|█████▍    | 157/291 [00:49<00:33,  3.97it/s]Loading weights:  54%|█████▍    | 158/291 [00:50<00:32,  4.05it/s]Loading weights:  57%|█████▋    | 166/291 [00:51<00:28,  4.46it/s]Loading weights:  58%|█████▊    | 168/291 [00:51<00:25,  4.89it/s]Loading weights:  60%|██████    | 175/291 [00:53<00:25,  4.52it/s]Loading weights:  63%|██████▎   | 184/291 [00:58<00:40,  2.63it/s]Loading weights:  64%|██████▍   | 186/291 [00:59<00:36,  2.89it/s]Loading weights:  66%|██████▋   | 193/291 [00:59<00:22,  4.32it/s]Loading weights:  67%|██████▋   | 195/291 [01:03<00:44,  2.15it/s]Loading weights:  69%|██████▉   | 202/291 [01:03<00:27,  3.25it/s]Loading weights:  70%|███████   | 204/291 [01:04<00:28,  3.05it/s]Loading weights:  73%|███████▎  | 211/291 [01:06<00:23,  3.37it/s]Loading weights:  73%|███████▎  | 212/291 [01:06<00:22,  3.51it/s]Loading weights:  76%|███████▌  | 220/291 [01:08<00:18,  3.82it/s]Loading weights:  76%|███████▌  | 221/291 [01:08<00:19,  3.66it/s]Loading weights:  79%|███████▊  | 229/291 [01:12<00:22,  2.70it/s]Loading weights:  82%|████████▏ | 238/291 [01:15<00:19,  2.77it/s]Loading weights:  84%|████████▍ | 244/291 [01:17<00:15,  2.97it/s]Loading weights:  85%|████████▍ | 247/291 [01:18<00:15,  2.80it/s]Loading weights:  85%|████████▌ | 248/291 [01:19<00:15,  2.79it/s]Loading weights:  86%|████████▌ | 249/291 [01:19<00:15,  2.67it/s]Loading weights:  88%|████████▊ | 256/291 [01:21<00:11,  3.13it/s]Loading weights:  88%|████████▊ | 257/291 [01:22<00:10,  3.10it/s]Loading weights:  91%|█████████ | 265/291 [01:23<00:06,  4.12it/s]Loading weights:  92%|█████████▏| 267/291 [01:23<00:05,  4.39it/s]Loading weights:  94%|█████████▍| 274/291 [01:25<00:03,  4.58it/s]Loading weights:  95%|█████████▍| 276/291 [01:25<00:03,  4.79it/s]Loading weights:  96%|█████████▌| 280/291 [01:25<00:01,  5.93it/s]Loading weights:  97%|█████████▋| 283/291 [01:28<00:02,  2.84it/s]Loading weights:  98%|█████████▊| 285/291 [01:28<00:01,  3.33it/s]Loading weights: 100%|██████████| 291/291 [01:28<00:00,  3.28it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[e2e read_kernel=wg tile_mode=v8 n=1044471 p=0] prefill=96.2s plain=28.04ms/tok parts={'plain': 27.659, 'draft': 5.479, 'verify12': 30.149}
+  A1_chain_g11:  17.54 ms/tok (1.60x plain,   2.3x stock) tpv=5.79 match=True
+  A2_hier_g11_d3:  12.56 ms/tok (2.23x plain,   3.2x stock) tpv=4.47 match=True
+  A2_hier_g11_d4:  14.13 ms/tok (1.98x plain,   2.9x stock) tpv=4.44 match=True
+
+[e2e read_kernel=wg tile_mode=v8 n=1045112 p=1] prefill=83.5s plain=28.52ms/tok parts={'plain': 28.185, 'draft': 5.629, 'verify12': 30.721}
+  A1_chain_g11:  15.34 ms/tok (1.86x plain,   2.6x stock) tpv=6.81 match=True
+  A2_hier_g11_d3:  11.74 ms/tok (2.43x plain,   3.5x stock) tpv=4.65 match=True
+  A2_hier_g11_d4:  12.17 ms/tok (2.34x plain,   3.3x stock) tpv=5.00 match=True
+
+=== STEP 1 E2E SUMMARY (mean over prompts) ===
+Length 1048576 (plain=28.28 ms/tok):
+  A1_chain_g11        :  16.44 ms/tok | tpv= 6.30 | 1.72x plain | 2.47x stock | match=True
+  A2_hier_g11_d3_k4   :  12.15 ms/tok | tpv= 4.56 | 2.33x plain | 3.34x stock | match=True
+  A2_hier_g11_d4_k4   :  13.15 ms/tok | tpv= 4.72 | 2.15x plain | 3.09x stock | match=True
+
+Saved Step 1 report to /scratch/dwjj/results/exp_31/exp31_stepA_int4all_1m.json
+=== A3: INT4 (mlp) draft, 1M
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<04:42,  1.03it/s]Loading weights:   6%|▌         | 18/291 [00:01<00:12, 21.38it/s]Loading weights:   9%|▊         | 25/291 [00:01<00:09, 28.45it/s]Loading weights:  11%|█         | 32/291 [00:01<00:08, 31.39it/s]Loading weights:  13%|█▎        | 38/291 [00:01<00:06, 36.21it/s]Loading weights:  16%|█▌        | 46/291 [00:01<00:05, 42.55it/s]Loading weights:  18%|█▊        | 52/291 [00:01<00:05, 42.32it/s]Loading weights:  20%|█▉        | 58/291 [00:01<00:05, 45.96it/s]Loading weights:  23%|██▎       | 67/291 [00:02<00:04, 45.82it/s]Loading weights:  26%|██▌       | 75/291 [00:02<00:04, 47.46it/s]Loading weights:  28%|██▊       | 81/291 [00:04<00:22,  9.51it/s]Loading weights:  30%|██▉       | 86/291 [00:05<00:23,  8.75it/s]Loading weights:  35%|███▌      | 103/291 [00:05<00:13, 13.75it/s]Loading weights:  36%|███▋      | 106/291 [00:06<00:15, 11.85it/s]Loading weights:  38%|███▊      | 112/291 [00:06<00:17, 10.19it/s]Loading weights:  39%|███▉      | 114/291 [00:07<00:19,  8.96it/s]Loading weights:  41%|████      | 118/291 [00:07<00:20,  8.58it/s]Loading weights:  42%|████▏     | 121/291 [00:08<00:19,  8.75it/s]Loading weights:  42%|████▏     | 123/291 [00:08<00:21,  7.91it/s]Loading weights:  43%|████▎     | 126/291 [00:08<00:17,  9.41it/s]Loading weights:  44%|████▍     | 128/291 [00:08<00:15, 10.23it/s]Loading weights:  45%|████▌     | 131/291 [00:09<00:21,  7.45it/s]Loading weights:  48%|████▊     | 141/291 [00:10<00:14, 10.71it/s]Loading weights:  51%|█████     | 148/291 [00:11<00:14,  9.74it/s]Loading weights:  52%|█████▏    | 150/291 [00:11<00:14,  9.87it/s]Loading weights:  53%|█████▎    | 154/291 [00:12<00:17,  7.96it/s]Loading weights:  54%|█████▍    | 157/291 [00:12<00:16,  7.95it/s]Loading weights:  55%|█████▍    | 159/291 [00:12<00:15,  8.62it/s]Loading weights:  56%|█████▌    | 162/291 [00:12<00:15,  8.28it/s]Loading weights:  56%|█████▌    | 163/291 [00:13<00:15,  8.25it/s]Loading weights:  57%|█████▋    | 166/291 [00:13<00:18,  6.65it/s]Loading weights:  59%|█████▉    | 171/291 [00:13<00:13,  9.14it/s]Loading weights:  59%|█████▉    | 173/291 [00:14<00:15,  7.86it/s]Loading weights:  60%|██████    | 175/291 [00:14<00:16,  6.99it/s]Loading weights:  60%|██████    | 176/291 [00:14<00:16,  7.15it/s]Loading weights:  62%|██████▏   | 180/291 [00:15<00:10, 10.57it/s]Loading weights:  63%|██████▎   | 182/291 [00:15<00:09, 11.89it/s]Loading weights:  63%|██████▎   | 184/291 [00:20<01:21,  1.31it/s]Loading weights:  64%|██████▍   | 186/291 [00:20<01:01,  1.70it/s]Loading weights:  67%|██████▋   | 194/291 [00:22<00:32,  2.97it/s]Loading weights:  84%|████████▍ | 244/291 [00:22<00:03, 15.35it/s]Loading weights:  85%|████████▍ | 247/291 [00:23<00:03, 13.30it/s]Loading weights:  86%|████████▌ | 250/291 [00:24<00:03, 12.49it/s]Loading weights:  88%|████████▊ | 256/291 [00:24<00:03, 11.02it/s]Loading weights:  89%|████████▊ | 258/291 [00:24<00:02, 11.09it/s]Loading weights:  90%|█████████ | 262/291 [00:25<00:02, 10.56it/s]Loading weights:  91%|█████████ | 265/291 [00:25<00:02,  9.02it/s]Loading weights:  92%|█████████▏| 267/291 [00:26<00:02,  9.61it/s]Loading weights:  93%|█████████▎| 270/291 [00:26<00:02, 10.26it/s]Loading weights:  93%|█████████▎| 272/291 [00:26<00:02,  8.64it/s]Loading weights:  94%|█████████▍| 274/291 [00:27<00:02,  6.99it/s]Loading weights:  95%|█████████▍| 276/291 [00:28<00:03,  4.34it/s]Loading weights:  96%|█████████▌| 279/291 [00:28<00:02,  5.91it/s]Loading weights:  97%|█████████▋| 283/291 [00:28<00:01,  7.49it/s]Loading weights:  98%|█████████▊| 285/291 [00:29<00:01,  5.19it/s]Loading weights: 100%|██████████| 291/291 [00:29<00:00,  9.85it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[e2e read_kernel=wg tile_mode=v8 n=1044471 p=0] prefill=90.1s plain=28.09ms/tok parts={'plain': 27.679, 'draft': 5.134, 'verify12': 30.143}
+  A1_chain_g11:  19.64 ms/tok (1.43x plain,   2.1x stock) tpv=5.00 match=True
+  A2_hier_g11_d3:  13.65 ms/tok (2.06x plain,   3.0x stock) tpv=3.92 match=True
+  A2_hier_g11_d4:  13.57 ms/tok (2.07x plain,   3.0x stock) tpv=4.41 match=True
+
+[e2e read_kernel=wg tile_mode=v8 n=1045112 p=1] prefill=89.2s plain=28.31ms/tok parts={'plain': 28.257, 'draft': 5.279, 'verify12': 30.735}
+  A1_chain_g11:  14.33 ms/tok (1.98x plain,   2.8x stock) tpv=6.71 match=True
+  A2_hier_g11_d3:  10.46 ms/tok (2.71x plain,   3.9x stock) tpv=5.02 match=True
+  A2_hier_g11_d4:  10.94 ms/tok (2.59x plain,   3.7x stock) tpv=5.34 match=True
+
+=== STEP 1 E2E SUMMARY (mean over prompts) ===
+Length 1048576 (plain=28.20 ms/tok):
+  A1_chain_g11        :  16.99 ms/tok | tpv= 5.86 | 1.66x plain | 2.39x stock | match=True
+  A2_hier_g11_d3_k4   :  12.06 ms/tok | tpv= 4.47 | 2.34x plain | 3.37x stock | match=True
+  A2_hier_g11_d4_k4   :  12.25 ms/tok | tpv= 4.87 | 2.30x plain | 3.31x stock | match=True
+
+Saved Step 1 report to /scratch/dwjj/results/exp_31/exp31_stepA_int4mlp_1m.json

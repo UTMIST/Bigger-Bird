@@ -1,0 +1,14 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+source pg19 gen 559
+ before gen: n 280 token [578] last[:4] [-1.140625, 1.921875, 0.265625, 0.25]
+A run_e2e order (attach, prime, graph) match True tpv 1.002 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+ before gen: n 280 token [578] last[:4] [-1.140625, 1.921875, 0.265625, 0.25]
+B attach, prime, eager match True tpv 1.002 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+ before gen: n 280 token [578] last[:4] [-1.140625, 1.921875, 0.265625, 0.25]
+C prime then attach, graph match True tpv 1.002 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+ manual tok [578, 7, 6, 4, 5, 1] pred [2363, 16, 2363, 508, 77, 79269] chain [2363, 12302, 449]
+ before gen: n 280 token [578] last[:4] [-1.140625, 1.921875, 0.265625, 0.25]
+D manual round first, graph match True tpv 1.002 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+ before gen: n 280 token [578] last[:4] [-1.140625, 1.921875, 0.265625, 0.25]
+E again run_e2e order match True tpv 1.002 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]

@@ -1,0 +1,6 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 1980 MHz, 700.00 W
+..................                                                       [100%]
+18 passed in 58.59s
+..                                                                       [100%]
+2 passed, 16 deselected in 18.40s

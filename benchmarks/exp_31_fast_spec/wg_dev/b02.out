@@ -1,0 +1,7 @@
+fp8_unfused {'draft': 5.337, 'draft_hier4': 5.266, 'restore_only': 0.017}
+linears T=1 (us): {'qkv_fp8': 15.5, 'qkv_w4': 29.1, 'o_fp8': 11.5, 'o_w4': 28.4, 'gu_fp8': 50.4, 'gu_w4': 63.1, 'down_fp8': 34.1, 'down_w4': 85.7}
+linears T=4 (us): {'qkv_fp8': 15.9, 'qkv_w4': 29.6, 'o_fp8': 12.4, 'o_w4': 28.7, 'gu_fp8': 50.8, 'gu_w4': 64.0, 'down_fp8': 36.9, 'down_w4': 88.4}
+fp8_fused {'draft': 4.763, 'draft_hier4': 4.854, 'restore_only': 0.017}
+int4mlp_fused {'draft': 6.933, 'draft_hier4': 6.983, 'restore_only': 0.02, 'int4_gb': 3.275}
+int4all_fused {'draft': 7.899, 'draft_hier4': 7.856, 'restore_only': 0.02, 'int4_gb': 3.989}
+EXIT 0

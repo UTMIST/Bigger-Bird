@@ -15,7 +15,7 @@ transformers 5.15.1, R1-Distill-Llama-8B BF16, `modal_rd.eval_niah`, `--warm fir
 | Strided kernel output ([derkychen PR #24](https://github.com/derkychen/utmist-bigger-bird/pull/24)) | always on (code path) | exact, −0.41 GB at ~127K (see "Attention-output savers") |
 | `--inplace-residual` | **on** | exact, −1.05 GB at ~127K |
 | `del q, k, v` before `o_proj` | always on (code path) | exact, −0.49 GB at ~127K with `--inplace-residual` |
-| C `kv_evict` | **on**, `evict_pool=8`, `evict_keep=16384` | ~127K: single NIAH 20/20 (same as no eviction), peak 38.1 → 26.3 GB, decode ~2× faster |
+| C `kv_evict` | **on**, `evict_pool=8`, `evict_keep=16384` (~1M: `65536`) | ~127K: single NIAH 20/20 (same as no eviction), peak 38.1 → 26.3 GB, decode ~2× faster. ~1M (Nemotron-UltraLong, H100): 16384 keeps 62 of 100 follow-up facts, 65536 keeps 85 (65 GB peak); see `experiments/exp_21_kascade/SUMMARY.md` |
 | D `--kv-int8` | **off** (opt-in) | only −1.6 GB once C is on, decode +29%, not lossless |
 
 ## Default command

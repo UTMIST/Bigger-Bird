@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/prof_draft.py", line 50, in <module>
+    main()
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/prof_draft.py", line 14, in main
+    from experiments.exp_21_kascade.common import load_model
+  File "/scratch/dwjj/bbdev/experiments/exp_21_kascade/common.py", line 29, in <module>
+    from modal_rd.niah import MODEL_PATH  # noqa: E402  ($SCRATCH/models/<BB_MODEL checkpoint>)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/bbdev/modal_rd/niah.py", line 16, in <module>
+    from eval.lra_llama.lra_llama_dataset import _ids_to_text
+ModuleNotFoundError: No module named 'eval'
+EXIT 0

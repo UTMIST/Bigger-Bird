@@ -1,0 +1,542 @@
+{
+ "model": "/scratch/dwjj/models/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct",
+ "quant": "bf16",
+ "fp8": true,
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "landmark": {
+  "variant": "mean",
+  "store": "fp8",
+  "C": 32,
+  "budget": 1024,
+  "rescore": 1,
+  "tail": true,
+  "sink": 64,
+  "window": 256
+ },
+ "gammas": [
+  2,
+  3,
+  4
+ ],
+ "max_new": 256,
+ "exact_codes": false,
+ "torch": "2.13.0",
+ "rows": [
+  {
+   "target": 131072,
+   "prompt": 0,
+   "prompt_tokens": 130854,
+   "prefill": "dense",
+   "prefill_s": 13.602805932983756,
+   "capture_s": 1.9138984377495944,
+   "plain_tokens": 117,
+   "plain_ms_per_token": 14.181827795970388,
+   "plain_text": " essay excerpts present a whimsical and playful narrative that explores the themes of competition, creativity, and the joy of play. The text is filled with clever wordplay, puns, and clever turns of phrase, creating a sense of wonder and enchantment. Key phrases include \"promptly judged antique ivor",
+   "min_margin": 0.0,
+   "step_ms": {
+    "plain": 13.730792236328124,
+    "draft": 10.961774444580078,
+    "verify3": 19.5576416015625,
+    "verify4": 19.445358276367188,
+    "verify5": 20.56629180908203
+   },
+   "spec": {
+    "2": {
+     "tokens": 128,
+     "rounds": 48,
+     "tokens_per_verify": 2.7708333333333335,
+     "draft_forwards_per_verify": 2,
+     "accept_hist": [
+      2,
+      7,
+      39
+     ],
+     "ms_per_token": 15.706941812823061,
+     "speedup": 0.9029019120954801,
+     "match": false,
+     "diverge_at": 14,
+     "margin_at_divergence": 0.0,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.09641375305363908,
+      "per_layer": [
+       0.0087890625,
+       0.02078683115541935,
+       0.1163504496216774,
+       0.100167416036129,
+       0.1185825914144516,
+       0.155412957072258,
+       0.1265346109867096,
+       0.1243024617433548,
+       0.1361607164144516,
+       0.1304408609867096,
+       0.1441127359867096,
+       0.14453125,
+       0.1056082621216774,
+       0.152483269572258,
+       0.1159319281578064,
+       0.1315569281578064,
+       0.1141183078289032,
+       0.0965401828289032,
+       0.0922154039144516,
+       0.0857979953289032,
+       0.0795200914144516,
+       0.0751953125,
+       0.076729916036129,
+       0.076171875,
+       0.0697544664144516,
+       0.0697544664144516,
+       0.068359375,
+       0.068359375,
+       0.0626395121216774,
+       0.0675223246216774,
+       0.0831473246216774,
+       0.0676618367433548
+      ],
+      "tokens": 14
+     },
+     "divergence": {
+      "plain_tok": 10937,
+      "spec_tok": 28697,
+      "plain_margin": 0.25,
+      "gap_plain": -0.25,
+      "gap_verify": -0.25,
+      "gap_fp32_attn": -0.25,
+      "fp32_attn_argmax": 28697
+     }
+    },
+    "3": {
+     "tokens": 126,
+     "rounds": 36,
+     "tokens_per_verify": 3.861111111111111,
+     "draft_forwards_per_verify": 3,
+     "accept_hist": [
+      0,
+      2,
+      1,
+      33
+     ],
+     "ms_per_token": 15.080746348267274,
+     "speedup": 0.9403929665324443,
+     "match": false,
+     "diverge_at": 2,
+     "margin_at_divergence": 0.0,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.048431396484375,
+      "per_layer": [
+       0.0087890625,
+       0.0048828125,
+       0.0244140625,
+       0.0244140625,
+       0.0302734375,
+       0.0458984375,
+       0.033203125,
+       0.0419921875,
+       0.0576171875,
+       0.0400390625,
+       0.0654296875,
+       0.0751953125,
+       0.0595703125,
+       0.06640625,
+       0.0693359375,
+       0.064453125,
+       0.0751953125,
+       0.044921875,
+       0.0634765625,
+       0.0546875,
+       0.052734375,
+       0.037109375,
+       0.0478515625,
+       0.046875,
+       0.046875,
+       0.0458984375,
+       0.044921875,
+       0.05078125,
+       0.0576171875,
+       0.0380859375,
+       0.07421875,
+       0.056640625
+      ],
+      "tokens": 2
+     },
+     "divergence": {
+      "plain_tok": 3118,
+      "spec_tok": 7664,
+      "plain_margin": 0.125,
+      "gap_plain": -0.125,
+      "gap_verify": -0.125,
+      "gap_fp32_attn": -0.125,
+      "fp32_attn_argmax": 7664
+     }
+    },
+    "4": {
+     "tokens": 113,
+     "rounds": 28,
+     "tokens_per_verify": 4.428571428571429,
+     "draft_forwards_per_verify": 4,
+     "accept_hist": [
+      2,
+      0,
+      3,
+      2,
+      21
+     ],
+     "ms_per_token": 16.107864962247884,
+     "speedup": 0.880428773720691,
+     "match": false,
+     "diverge_at": 2,
+     "margin_at_divergence": 0.0,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.048370361328125,
+      "per_layer": [
+       0.0087890625,
+       0.0068359375,
+       0.0234375,
+       0.0263671875,
+       0.0322265625,
+       0.044921875,
+       0.0400390625,
+       0.0458984375,
+       0.05078125,
+       0.0478515625,
+       0.056640625,
+       0.08203125,
+       0.048828125,
+       0.068359375,
+       0.072265625,
+       0.07421875,
+       0.052734375,
+       0.0615234375,
+       0.0537109375,
+       0.0537109375,
+       0.048828125,
+       0.0419921875,
+       0.0546875,
+       0.052734375,
+       0.0498046875,
+       0.0478515625,
+       0.0380859375,
+       0.044921875,
+       0.0537109375,
+       0.037109375,
+       0.07421875,
+       0.052734375
+      ],
+      "tokens": 2
+     },
+     "divergence": {
+      "plain_tok": 3118,
+      "spec_tok": 7664,
+      "plain_margin": 0.125,
+      "gap_plain": -0.125,
+      "gap_verify": -0.125,
+      "gap_fp32_attn": 0.0,
+      "fp32_attn_argmax": 3118
+     }
+    }
+   },
+   "noise": {
+    "max": 0.421875,
+    "per_point": [
+     {
+      "step": 0,
+      "max_abs_dlogit": 0.296875,
+      "margin": 0.5,
+      "same_argmax": true
+     },
+     {
+      "step": 18,
+      "max_abs_dlogit": 0.1875,
+      "margin": 8.75,
+      "same_argmax": true
+     },
+     {
+      "step": 37,
+      "max_abs_dlogit": 0.21875,
+      "margin": 0.375,
+      "same_argmax": true
+     },
+     {
+      "step": 56,
+      "max_abs_dlogit": 0.421875,
+      "margin": 7.625,
+      "same_argmax": true
+     },
+     {
+      "step": 74,
+      "max_abs_dlogit": 0.34375,
+      "margin": 9.375,
+      "same_argmax": true
+     },
+     {
+      "step": 93,
+      "max_abs_dlogit": 0.2578125,
+      "margin": 9.125,
+      "same_argmax": true
+     }
+    ]
+   },
+   "peak_gb": 20.600899584
+  },
+  {
+   "target": 131072,
+   "prompt": 1,
+   "prompt_tokens": 130774,
+   "prefill": "dense",
+   "prefill_s": 12.709277481306344,
+   "capture_s": 1.7243412877433002,
+   "plain_tokens": 166,
+   "plain_ms_per_token": 13.98178010460842,
+   "plain_text": " essay excerpts describe a whimsical and playful world where various animals and objects interact in a series of clever wordplay and puns. The text features a variety of phrases, including \"How vexingly quick daft zebras jump,\" \"Bright vixens jump; dozy fowl quack,\" and \"Jackdaws love my big sphinx ",
+   "min_margin": 0.0,
+   "step_ms": {
+    "plain": 13.770323181152344,
+    "draft": 10.844209289550781,
+    "verify3": 19.563134765625,
+    "verify4": 19.411231994628906,
+    "verify5": 20.572061157226564
+   },
+   "spec": {
+    "2": {
+     "tokens": 169,
+     "rounds": 60,
+     "tokens_per_verify": 2.8333333333333335,
+     "draft_forwards_per_verify": 2,
+     "accept_hist": [
+      4,
+      2,
+      54
+     ],
+     "ms_per_token": 14.779086863985782,
+     "speedup": 0.9460516900188016,
+     "match": false,
+     "diverge_at": 19,
+     "margin_at_divergence": 0.0,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.10717773539363407,
+      "per_layer": [
+       0.00904605258256197,
+       0.022717928513884544,
+       0.1086554303765297,
+       0.11091694235801697,
+       0.13024260103702545,
+       0.1791735142469406,
+       0.14884868264198303,
+       0.14298930764198303,
+       0.1555304229259491,
+       0.162109375,
+       0.14442846179008484,
+       0.1509046107530594,
+       0.11770147830247879,
+       0.1811266392469406,
+       0.1379522979259491,
+       0.14658717811107635,
+       0.11821546405553818,
+       0.10145970433950424,
+       0.09930098801851273,
+       0.09148848801851273,
+       0.08634868264198303,
+       0.0891241803765297,
+       0.08490954339504242,
+       0.07915296405553818,
+       0.0852179303765297,
+       0.076171875,
+       0.08090049773454666,
+       0.07781661301851273,
+       0.07719983905553818,
+       0.07391036301851273,
+       0.08737664669752121,
+       0.07216282933950424
+      ],
+      "tokens": 19
+     },
+     "divergence": {
+      "plain_tok": 28799,
+      "spec_tok": 32795,
+      "plain_margin": 0.0625,
+      "gap_plain": -0.0625,
+      "gap_verify": -0.0625,
+      "gap_fp32_attn": -0.0625,
+      "fp32_attn_argmax": 32795
+     }
+    },
+    "3": {
+     "tokens": 144,
+     "rounds": 40,
+     "tokens_per_verify": 3.625,
+     "draft_forwards_per_verify": 3,
+     "accept_hist": [
+      1,
+      6,
+      0,
+      33
+     ],
+     "ms_per_token": 14.52844245876703,
+     "speedup": 0.9623729552765147,
+     "match": false,
+     "diverge_at": 73,
+     "margin_at_divergence": 0.75,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.16112779555260204,
+      "per_layer": [
+       0.009123501367866993,
+       0.02506956271827221,
+       0.10228488594293594,
+       0.11103381961584091,
+       0.1402236670255661,
+       0.20831549167633057,
+       0.17725278437137604,
+       0.18458369374275208,
+       0.2194456309080124,
+       0.2414383590221405,
+       0.2508561611175537,
+       0.2501872777938843,
+       0.19707833230495453,
+       0.2826947867870331,
+       0.23969927430152893,
+       0.23266266286373138,
+       0.19879066944122314,
+       0.1862425059080124,
+       0.172329843044281,
+       0.1561429798603058,
+       0.14680543541908264,
+       0.1430864781141281,
+       0.14661814272403717,
+       0.13580907881259918,
+       0.13505993783473969,
+       0.12711365520954132,
+       0.134765625,
+       0.12920056283473969,
+       0.11980950087308884,
+       0.11031142622232437,
+       0.13840432465076447,
+       0.10364940017461777
+      ],
+      "tokens": 73
+     },
+     "divergence": {
+      "plain_tok": 578,
+      "spec_tok": 4314,
+      "plain_margin": 0.0,
+      "gap_plain": 0.0,
+      "gap_verify": -0.25,
+      "gap_fp32_attn": -0.25,
+      "fp32_attn_argmax": 4314
+     }
+    },
+    "4": {
+     "tokens": 168,
+     "rounds": 36,
+     "tokens_per_verify": 4.722222222222222,
+     "draft_forwards_per_verify": 4,
+     "accept_hist": [
+      1,
+      1,
+      1,
+      1,
+      32
+     ],
+     "ms_per_token": 13.792576301576835,
+     "speedup": 1.0137177999885312,
+     "match": false,
+     "diverge_at": 30,
+     "margin_at_divergence": 0.375,
+     "near_tie": true,
+     "key_code_mismatch": {
+      "mean": 0.11384888220345601,
+      "per_layer": [
+       0.0087890625,
+       0.02519531361758709,
+       0.11243490129709244,
+       0.1080729216337204,
+       0.13652344048023224,
+       0.18450522422790527,
+       0.15026041865348816,
+       0.1510416716337204,
+       0.1660156399011612,
+       0.17194011807441711,
+       0.16881510615348816,
+       0.17246094346046448,
+       0.12890625,
+       0.18971355259418488,
+       0.14986979961395264,
+       0.15390625596046448,
+       0.12571614980697632,
+       0.11582031846046448,
+       0.10794271528720856,
+       0.09687500447034836,
+       0.0911458358168602,
+       0.09427084028720856,
+       0.09355469048023224,
+       0.08515625447034836,
+       0.08567708730697632,
+       0.07734375447034836,
+       0.0846354216337204,
+       0.08574219048023224,
+       0.0768229216337204,
+       0.07506510615348816,
+       0.09192708879709244,
+       0.07701823115348816
+      ],
+      "tokens": 30
+     },
+     "divergence": {
+      "plain_tok": 8205,
+      "spec_tok": 4101,
+      "plain_margin": 0.0,
+      "gap_plain": 0.0,
+      "gap_verify": -0.125,
+      "gap_fp32_attn": -0.25,
+      "fp32_attn_argmax": 4101
+     }
+    }
+   },
+   "noise": {
+    "max": 0.3125,
+    "per_point": [
+     {
+      "step": 0,
+      "max_abs_dlogit": 0.25,
+      "margin": 0.5,
+      "same_argmax": true
+     },
+     {
+      "step": 26,
+      "max_abs_dlogit": 0.3125,
+      "margin": 0.5,
+      "same_argmax": true
+     },
+     {
+      "step": 53,
+      "max_abs_dlogit": 0.3125,
+      "margin": 10.75,
+      "same_argmax": true
+     },
+     {
+      "step": 80,
+      "max_abs_dlogit": 0.28125,
+      "margin": 3.125,
+      "same_argmax": true
+     },
+     {
+      "step": 107,
+      "max_abs_dlogit": 0.3125,
+      "margin": 2.875,
+      "same_argmax": true
+     },
+     {
+      "step": 134,
+      "max_abs_dlogit": 0.2265625,
+      "margin": 2.25,
+      "same_argmax": true
+     }
+    ]
+   },
+   "peak_gb": 20.8978176
+  }
+ ]
+}

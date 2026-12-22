@@ -1,0 +1,56 @@
+graph-timed parts: {'plain': 5.613, 'draft': 5.349, 'verify8': 6.101, 'verify12': 6.181}
+USDT:2026-12-18 16:55:35 1717341:1717341 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-18 16:55:35 1717341:1717341 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-18 16:55:35 1717341:1717341 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-18 16:55:35 1717341:1717341 SyncActivityProfilerHandler.cpp:59] profiler_stop
+=== draft: 5.428 ms GPU kernel time per step (restore included) ===
+   2162.3 us  x   97  _fused_lin_kernel
+   1631.0 us  x   32  _fused_gate_up_silu_kernel
+    407.0 us  x   32  _ws_partial
+    309.3 us  x   32  void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_tn_align1>(cutlass_80_simt_sgemm_128x128_8x4_tn_align1
+    207.2 us  x   32  _quant_write_kernel
+    121.3 us  x   65  _rms
+    116.3 us  x   32  void cutlass::Kernel2<cutlass_80_simt_sgemm_64x64_8x5_nn_align1>(cutlass_80_simt_sgemm_64x64_8x5_nn_align1::Pa
+     98.0 us  x   64  void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, float, false, float, float, float, true, 
+     89.6 us  x   33  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{la
+     46.4 us  x   32  _rope_inplace_kernel
+     46.0 us  x   32  _combine_tail_kernel
+     45.8 us  x   32  _merge_lse
+     40.2 us  x   34  void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase
+     37.6 us  x   32  void at::native::vectorized_elementwise_kernel<8, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&
+     37.4 us  x    1  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsig
+     14.1 us  x   11  Memcpy DtoD (Device -> Device)
+      3.8 us  x    3  void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2
+      2.6 us  x    2  void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(
+      2.3 us  x    2  void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::b
+      2.2 us  x    1  void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, 2, 2, -2>(at:
+      1.9 us  x    1  void at::native::index_elementwise_kernel<128, 4, at::native::index_copy_kernel_impl<at::native::OpaqueType<8>
+      1.7 us  x    1  void at::native::vectorized_elementwise_kernel<4, at::native::sin_kernel_cuda(at::TensorIteratorBase&)::{lambd
+      1.7 us  x    1  void at::native::vectorized_elementwise_kernel<4, at::native::cos_kernel_cuda(at::TensorIteratorBase&)::{lambd
+      1.5 us  x    1  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float
+      1.2 us  x    1  void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::Opaq
+=== plain: 5.825 ms GPU kernel time per step (restore included) ===
+   2310.3 us  x   97  _fused_lin_kernel
+   1718.1 us  x   32  _fused_gate_up_silu_kernel
+   1111.1 us  x   32  void (anonymous namespace)::wg_kernel<false, false>(__half const*, unsigned char const*, __half const*, unsign
+    205.3 us  x   32  _quant_write_kernel
+    147.9 us  x   32  void (anonymous namespace)::merge_out_kernel<c10::BFloat16>(float const*, float const*, float const*, float co
+    120.8 us  x   65  _rms
+     86.4 us  x   32  void (anonymous namespace)::prep_q_kernel<c10::BFloat16>(c10::BFloat16 const*, float const*, __half*, int, int
+     46.3 us  x   32  _rope_inplace_kernel
+     37.8 us  x    1  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsig
+     15.3 us  x   12  Memcpy DtoD (Device -> Device)
+      3.8 us  x    3  void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2
+      2.7 us  x    2  void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(
+      2.3 us  x    2  void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase
+      2.3 us  x    2  void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::b
+      2.2 us  x    1  void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, 2, 2, -2>(at:
+      2.0 us  x    1  void at::native::(anonymous namespace)::indexSelectSmallIndex<long, long, unsigned int, 1, 1, -2>(at::cuda::de
+      1.8 us  x    1  void at::native::index_elementwise_kernel<128, 4, at::native::index_copy_kernel_impl<at::native::OpaqueType<8>
+      1.6 us  x    1  void at::native::vectorized_elementwise_kernel<4, at::native::sin_kernel_cuda(at::TensorIteratorBase&)::{lambd
+      1.6 us  x    1  void at::native::vectorized_elementwise_kernel<4, at::native::cos_kernel_cuda(at::TensorIteratorBase&)::{lambd
+      1.6 us  x    1  void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace):
+      1.5 us  x    1  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{la
+      1.5 us  x    1  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float
+      1.2 us  x    1  void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::Opaq
+EXIT 0

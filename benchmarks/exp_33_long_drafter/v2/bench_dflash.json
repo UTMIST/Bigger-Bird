@@ -1,0 +1,59 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "draft": [
+  {
+   "fp8": false,
+   "window": 1024,
+   "k": 0,
+   "D": 3,
+   "T": 3,
+   "round_ms": 1.3523,
+   "advance_ms": 0.4206,
+   "kind": "chain"
+  },
+  {
+   "fp8": false,
+   "window": 2048,
+   "k": 0,
+   "D": 3,
+   "T": 3,
+   "round_ms": 1.4499,
+   "advance_ms": 0.4589,
+   "kind": "chain"
+  },
+  {
+   "fp8": true,
+   "window": 1024,
+   "k": 0,
+   "D": 3,
+   "T": 3,
+   "round_ms": 1.0228,
+   "advance_ms": 0.3578,
+   "kind": "chain"
+  },
+  {
+   "fp8": true,
+   "window": 2048,
+   "k": 0,
+   "D": 3,
+   "T": 3,
+   "round_ms": 1.136,
+   "advance_ms": 0.3929,
+   "kind": "chain"
+  }
+ ],
+ "dflash": [
+  {
+   "fp8": false,
+   "window": 1024,
+   "block": 10,
+   "round_ms": 2.9252
+  },
+  {
+   "fp8": false,
+   "window": 2048,
+   "block": 10,
+   "round_ms": 3.463
+  }
+ ]
+}

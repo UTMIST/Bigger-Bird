@@ -1,0 +1,36 @@
+50:MT_MAX = int(os.environ.get("FAST_READ_MT_MAX", 1))  # m-tiles (16 rows each) per program. 1 (default): > 16 rows
+53:MINB = int(os.environ.get("FAST_READ_MINB", 3))     # programs per SM at MT = 1 (register cap 65536 / (128 MINB))
+54:KFOLD = int(os.environ.get("FAST_READ_KFOLD", 1))  # 1: fold the K unpack's -1024 / (/16 - 64) into query sums
+656:        _EXT[cap] = load_inline(name=f"bb_fast_read_v8_sm{arch}_b{MINB}_k{KFOLD}", cpp_sources=_CPP_SRC, cuda_sources=_CUDA_SRC,
+{"n": 131072, "T": 1, "MB": 138.413, "old_us": 114.702, "old_GBps": 1206.722, "new_us": 90.756, "new_GBps": 1525.115, "max_abs_diff_old_new": 0.0, "speedup": 1.264}
+{"n": 131072, "T": 2, "MB": 138.414, "old_us": 116.941, "old_GBps": 1183.627, "new_us": 93.077, "new_GBps": 1487.085, "max_abs_diff_old_new": 0.0, "speedup": 1.256}
+{"n": 131072, "T": 3, "MB": 138.415, "old_us": 117.636, "old_GBps": 1176.64, "new_us": 94.633, "new_GBps": 1462.649, "max_abs_diff_old_new": 0.001, "speedup": 1.243}
+{"n": 131072, "T": 4, "MB": 138.416, "old_us": 117.688, "old_GBps": 1176.126, "new_us": 96.345, "new_GBps": 1436.67, "max_abs_diff_old_new": 0.002, "speedup": 1.222}
+{"n": 131072, "T": 5, "MB": 138.417, "old_us": 194.298, "old_GBps": 712.395, "new_us": 146.052, "new_GBps": 947.728, "max_abs_diff_old_new": 0.002, "speedup": 1.33}
+{"n": 131072, "T": 6, "MB": 138.418, "old_us": 196.299, "old_GBps": 705.14, "new_us": 147.947, "new_GBps": 935.594, "max_abs_diff_old_new": 0.001, "speedup": 1.327}
+{"n": 131072, "T": 7, "MB": 138.419, "old_us": 196.868, "old_GBps": 703.106, "new_us": 149.525, "new_GBps": 925.729, "max_abs_diff_old_new": 0.001, "speedup": 1.317}
+{"n": 131072, "T": 8, "MB": 138.42, "old_us": 197.302, "old_GBps": 701.567, "new_us": 151.239, "new_GBps": 915.245, "max_abs_diff_old_new": 0.001, "speedup": 1.305}
+{"n": 131072, "T": 12, "MB": 138.425, "old_us": 272.437, "old_GBps": 508.097, "new_us": 208.996, "new_GBps": 662.331, "max_abs_diff_old_new": 0.002, "speedup": 1.304}
+{"n": 131072, "T": 16, "MB": 138.429, "old_us": 347.897, "old_GBps": 397.903, "new_us": 274.762, "new_GBps": 503.814, "max_abs_diff_old_new": 0.002, "speedup": 1.266}
+{"n": 524288, "T": 1, "MB": 553.649, "old_us": 329.892, "old_GBps": 1678.272, "new_us": 242.123, "new_GBps": 2286.647, "max_abs_diff_old_new": 0.001, "speedup": 1.363}
+{"n": 524288, "T": 2, "MB": 553.65, "old_us": 333.83, "old_GBps": 1658.481, "new_us": 244.495, "new_GBps": 2264.465, "max_abs_diff_old_new": 0.0, "speedup": 1.365}
+{"n": 524288, "T": 3, "MB": 553.651, "old_us": 333.749, "old_GBps": 1658.884, "new_us": 246.564, "new_GBps": 2245.465, "max_abs_diff_old_new": 0.001, "speedup": 1.354}
+{"n": 524288, "T": 4, "MB": 553.652, "old_us": 334.412, "old_GBps": 1655.599, "new_us": 248.289, "new_GBps": 2229.874, "max_abs_diff_old_new": 0.002, "speedup": 1.347}
+{"n": 524288, "T": 5, "MB": 553.653, "old_us": 624.191, "old_GBps": 886.994, "new_us": 421.424, "new_GBps": 1313.769, "max_abs_diff_old_new": 0.001, "speedup": 1.481}
+{"n": 524288, "T": 6, "MB": 553.654, "old_us": 625.95, "old_GBps": 884.503, "new_us": 423.392, "new_GBps": 1307.663, "max_abs_diff_old_new": 0.001, "speedup": 1.478}
+{"n": 524288, "T": 7, "MB": 553.656, "old_us": 625.636, "old_GBps": 884.948, "new_us": 425.669, "new_GBps": 1300.673, "max_abs_diff_old_new": 0.002, "speedup": 1.47}
+{"n": 524288, "T": 8, "MB": 553.657, "old_us": 624.604, "old_GBps": 886.411, "new_us": 427.871, "new_GBps": 1293.981, "max_abs_diff_old_new": 0.001, "speedup": 1.46}
+{"n": 524288, "T": 12, "MB": 553.661, "old_us": 912.621, "old_GBps": 606.671, "new_us": 621.827, "new_GBps": 890.377, "max_abs_diff_old_new": 0.002, "speedup": 1.468}
+{"n": 524288, "T": 16, "MB": 553.665, "old_us": 1198.488, "old_GBps": 461.97, "new_us": 822.437, "new_GBps": 673.201, "max_abs_diff_old_new": 0.001, "speedup": 1.457}
+{"n": 1048576, "T": 1, "MB": 1107.297, "old_us": 608.742, "old_GBps": 1818.993, "new_us": 447.325, "new_GBps": 2475.377, "max_abs_diff_old_new": 0.0, "speedup": 1.361}
+{"n": 1048576, "T": 2, "MB": 1107.298, "old_us": 611.349, "old_GBps": 1811.237, "new_us": 449.071, "new_GBps": 2465.752, "max_abs_diff_old_new": 0.001, "speedup": 1.361}
+{"n": 1048576, "T": 3, "MB": 1107.299, "old_us": 610.465, "old_GBps": 1813.863, "new_us": 450.14, "new_GBps": 2459.902, "max_abs_diff_old_new": 0.001, "speedup": 1.356}
+{"n": 1048576, "T": 4, "MB": 1107.3, "old_us": 611.141, "old_GBps": 1811.857, "new_us": 451.26, "new_GBps": 2453.795, "max_abs_diff_old_new": 0.001, "speedup": 1.354}
+{"n": 1048576, "T": 5, "MB": 1107.302, "old_us": 1175.975, "old_GBps": 941.603, "new_us": 784.738, "new_GBps": 1411.046, "max_abs_diff_old_new": 0.001, "speedup": 1.499}
+{"n": 1048576, "T": 6, "MB": 1107.303, "old_us": 1177.907, "old_GBps": 940.059, "new_us": 787.69, "new_GBps": 1405.759, "max_abs_diff_old_new": 0.001, "speedup": 1.495}
+{"n": 1048576, "T": 7, "MB": 1107.304, "old_us": 1177.275, "old_GBps": 940.565, "new_us": 790.678, "new_GBps": 1400.447, "max_abs_diff_old_new": 0.002, "speedup": 1.489}
+{"n": 1048576, "T": 8, "MB": 1107.305, "old_us": 1178.335, "old_GBps": 939.72, "new_us": 792.236, "new_GBps": 1397.695, "max_abs_diff_old_new": 0.002, "speedup": 1.487}
+{"n": 1048576, "T": 12, "MB": 1107.309, "old_us": 1739.964, "old_GBps": 636.398, "new_us": 1155.624, "new_GBps": 958.192, "max_abs_diff_old_new": 0.002, "speedup": 1.506}
+{"n": 1048576, "T": 16, "MB": 1107.313, "old_us": 2277.725, "old_GBps": 486.149, "new_us": 1512.165, "new_GBps": 732.27, "max_abs_diff_old_new": 0.001, "speedup": 1.506}
+.....................................................................    [100%]
+69 passed in 488.89s (0:08:08)

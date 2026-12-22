@@ -1,0 +1,18 @@
+            assert (y.float() - ref.float()).abs().max().item() < 2e-2 * ref.float().abs().max().item() + 1e-2
+            assert (yr.float() - (res[:t].float() + y.float())).abs().max().item() < 5e-2
+>           assert (gu.float() - torch.nn.functional.silu(g) * u).abs().max().item() < 5e-2
+E           AssertionError: assert 0.06515979766845703 < 0.05
+E            +  where 0.06515979766845703 = <built-in method item of Tensor object at 0x14ebeed1e440>()
+E            +    where <built-in method item of Tensor object at 0x14ebeed1e440> = tensor(0.0652, device='cuda:0').item
+E            +      where tensor(0.0652, device='cuda:0') = <built-in method max of Tensor object at 0x14ebeed1e350>()
+E            +        where <built-in method max of Tensor object at 0x14ebeed1e350> = tensor([[1.8666e-03, 3.4836e-04, 1.8820e-04,  ..., 8.4347e-04, 1.0518e-03,\n         9.8453e-03],\n        [4.4701e-04, ...04],\n        [7.7562e-03, 6.1770e-04, 1.0249e-02,  ..., 5.2261e-04, 1.0014e-03,\n         1.0384e-03]], device='cuda:0').max
+E            +          where tensor([[1.8666e-03, 3.4836e-04, 1.8820e-04,  ..., 8.4347e-04, 1.0518e-03,\n         9.8453e-03],\n        [4.4701e-04, ...04],\n        [7.7562e-03, 6.1770e-04, 1.0249e-02,  ..., 5.2261e-04, 1.0014e-03,\n         1.0384e-03]], device='cuda:0') = <built-in method abs of Tensor object at 0x14ebeed1e3f0>()
+E            +            where <built-in method abs of Tensor object at 0x14ebeed1e3f0> = (tensor([[-0.8281,  0.1523,  0.2656,  ..., -0.7695,  0.1621,  4.6875],\n        [-0.0520,  0.1689, -0.0413,  ...,  0.255...2500, -0.3926, -0.3770],\n        [ 2.7344, -0.0947, -2.8438,  ..., -0.0542,  0.9922, -0.2520]],\n       device='cuda:0') - (tensor([[ 0.6141, -0.2623, -0.2480,  ...,  0.3287, -0.2785,  2.9765],\n        [-0.2726, -0.2669,  0.0620,  ...,  0.987...0854, -0.2433, -0.2778],\n        [ 1.0975,  0.0550,  2.0183,  ..., -0.2708,  0.7896, -0.1928]],\n       device='cuda:0') * tensor([[-1.3516, -0.5820, -1.0703,  ..., -2.3438, -0.5859,  1.5781],\n        [ 0.1924, -0.6328, -0.6719,  ...,  0.259...9219,  1.6172,  1.3594],\n        [ 2.4844, -1.7344, -1.4141,  ...,  0.1982,  1.2578,  1.3125]],\n       device='cuda:0'))).abs
+E            +              where tensor([[-0.8281,  0.1523,  0.2656,  ..., -0.7695,  0.1621,  4.6875],\n        [-0.0520,  0.1689, -0.0413,  ...,  0.255...2500, -0.3926, -0.3770],\n        [ 2.7344, -0.0947, -2.8438,  ..., -0.0542,  0.9922, -0.2520]],\n       device='cuda:0') = <built-in method float of Tensor object at 0x14ebeeffceb0>()
+E            +                where <built-in method float of Tensor object at 0x14ebeeffceb0> = tensor([[-0.8281,  0.1523,  0.2656,  ..., -0.7695,  0.1621,  4.6875],\n        [-0.0520,  0.1689, -0.0413,  ...,  0.255...],\n        [ 2.7344, -0.0947, -2.8438,  ..., -0.0542,  0.9922, -0.2520]],\n       device='cuda:0', dtype=torch.bfloat16).float
+E            +                where <function silu at 0x14ee1b35ec00> = <module 'torch.nn.functional' from '/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/nn/functional.py'>.silu
+E            +                  where <module 'torch.nn.functional' from '/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/nn/functional.py'> = <module 'torch.nn' from '/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/nn/__init__.py'>.functional
+E            +                    where <module 'torch.nn' from '/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/nn/__init__.py'> = torch.nn
+tests/test_exp31_draft.py:46: AssertionError
+1 failed, 3 passed, 1 warning in 80.09s (0:01:20)
+EXIT 0

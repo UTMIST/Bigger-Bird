@@ -275,6 +275,18 @@ cat benchmarks/dashboard_build.log
   `"kv_evict":true,"evict_pool":8,"evict_keep":16384` and `--mlp-chunk 8192 --cpu-embed --inplace-residual`; `--kv-int8` only if it doesn't fit.
   ~127K on a 40 GB A100: 20/20 single NIAH, peak 26.3 GB (38.1 GB without eviction).
 
+### Decode speed (exp 22, Dec 2026, local RTX 3080 only)
+- Stock graph decode (`modal_rd/graph_decode.StaticDecoder`) launches ~53 kernels per layer. Fused Triton step
+  (`experiments/exp_22_decode_speed/`, 6 kernels/layer, every kernel at 92-95% of bandwidth on the 3080): 32-layer
+  ms/token 36.1 → 31.5 (BF16, eviction cache), 29.7 → 22.4 (FP8). Lossless tree speculation (Token Recycling + prompt
+  lookup, one CUDA graph): 21.1 ms/token BF16 (1.71x vs stock), 1.87-2.45 tokens/step measured with the real model.
+  H100 effect is projected (8.8 → ~5 ms fused, ~2.5-2.9 ms with trees), not measured. Opt-in via
+  `modal_rd.graph_decode.set_decoder_class`. Details: `experiments/exp_22_decode_speed/README.md`.
+- Triton folds `x.to(bf16).to(fp32)` into neighbouring FMAs, dropping the BF16 rounding HF does (RoPE outputs then
+  differ from HF in the last bit). Round with inline PTX `cvt.rn.bf16.f32` (`fused_kernels._bf`) when matching HF.
+- FP8 E4M3 without FP8 hardware: `(b & 0x7F) << 7 | (b & 0x80) << 8` read as FP16 is exactly value / 256 for every
+  finite code; fold the 256 into the row scale (FP8 GEMV 440 → 615-690 GB/s on sm86).
+
 ## Sparse Attention Experiments
 - exp 0: Dense baseline (SDPA, causal)
 - exp 1: DeepSeek top-k (head-shared top-k selection, TUNED: k=512, low_rank_dim=128) — PROMISING

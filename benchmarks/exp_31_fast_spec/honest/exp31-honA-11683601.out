@@ -1,0 +1,228 @@
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:13<1:04:09, 13.27s/it]Loading weights:   1%|          | 2/291 [00:14<30:28,  6.33s/it]  Loading weights:  11%|█         | 31/291 [00:16<01:22,  3.15it/s]Loading weights:  11%|█▏        | 33/291 [00:16<01:16,  3.38it/s]Loading weights:  13%|█▎        | 37/291 [00:17<01:03,  3.97it/s]Loading weights:  14%|█▎        | 40/291 [00:19<01:22,  3.05it/s]Loading weights:  14%|█▍        | 41/291 [00:20<01:30,  2.75it/s]Loading weights:  14%|█▍        | 42/291 [00:20<01:39,  2.50it/s]Loading weights:  17%|█▋        | 49/291 [00:22<01:23,  2.89it/s]Loading weights:  18%|█▊        | 51/291 [00:23<01:14,  3.24it/s]Loading weights:  20%|█▉        | 58/291 [00:24<01:02,  3.73it/s]Loading weights:  21%|██        | 60/291 [00:25<01:02,  3.72it/s]Loading weights:  22%|██▏       | 64/291 [00:25<00:47,  4.80it/s]Loading weights:  23%|██▎       | 67/291 [00:26<00:55,  4.05it/s]Loading weights:  24%|██▎       | 69/291 [00:26<00:52,  4.27it/s]Loading weights:  26%|██▌       | 76/291 [00:30<01:16,  2.82it/s]Loading weights:  29%|██▉       | 85/291 [00:31<00:49,  4.18it/s]Loading weights:  30%|██▉       | 86/291 [00:31<00:47,  4.33it/s]Loading weights:  31%|███▏      | 91/291 [00:31<00:33,  6.01it/s]Loading weights:  32%|███▏      | 94/291 [00:36<01:33,  2.10it/s]Loading weights:  35%|███▌      | 103/291 [00:38<01:13,  2.57it/s]Loading weights:  36%|███▌      | 105/291 [00:39<01:11,  2.59it/s]Loading weights:  38%|███▊      | 112/291 [00:40<00:51,  3.48it/s]Loading weights:  39%|███▉      | 113/291 [00:40<00:49,  3.62it/s]Loading weights:  41%|████      | 118/291 [00:41<00:40,  4.25it/s]Loading weights:  42%|████▏     | 121/291 [00:42<00:45,  3.70it/s]Loading weights:  42%|████▏     | 123/291 [00:42<00:39,  4.21it/s]Loading weights:  44%|████▎     | 127/291 [00:43<00:29,  5.56it/s]Loading weights:  45%|████▍     | 130/291 [00:48<01:42,  1.57it/s]Loading weights:  48%|████▊     | 139/291 [00:49<00:46,  3.23it/s]Loading weights:  48%|████▊     | 141/291 [00:51<01:08,  2.18it/s]Loading weights:  51%|█████     | 148/291 [00:53<00:52,  2.71it/s]Loading weights:  54%|█████▍    | 157/291 [00:55<00:40,  3.34it/s]Loading weights:  57%|█████▋    | 166/291 [00:56<00:30,  4.13it/s]Loading weights:  58%|█████▊    | 168/291 [00:56<00:27,  4.42it/s]Loading weights:  60%|██████    | 175/291 [00:58<00:26,  4.37it/s]Loading weights:  63%|██████▎   | 182/291 [00:58<00:17,  6.32it/s]Loading weights:  64%|██████▎   | 185/291 [01:03<00:44,  2.38it/s]Loading weights:  66%|██████▋   | 193/291 [01:04<00:27,  3.53it/s]Loading weights:  67%|██████▋   | 195/291 [01:07<00:39,  2.43it/s]Loading weights:  69%|██████▉   | 202/291 [01:08<00:31,  2.82it/s]Loading weights:  70%|███████   | 204/291 [01:09<00:28,  3.08it/s]Loading weights:  71%|███████▏  | 208/291 [01:09<00:22,  3.61it/s]Loading weights:  73%|███████▎  | 211/291 [01:11<00:25,  3.11it/s]Loading weights:  75%|███████▍  | 217/291 [01:11<00:15,  4.87it/s]Loading weights:  76%|███████▌  | 220/291 [01:12<00:19,  3.58it/s]Loading weights:  76%|███████▋  | 222/291 [01:13<00:17,  3.93it/s]Loading weights:  79%|███████▊  | 229/291 [01:16<00:21,  2.91it/s]Loading weights:  82%|████████▏ | 238/291 [01:18<00:16,  3.23it/s]Loading weights:  82%|████████▏ | 239/291 [01:18<00:15,  3.38it/s]Loading weights:  84%|████████▍ | 244/291 [01:19<00:12,  3.78it/s]Loading weights:  85%|████████▍ | 247/291 [01:21<00:15,  2.83it/s]Loading weights:  86%|████████▌ | 249/291 [01:22<00:14,  2.89it/s]Loading weights:  87%|████████▋ | 253/291 [01:23<00:10,  3.50it/s]Loading weights:  88%|████████▊ | 256/291 [01:24<00:10,  3.39it/s]Loading weights:  88%|████████▊ | 257/291 [01:24<00:09,  3.41it/s]Loading weights:  90%|█████████ | 262/291 [01:24<00:05,  5.45it/s]Loading weights:  91%|█████████ | 265/291 [01:25<00:06,  4.12it/s]Loading weights:  91%|█████████▏| 266/291 [01:25<00:05,  4.36it/s]Loading weights:  93%|█████████▎| 272/291 [01:26<00:02,  7.82it/s]Loading weights:  94%|█████████▍| 274/291 [01:27<00:04,  3.74it/s]Loading weights:  95%|█████████▍| 276/291 [01:28<00:03,  3.80it/s]Loading weights:  97%|█████████▋| 283/291 [01:31<00:02,  2.99it/s]Loading weights: 100%|██████████| 291/291 [01:31<00:00,  3.19it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[pg190 n=130576] prefill=22.7s index_evict=2.98s plain=8.00 ms/tok over 1024
+  fixed_256                6.18 ms/tok (1.90x stock) tpv=4.85 tokens=256 match=True windows=[4.85]
+  fixed_1024               8.13 ms/tok (1.44x stock) tpv=3.66 tokens=1024 match=True windows=[4.85, 3.04, 3.49, 3.7]
+  parts {'plain': 7.916, 'draft': 4.989, 'verify13': 8.269, 'draft_hier4': 5.202, 'round_tree_12_4_4_3': 29.591}
+  dump ev8k_gen: top1==truth 0.720 target_ok True
+  dump ev8k_gen@1: top1==truth 0.781 target_ok True
+  dump ev8k_gen@16: top1==truth 0.659 target_ok True
+  dump ev8k_static: top1==truth 0.725 target_ok True
+  dump ev64k_gen: top1==truth 0.996 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.998 target_ok True
+  dump ev0_dyn64: top1==truth 0.998 target_ok True
+  dump ws16_tail: top1==truth 0.994 target_ok True
+
+[arxiv1 n=130526] prefill=12.7s index_evict=0.39s plain=7.97 ms/tok over 432
+  fixed_256                7.31 ms/tok (1.60x stock) tpv=4.08 tokens=256 match=True windows=[4.08]
+  fixed_1024               7.36 ms/tok (1.59x stock) tpv=4.06 tokens=432 match=True windows=[4.08, 4.02]
+  parts {'plain': 7.888, 'draft': 4.946, 'verify13': 8.192, 'draft_hier4': 5.198, 'round_tree_12_4_4_3': 29.552}
+  dump ev8k_gen: top1==truth 0.806 target_ok True
+  dump ev8k_gen@1: top1==truth 0.824 target_ok True
+  dump ev8k_gen@16: top1==truth 0.775 target_ok True
+  dump ev8k_static: top1==truth 0.780 target_ok True
+  dump ev64k_gen: top1==truth 0.944 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.877 target_ok True
+  dump ev0_dyn64: top1==truth 0.912 target_ok True
+  dump ws16_tail: top1==truth 0.838 target_ok True
+
+[govreport2 n=130586] prefill=12.6s index_evict=0.39s plain=7.98 ms/tok over 109
+  fixed_256                5.73 ms/tok (2.04x stock) tpv=5.19 tokens=109 match=True windows=[5.19]
+  fixed_1024               5.73 ms/tok (2.04x stock) tpv=5.19 tokens=109 match=True windows=[5.19]
+  parts {'plain': 7.897, 'draft': 4.992, 'verify13': 8.258, 'draft_hier4': 5.203, 'round_tree_12_4_4_3': 29.577}
+  dump ev8k_gen: top1==truth 0.917 target_ok True
+  dump ev8k_gen@1: top1==truth 0.936 target_ok True
+  dump ev8k_gen@16: top1==truth 0.899 target_ok True
+  dump ev8k_static: top1==truth 0.927 target_ok True
+  dump ev64k_gen: top1==truth 0.927 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.917 target_ok True
+  dump ev0_dyn64: top1==truth 0.936 target_ok True
+  dump ws16_tail: top1==truth 0.853 target_ok True
+
+[wiki3 n=130519] prefill=12.6s index_evict=0.39s plain=8.03 ms/tok over 386
+  fixed_256                5.91 ms/tok (1.98x stock) tpv=5.10 tokens=256 match=True windows=[5.1]
+  fixed_1024               6.16 ms/tok (1.90x stock) tpv=4.85 tokens=386 match=True windows=[5.1, 4.41]
+  parts {'plain': 7.944, 'draft': 4.969, 'verify13': 8.293, 'draft_hier4': 5.18, 'round_tree_12_4_4_3': 29.603}
+  dump ev8k_gen: top1==truth 0.891 target_ok True
+  dump ev8k_gen@1: top1==truth 0.909 target_ok True
+  dump ev8k_gen@16: top1==truth 0.883 target_ok True
+  dump ev8k_static: top1==truth 0.868 target_ok True
+  dump ev64k_gen: top1==truth 0.961 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.930 target_ok True
+  dump ev0_dyn64: top1==truth 0.930 target_ok True
+  dump ws16_tail: top1==truth 0.909 target_ok True
+
+[code4 n=130526] prefill=12.6s index_evict=0.39s plain=7.97 ms/tok over 1024
+  fixed_256                6.61 ms/tok (1.77x stock) tpv=4.54 tokens=256 match=True windows=[4.54]
+  fixed_1024               5.16 ms/tok (2.27x stock) tpv=5.75 tokens=1024 match=True windows=[4.54, 5.5, 7.22, 6.46]
+  parts {'plain': 7.793, 'draft': 4.979, 'verify13': 8.242, 'draft_hier4': 5.194, 'round_tree_12_4_4_3': 29.574}
+  dump ev8k_gen: top1==truth 0.893 target_ok True
+  dump ev8k_gen@1: top1==truth 0.909 target_ok True
+  dump ev8k_gen@16: top1==truth 0.872 target_ok True
+  dump ev8k_static: top1==truth 0.879 target_ok True
+  dump ev64k_gen: top1==truth 0.977 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.948 target_ok True
+  dump ev0_dyn64: top1==truth 0.950 target_ok True
+  dump ws16_tail: top1==truth 0.924 target_ok True
+
+[pg195 n=130531] prefill=12.6s index_evict=0.38s plain=8.06 ms/tok over 410
+  fixed_256                7.22 ms/tok (1.62x stock) tpv=4.21 tokens=256 match=True windows=[4.21]
+  fixed_1024               6.99 ms/tok (1.67x stock) tpv=4.30 tokens=410 match=True windows=[4.21, 4.47]
+  parts {'plain': 7.974, 'draft': 4.995, 'verify13': 8.324, 'draft_hier4': 5.211, 'round_tree_12_4_4_3': 29.712}
+  dump ev8k_gen: top1==truth 0.859 target_ok True
+  dump ev8k_gen@1: top1==truth 0.873 target_ok True
+  dump ev8k_gen@16: top1==truth 0.832 target_ok True
+  dump ev8k_static: top1==truth 0.863 target_ok True
+  dump ev64k_gen: top1==truth 0.951 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.910 target_ok True
+  dump ev0_dyn64: top1==truth 0.917 target_ok True
+  dump ws16_tail: top1==truth 0.878 target_ok True
+
+[niahdoc0 n=130854] prefill=12.7s index_evict=0.39s plain=7.94 ms/tok over 141
+  fixed_256                6.12 ms/tok (1.91x stock) tpv=5.00 tokens=141 match=True windows=[5.0]
+  fixed_1024               6.12 ms/tok (1.91x stock) tpv=5.00 tokens=141 match=True windows=[5.0]
+  parts {'plain': 7.854, 'draft': 4.968, 'verify13': 8.215, 'draft_hier4': 5.186, 'round_tree_12_4_4_3': 29.773}
+  dump ev8k_gen: top1==truth 0.908 target_ok True
+  dump ev8k_gen@1: top1==truth 0.915 target_ok True
+  dump ev8k_gen@16: top1==truth 0.894 target_ok True
+  dump ev8k_static: top1==truth 0.908 target_ok True
+  dump ev64k_gen: top1==truth 0.929 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.929 target_ok True
+  dump ev0_dyn64: top1==truth 0.936 target_ok True
+  dump ws16_tail: top1==truth 0.887 target_ok True
+  oldbest_ev8192_static_256   6.14 ms/tok (1.91x stock) tpv=5.00 tokens=141 match=True windows=[5.0]
+
+[niahdoc1 n=130774] prefill=12.6s index_evict=0.39s plain=7.97 ms/tok over 178
+  fixed_256                5.42 ms/tok (2.16x stock) tpv=5.97 tokens=178 match=True windows=[5.97]
+  fixed_1024               5.03 ms/tok (2.33x stock) tpv=5.97 tokens=178 match=True windows=[5.97]
+  parts {'plain': 7.882, 'draft': 4.992, 'verify13': 8.235, 'draft_hier4': 5.211, 'round_tree_12_4_4_3': 29.678}
+  dump ev8k_gen: top1==truth 0.938 target_ok True
+  dump ev8k_gen@1: top1==truth 0.933 target_ok True
+  dump ev8k_gen@16: top1==truth 0.933 target_ok True
+  dump ev8k_static: top1==truth 0.949 target_ok True
+  dump ev64k_gen: top1==truth 0.972 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.949 target_ok True
+  dump ev0_dyn64: top1==truth 0.938 target_ok True
+  dump ws16_tail: top1==truth 0.910 target_ok True
+  oldbest_ev8192_static_256   5.03 ms/tok (2.33x stock) tpv=6.03 tokens=178 match=True windows=[6.03]
+
+[pg190 n=523742] prefill=44.3s index_evict=1.44s plain=16.46 ms/tok over 669
+  fixed_256                9.60 ms/tok (2.48x stock) tpv=4.03 tokens=256 match=True windows=[4.03]
+  fixed_1024               9.06 ms/tok (2.63x stock) tpv=4.24 tokens=669 match=True windows=[4.03, 3.91, 5.5]
+  parts {'plain': 16.316, 'draft': 4.957, 'verify13': 16.699, 'draft_hier4': 5.167, 'round_tree_12_4_4_3': 38.28}
+  dump ev8k_gen: top1==truth 0.834 target_ok True
+  dump ev8k_gen@1: top1==truth 0.845 target_ok True
+  dump ev8k_gen@16: top1==truth 0.813 target_ok True
+  dump ev8k_static: top1==truth 0.819 target_ok True
+  dump ev64k_gen: top1==truth 0.904 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.876 target_ok True
+  dump ev0_dyn64: top1==truth 0.897 target_ok True
+  dump ws16_tail: top1==truth 0.839 target_ok True
+
+[arxiv1 n=523787] prefill=44.0s index_evict=1.43s plain=16.88 ms/tok over 250
+  fixed_256                7.18 ms/tok (3.31x stock) tpv=5.48 tokens=250 match=True windows=[5.48]
+  fixed_1024               7.18 ms/tok (3.31x stock) tpv=5.48 tokens=250 match=True windows=[5.48]
+  parts {'plain': 16.78, 'draft': 4.972, 'verify13': 17.15, 'draft_hier4': 5.184, 'round_tree_12_4_4_3': 38.879}
+  dump ev8k_gen: top1==truth 0.912 target_ok True
+  dump ev8k_gen@1: top1==truth 0.916 target_ok True
+  dump ev8k_gen@16: top1==truth 0.900 target_ok True
+  dump ev8k_static: top1==truth 0.912 target_ok True
+  dump ev64k_gen: top1==truth 0.948 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.912 target_ok True
+  dump ev0_dyn64: top1==truth 0.928 target_ok True
+  dump ws16_tail: top1==truth 0.892 target_ok True
+
+[govreport2 n=523738] prefill=44.0s index_evict=1.44s plain=16.60 ms/tok over 1024
+  fixed_256                9.50 ms/tok (2.51x stock) tpv=4.22 tokens=256 match=True windows=[4.22]
+  fixed_1024               5.99 ms/tok (3.98x stock) tpv=6.48 tokens=1024 match=True windows=[4.22, 4.59, 12.65, 12.7]
+  parts {'plain': 16.425, 'draft': 4.971, 'verify13': 16.801, 'draft_hier4': 5.182, 'round_tree_12_4_4_3': 38.448}
+  dump ev8k_gen: top1==truth 0.913 target_ok True
+  dump ev8k_gen@1: top1==truth 0.921 target_ok True
+  dump ev8k_gen@16: top1==truth 0.903 target_ok True
+  dump ev8k_static: top1==truth 0.914 target_ok True
+  dump ev64k_gen: top1==truth 0.938 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.951 target_ok True
+  dump ev0_dyn64: top1==truth 0.960 target_ok True
+  dump ws16_tail: top1==truth 0.934 target_ok True
+
+[wiki3 n=523742] prefill=44.3s index_evict=1.45s plain=16.48 ms/tok over 1024
+  fixed_256                6.15 ms/tok (3.87x stock) tpv=6.46 tokens=256 match=True windows=[6.46]
+  fixed_1024               3.75 ms/tok (6.35x stock) tpv=10.32 tokens=1024 match=True windows=[6.46, 13.0, 13.0, 13.0]
+  parts {'plain': 16.357, 'draft': 4.964, 'verify13': 16.707, 'draft_hier4': 5.174, 'round_tree_12_4_4_3': 38.482}
+  dump ev8k_gen: top1==truth 0.974 target_ok True
+  dump ev8k_gen@1: top1==truth 0.978 target_ok True
+  dump ev8k_gen@16: top1==truth 0.974 target_ok True
+  dump ev8k_static: top1==truth 0.974 target_ok True
+  dump ev64k_gen: top1==truth 0.984 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.982 target_ok True
+  dump ev0_dyn64: top1==truth 0.983 target_ok True
+  dump ws16_tail: top1==truth 0.978 target_ok True
+
+[code4 n=523747] prefill=44.1s index_evict=1.45s plain=16.94 ms/tok over 1024
+  fixed_256                7.00 ms/tok (3.40x stock) tpv=5.72 tokens=256 match=True windows=[5.72]
+  fixed_1024               4.00 ms/tok (5.96x stock) tpv=9.81 tokens=1024 match=True windows=[5.72, 13.0, 13.0, 13.0]
+  parts {'plain': 16.798, 'draft': 4.966, 'verify13': 17.197, 'draft_hier4': 5.179, 'round_tree_12_4_4_3': 39.026}
+  dump ev8k_gen: top1==truth 0.963 target_ok True
+  dump ev8k_gen@1: top1==truth 0.970 target_ok True
+  dump ev8k_gen@16: top1==truth 0.963 target_ok True
+  dump ev8k_static: top1==truth 0.964 target_ok True
+  dump ev64k_gen: top1==truth 0.980 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.979 target_ok True
+  dump ev0_dyn64: top1==truth 0.980 target_ok True
+  dump ws16_tail: top1==truth 0.977 target_ok True
+
+[pg195 n=523795] prefill=43.6s index_evict=1.43s plain=16.93 ms/tok over 1024
+  fixed_256                8.99 ms/tok (2.65x stock) tpv=4.42 tokens=256 match=True windows=[4.42]
+  fixed_1024               5.63 ms/tok (4.23x stock) tpv=6.96 tokens=1024 match=True windows=[4.42, 5.29, 12.5, 13.0]
+  parts {'plain': 16.784, 'draft': 4.965, 'verify13': 17.162, 'draft_hier4': 5.177, 'round_tree_12_4_4_3': 39.006}
+  dump ev8k_gen: top1==truth 0.943 target_ok True
+  dump ev8k_gen@1: top1==truth 0.952 target_ok True
+  dump ev8k_gen@16: top1==truth 0.932 target_ok True
+  dump ev8k_static: top1==truth 0.938 target_ok True
+  dump ev64k_gen: top1==truth 0.958 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.946 target_ok True
+  dump ev0_dyn64: top1==truth 0.951 target_ok True
+  dump ws16_tail: top1==truth 0.945 target_ok True
+
+[niahdoc0 n=522531] prefill=41.4s index_evict=1.43s plain=16.76 ms/tok over 264
+  fixed_256                7.10 ms/tok (3.35x stock) tpv=5.49 tokens=256 match=True windows=[5.49]
+  fixed_1024               7.18 ms/tok (3.31x stock) tpv=5.47 tokens=264 match=True windows=[5.49, 5.0]
+  parts {'plain': 16.669, 'draft': 4.969, 'verify13': 17.043, 'draft_hier4': 5.186, 'round_tree_12_4_4_3': 38.55}
+  dump ev8k_gen: top1==truth 0.894 target_ok True
+  dump ev8k_gen@1: top1==truth 0.905 target_ok True
+  dump ev8k_gen@16: top1==truth 0.890 target_ok True
+  dump ev8k_static: top1==truth 0.886 target_ok True
+  dump ev64k_gen: top1==truth 0.939 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.886 target_ok True
+  dump ev0_dyn64: top1==truth 0.898 target_ok True
+  dump ws16_tail: top1==truth 0.826 target_ok True
+  oldbest_ev16384_static_256   7.67 ms/tok (3.10x stock) tpv=4.41 tokens=256 match=True windows=[4.41]
+
+[niahdoc1 n=522008] prefill=43.8s index_evict=1.43s plain=16.40 ms/tok over 244
+  fixed_256                6.59 ms/tok (3.61x stock) tpv=5.81 tokens=244 match=True windows=[5.81]
+  fixed_1024               6.59 ms/tok (3.61x stock) tpv=5.81 tokens=244 match=True windows=[5.81]
+  parts {'plain': 16.297, 'draft': 4.965, 'verify13': 16.682, 'draft_hier4': 5.177, 'round_tree_12_4_4_3': 38.171}
+  dump ev8k_gen: top1==truth 0.926 target_ok True
+  dump ev8k_gen@1: top1==truth 0.922 target_ok True
+  dump ev8k_gen@16: top1==truth 0.910 target_ok True
+  dump ev8k_static: top1==truth 0.922 target_ok True
+  dump ev64k_gen: top1==truth 0.971 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.934 target_ok True
+  dump ev0_dyn64: top1==truth 0.926 target_ok True
+  dump ws16_tail: top1==truth 0.885 target_ok True
+  oldbest_ev16384_static_256   6.69 ms/tok (3.56x stock) tpv=4.98 tokens=244 match=True windows=[4.98]
+
+=== HONEST SUMMARY (fixed config; mean over prompts; total = sum time / sum tokens) ===
+131072: 8 prompts, plain 7.99 ms/tok, prefill 13.9s, index_evict 0.71s (stock 11.7 ms)
+  fixed_256    mean   6.31 ms/tok (total   6.42) | 1.85x stock | tpv  4.87 (min 4.08) | match True | per prompt [('pg190', 6.175, 256), ('arxiv1', 7.306, 256), ('govreport2', 5.73, 109), ('wiki3', 5.91, 256), ('code4', 6.612, 256), ('pg195', 7.224, 256), ('niahdoc0', 6.123, 141), ('niahdoc1', 5.424, 178)]
+  fixed_1024   mean   6.33 ms/tok (total   6.59) | 1.85x stock | tpv  4.85 (min 3.66) | match True | per prompt [('pg190', 8.128, 1024), ('arxiv1', 7.363, 432), ('govreport2', 5.729, 109), ('wiki3', 6.156, 386), ('code4', 5.156, 1024), ('pg195', 6.992, 410), ('niahdoc0', 6.12, 141), ('niahdoc1', 5.028, 178)]
+  niahdoc0 oldbest_ev8192_static_256: 6.14 ms/tok tpv 5.00 match True
+  niahdoc1 oldbest_ev8192_static_256: 5.03 ms/tok tpv 6.03 match True
+524288: 8 prompts, plain 16.68 ms/tok, prefill 43.7s, index_evict 1.44s (stock 23.8 ms)
+  fixed_256    mean   7.77 ms/tok (total   7.77) | 3.06x stock | tpv  5.20 (min 4.03) | match True | per prompt [('pg190', 9.597, 256), ('arxiv1', 7.181, 250), ('govreport2', 9.496, 256), ('wiki3', 6.152, 256), ('code4', 7.005, 256), ('pg195', 8.995, 256), ('niahdoc0', 7.104, 256), ('niahdoc1', 6.594, 244)]
+  fixed_1024   mean   6.17 ms/tok (total   5.65) | 3.86x stock | tpv  6.82 (min 4.24) | match True | per prompt [('pg190', 9.058, 669), ('arxiv1', 7.181, 250), ('govreport2', 5.986, 1024), ('wiki3', 3.746, 1024), ('code4', 3.995, 1024), ('pg195', 5.632, 1024), ('niahdoc0', 7.181, 264), ('niahdoc1', 6.593, 244)]
+  niahdoc0 oldbest_ev16384_static_256: 7.67 ms/tok tpv 4.41 match True
+  niahdoc1 oldbest_ev16384_static_256: 6.69 ms/tok tpv 4.98 match True

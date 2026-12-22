@@ -1,0 +1,1164 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "torch": "2.13.0",
+ "args": {
+  "mode": "both",
+  "tokens": [
+   1048576
+  ],
+  "n_prompts": 2,
+  "max_new": 256,
+  "gammas": [
+   4,
+   8,
+   12,
+   15
+  ],
+  "k_ws": 16,
+  "ema": 0.85,
+  "n_skip_layer": 4,
+  "skip_layer": "10,3,5,8",
+  "n_skip_mlp": 0,
+  "skip_mlp": "",
+  "head_fracs": [
+   0.25
+  ],
+  "n_facts": 5,
+  "bench_v2_kernels": true,
+  "probe_json": "/scratch/dwjj/results/exp_31/exp31_probe.json",
+  "out": "/scratch/dwjj/results/exp_31/exp31_e2e_1m_final.json"
+ },
+ "kernels_v2": [
+  {
+   "n": 131072,
+   "MB": 138.41,
+   "verify": {
+    "1": {
+     "causal_us": 105.53,
+     "rb64_us": 170.94,
+     "rb64_harvest_us": 179.43,
+     "speedup": 0.617,
+     "rb64_GBps": 809.7,
+     "rb32_us": 152.77
+    },
+    "4": {
+     "causal_us": 109.0,
+     "rb64_us": 172.76,
+     "rb64_harvest_us": 178.27,
+     "speedup": 0.631,
+     "rb64_GBps": 801.2,
+     "rb32_us": 155.44
+    },
+    "5": {
+     "causal_us": 187.39,
+     "rb64_us": 173.51,
+     "rb64_harvest_us": 178.07,
+     "speedup": 1.08,
+     "rb64_GBps": 797.7,
+     "rb32_us": 156.12
+    },
+    "8": {
+     "causal_us": 188.23,
+     "rb64_us": 174.43,
+     "rb64_harvest_us": 179.69,
+     "speedup": 1.079,
+     "rb64_GBps": 793.5,
+     "rb32_us": 156.61
+    },
+    "12": {
+     "causal_us": 265.65,
+     "rb64_us": 175.03,
+     "rb64_harvest_us": 180.72,
+     "speedup": 1.518,
+     "rb64_GBps": 790.8
+    },
+    "16": {
+     "causal_us": 343.18,
+     "rb64_us": 176.47,
+     "rb64_harvest_us": 182.38,
+     "speedup": 1.945,
+     "rb64_GBps": 784.3
+    }
+   },
+   "ws": {
+    "0": {
+     "1": 26.09,
+     "4": 23.46,
+     "8": 25.21,
+     "16": 27.09
+    },
+    "8": {
+     "1": 30.9,
+     "4": 28.31,
+     "8": 31.53,
+     "16": 35.32
+    },
+    "16": {
+     "1": 35.94,
+     "4": 32.86,
+     "8": 37.96,
+     "16": 43.35
+    },
+    "32": {
+     "1": 45.61,
+     "4": 42.15,
+     "8": 50.7,
+     "16": 58.78
+    }
+   },
+   "head_selective": {
+    "0/8": {
+     "T1_us": 38.42,
+     "T16_us": 47.42
+    },
+    "1/8": {
+     "T1_us": 95.66,
+     "T16_us": 114.81
+    },
+    "2/8": {
+     "T1_us": 126.31,
+     "T16_us": 161.85
+    },
+    "4/8": {
+     "T1_us": 139.78,
+     "T16_us": 145.55
+    },
+    "8/8": {
+     "T1_us": 170.47,
+     "T16_us": 177.28
+    }
+   },
+   "bit_diff_row0": 0.0,
+   "bit_diff_row15": 0.0
+  },
+  {
+   "n": 1048576,
+   "MB": 1107.3,
+   "verify": {
+    "1": {
+     "causal_us": 597.13,
+     "rb64_us": 1088.83,
+     "rb64_harvest_us": 1149.69,
+     "speedup": 0.548,
+     "rb64_GBps": 1017.0,
+     "rb32_us": 967.62
+    },
+    "4": {
+     "causal_us": 591.63,
+     "rb64_us": 1074.95,
+     "rb64_harvest_us": 1109.53,
+     "speedup": 0.55,
+     "rb64_GBps": 1030.1,
+     "rb32_us": 969.79
+    },
+    "5": {
+     "causal_us": 1149.34,
+     "rb64_us": 1090.64,
+     "rb64_harvest_us": 1126.0,
+     "speedup": 1.054,
+     "rb64_GBps": 1015.3,
+     "rb32_us": 982.21
+    },
+    "8": {
+     "causal_us": 1168.83,
+     "rb64_us": 1093.27,
+     "rb64_harvest_us": 1128.66,
+     "speedup": 1.069,
+     "rb64_GBps": 1012.8,
+     "rb32_us": 983.14
+    },
+    "12": {
+     "causal_us": 1729.73,
+     "rb64_us": 1094.65,
+     "rb64_harvest_us": 1134.61,
+     "speedup": 1.58,
+     "rb64_GBps": 1011.6
+    },
+    "16": {
+     "causal_us": 2292.85,
+     "rb64_us": 1097.74,
+     "rb64_harvest_us": 1137.15,
+     "speedup": 2.089,
+     "rb64_GBps": 1008.7
+    }
+   },
+   "ws": {
+    "0": {
+     "1": 26.16,
+     "4": 23.45,
+     "8": 25.29,
+     "16": 27.04
+    },
+    "8": {
+     "1": 31.16,
+     "4": 28.29,
+     "8": 31.85,
+     "16": 34.74
+    },
+    "16": {
+     "1": 36.13,
+     "4": 32.9,
+     "8": 38.39,
+     "16": 42.46
+    },
+    "32": {
+     "1": 46.07,
+     "4": 42.41,
+     "8": 51.16,
+     "16": 57.66
+    }
+   },
+   "head_selective": {
+    "0/8": {
+     "T1_us": 38.53,
+     "T16_us": 46.9
+    },
+    "1/8": {
+     "T1_us": 284.02,
+     "T16_us": 337.42
+    },
+    "2/8": {
+     "T1_us": 363.48,
+     "T16_us": 396.96
+    },
+    "4/8": {
+     "T1_us": 605.49,
+     "T16_us": 609.99
+    },
+    "8/8": {
+     "T1_us": 1072.42,
+     "T16_us": 1080.17
+    }
+   },
+   "bit_diff_row0": 0.0,
+   "bit_diff_row15": 0.0
+  }
+ ],
+ "speed": [
+  {
+   "target": 1048576,
+   "prompt": 0,
+   "prompt_tokens": 1044471,
+   "prefill_s": 92.54,
+   "plain_tokens": 148,
+   "plain_fused_ms_per_token": 38.313,
+   "parts_noskip": {
+    "plain": 37.335,
+    "draft": 5.878,
+    "verify5": 38.874,
+    "verify9": 39.673,
+    "verify13": 39.77,
+    "verify16": 39.557
+   },
+   "peak_gb": 56.78,
+   "arms": {
+    "A1_chain_g4": {
+     "tokens": 148,
+     "rounds": 40,
+     "tokens_per_verify": 4.0,
+     "ms_per_token": 18.211,
+     "speedup_vs_plain_fused": 2.104,
+     "speedup_vs_stock_40_6": 2.23,
+     "speedup_vs_exp25_17_0": 0.93,
+     "match": true,
+     "diverge_at": null
+    },
+    "A1_chain_g8": {
+     "tokens": 148,
+     "rounds": 28,
+     "tokens_per_verify": 5.964,
+     "ms_per_token": 17.413,
+     "speedup_vs_plain_fused": 2.2,
+     "speedup_vs_stock_40_6": 2.33,
+     "speedup_vs_exp25_17_0": 0.98,
+     "match": true,
+     "diverge_at": null
+    },
+    "A1_chain_g12": {
+     "tokens": 148,
+     "rounds": 24,
+     "tokens_per_verify": 6.458,
+     "ms_per_token": 18.966,
+     "speedup_vs_plain_fused": 2.02,
+     "speedup_vs_stock_40_6": 2.14,
+     "speedup_vs_exp25_17_0": 0.9,
+     "match": true,
+     "diverge_at": null
+    },
+    "A1_chain_g15": {
+     "tokens": 148,
+     "rounds": 24,
+     "tokens_per_verify": 7.125,
+     "ms_per_token": 21.965,
+     "speedup_vs_plain_fused": 1.744,
+     "speedup_vs_stock_40_6": 1.85,
+     "speedup_vs_exp25_17_0": 0.77,
+     "match": true,
+     "diverge_at": null
+    },
+    "A2_hier_g8_d3_k4": {
+     "tokens": 148,
+     "rounds": 36,
+     "tokens_per_verify": 4.639,
+     "ms_per_token": 14.983,
+     "speedup_vs_plain_fused": 2.557,
+     "speedup_vs_stock_40_6": 2.71,
+     "speedup_vs_exp25_17_0": 1.13,
+     "match": true,
+     "diverge_at": null
+    },
+    "A2_hier_g8_d4_k4": {
+     "tokens": 148,
+     "rounds": 28,
+     "tokens_per_verify": 6.071,
+     "ms_per_token": 12.836,
+     "speedup_vs_plain_fused": 2.985,
+     "speedup_vs_stock_40_6": 3.16,
+     "speedup_vs_exp25_17_0": 1.32,
+     "match": true,
+     "diverge_at": null
+    },
+    "A2_hier_g12_d4_k4": {
+     "tokens": 148,
+     "rounds": 24,
+     "tokens_per_verify": 6.708,
+     "ms_per_token": 11.013,
+     "speedup_vs_plain_fused": 3.479,
+     "speedup_vs_stock_40_6": 3.69,
+     "speedup_vs_exp25_17_0": 1.54,
+     "match": true,
+     "diverge_at": null
+    },
+    "A2_hier_g12_d5_k4": {
+     "tokens": 148,
+     "rounds": 24,
+     "tokens_per_verify": 6.708,
+     "ms_per_token": 12.029,
+     "speedup_vs_plain_fused": 3.185,
+     "speedup_vs_stock_40_6": 3.38,
+     "speedup_vs_exp25_17_0": 1.41,
+     "match": true,
+     "diverge_at": null
+    },
+    "A2_hier_g15_d5_k4": {
+     "tokens": 148,
+     "rounds": 24,
+     "tokens_per_verify": 6.708,
+     "ms_per_token": 12.015,
+     "speedup_vs_plain_fused": 3.189,
+     "speedup_vs_stock_40_6": 3.38,
+     "speedup_vs_exp25_17_0": 1.41,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_chain_g8": {
+     "tokens": 148,
+     "rounds": 36,
+     "tokens_per_verify": 4.306,
+     "ms_per_token": 20.887,
+     "speedup_vs_plain_fused": 1.834,
+     "speedup_vs_stock_40_6": 1.94,
+     "speedup_vs_exp25_17_0": 0.81,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_chain_g12": {
+     "tokens": 148,
+     "rounds": 32,
+     "tokens_per_verify": 4.969,
+     "ms_per_token": 23.279,
+     "speedup_vs_plain_fused": 1.646,
+     "speedup_vs_stock_40_6": 1.74,
+     "speedup_vs_exp25_17_0": 0.73,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_chain_g15": {
+     "tokens": 148,
+     "rounds": 32,
+     "tokens_per_verify": 5.031,
+     "ms_per_token": 26.799,
+     "speedup_vs_plain_fused": 1.43,
+     "speedup_vs_stock_40_6": 1.51,
+     "speedup_vs_exp25_17_0": 0.63,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_hier_g8_d3_k4": {
+     "tokens": 148,
+     "rounds": 40,
+     "tokens_per_verify": 4.025,
+     "ms_per_token": 15.964,
+     "speedup_vs_plain_fused": 2.4,
+     "speedup_vs_stock_40_6": 2.54,
+     "speedup_vs_exp25_17_0": 1.06,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_hier_g8_d4_k4": {
+     "tokens": 148,
+     "rounds": 36,
+     "tokens_per_verify": 4.306,
+     "ms_per_token": 15.705,
+     "speedup_vs_plain_fused": 2.44,
+     "speedup_vs_stock_40_6": 2.59,
+     "speedup_vs_exp25_17_0": 1.08,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_hier_g12_d4_k4": {
+     "tokens": 148,
+     "rounds": 36,
+     "tokens_per_verify": 4.611,
+     "ms_per_token": 15.727,
+     "speedup_vs_plain_fused": 2.436,
+     "speedup_vs_stock_40_6": 2.58,
+     "speedup_vs_exp25_17_0": 1.08,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_hier_g12_d5_k4": {
+     "tokens": 148,
+     "rounds": 36,
+     "tokens_per_verify": 4.611,
+     "ms_per_token": 17.064,
+     "speedup_vs_plain_fused": 2.245,
+     "speedup_vs_stock_40_6": 2.38,
+     "speedup_vs_exp25_17_0": 1.0,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_hier_g15_d5_k4": {
+     "tokens": 148,
+     "rounds": 32,
+     "tokens_per_verify": 5.031,
+     "ms_per_token": 15.158,
+     "speedup_vs_plain_fused": 2.528,
+     "speedup_vs_stock_40_6": 2.68,
+     "speedup_vs_exp25_17_0": 1.12,
+     "match": true,
+     "diverge_at": null
+    },
+    "B_head25_plain": {
+     "ms_per_token": 14.912,
+     "speedup_vs_stock_40_6": 2.72,
+     "parts": {
+      "plain": 14.356,
+      "draft": 4.585,
+      "verify13": 14.643
+     }
+    },
+    "B_head25_hier_g8_d3": {
+     "tokens": 209,
+     "rounds": 60,
+     "tokens_per_verify": 3.6,
+     "ms_per_token": 8.252,
+     "speedup_vs_plain_fused": 1.807,
+     "speedup_vs_stock_40_6": 4.92,
+     "speedup_vs_exp25_17_0": 2.06,
+     "match": false,
+     "diverge_at": 30
+    },
+    "B_head25_hier_g8_d4": {
+     "tokens": 183,
+     "rounds": 44,
+     "tokens_per_verify": 4.25,
+     "ms_per_token": 8.015,
+     "speedup_vs_plain_fused": 1.86,
+     "speedup_vs_stock_40_6": 5.07,
+     "speedup_vs_exp25_17_0": 2.12,
+     "match": false,
+     "diverge_at": 30
+    },
+    "B_head25_hier_g12_d4": {
+     "tokens": 191,
+     "rounds": 36,
+     "tokens_per_verify": 5.306,
+     "ms_per_token": 6.299,
+     "speedup_vs_plain_fused": 2.367,
+     "speedup_vs_stock_40_6": 6.45,
+     "speedup_vs_exp25_17_0": 2.7,
+     "match": false,
+     "diverge_at": 30
+    },
+    "A2_notail_hier_g12_d4": {
+     "tokens": 148,
+     "rounds": 32,
+     "tokens_per_verify": 4.719,
+     "ms_per_token": 13.613,
+     "speedup_vs_plain_fused": 2.815,
+     "speedup_vs_stock_40_6": 2.98,
+     "speedup_vs_exp25_17_0": 1.25,
+     "match": true,
+     "diverge_at": null
+    }
+   },
+   "skip_layer": [
+    10,
+    3,
+    5,
+    8
+   ],
+   "skip_mlp": [],
+   "parts_skip": {
+    "plain": 37.366,
+    "draft": 5.028,
+    "verify9": 39.696,
+    "verify13": 39.827,
+    "verify16": 39.798
+   }
+  },
+  {
+   "target": 1048576,
+   "prompt": 1,
+   "prompt_tokens": 1045112,
+   "prefill_s": 88.92,
+   "plain_tokens": 190,
+   "plain_fused_ms_per_token": 38.352,
+   "parts_noskip": {
+    "plain": 37.819,
+    "draft": 5.814,
+    "verify5": 39.665,
+    "verify9": 39.883,
+    "verify13": 40.109,
+    "verify16": 40.124
+   },
+   "peak_gb": 57.85,
+   "arms": {
+    "A1_chain_g4": {
+     "tokens": 190,
+     "rounds": 52,
+     "tokens_per_verify": 3.827,
+     "ms_per_token": 18.509,
+     "speedup_vs_plain_fused": 2.072,
+     "speedup_vs_stock_40_6": 2.19,
+     "speedup_vs_exp25_17_0": 0.92,
+     "match": true,
+     "diverge_at": null
+    },
+    "A1_chain_g8": {
+     "tokens": 190,
+     "rounds": 44,
+     "tokens_per_verify": 4.818,
+     "ms_per_token": 21.37,
+     "speedup_vs_plain_fused": 1.795,
+     "speedup_vs_stock_40_6": 1.9,
+     "speedup_vs_exp25_17_0": 0.8,
+     "match": true,
+     "diverge_at": null
+    },
+    "A1_chain_g12": {
+     "tokens": 190,
+     "rounds": 32,
+     "tokens_per_verify": 6.656,
+     "ms_per_token": 19.763,
+     "speedup_vs_plain_fused": 1.941,
+     "speedup_vs_stock_40_6": 2.05,
+     "speedup_vs_exp25_17_0": 0.86,
+     "match": true,
+     "diverge_at": null
+    },
+    "A1_chain_g15": {
+     "tokens": 190,
+     "rounds": 36,
+     "tokens_per_verify": 6.222,
+     "ms_per_token": 25.71,
+     "speedup_vs_plain_fused": 1.492,
+     "speedup_vs_stock_40_6": 1.58,
+     "speedup_vs_exp25_17_0": 0.66,
+     "match": true,
+     "diverge_at": null
+    },
+    "A2_hier_g8_d3_k4": {
+     "tokens": 190,
+     "rounds": 52,
+     "tokens_per_verify": 3.942,
+     "ms_per_token": 16.919,
+     "speedup_vs_plain_fused": 2.267,
+     "speedup_vs_stock_40_6": 2.4,
+     "speedup_vs_exp25_17_0": 1.0,
+     "match": true,
+     "diverge_at": null
+    },
+    "A2_hier_g8_d4_k4": {
+     "tokens": 190,
+     "rounds": 40,
+     "tokens_per_verify": 5.05,
+     "ms_per_token": 14.31,
+     "speedup_vs_plain_fused": 2.68,
+     "speedup_vs_stock_40_6": 2.84,
+     "speedup_vs_exp25_17_0": 1.19,
+     "match": true,
+     "diverge_at": null
+    },
+    "A2_hier_g12_d4_k4": {
+     "tokens": 190,
+     "rounds": 32,
+     "tokens_per_verify": 6.781,
+     "ms_per_token": 11.482,
+     "speedup_vs_plain_fused": 3.34,
+     "speedup_vs_stock_40_6": 3.54,
+     "speedup_vs_exp25_17_0": 1.48,
+     "match": true,
+     "diverge_at": null
+    },
+    "A2_hier_g12_d5_k4": {
+     "tokens": 190,
+     "rounds": 32,
+     "tokens_per_verify": 6.656,
+     "ms_per_token": 12.536,
+     "speedup_vs_plain_fused": 3.059,
+     "speedup_vs_stock_40_6": 3.24,
+     "speedup_vs_exp25_17_0": 1.36,
+     "match": true,
+     "diverge_at": null
+    },
+    "A2_hier_g15_d5_k4": {
+     "tokens": 190,
+     "rounds": 32,
+     "tokens_per_verify": 6.344,
+     "ms_per_token": 12.526,
+     "speedup_vs_plain_fused": 3.062,
+     "speedup_vs_stock_40_6": 3.24,
+     "speedup_vs_exp25_17_0": 1.36,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_chain_g8": {
+     "tokens": 190,
+     "rounds": 44,
+     "tokens_per_verify": 4.614,
+     "ms_per_token": 20.135,
+     "speedup_vs_plain_fused": 1.905,
+     "speedup_vs_stock_40_6": 2.02,
+     "speedup_vs_exp25_17_0": 0.84,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_chain_g12": {
+     "tokens": 190,
+     "rounds": 40,
+     "tokens_per_verify": 5.15,
+     "ms_per_token": 24.222,
+     "speedup_vs_plain_fused": 1.583,
+     "speedup_vs_stock_40_6": 1.68,
+     "speedup_vs_exp25_17_0": 0.7,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_chain_g15": {
+     "tokens": 190,
+     "rounds": 40,
+     "tokens_per_verify": 5.15,
+     "ms_per_token": 26.163,
+     "speedup_vs_plain_fused": 1.466,
+     "speedup_vs_stock_40_6": 1.55,
+     "speedup_vs_exp25_17_0": 0.65,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_hier_g8_d3_k4": {
+     "tokens": 190,
+     "rounds": 52,
+     "tokens_per_verify": 3.827,
+     "ms_per_token": 16.236,
+     "speedup_vs_plain_fused": 2.362,
+     "speedup_vs_stock_40_6": 2.5,
+     "speedup_vs_exp25_17_0": 1.05,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_hier_g8_d4_k4": {
+     "tokens": 190,
+     "rounds": 44,
+     "tokens_per_verify": 4.614,
+     "ms_per_token": 15.003,
+     "speedup_vs_plain_fused": 2.556,
+     "speedup_vs_stock_40_6": 2.71,
+     "speedup_vs_exp25_17_0": 1.13,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_hier_g12_d4_k4": {
+     "tokens": 190,
+     "rounds": 40,
+     "tokens_per_verify": 5.15,
+     "ms_per_token": 13.661,
+     "speedup_vs_plain_fused": 2.807,
+     "speedup_vs_stock_40_6": 2.97,
+     "speedup_vs_exp25_17_0": 1.24,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_hier_g12_d5_k4": {
+     "tokens": 190,
+     "rounds": 40,
+     "tokens_per_verify": 5.15,
+     "ms_per_token": 14.828,
+     "speedup_vs_plain_fused": 2.587,
+     "speedup_vs_stock_40_6": 2.74,
+     "speedup_vs_exp25_17_0": 1.15,
+     "match": true,
+     "diverge_at": null
+    },
+    "A3_skip4L_hier_g15_d5_k4": {
+     "tokens": 190,
+     "rounds": 40,
+     "tokens_per_verify": 5.225,
+     "ms_per_token": 14.832,
+     "speedup_vs_plain_fused": 2.586,
+     "speedup_vs_stock_40_6": 2.74,
+     "speedup_vs_exp25_17_0": 1.15,
+     "match": true,
+     "diverge_at": null
+    },
+    "B_head25_plain": {
+     "ms_per_token": 15.08,
+     "speedup_vs_stock_40_6": 2.69,
+     "parts": {
+      "plain": 14.419,
+      "draft": 4.579,
+      "verify13": 14.841
+     }
+    },
+    "B_head25_hier_g8_d3": {
+     "tokens": 175,
+     "rounds": 44,
+     "tokens_per_verify": 4.045,
+     "ms_per_token": 7.247,
+     "speedup_vs_plain_fused": 2.081,
+     "speedup_vs_stock_40_6": 5.6,
+     "speedup_vs_exp25_17_0": 2.35,
+     "match": false,
+     "diverge_at": 44
+    },
+    "B_head25_hier_g8_d4": {
+     "tokens": 175,
+     "rounds": 36,
+     "tokens_per_verify": 5.056,
+     "ms_per_token": 6.889,
+     "speedup_vs_plain_fused": 2.189,
+     "speedup_vs_stock_40_6": 5.89,
+     "speedup_vs_exp25_17_0": 2.47,
+     "match": false,
+     "diverge_at": 44
+    },
+    "B_head25_hier_g12_d4": {
+     "tokens": 169,
+     "rounds": 32,
+     "tokens_per_verify": 5.531,
+     "ms_per_token": 6.352,
+     "speedup_vs_plain_fused": 2.374,
+     "speedup_vs_stock_40_6": 6.39,
+     "speedup_vs_exp25_17_0": 2.68,
+     "match": false,
+     "diverge_at": 44
+    }
+   },
+   "skip_layer": [
+    10,
+    3,
+    5,
+    8
+   ],
+   "skip_mlp": [],
+   "parts_skip": {
+    "plain": 38.194,
+    "draft": 5.175,
+    "verify9": 39.999,
+    "verify13": 39.914,
+    "verify16": 40.14
+   }
+  }
+ ],
+ "facts": {
+  "A_plain_dense": {
+   "needle": 3,
+   "facts": 17,
+   "tot_p": 5,
+   "tot_f": 20,
+   "ms_list": [
+    44.843,
+    46.495,
+    46.352,
+    46.415,
+    45.732
+   ],
+   "tpv_list": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rows": [
+    {
+     "idx": 6,
+     "needle": true,
+     "facts": [
+      {
+       "depth": 0.15,
+       "correct": true,
+       "answer": "628419",
+       "output": " The ticket number for the Yukon ferry is 628419."
+      },
+      {
+       "depth": 0.35,
+       "correct": false,
+       "answer": "549114",
+       "output": " The access code for the white locker is 412453."
+      },
+      {
+       "depth": 0.8,
+       "correct": false,
+       "answer": "412453",
+       "output": " The PIN for the Jupiter account is 975831."
+      },
+      {
+       "depth": 0.55,
+       "correct": true,
+       "answer": "975831",
+       "output": " The serial number of the heron printer is 975831."
+      }
+     ],
+     "facts_hit": 2,
+     "gen_tokens": 64,
+     "ms_per_token": 44.843,
+     "tokens_per_verify": 1.0
+    },
+    {
+     "idx": 7,
+     "needle": false,
+     "facts": [
+      {
+       "depth": 0.15,
+       "correct": true,
+       "answer": "259125",
+       "output": " The ticket number for the Loire ferry is 259125."
+      },
+      {
+       "depth": 0.35,
+       "correct": true,
+       "answer": "764985",
+       "output": " The serial number of the bison printer is 764985."
+      },
+      {
+       "depth": 0.55,
+       "correct": true,
+       "answer": "613242",
+       "output": " The access code for the silver locker is 613242."
+      },
+      {
+       "depth": 0.8,
+       "correct": true,
+       "answer": "363339",
+       "output": " The PIN for the Mars account is 363339."
+      }
+     ],
+     "facts_hit": 4,
+     "gen_tokens": 63,
+     "ms_per_token": 46.495,
+     "tokens_per_verify": 1.0
+    },
+    {
+     "idx": 8,
+     "needle": false,
+     "facts": [
+      {
+       "depth": 0.55,
+       "correct": true,
+       "answer": "150265",
+       "output": " The serial number of the badger printer is 150265."
+      },
+      {
+       "depth": 0.35,
+       "correct": true,
+       "answer": "317698",
+       "output": " The PIN for the Mars account is 317698."
+      },
+      {
+       "depth": 0.8,
+       "correct": true,
+       "answer": "786608",
+       "output": " The access code for the yellow locker is 786608."
+      },
+      {
+       "depth": 0.15,
+       "correct": true,
+       "answer": "226989",
+       "output": " The ticket number for the Murray ferry is 226989."
+      }
+     ],
+     "facts_hit": 4,
+     "gen_tokens": 62,
+     "ms_per_token": 46.352,
+     "tokens_per_verify": 1.0
+    },
+    {
+     "idx": 9,
+     "needle": true,
+     "facts": [
+      {
+       "depth": 0.55,
+       "correct": true,
+       "answer": "765562",
+       "output": " The PIN for the Neptune account is 765562."
+      },
+      {
+       "depth": 0.8,
+       "correct": true,
+       "answer": "225177",
+       "output": " The access code for the purple locker is 225177."
+      },
+      {
+       "depth": 0.15,
+       "correct": true,
+       "answer": "815890",
+       "output": " The ticket number for the Danube ferry is 815890."
+      },
+      {
+       "depth": 0.35,
+       "correct": false,
+       "answer": "765665",
+       "output": " The serial number of the gecko printer is 765562."
+      }
+     ],
+     "facts_hit": 3,
+     "gen_tokens": 63,
+     "ms_per_token": 46.415,
+     "tokens_per_verify": 1.0
+    },
+    {
+     "idx": 10,
+     "needle": true,
+     "facts": [
+      {
+       "depth": 0.35,
+       "correct": true,
+       "answer": "215373",
+       "output": " The ticket number for the Indus ferry is 215373."
+      },
+      {
+       "depth": 0.8,
+       "correct": true,
+       "answer": "392827",
+       "output": " The PIN for the Mercury account is 392827."
+      },
+      {
+       "depth": 0.15,
+       "correct": true,
+       "answer": "178438",
+       "output": " The access code for the purple locker is 178438."
+      },
+      {
+       "depth": 0.55,
+       "correct": true,
+       "answer": "218900",
+       "output": " The serial number of the gecko printer is 218900."
+      }
+     ],
+     "facts_hit": 4,
+     "gen_tokens": 62,
+     "ms_per_token": 45.732,
+     "tokens_per_verify": 1.0
+    }
+   ],
+   "mean_ms_per_token": 45.967,
+   "mean_tpv": 1.0
+  },
+  "A2_fastspec_lossless": {
+   "needle": 3,
+   "facts": 17,
+   "tot_p": 5,
+   "tot_f": 20,
+   "ms_list": [
+    15.395,
+    15.781,
+    15.993,
+    15.81,
+    15.854
+   ],
+   "tpv_list": [
+    10.133,
+    10.133,
+    9.933,
+    9.733,
+    10.133
+   ],
+   "rows": [
+    {
+     "idx": 6,
+     "needle": true,
+     "facts": [
+      {
+       "depth": 0.15,
+       "correct": true,
+       "answer": "628419",
+       "output": " The ticket number for the Yukon ferry is 628419."
+      },
+      {
+       "depth": 0.35,
+       "correct": false,
+       "answer": "549114",
+       "output": " The access code for the white locker is 412453."
+      },
+      {
+       "depth": 0.8,
+       "correct": false,
+       "answer": "412453",
+       "output": " The PIN for the Jupiter account is 975831."
+      },
+      {
+       "depth": 0.55,
+       "correct": true,
+       "answer": "975831",
+       "output": " The serial number of the heron printer is 975831."
+      }
+     ],
+     "facts_hit": 2,
+     "gen_tokens": 64,
+     "ms_per_token": 15.395,
+     "tokens_per_verify": 10.133
+    },
+    {
+     "idx": 7,
+     "needle": false,
+     "facts": [
+      {
+       "depth": 0.15,
+       "correct": true,
+       "answer": "259125",
+       "output": " The ticket number for the Loire ferry is 259125."
+      },
+      {
+       "depth": 0.35,
+       "correct": true,
+       "answer": "764985",
+       "output": " The serial number of the bison printer is 764985."
+      },
+      {
+       "depth": 0.55,
+       "correct": true,
+       "answer": "613242",
+       "output": " The access code for the silver locker is 613242."
+      },
+      {
+       "depth": 0.8,
+       "correct": true,
+       "answer": "363339",
+       "output": " The PIN for the Mars account is 363339."
+      }
+     ],
+     "facts_hit": 4,
+     "gen_tokens": 63,
+     "ms_per_token": 15.781,
+     "tokens_per_verify": 10.133
+    },
+    {
+     "idx": 8,
+     "needle": false,
+     "facts": [
+      {
+       "depth": 0.55,
+       "correct": true,
+       "answer": "150265",
+       "output": " The serial number of the badger printer is 150265."
+      },
+      {
+       "depth": 0.35,
+       "correct": true,
+       "answer": "317698",
+       "output": " The PIN for the Mars account is 317698."
+      },
+      {
+       "depth": 0.8,
+       "correct": true,
+       "answer": "786608",
+       "output": " The access code for the yellow locker is 786608."
+      },
+      {
+       "depth": 0.15,
+       "correct": true,
+       "answer": "226989",
+       "output": " The ticket number for the Murray ferry is 226989."
+      }
+     ],
+     "facts_hit": 4,
+     "gen_tokens": 62,
+     "ms_per_token": 15.993,
+     "tokens_per_verify": 9.933
+    },
+    {
+     "idx": 9,
+     "needle": true,
+     "facts": [
+      {
+       "depth": 0.55,
+       "correct": true,
+       "answer": "765562",
+       "output": " The PIN for the Neptune account is 765562."
+      },
+      {
+       "depth": 0.8,
+       "correct": true,
+       "answer": "225177",
+       "output": " The access code for the purple locker is 225177."
+      },
+      {
+       "depth": 0.15,
+       "correct": true,
+       "answer": "815890",
+       "output": " The ticket number for the Danube ferry is 815890."
+      },
+      {
+       "depth": 0.35,
+       "correct": false,
+       "answer": "765665",
+       "output": " The serial number of the gecko printer is 765562."
+      }
+     ],
+     "facts_hit": 3,
+     "gen_tokens": 63,
+     "ms_per_token": 15.81,
+     "tokens_per_verify": 9.733
+    },
+    {
+     "idx": 10,
+     "needle": true,
+     "facts": [
+      {
+       "depth": 0.35,
+       "correct": true,
+       "answer": "215373",
+       "output": " The ticket number for the Indus ferry is 215373."
+      },
+      {
+       "depth": 0.8,
+       "correct": true,
+       "answer": "392827",
+       "output": " The PIN for the Mercury account is 392827."
+      },
+      {
+       "depth": 0.15,
+       "correct": true,
+       "answer": "178438",
+       "output": " The access code for the purple locker is 178438."
+      },
+      {
+       "depth": 0.55,
+       "correct": true,
+       "answer": "218900",
+       "output": " The serial number of the gecko printer is 218900."
+      }
+     ],
+     "facts_hit": 4,
+     "gen_tokens": 62,
+     "ms_per_token": 15.854,
+     "tokens_per_verify": 10.133
+    }
+   ],
+   "mean_ms_per_token": 15.767,
+   "mean_tpv": 10.013
+  }
+ }
+}
