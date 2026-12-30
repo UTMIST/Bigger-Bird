@@ -30,21 +30,21 @@ from omegaconf import OmegaConf
 from pathlib import Path
 
 # Import all experiment models
-from experiments.exp_1_deepseek_topk.model import PatchedModel as DeepSeekModel
-from experiments.exp_2_lightning_hybrid.model import PatchedModel as LightningModel
-from experiments.exp_3_dynamic_globals.model import PatchedModel as DynamicGlobalsModel
-from experiments.exp_4_pbs_attn.model import PatchedModel as PBSModel
-from experiments.exp_5_bigger_bird.model import PatchedModel as BiggerBirdModel
-from experiments.exp_6_deepseek_pbs.model import PatchedModel as DeepSeekPBSModel
-from experiments.exp_7_layer_adaptive.model import PatchedModel as LayerAdaptiveModel
-from experiments.exp_8_token_drop.model import PatchedModel as TokenDropModel
-from experiments.exp_9_attn_specul.model import PatchedModel as AttnSpeculModel
-from experiments.exp_10_gqa_sparse.model import PatchedModel as GQASparseModel
-from experiments.exp_11_nsa.model import PatchedModel as NSAModel
-from experiments.exp_12_s2_hhst.model import PatchedModel as S2HHSTModel
-from experiments.exp_13_dynamic_context.model import PatchedModel as DynamicContextModel
-from experiments.exp_14_token_drop_deepseek.model import PatchedModel as TokenDropDeepSeekModel
-from experiments.exp_15_bigger_bird.model_wrapper import PatchedModel as BiggerBirdProperModel
+from archive.experiments.exp_1_deepseek_topk.model import PatchedModel as DeepSeekModel
+from archive.experiments.exp_2_lightning_hybrid.model import PatchedModel as LightningModel
+from archive.experiments.exp_3_dynamic_globals.model import PatchedModel as DynamicGlobalsModel
+from archive.experiments.exp_4_pbs_attn.model import PatchedModel as PBSModel
+from archive.experiments.exp_5_bigger_bird.model import PatchedModel as BiggerBirdModel
+from archive.experiments.exp_6_deepseek_pbs.model import PatchedModel as DeepSeekPBSModel
+from archive.experiments.exp_7_layer_adaptive.model import PatchedModel as LayerAdaptiveModel
+from archive.experiments.exp_8_token_drop.model import PatchedModel as TokenDropModel
+from archive.experiments.exp_9_attn_specul.model import PatchedModel as AttnSpeculModel
+from archive.experiments.exp_10_gqa_sparse.model import PatchedModel as GQASparseModel
+from archive.experiments.exp_11_nsa.model import PatchedModel as NSAModel
+from archive.experiments.exp_12_s2_hhst.model import PatchedModel as S2HHSTModel
+from archive.experiments.exp_13_dynamic_context.model import PatchedModel as DynamicContextModel
+from archive.experiments.exp_14_token_drop_deepseek.model import PatchedModel as TokenDropDeepSeekModel
+from archive.experiments.exp_15_bigger_bird.model_wrapper import PatchedModel as BiggerBirdProperModel
 
 CONFIG_DIR = Path(__file__).parent / "configs"
 
@@ -219,7 +219,7 @@ Examples:
         print(f"Extending position embeddings from {base_model.config.max_position_embeddings} -> {compute['max_length']} tokens")
         if args.exp == 15:
             # BigBird-RoBERTa uses its own embedding extension
-            from experiments.exp_15_bigger_bird.model_wrapper import extend_bigbird_embeddings
+            from archive.experiments.exp_15_bigger_bird.model_wrapper import extend_bigbird_embeddings
             base_model = extend_bigbird_embeddings(base_model, compute["max_length"])
         else:
             extend_position_embeddings(base_model, compute["max_length"])
