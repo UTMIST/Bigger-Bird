@@ -1,9 +1,9 @@
 """Stage D.2 / E.2 report (BUDGET_RD.md): a new arm at 4M (default per-tile routes; e.g. v3_evict_loop2), paired with
 the stage C results on the same seeded prompts.
 
-  python -m modal_rd.stage_d_4m <results dir> [arm]
+  python -m experiments.prefill.stage_d_4m <results dir> [arm]
 
-Rows merge per (task, idx, tokens) with modal_rd.stage_c_report.load (first result per arm wins; stage C files first).
+Rows merge per (task, idx, tokens) with experiments.prefill.stage_c_report.load (first result per arm wins; stage C files first).
 Variable tracking: d2_vt_4m_* (fixed + tile routes) and h2_vt_4m_* (fixed, sqrt(n), ...). Multikey: d2_mk_4m_* (tile
 routes) and the stage C 4M files (dense teacher-forced answer, fixed, sqrt(n)). Exact answers per arm and the paired
 sign test of tile routes against fixed.
@@ -12,8 +12,8 @@ import sys
 from pathlib import Path
 from statistics import mean
 
-from modal_rd.budget_factorial import sign_p
-from modal_rd.stage_c_report import bucket, load, value_correct
+from experiments.prefill.budget_factorial import sign_p
+from experiments.prefill.stage_c_report import bucket, load, value_correct
 
 ARMS = [("dense", "dense"), ("v3_evict", "fixed"), ("v3tile_evict", "fixed + tile routes"),
         ("v3sqrt_evict", "sqrt(n)"), ("v3sqrttile_evict", "sqrt(n) + tile routes"), ("v3_evict_loop2", "fixed + loop K=2")]

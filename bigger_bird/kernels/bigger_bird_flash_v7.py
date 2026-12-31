@@ -25,7 +25,7 @@ import torch
 import triton
 import triton.language as tl
 
-from kernels.bigger_bird_flash_v6 import _ensure_allocator, _masked, bigger_bird_flash_v6
+from bigger_bird.kernels.bigger_bird_flash_v6 import _ensure_allocator, _masked, bigger_bird_flash_v6
 
 
 @triton.jit
@@ -149,7 +149,7 @@ def compact_routes(k, v, indices, *, n, t, num_heads, kv_groups, window, block_m
 def bigger_bird_flash_v7(q, k, v, indices, *, front=64, window=256, num_heads=32, route_chunk=None, kv_groups=1,
                          scale=1.0, block_m=64, block_n=64, num_warps=4, num_stages=2, token_mask=None,
                          tma=False, ws=False, out=None):
-    """Drop-in for kernels.bigger_bird_flash_v6.bigger_bird_flash_v6. Shared routes only: several routing groups
+    """Drop-in for bigger_bird.kernels.bigger_bird_flash_v6.bigger_bird_flash_v6. Shared routes only: several routing groups
     (route_chunk < n) are passed on to v6 unchanged."""
     if token_mask is not None:
         raise ValueError("v7 kernel has no token_mask")

@@ -18,9 +18,9 @@ and KV-head pooling (`decodeonly`); anchors and head maps come from the Phase 0 
   evict_1m  v3 + eviction at ~979K tokens (Thomas's calibrated niah_multikey_1 size), CPU embeddings, no warm-up,
             keeping 65536 routed keys per KV head (--evict-keep N for another budget):
             followup_fact (needle first, fact second), the control with the fact first, and long answers
-  fp8       FP8 weights + activations (modal_rd/fp8.py): BF16 vs FP8 linear-layer timing and last-logit agreement
+  fp8       FP8 weights + activations (bigger_bird/runtime/fp8.py): BF16 vs FP8 linear-layer timing and last-logit agreement
             on a 16K prompt, then (FP8) Thomas's 30 single-needle prompts with v3 and the graph stage arms
-  turbo_1m  v3 with no eviction over a TurboQuant-style compressed full cache (modal_rd/turbo_kv.py, --kv-bits,
+  turbo_1m  v3 with no eviction over a TurboQuant-style compressed full cache (bigger_bird/attention/turbo_kv.py, --kv-bits,
             evenly spaced codebook) on the evict_1m prompts and tests
   offload_1m  exp 21 (decode window 1024 + routed 1024) with the CPU-offloaded KV cache (offload_cache.py) on the
             evict_1m prompts and tests, for a full-cache vs eviction comparison at ~1M; needs BB_MEMORY_MB~200000
@@ -43,8 +43,8 @@ ATTN = {"sink": 64, "window": 16384, "vertical": 512, "exact_tail": 256}
 def turbo_selfcheck():
     """Fused compressed-cache decode vs dequantize-then-attend on this GPU; stops the run on a mismatch."""
     import torch
-    from kernels.turbo_decode import turbo_decode
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.kernels.turbo_decode import turbo_decode
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     torch.manual_seed(0)
     for bits in (4, 3):
         tq = TurboQuantizer(128, bits, "cuda")
@@ -66,10 +66,10 @@ def fp8_checks(loaded, path, nbytes):
     one NIAH prompt; then quantizes the loaded model in place (install_fp8)."""
     import torch
     from experiments.exp_21_kascade.bench_decode import graphed
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import FP8Linear, install_fp8
-    from modal_rd.model_config import tokenize_prompt
-    from modal_rd.niah import prepare_task
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import FP8Linear, install_fp8
+    from bigger_bird.runtime.model_config import tokenize_prompt
+    from bigger_bird.eval.niah import prepare_task
     tok, model = loaded
     layer = model.model.layers[0]
     base = getattr(layer.self_attn, "_rd_base", layer.self_attn)
@@ -106,7 +106,7 @@ def main():
     p.add_argument("--decode", default="dw1024:dv1024", help="offload_1m: exp 21 decode flags, e.g. dw1024:dv8192:sp8")
     p.add_argument("--evict-keep", type=int, default=0, help="evict_1m: routed keys kept per KV head (default 65536)")
     p.add_argument("--kv-bits", type=int, default=4, help="turbo_1m: bits per value of the compressed full cache")
-    p.add_argument("--fp8", action="store_true", help="FP8 weights (modal_rd/fp8.py) for every stage")
+    p.add_argument("--fp8", action="store_true", help="FP8 weights (bigger_bird/runtime/fp8.py) for every stage")
     p.add_argument("--tests", default="followup_fact,followup_fact_first,long", help="1M stages: which tests to run")
     p.add_argument("--smoke", action="store_true")
     p.add_argument("--smoke-bytes", default="64000", help="smoke prompt size (32000 ~ 8K tokens fits a 10 GB GPU)")
@@ -124,7 +124,7 @@ def main():
         nbytes, n, suffix = a.smoke_bytes, 1, "_smoke"
     loaded = (load_tok(MODEL), load_model())
     if a.fp8:
-        from modal_rd.fp8 import install_fp8
+        from bigger_bird.runtime.fp8 import install_fp8
         install_fp8(loaded[1])
     exp21 = f"{a.anchors}:remap:pool:decodeonly"
     common = ["--map-tag", a.map_tag, "--attn", json.dumps(attn), "--bytes", nbytes]
@@ -168,8 +168,8 @@ def main():
                                   *(["--max-new", "48"] if a.smoke and mode == "long" else []),
                                   "--tag", f"nemotron_graph_evict_{mode}_128k{suffix}"], loaded)
         elif stage in ("evict_1m", "offload_1m", "turbo_1m"):
-            import modal_rd.hard_1m_pilot  # noqa: F401  (installs the fast byte decoder for ~4.8 MB prompts)
-            from modal_rd.cpu_embed import install_cpu_embedding
+            import experiments.prefill.hard_1m_pilot  # noqa: F401  (installs the fast byte decoder for ~4.8 MB prompts)
+            from bigger_bird.runtime.cpu_embed import install_cpu_embedding
             install_cpu_embedding(loaded[1])
             keep_1m = a.evict_keep or 65536            # 1M follow-up facts: 85 of 100 vs 62 for the 128K default (16384)
             attn_1m = {**ATTN, **({"evict_keep": keep_1m} if stage == "evict_1m" else {})}

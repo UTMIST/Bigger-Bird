@@ -7,8 +7,8 @@ from pathlib import Path
 import modal
 from experiments.exp_20_sota_long_context.run import Prompter
 from experiments.exp_20_sota_long_context.tasks import load_task
-from modal_rd.model_config import MODEL_ID, NEMOTRON_ID, model_metadata
-from modal_rd.niah import load_tokenizer
+from bigger_bird.runtime.model_config import MODEL_ID, NEMOTRON_ID, model_metadata
+from bigger_bird.eval.niah import load_tokenizer
 
 
 def main():

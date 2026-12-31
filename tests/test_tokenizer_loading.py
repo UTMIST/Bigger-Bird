@@ -6,7 +6,7 @@ transformers 5.x ``AutoTokenizer`` maps this checkpoint to a SentencePiece-style
 
 import os
 
-from eval.ruler_llama.run_generative import load_tokenizer
+from bigger_bird.eval.ruler_llama.run_generative import load_tokenizer
 
 MODEL = os.environ.get("R1_TOKENIZER_PATH", "deepseek-ai/DeepSeek-R1-Distill-Llama-8B")
 

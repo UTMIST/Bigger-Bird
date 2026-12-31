@@ -7,7 +7,7 @@
 #SBATCH --output=/scratch/%u/sweep_ruler_causal_%j.out
 
 # RULER niah sweep with REAL causal sparse attention (no dense fallback)
-# Usage: sbatch --export=EXPS="0 1 2",SEQS="4096 8192" scripts/sweep_ruler_causal_sparse.sh
+# Usage: sbatch --export=EXPS="0 1 2",SEQS="4096 8192" archive/scripts/sweep_ruler_causal_sparse.sh
 # Defaults: all 16 experiments, 4K-128K
 
 set -euo pipefail
@@ -33,7 +33,7 @@ run_ruler() {
         return 0
     fi
     echo "=== RULER niah | exp $exp | seq $seq | $(date -Iseconds) ==="
-    if python -m eval.ruler_llama.run_generative \
+    if python -m bigger_bird.eval.ruler_llama.run_generative \
         --task niah --exp "$exp" --seq "$seq" --depth 0.5 \
         --eval-samples $EVAL_SAMPLES --max-examples $MAX_EXAMPLES \
         2>&1 | tail -8; then

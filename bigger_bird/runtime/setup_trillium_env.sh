@@ -4,10 +4,10 @@
 #
 #   ssh …@trillium-gpu.scinet.utoronto.ca   # GPU login preferred
 #   cd /scratch/rneilalu/utmist-bigger-bird
-#   bash scripts/setup_trillium_env.sh
+#   bash bigger_bird/runtime/setup_trillium_env.sh
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 
 # Needed if you logged in with: bash --noprofile --norc
@@ -63,4 +63,4 @@ PY
 
 echo
 echo "Done. Submit with:"
-echo "  sbatch --time=12:00:00 --export=ALL,TRACK=lra scripts/run_evals_trillium.sbatch"
+echo "  sbatch --time=12:00:00 --export=ALL,TRACK=lra bigger_bird/runtime/run_evals_trillium.sbatch"

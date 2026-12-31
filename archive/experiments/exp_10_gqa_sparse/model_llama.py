@@ -19,13 +19,13 @@ import os
 import torch
 import torch.nn as nn
 
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaSparseAttention,
     patch_llama,
     LlamaPatchedModel,
     apply_lora,
 )
-from sparse_attn_utils import (
+from bigger_bird.attention.sparse_attn_utils import (
     effective_top_k,
     head_shared_topk_indices,
     last_query_topk_indices,

@@ -1,4 +1,4 @@
-"""Bigger Bird sparse prefill kernel, v6: same attention as kernels/bigger_bird_flash.py, faster window loop.
+"""Bigger Bird sparse prefill kernel, v6: same attention as bigger_bird/kernels/bigger_bird_flash.py, faster window loop.
 
 For a query tile [q0, q0 + BM) the window keys [max(front, q0 - W + 1), q0 + BM - 1] split into
   * a lower ramp and the causal diagonal, where per-row masks are needed (about (2 BM) / BN tiles), and
@@ -124,7 +124,7 @@ def _attention_v6(Q, K, V, IDX, OUT,
 def bigger_bird_flash_v6(q, k, v, indices, *, front=64, window=256, num_heads=32, route_chunk=None, kv_groups=1,
                          scale=1.0, block_m=64, block_n=64, num_warps=4, num_stages=2, token_mask=None,
                          tma=False, ws=False, out=None):
-    """Drop-in for kernels.bigger_bird_flash.bigger_bird_flash (token_mask must be None)."""
+    """Drop-in for bigger_bird.kernels.bigger_bird_flash.bigger_bird_flash (token_mask must be None)."""
     if token_mask is not None:
         raise ValueError("v6 kernel has no token_mask")
     if not q.is_cuda or q.dtype not in (torch.float16, torch.bfloat16):

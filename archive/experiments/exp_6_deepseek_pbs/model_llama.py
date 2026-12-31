@@ -18,12 +18,12 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaSparseAttention,
     LlamaPatchedModel,
     apply_lora,
 )
-from sparse_attn_utils import (
+from bigger_bird.attention.sparse_attn_utils import (
     effective_top_k,
     last_query_block_topk_indices,
     causal_sparse_attention,

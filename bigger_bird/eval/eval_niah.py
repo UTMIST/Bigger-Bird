@@ -3,12 +3,12 @@
 Every arm: same prompts, BF16, greedy, max_new_tokens=10, KV cache on.
 Prefill = first full-context forward (CUDA events). Sparse arms use sparse
 prefill + exact cached decode. `--graph` decodes with a captured CUDA graph
-(modal_rd/graph_decode.py: same greedy tokens, no per-token Python overhead).
+(bigger_bird/attention/graph_decode.py: same greedy tokens, no per-token Python overhead).
 `--warm all` runs every prompt once untimed first (Triton specialises on sequence
 length), then times the same prompts.
 
-  python -m modal_rd.eval_niah --arm dense --bytes 512000 --n 6
-  python -m modal_rd.eval_niah --arm vs --attn '{"window":4096,"vertical":2048}' --bytes 512000 --n 6
+  python -m bigger_bird.eval.eval_niah --arm dense --bytes 512000 --n 6
+  python -m bigger_bird.eval.eval_niah --arm vs --attn '{"window":4096,"vertical":2048}' --bytes 512000 --n 6
 """
 import argparse
 import json
@@ -21,15 +21,15 @@ import torch
 from torch.nn.attention import SDPBackend, sdpa_kernel
 from transformers import AutoModelForCausalLM
 
-from modal_rd import attention as rd
-from modal_rd.cpu_embed import install_cpu_embedding
-from modal_rd.fused import apply_speed_options
-from modal_rd.inplace_residual import install_inplace_residual
-from modal_rd.graph_decode import graph_generate
-from modal_rd.kv_int8 import make_int8_cache
-from modal_rd.mlp_chunk import install_chunked_mlp
-from modal_rd.niah import MODEL_PATH, load_tokenizer, prepare_task
-from modal_rd.model_config import MAX_CONTEXT, model_metadata, tokenize_prompt
+from bigger_bird.attention import attention as rd
+from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+from bigger_bird.runtime.fused import apply_speed_options
+from bigger_bird.runtime.inplace_residual import install_inplace_residual
+from bigger_bird.attention.graph_decode import graph_generate
+from bigger_bird.attention.kv_int8 import make_int8_cache
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+from bigger_bird.eval.niah import MODEL_PATH, load_tokenizer, prepare_task
+from bigger_bird.runtime.model_config import MAX_CONTEXT, model_metadata, tokenize_prompt
 
 RESULTS = Path(os.environ.get("BB_RESULTS", "/vol/results"))   # Trillium: $SCRATCH/... (no /vol)
 
@@ -128,13 +128,13 @@ def main():
     p.add_argument("--attn", default="{}")
     p.add_argument("--dense-layers", default="")
     p.add_argument("--kv-int8", action="store_true", help="store the KV cache as INT8 (per token per KV head)")
-    p.add_argument("--graph", action="store_true", help="CUDA-graph decode (modal_rd/graph_decode.py; not with --kv-int8)")
+    p.add_argument("--graph", action="store_true", help="CUDA-graph decode (bigger_bird/attention/graph_decode.py; not with --kv-int8)")
     p.add_argument("--cpu-embed", action="store_true", help="keep the input embedding table on the CPU (exact, -1.05 GB)")
     p.add_argument("--inplace-residual", action="store_true",
                    help="in-place residual adds (bit-identical; one fewer [n, 4096] tensor at the prefill peak)")
-    p.add_argument("--fused", action="store_true", help="fused Triton RMSNorm / RoPE / SiLU*up (modal_rd/fused.py)")
+    p.add_argument("--fused", action="store_true", help="fused Triton RMSNorm / RoPE / SiLU*up (bigger_bird/runtime/fused.py)")
     p.add_argument("--fp8", default="none", choices=["none", "weight", "w8a8", "w8a8_fast"],
-                   help="FP8 linears (modal_rd/fp8.py): weight-only, or W8A8 prefill GEMMs")
+                   help="FP8 linears (bigger_bird/runtime/fp8.py): weight-only, or W8A8 prefill GEMMs")
     p.add_argument("--mlp-chunk", type=int, default=0, help="run the MLP in slices of this many tokens (0 = off)")
     p.add_argument("--bytes", default="512000")
     p.add_argument("--n", type=int, default=6)

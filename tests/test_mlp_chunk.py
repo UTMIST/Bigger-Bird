@@ -3,7 +3,7 @@ import pytest
 import torch
 from transformers import LlamaConfig, LlamaForCausalLM
 
-from modal_rd.mlp_chunk import install_chunked_mlp
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
 from tests.test_rd_attention_gqa import AllocLog, DEV
 
 

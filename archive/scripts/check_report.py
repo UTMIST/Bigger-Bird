@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Smoke-test report.html's logic in a headless JS engine.
+"""Smoke-test archive/report.html's logic in a headless JS engine.
 
 Runs the page script against a stubbed DOM and Chart.js, exercising every tab
 against every track, so template/regression errors surface without a browser.
 
-    python scripts/check_report.py
+    python archive/scripts/check_report.py
 """
 
 from __future__ import annotations
@@ -112,7 +112,7 @@ JSON.stringify({
 def extract_page_script(html: str) -> str:
     blocks = re.findall(r"<script>(.*?)</script>", html, re.S)
     if not blocks:
-        raise SystemExit("no inline <script> found in report.html")
+        raise SystemExit("no inline <script> found in archive/report.html")
     return blocks[-1]
 
 

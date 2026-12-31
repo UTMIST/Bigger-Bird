@@ -6,9 +6,9 @@
 # 70B-FP8 flagship, edit MODEL_ID / TENSOR_PARALLEL below — nothing else.
 #
 # Usage (inside an salloc'd GPU node):
-#   bash r1/serve.sh                 # default port 8000
-#   PORT=8001 bash r1/serve.sh       # custom port
-#   MODEL_ID=... TENSOR_PARALLEL=4 bash r1/serve.sh   # override model/TP
+#   bash bigger_bird/r1/serve.sh                 # default port 8000
+#   PORT=8001 bash bigger_bird/r1/serve.sh       # custom port
+#   MODEL_ID=... TENSOR_PARALLEL=4 bash bigger_bird/r1/serve.sh   # override model/TP
 set -euo pipefail
 
 # --- One-line config: change these to swap base model -----------------------
@@ -21,7 +21,7 @@ HOST="${HOST:-127.0.0.1}"
 
 # Fall back to HF hub ID if the local snapshot is missing.
 if [ ! -d "$MODEL_PATH" ]; then
-    echo "r1/serve.sh: local snapshot $MODEL_PATH not found, using HF hub id: $MODEL_ID"
+    echo "bigger_bird/r1/serve.sh: local snapshot $MODEL_PATH not found, using HF hub id: $MODEL_ID"
     EFFECTIVE_MODEL="$MODEL_ID"
 else
     EFFECTIVE_MODEL="$MODEL_PATH"
@@ -34,7 +34,7 @@ source /scratch/$USER/r1-venv/bin/activate
 export HF_HOME="${HF_HOME:-/scratch/$USER/hf-cache}"
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
 
-echo "r1/serve.sh: serving $EFFECTIVE_MODEL  (TP=$TENSOR_PARALLEL)  on $HOST:$PORT"
+echo "bigger_bird/r1/serve.sh: serving $EFFECTIVE_MODEL  (TP=$TENSOR_PARALLEL)  on $HOST:$PORT"
 
 exec python -m vllm.entrypoints.openai.api_server \
     --model "$EFFECTIVE_MODEL" \

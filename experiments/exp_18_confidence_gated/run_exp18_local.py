@@ -22,7 +22,7 @@ MODEL_PATH = os.environ.get(
 # ==============================================
 
 # Make sure we can import from the repo
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
 def main():
     parser = argparse.ArgumentParser(description="Exp 18 RULER test (standalone H100)")
@@ -63,7 +63,7 @@ def main():
     ]
 
     # Override model path in the runner
-    import eval.ruler_llama.run_generative as rg
+    import bigger_bird.eval.ruler_llama.run_generative as rg
     rg.MODEL_PATH = args.model_path
 
     rg.main()

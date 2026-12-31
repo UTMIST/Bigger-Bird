@@ -6,7 +6,7 @@
 #   https://huggingface.co/datasets/amodaresi/NoLiMa
 #
 # Usage:
-#   bash scripts/get_nolima_data.sh [DEST_DIR]
+#   bash bigger_bird/runtime/get_nolima_data.sh [DEST_DIR]
 # Default DEST_DIR: ./nolima_data
 set -euo pipefail
 
@@ -37,6 +37,6 @@ done
 
 echo
 echo "Done. Example runs:"
-echo "  python -m eval.nolima.run --task onehop --exp 0 --seq 2048 --size nolima-smoke"
-echo "  python -m eval.nolima.run --task twohop --exp 1 --seq 4096 --depth 0.5"
-echo "  python -m eval.nolima.sweep --tasks onehop,twohop,hard --exps 0,1 --size nolima-smoke"
+echo "  python -m bigger_bird.eval.nolima.run --task onehop --exp 0 --seq 2048 --size nolima-smoke"
+echo "  python -m bigger_bird.eval.nolima.run --task twohop --exp 1 --seq 4096 --depth 0.5"
+echo "  python -m bigger_bird.eval.nolima.sweep --tasks onehop,twohop,hard --exps 0,1 --size nolima-smoke"

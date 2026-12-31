@@ -18,4 +18,4 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export TRITON_CACHE_DIR=/scratch/thomas7/triton-bb-round2-20260928
 mkdir -p "${TRITON_CACHE_DIR}"
 nvidia-smi -L
-python scripts/run_bigger_bird_round2.py confirm --screen-job "${BB_ROUND2_SCREEN_JOB:?}"
+python archive/scripts/run_bigger_bird_round2.py confirm --screen-job "${BB_ROUND2_SCREEN_JOB:?}"

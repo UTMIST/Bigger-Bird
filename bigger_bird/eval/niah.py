@@ -13,10 +13,10 @@ from pathlib import Path
 from tokenizers import processors
 from transformers import PreTrainedTokenizerFast
 
-from eval.lra_llama.lra_llama_dataset import _ids_to_text
-from eval.ruler.ruler_dataset import build_ruler_dataset
+from bigger_bird.eval.lra_llama.lra_llama_dataset import _ids_to_text
+from bigger_bird.eval.ruler.ruler_dataset import build_ruler_dataset
 
-from modal_rd.model_config import (MODEL_DIR as MODEL_PATH, MAX_CONTEXT, MODEL_ID, R1_ID,
+from bigger_bird.runtime.model_config import (MODEL_DIR as MODEL_PATH, MAX_CONTEXT, MODEL_ID, R1_ID,
                                    PROMPT_FORMAT, render_prompt, tokenize_prompt)
 MANIFESTS = Path(__file__).parent / "manifests"
 MANIFEST_KEYS = ("idx", "label", "answer", "tokens", "token_sha256", "source_sha256", "spans", "question_tokens")

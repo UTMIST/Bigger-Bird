@@ -6,8 +6,8 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from kernels import triton_available
-from kernels.band import band_attention
+from bigger_bird.kernels import triton_available
+from bigger_bird.kernels.band import band_attention
 
 
 def _ref_band_attention(

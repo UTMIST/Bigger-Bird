@@ -1,6 +1,6 @@
 """Stage C summary (BUDGET_RD.md): merge lean-prefill runs into one table per context length.
 
-  python -m modal_rd.stage_c_report <dir with c*.json> [tags...]     # markdown table + per-length JSON
+  python -m experiments.prefill.stage_c_report <dir with c*.json> [tags...]     # markdown table + per-length JSON
 
 Per length bucket (128K ... 4M): prompts, dense single-pass prefill (mean), each eviction arm's prefill (mean and
 speedup over dense on the same prompts), exact answers, mean first-token KL vs dense, decode ms/token, cache keys,

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import torch
 
-from kernels.masks import build_gather_key_mask, build_key_mask
+from bigger_bird.kernels.masks import build_gather_key_mask, build_key_mask
 
 
 def test_build_key_mask_from_2d():

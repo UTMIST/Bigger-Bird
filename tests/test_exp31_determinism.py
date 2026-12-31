@@ -21,7 +21,7 @@ def _worker():
     from experiments.exp_31_fast_spec import fused_rows
     from experiments.exp_31_fast_spec.autotune_pin import chosen
     from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     torch.manual_seed(0)
     cfg = LlamaConfig(vocab_size=4096, hidden_size=1024, intermediate_size=2048, num_hidden_layers=2,
                       num_attention_heads=8, num_key_value_heads=2, max_position_embeddings=8192, rms_norm_eps=1e-5)

@@ -5,7 +5,7 @@ T = gamma + 1). Each call is timed as a captured CUDA graph (as the decoder runs
 partial kernel, merge, un-rotation. GB/s = bytes of codes + norms read for [0, n + T) / time.
 
   python -m experiments.exp_25_self_spec.bench_fast_read --n 131072 524288 1048576 --t 1 2 3 4 5 6 7 8 \
-      --out benchmarks/exp_25_self_spec/fast_read_h100.json
+      --out experiments/exp_25_self_spec/results/fast_read_h100.json
 """
 import argparse
 import json
@@ -17,7 +17,7 @@ from triton.testing import do_bench
 
 from experiments.exp_25_self_spec.causal_kernel import causal_decode
 from experiments.exp_25_self_spec.fast_read import fast_causal_decode
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 
 
 def graphed(fn):

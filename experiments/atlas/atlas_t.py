@@ -9,13 +9,13 @@ import time
 
 import numpy as np
 
-from modal_rd.atlas import (
+from experiments.atlas.atlas import (
     MIDDLE, NEUTRAL, PROBE_MAX, mentions, probe, prompt,
 )
-from modal_rd.atlas_blocks import attention_scores, boundaries, layout
-from modal_rd.atlas_index import key
-from modal_rd.atlas_pair import named, pair_plans
-from modal_rd.keyword import words
+from experiments.atlas.atlas_blocks import attention_scores, boundaries, layout
+from experiments.atlas.atlas_index import key
+from experiments.atlas.atlas_pair import named, pair_plans
+from experiments.search.keyword import words
 
 WIDTH = 8
 

@@ -4,8 +4,8 @@ Long-context sweep: baseline vs sparse methods at increasing sequence lengths.
 Shows where sparse attention wins (OOM avoidance + wall-clock speedup).
 
 Usage:
-  python run_long_context_sweep.py --seqs 1024,2048,4096 --exps 0,3,5,8
-  python run_long_context_sweep.py --seqs 2048,4096 --exps 0,5 --grad-checkpoint
+  python archive/run_long_context_sweep.py --seqs 1024,2048,4096 --exps 0,3,5,8
+  python archive/run_long_context_sweep.py --seqs 2048,4096 --exps 0,5 --grad-checkpoint
 """
 
 import sys
@@ -17,7 +17,7 @@ from datetime import datetime
 
 import torch
 
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 EXP_BENCH_DIRS = {
     0: "exp_0_baseline",
@@ -47,7 +47,7 @@ def needs_cpu_for_seq(seq):
 def run_single(exp, seq, train_samples=500, eval_samples=100, grad_checkpoint=False, force_cpu=False, save_weights=False):
     """Run one experiment and return results JSON path or None on failure."""
     cmd = [
-        sys.executable, "run_experiment.py",
+        sys.executable, "archive/run_experiment.py",
         "--exp", str(exp),
         "--size", "long",
         "--seq", str(seq),
@@ -121,7 +121,7 @@ def main():
     parser.add_argument("--grad-checkpoint", action="store_true",
                        help="Enable gradient checkpointing for baseline")
     parser.add_argument("--save-weights", action="store_true",
-                       help="Save model weights to benchmarks/<exp>/weights_<timestamp>/ for later eval")
+                       help="Save model weights to archive/benchmarks/<exp>/weights_<timestamp>/ for later eval")
     parser.add_argument("--skip-baseline-oom", action="store_true",
                        help="If baseline OOMs, skip it and continue sparse runs")
     parser.add_argument("--cpu", action="store_true",

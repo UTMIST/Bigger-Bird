@@ -8,7 +8,7 @@ h100 = pytest.mark.skipif(not H100, reason="Hopper sm_90 required")
 
 
 def _make_cache(hk, cap, d, n, seed=0):
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     g = torch.Generator(device="cpu").manual_seed(seed)
     quant = TurboQuantizer(d, 4, "cuda", seed=0)
     kc = torch.randint(0, 256, (hk, cap, d // 2), generator=g, dtype=torch.uint8).cuda()

@@ -10,11 +10,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 TAG=${1:-h100_130k}
-mkdir -p modal_rd/logs   # excluded from the Modal image, so logging here does not abort the build
+mkdir -p .local/logs   # excluded from the Modal image, so logging here does not abort the build
 for TASKS in lcqa32k,lcqa64k,lcqa128k codedebug lbv2; do
-  modal run --detach modal_rd/app.py --module experiments.exp_20_sota_long_context.run \
-    --args "--tasks $TASKS --max-tokens 130000 --tag $TAG" > "modal_rd/logs/exp20_${TAG}_${TASKS//,/_}.log" 2>&1 &
+  modal run --detach bigger_bird/runtime/app.py --module experiments.exp_20_sota_long_context.run \
+    --args "--tasks $TASKS --max-tokens 130000 --tag $TAG" > ".local/logs/exp20_${TAG}_${TASKS//,/_}.log" 2>&1 &
   sleep 3
 done
 wait
-echo "launched; follow with: tail -f modal_rd/logs/exp20_${TAG}_*.log"
+echo "launched; follow with: tail -f .local/logs/exp20_${TAG}_*.log"

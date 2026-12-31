@@ -1,7 +1,7 @@
 """LongMemEval on one GPU (BUDGET_RD.md stage H): every method on the same prompts, everything logged.
 
-  MODAL_ENVIRONMENT=... BB_MODEL=nemotron4m BB_GPU=B200 modal run --detach modal_rd/app.py \
-      --module modal_rd.longmem_run --args "--start 0 --count 10 --tag lme_pilot"
+  MODAL_ENVIRONMENT=... BB_MODEL=nemotron4m BB_GPU=B200 modal run --detach bigger_bird/runtime/app.py \
+      --module experiments.search.longmem_run --args "--start 0 --count 10 --tag lme_pilot"
 
 A method is a "read": some of the prompt's tokens, read by the model, which answers greedily.
   dense            the whole prompt, full attention
@@ -51,12 +51,12 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from modal_rd import attention as rd
-from modal_rd import longmemeval as lme
-from modal_rd import scale_1m as s1
-from modal_rd.batch_forward import last_logits
-from modal_rd.lean_prefill import lean_prefill, zoom_select
-from modal_rd.looped_decode import LoopDecoder
+from bigger_bird.attention import attention as rd
+from bigger_bird.eval import longmemeval as lme
+from experiments.prefill import scale_1m as s1
+from bigger_bird.runtime.batch_forward import last_logits
+from bigger_bird.attention.lean_prefill import lean_prefill, zoom_select
+from experiments.prefill.looped_decode import LoopDecoder
 
 OUT = Path("/vol/results/lme")
 CHUNK = 65536
@@ -376,10 +376,10 @@ def gate(model, ids, eos):
 def build_model():
     from transformers import AutoModelForCausalLM
 
-    from modal_rd.cpu_embed import install_cpu_embedding
-    from modal_rd.inplace_residual import install_inplace_residual
-    from modal_rd.mlp_chunk import install_chunked_mlp
-    from modal_rd.niah import MODEL_PATH
+    from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+    from bigger_bird.runtime.inplace_residual import install_inplace_residual
+    from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+    from bigger_bird.eval.niah import MODEL_PATH
     model = AutoModelForCausalLM.from_pretrained(MODEL_PATH, dtype=torch.bfloat16, attn_implementation="sdpa",
                                                  low_cpu_mem_usage=True).cuda().eval()
     rd.install(model, "vs", **{k: v for k, v in s1.V3.items() if k != "dense"})
@@ -428,8 +428,21 @@ def sample_gpu(path):
         return None
 
 
+def source_files(root):
+    """Use the same files for the run archive and its recorded hashes."""
+    folders = ("bigger_bird", "experiments/prefill", "experiments/search")
+    return sorted(p for d in folders for p in (root / d).rglob("*.py")
+                  if "results" not in p.relative_to(root).parts)
+
+
+def save_sources(root, dest):
+    with tarfile.open(dest, "w:gz") as tar:
+        for path in source_files(root):
+            tar.add(path, str(path.relative_to(root)))
+
+
 def environment(root):
-    files = sorted(p for d in ("modal_rd", "kernels") for p in (root / d).glob("*.py"))
+    files = source_files(root)
     return {"packages": {d.metadata["Name"]: d.version for d in importlib.metadata.distributions()},
             "python": sys.version, "cuda": torch.version.cuda, "gpu": torch.cuda.get_device_name(0),
             "gpu_gb": torch.cuda.get_device_properties(0).total_memory / 1e9, "cpus": os.cpu_count(),
@@ -446,9 +459,9 @@ def write_json(path, obj):
 
 
 def main():
-    from modal_rd.eval_niah import eos_ids
-    from modal_rd.model_config import model_metadata
-    from modal_rd.niah import load_tokenizer
+    from bigger_bird.eval.eval_niah import eos_ids
+    from bigger_bird.runtime.model_config import model_metadata
+    from bigger_bird.eval.niah import load_tokenizer
     p = argparse.ArgumentParser()
     p.add_argument("--tag", required=True)
     p.add_argument("--split", default="s", choices=list(lme.FILES))
@@ -467,10 +480,8 @@ def main():
         (out / d).mkdir(parents=True, exist_ok=True)
     sys.stdout = Tee(out / f"stdout_{stamp}.txt")
     sampler = sample_gpu(out / f"gpu_{stamp}.txt")
-    root = Path(__file__).resolve().parents[1]
-    with tarfile.open(out / f"source_{stamp}.tar.gz", "w:gz") as tar:
-        for f in sorted(x for d in ("modal_rd", "kernels") for x in (root / d).glob("*.py")):
-            tar.add(f, str(f.relative_to(root)))
+    root = Path(__file__).resolve().parents[2]
+    save_sources(root, out / f"source_{stamp}.tar.gz")
     run = {"args": vars(a), "started": t_start, "dataset": lme.REPO, "file": lme.FILES[a.split], **model_metadata(),
            "arm_fixed": s1.ARMS["v3_evict"], "steps": STEPS, "zoom_rows": s1.ZOOM_R, "reads": READS,
            "checked": CHECKED, "ranked": RANKED, "check_top": CHECK_TOP, "mid": MID, "check": lme.CHECK, "embed": EMBED,

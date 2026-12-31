@@ -1,6 +1,6 @@
 """Fused Triton kernels for the memory-bound parts of a Llama layer at long-context prefill.
 
-The prefill profile at ~127K tokens (modal_rd/prefill_profile.py, H100) spent 1.26 s of 5.73 s in elementwise work
+The prefill profile at ~127K tokens (experiments/prefill/prefill_profile.py, H100) spent 1.26 s of 5.73 s in elementwise work
 done as chains of separate PyTorch kernels: RMSNorm (FP32 upcast, pow, mean, rsqrt, two multiplies), RoPE
 (`x * cos + rotate_half(x) * sin`: a cat, a negation and four products/sums) and SiLU(gate) * up. Each kernel here
 reads its inputs once and writes its output once.
@@ -14,7 +14,7 @@ elements (tests/test_fused_ops.py checks this).
   rope_(x, cos, sin)                 -> x rotated in place, = apply_rotary_pos_emb on one tensor (x [b, h, t, d] view)
   silu_mul_(gate, up)                -> gate := silu(gate) * up in place, = LlamaMLP's act_fn(gate) * up
   quant_rows_fp8(x)                  -> (FP8 E4M3 [m, k], FP32 scales [m, 1]): per-row absmax scaling for
-                                        torch._scaled_mm (modal_rd/fp8.py, W8A8 prefill)
+                                        torch._scaled_mm (bigger_bird/runtime/fp8.py, W8A8 prefill)
 """
 import torch
 import triton

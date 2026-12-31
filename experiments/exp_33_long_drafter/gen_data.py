@@ -173,8 +173,8 @@ def main(argv=None):
     deadline = t_start + 60 * a.minutes
 
     from experiments.exp_21_kascade.common import load_model, load_tok
-    from modal_rd.fp8 import install_fp8
-    from modal_rd import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
     from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN
     tok = load_tok()
     model = load_model()
@@ -237,7 +237,7 @@ def main(argv=None):
             for L, nfile in NIAH_DOCS:
                 if a.max_len and L > a.max_len:
                     continue
-                ids = build_prompts(tok, L, nfile, 4.0, "benchmarks/exp_25_self_spec/prompts")[0].tolist()
+                ids = build_prompts(tok, L, nfile, 4.0, "experiments/exp_25_self_spec/results/prompts")[0].tolist()
                 niah.append((L, ids))
         jobs = [("doc", t.target_len, t) for t in tasks] + [("niah", L, ids) for L, ids in niah]
         jobs.sort(key=lambda j: j[1])

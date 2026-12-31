@@ -1,7 +1,7 @@
 """Stage R (BUDGET_RD.md): search twice (keywords + embedding), then the model re-reads.
 
-  bash modal_rd/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-tokens 1048576 --bl-start 48 --bl-count 8" \
-    modal_rd.hybrid
+  bash experiments/search/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-tokens 1048576 --bl-start 48 --bl-count 8" \
+    experiments.search.hybrid
 
 Two standard searches index the text once: BM25 over sentences, bge-base over 64-token pieces. Nothing is asked of the model
 except the task's own prompt; no check, no written query. Three ranked lists fill a read, one span from each in turn:
@@ -31,13 +31,13 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from modal_rd import keyword as kw
-from modal_rd import longmem_run as lr
-from modal_rd import ruler_pieces as rp
-from modal_rd.attn_hop import R1, TOP
-from modal_rd.ezoom import QUERY
-from modal_rd.ruler_loop import on_pieces
-from modal_rd.zoom_r1 import MIDL, ZRunner, main
+from experiments.search import keyword as kw
+from experiments.search import longmem_run as lr
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.search.attn_hop import R1, TOP
+from experiments.search.ezoom import QUERY
+from experiments.search.ruler_loop import on_pieces
+from experiments.search.zoom_r1 import MIDL, ZRunner, main
 
 OUT = Path("/vol/results/hybrid")
 FOUND, NEW_WORDS, LONGEST = 5, 5, 20000

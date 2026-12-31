@@ -2283,7 +2283,7 @@ def _cli():
                          "wg3 = the 3-CTA / SM bulk-copy read (WG_V2_WG3=1, not row-invariant)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     from experiments.exp_31_fast_spec import wg_read
 
     def time_arms(fns):
@@ -2382,7 +2382,7 @@ def _numerics(a, hk, h, d, scale):
     the kernel's own, not the output dtype's). Arms as in `bench`; 'ref32' = the FP32 torch reference (CPU-runnable)."""
     import json
     from pathlib import Path
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     quant = TurboQuantizer(d, 4, dev, seed=0)
     rot = quant.rot.float().contiguous()
@@ -2403,7 +2403,7 @@ def _numerics(a, hk, h, d, scale):
                 row = {"N": n, "T": t, "qscale": qs}
                 for arm in a.arms:
                     if arm == "ref32":
-                        from modal_rd.turbo_kv import rotated
+                        from bigger_bird.attention.turbo_kv import rotated
                         if n > 262144:
                             continue
                         qr = (q @ quant.rot.float()).view(t, hk, h // hk, d)

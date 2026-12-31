@@ -7,9 +7,9 @@ import re
 import traceback
 from pathlib import Path
 
-from modal_rd.model_config import MODEL_ID, NEMOTRON_ID, model_metadata
-from modal_rd.niah import load_tokenizer, prepare_task
-import modal_rd.niah as niah
+from bigger_bird.runtime.model_config import MODEL_ID, NEMOTRON_ID, model_metadata
+from bigger_bird.eval.niah import load_tokenizer, prepare_task
+import bigger_bird.eval.niah as niah
 
 # The dataset exposes tensors; iterating over millions of scalar tensors in the
 # legacy byte decoder is extremely slow. Convert to ordinary integers first.
@@ -72,10 +72,10 @@ def main():
         return
 
     import torch
-    from modal_rd.eval_niah import build, run_one
-    from modal_rd.mlp_chunk import install_chunked_mlp
-    from modal_rd.cpu_embed import install_cpu_embedding
-    from modal_rd.nemotron_scaling import CONFIG
+    from bigger_bird.eval.eval_niah import build, run_one
+    from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+    from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+    from experiments.prefill.nemotron_scaling import CONFIG
     plan = json.loads(plan_path.read_text())
     if plan['status'] != 'complete' or plan['model']['source_sha256'] != model_metadata()['source_sha256']:
         raise ValueError('Incomplete plan or source hashes changed')

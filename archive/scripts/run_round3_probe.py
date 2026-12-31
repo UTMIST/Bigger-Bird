@@ -18,10 +18,10 @@ import torch
 import torch.nn.functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
-from scripts import run_block_routing_rd as h
-from scripts import run_bigger_bird_round2 as r2
+from archive.scripts import run_block_routing_rd as h
+from archive.scripts import run_bigger_bird_round2 as r2
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "research_outputs" / f"round3_probe_{os.environ['SLURM_JOB_ID']}"
 BASE = {**h.BASE, "query_proxy": "coverage"}
 N_LAYERS = 32
@@ -44,8 +44,8 @@ def sha(path):
 def source_hashes():
     files = list(r2.source_hashes()) + [
         "experiments/exp_19_bigger_bird_flash/model_round3_probe.py",
-        "scripts/run_round3_probe.py",
-        "scripts/probe_bigger_bird_round3.sbatch",
+        "archive/scripts/run_round3_probe.py",
+        "archive/scripts/probe_bigger_bird_round3.sbatch",
     ]
     return {name: sha(ROOT / name) for name in sorted(set(files))}
 

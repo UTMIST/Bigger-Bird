@@ -1,18 +1,18 @@
 """Check the cached BABILong prompts' questions (CPU): the cache's stored question against the one `Item.babilong` now
 reads from the text after the context, and that against the bAbI sample's own question.
 
-  BB_GPU=none BB_MODEL=nemotron4m modal run modal_rd/app.py::run_cpu --module modal_rd.bl_qcheck --args "--tokens 1048576,4194304"
+  BB_GPU=none BB_MODEL=nemotron4m modal run bigger_bird/runtime/app.py::run_cpu --module experiments.prefill.bl_qcheck --args "--tokens 1048576,4194304"
 """
 import argparse
 import json
 
-from modal_rd import babilong as bl
-from modal_rd import ruler_pieces as rp
-from modal_rd.attn_hop import Item
+from bigger_bird.eval import babilong as bl
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.search.attn_hop import Item
 
 
 def main():
-    from modal_rd.niah import load_tokenizer
+    from bigger_bird.eval.niah import load_tokenizer
     p = argparse.ArgumentParser()
     p.add_argument("--tokens", default="1048576,4194304")
     a = p.parse_args()

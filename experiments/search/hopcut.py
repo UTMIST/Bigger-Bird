@@ -1,8 +1,8 @@
 """Stage Q (BUDGET_RD.md): a better cut for cut + pick. Score small pieces but keep their context, and search again with
 what the model's attention picked.
 
-  bash modal_rd/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-tokens 1048576 --bl-start 48 --bl-count 8" \
-    modal_rd.hopcut
+  bash experiments/search/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-tokens 1048576 --bl-start 48 --bl-count 8" \
+    experiments.search.hopcut
 
 Stage O's cut keeps 58% (1M) / 40% (4M) of BABILong's facts, and a read with no fact in it is never right. No check, no
 written query, no prompt beyond the task's own. Per prompt (same process, paired; every read is dense, 2K unless named):
@@ -20,14 +20,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from modal_rd import longmem_run as lr
-from modal_rd import ruler_pieces as rp
-from modal_rd.attn_hop import R1, TOP
-from modal_rd.ezoom import CUT, QUERY
-from modal_rd.lean_prefill import zoom_select
-from modal_rd.qsink import SKIM
-from modal_rd.ruler_loop import on_pieces
-from modal_rd.zoom_r1 import MIDL, ZRunner, main
+from experiments.search import longmem_run as lr
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.search.attn_hop import R1, TOP
+from experiments.search.ezoom import CUT, QUERY
+from bigger_bird.attention.lean_prefill import zoom_select
+from experiments.search.qsink import SKIM
+from experiments.search.ruler_loop import on_pieces
+from experiments.search.zoom_r1 import MIDL, ZRunner, main
 
 OUT = Path("/vol/results/hopcut")
 SMALL, EXAMPLES = 16, 8

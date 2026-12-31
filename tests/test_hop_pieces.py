@@ -1,6 +1,6 @@
 import numpy as np
 
-from modal_rd import hop_pieces as hp
+from bigger_bird.eval import hop_pieces as hp
 
 
 def test_words_drop_stop_words():

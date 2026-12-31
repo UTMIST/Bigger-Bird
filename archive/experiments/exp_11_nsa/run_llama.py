@@ -10,12 +10,12 @@ import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
 
 import torch
-from eval.imdb.dataset import build_imdb_dataset
-from patches.llama.llama_runner import run_llama_experiment
+from bigger_bird.eval.imdb.dataset import build_imdb_dataset
+from bigger_bird.patches.llama.llama_runner import run_llama_experiment
 from archive.experiments.exp_11_nsa.model_llama import build_model
 
 from experiments.exp_data_train_configs.llama_configs import load_data_config, load_train_config
-from patches.llama.tokenizer import load_llama_tokenizer
+from bigger_bird.patches.llama.tokenizer import load_llama_tokenizer
 
 MODEL_PATH = os.path.join(os.environ.get("SCRATCH", "/scratch/$USER"), "models", "DeepSeek-R1-Distill-Llama-8B")
 

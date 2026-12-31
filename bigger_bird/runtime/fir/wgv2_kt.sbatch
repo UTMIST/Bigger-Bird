@@ -7,7 +7,7 @@
 #   E. ncu of kt at 1M (T = 16, T = 1): time, instructions, issue, stalls
 #   F. (WS_CFGS non-empty) warp-specialized configs: build, check vs wg_read, bench (closes WS round 2)
 # Compile-check on a login node first (CPU nvcc; see HANDOFF wg_read_v2).
-#   sbatch --export=ALL,WGV2_REPO=<checkout>,WS_CFGS="2:104:152 2:112:144" scripts/fir/wgv2_kt.sbatch
+#   sbatch --export=ALL,WGV2_REPO=<checkout>,WS_CFGS="2:104:152 2:112:144" bigger_bird/runtime/fir/wgv2_kt.sbatch
 #SBATCH --account=def-guerzhoy
 #SBATCH --gpus=h100:1
 #SBATCH --cpus-per-task=8

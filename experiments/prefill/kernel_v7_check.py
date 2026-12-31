@@ -1,6 +1,6 @@
-"""Correctness and speed of kernels/bigger_bird_flash_v7.py (compacted, causally skipped routed keys) against v6.
+"""Correctness and speed of bigger_bird/kernels/bigger_bird_flash_v7.py (compacted, causally skipped routed keys) against v6.
 
-  python -m modal_rd.kernel_v7_check --tag k7_h100                 # Trillium: scripts/kernel_v7_trillium.sbatch
+  python -m experiments.prefill.kernel_v7_check --tag k7_h100                 # Trillium: experiments/prefill/kernel_v7_trillium.sbatch
 
 Correctness: v7 must equal v6 bit for bit (torch.equal) for the same block sizes, on sorted shared routes with the
 edge cases (ragged lengths, window < block, exact tail, window > n, t < n); with -1 padded routes the slot order
@@ -15,9 +15,9 @@ from pathlib import Path
 
 import torch
 
-from kernels.bigger_bird_flash import bigger_bird_flash
-from kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6
-from kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7, compact_routes
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6
+from bigger_bird.kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7, compact_routes
 
 RESULTS = Path(os.environ.get("BB_RESULTS", "/vol/results")) / "kernels"
 H, HK, D = 32, 8, 128

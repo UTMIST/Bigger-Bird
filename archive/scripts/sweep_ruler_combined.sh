@@ -10,7 +10,7 @@
 # Group 1: High-coverage methods with default params (should work)
 # Group 2-4: Low-coverage methods with TUNED params (increased budgets)
 #
-# Usage: sbatch --export=GROUP=1 scripts/sweep_ruler_combined.sh
+# Usage: sbatch --export=GROUP=1 archive/scripts/sweep_ruler_combined.sh
 
 set -euo pipefail
 module load StdEnv/2023 python/3.11.5 cuda/12.6 2>/dev/null || true
@@ -72,7 +72,7 @@ run_ruler() {
     echo "=== RULER niah | exp $exp | seq $seq | group $GROUP | $(date -Iseconds) ==="
 
     local kwargs_json="${TUNED_KWARGS[$exp]:-}"
-    local cmd="python -m eval.ruler_llama.run_generative \
+    local cmd="python -m bigger_bird.eval.ruler_llama.run_generative \
         --task niah --exp $exp --seq $seq --depth 0.5 \
         --eval-samples $EVAL_SAMPLES --max-examples $MAX_EXAMPLES"
 

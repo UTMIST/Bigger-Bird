@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from modal_rd.atlas_report import read
+from experiments.atlas.atlas_report import read
 
 HERE = Path(__file__).parent
 EXAMPLE = "5ab84bf555429916710eb01f"
@@ -80,7 +80,7 @@ if __name__ == "__main__":
     old = file.read_text()
     new = refresh(old, example(a.results))
     if a.check:
-        assert new == old, "Run python -m modal_rd.atlas_demo to refresh the trace"
+        assert new == old, "Run python -m experiments.atlas.atlas_demo to refresh the trace"
     elif old != new:
         file.write_text(new)
     if a.record:

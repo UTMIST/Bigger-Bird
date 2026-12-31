@@ -1,5 +1,5 @@
 #!/bin/bash
-# Trillium: cd $SCRATCH/bigger-bird-r1 && sbatch kernels/bench_routed_window_slurm.sh
+# Trillium: cd $SCRATCH/bigger-bird-r1 && sbatch bigger_bird/kernels/bench_routed_window_slurm.sh
 #SBATCH --job-name=routed-window-bench
 #SBATCH --nodes=1
 #SBATCH --gpus-per-node=1
@@ -17,7 +17,7 @@ export PYTHONUNBUFFERED=1
 export TRITON_CACHE_DIR="${SCRATCH}/.cache/triton"  # $HOME is read-only on compute nodes
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
-python -m pytest kernels/tests tests -q
-python -m kernels.bench_routed_window --seqs 4096,32768 --top-k 512,2048 --warmup 2 --iters 5
-python -m kernels.bench_routed_window --seqs 65536,131072 --top-k 512,2048,4096,8192 \
+python -m pytest bigger_bird/kernels/tests tests -q
+python -m bigger_bird.kernels.bench_routed_window --seqs 4096,32768 --top-k 512,2048 --warmup 2 --iters 5
+python -m bigger_bird.kernels.bench_routed_window --seqs 65536,131072 --top-k 512,2048,4096,8192 \
   --warmup 2 --iters 5 --skip-old

@@ -1,4 +1,4 @@
-"""Small-scale budget R&D for Bigger Bird (see modal_rd/BUDGET_RD.md for the theory and plan).
+"""Small-scale budget R&D for Bigger Bird (see docs/BUDGET_RD.md for the theory and plan).
 
 Two modes, both on Nemotron UltraLong 8B by default (BB_MODEL=nemotron):
 
@@ -12,9 +12,9 @@ Two modes, both on Nemotron UltraLong 8B by default (BB_MODEL=nemotron):
          greedy answer (RULER string match), KL(dense || sparse) of the first answer token,
          top-1 agreement and prefill time.
 
-  BB_MODEL=nemotron modal run modal_rd/app.py --module modal_rd.budget_probe \
+  BB_MODEL=nemotron modal run bigger_bird/runtime/app.py --module experiments.prefill.budget_probe \
       --args "--mode stats --task niah_multikey_1 --bytes 128000,256000,512000,1024000 --n 6 --tag s1"
-  BB_MODEL=nemotron modal run modal_rd/app.py --module modal_rd.budget_probe \
+  BB_MODEL=nemotron modal run bigger_bird/runtime/app.py --module experiments.prefill.budget_probe \
       --args "--mode e2e --task niah_multikey_1 --bytes 512000 --n 12 --configs core --tag e1"
 """
 import argparse
@@ -26,8 +26,8 @@ from pathlib import Path
 
 import torch
 
-from modal_rd import attention as rd
-from modal_rd.routing_v5 import pyr_ranges, tree_route  # noqa: F401 (pyr_ranges re-exported for v5check)
+from bigger_bird.attention import attention as rd
+from bigger_bird.attention.routing_v5 import pyr_ranges, tree_route  # noqa: F401 (pyr_ranges re-exported for v5check)
 
 RESULTS = Path("/vol/results/budget")
 
@@ -74,7 +74,7 @@ PRESETS["v4"] = [
 ]
 
 
-# v5: chunk routing (mean keys) + block-pyramid summaries of the far region (kernels/bigger_bird_flash_v5.py).
+# v5: chunk routing (mean keys) + block-pyramid summaries of the far region (bigger_bird/kernels/bigger_bird_flash_v5.py).
 PRESETS["v5"] = [
     {"name": "dense", "dense": True},
     {"name": "v3_w16k_r512_t256", "window": 16384, "vertical": 512, "exact_tail": 256},
@@ -105,7 +105,7 @@ PRESETS["v5t"] = [
 # --------------------------------------------------------------------------------------------- prompts
 def needle_tokens(tokenizer, text):
     """Token indices of the needle sentence(s) for the queried key(s), from character offsets."""
-    from modal_rd.model_config import tokenize_prompt
+    from bigger_bird.runtime.model_config import tokenize_prompt
     cue = re.search(r"What (?:is the special magic (?P<one>[\w-]+)|are all values for the special magic "
                     r"(?P<multi>[\w-]+)|are the special magics for: (?P<keys>[^?]+))\?", text)
     keys = [cue["one"] or cue["multi"]] if not cue["keys"] else [k.strip() for k in cue["keys"].split(",")]
@@ -555,10 +555,10 @@ def run_config(model, tokenizer, ids, max_new):
 def main():
     from transformers import AutoModelForCausalLM
 
-    from modal_rd.cpu_embed import install_cpu_embedding
-    from modal_rd.mlp_chunk import install_chunked_mlp
-    from modal_rd.model_config import model_metadata
-    from modal_rd.niah import MODEL_PATH, load_tokenizer, prepare_task
+    from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+    from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+    from bigger_bird.runtime.model_config import model_metadata
+    from bigger_bird.eval.niah import MODEL_PATH, load_tokenizer, prepare_task
 
     p = argparse.ArgumentParser()
     p.add_argument("--mode", choices=["stats", "outerr", "e2e"], required=True)

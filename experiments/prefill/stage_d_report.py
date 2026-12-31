@@ -1,6 +1,6 @@
 """Stage D / E report (BUDGET_RD.md D.*, E.*): BABILong arms against dense on the same prompts.
 
-  python -m modal_rd.stage_d_report <results dir> <tag prefix> [baseline arm | own]
+  python -m experiments.prefill.stage_d_report <results dir> <tag prefix> [baseline arm | own]
 
 `own` (stage E): each looped arm is tested against its own unlooped arm (dense_loop2 vs dense, v3_evict_loop2 vs
 v3_evict).

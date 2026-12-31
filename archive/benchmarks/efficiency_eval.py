@@ -6,8 +6,8 @@ Tests each experiment at increasing sequence lengths with a FIXED compute budget
   "With the same resources, how long a context can each method handle?"
 
 Usage:
-  python benchmarks/efficiency_eval.py --exp 1,2,3,4 --seq 256,512,1024,2048
-  python benchmarks/efficiency_eval.py --exp 0 --seq 256,512,1024,2048,4096
+  python archive/benchmarks/efficiency_eval.py --exp 1,2,3,4 --seq 256,512,1024,2048
+  python archive/benchmarks/efficiency_eval.py --exp 0 --seq 256,512,1024,2048,4096
 """
 
 import sys
@@ -18,16 +18,16 @@ import gc
 import traceback
 from datetime import datetime
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
-from eval.imdb.dataset import build_imdb_dataset
-from patches.original_patches.runner import run_experiment
-from run_experiment import extend_position_embeddings
+from bigger_bird.eval.imdb.dataset import build_imdb_dataset
+from bigger_bird.patches.original_patches.runner import run_experiment
+from archive.run_experiment import extend_position_embeddings
 
-from config_schema.imdb.data import DataConfig
-from config_schema.trainer.encoder import TrainConfig
+from bigger_bird.config_schema.imdb.data import DataConfig
+from bigger_bird.config_schema.trainer.encoder import TrainConfig
 
 from archive.experiments.exp_1_deepseek_topk.model import PatchedModel as DeepSeekModel
 from archive.experiments.exp_2_lightning_hybrid.model import PatchedModel as LightningModel
@@ -45,7 +45,7 @@ EXPERIMENT_CONFIGS = {
     4: ("exp_4_pbs_attn", PBSModel, {"block_size": 64, "num_blocks": 2, "use_triton": True}),
 }
 
-CONFIG_DIR = Path(__file__).parents[1] / "configs"
+CONFIG_DIR = Path(__file__).resolve().parents[2] / "bigger_bird/configs"
 
 def run_single(
     exp_num,

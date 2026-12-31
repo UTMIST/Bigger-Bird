@@ -27,7 +27,7 @@ EVAL_SAMPLES=128
 run_ruler() {
     local exp=$1 seq=$2
     echo "=== RULER niah | exp $exp | seq $seq | $(date -Iseconds) ==="
-    python -m eval.ruler_llama.run_generative \
+    python -m bigger_bird.eval.ruler_llama.run_generative \
         --task niah --exp "$exp" --seq "$seq" --depth 0.5 \
         --eval-samples $EVAL_SAMPLES --max-examples $MAX_EXAMPLES \
         2>&1 | tail -5
@@ -37,7 +37,7 @@ run_ruler() {
 run_lra_text() {
     local exp=$1 seq=$2
     echo "=== LRA text | exp $exp | seq $seq | $(date -Iseconds) ==="
-    python -m eval.lra_llama.run_generative_text \
+    python -m bigger_bird.eval.lra_llama.run_generative_text \
         --task text --exp "$exp" --seq "$seq" \
         --eval-samples $EVAL_SAMPLES --max-examples $MAX_EXAMPLES \
         2>&1 | tail -5
@@ -68,6 +68,6 @@ done
 echo "========================================"
 echo "Regenerating dashboard..."
 echo "========================================"
-python3 scripts/build_dashboard.py
+python3 archive/scripts/build_dashboard.py
 
 echo "=== SWEEP COMPLETE: $(date -Iseconds) ==="

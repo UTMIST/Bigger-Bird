@@ -12,7 +12,7 @@ Draft views: StreamingLLM sink + window (budget 0) at two windows, and exp 24 la
 C = 32, lse over the GQA group, + landmark tail) at several budgets. Sink 64, window 256 unless named.
 
   SCRATCH=~/scratch BB_QUANT=nf4 python -m experiments.exp_25_self_spec.eval_accept --tokens 8192 --n-docs 2 \
-      --out benchmarks/exp_25_self_spec/accept_8k.json
+      --out experiments/exp_25_self_spec/results/accept_8k.json
   # CPU / Apple MPS stand-in: Llama-3.2-1B-Instruct (exp 24's model), prompt texts dumped from doc_prompts
   python -m experiments.exp_25_self_spec.eval_accept --model 1b --prompts-json prompts.json --tokens 32768 ...
 """

@@ -10,7 +10,7 @@ using ``tl.dot`` so both phases run on tensor cores. Routed indices are sorted
 ascending on the host, and each query tile only loops over the prefix of
 routed keys that can be causally visible to it.
 
-Matches ``sparse_attn_utils.causal_sparse_attention`` semantics, including
+Matches ``bigger_bird.attention.sparse_attn_utils.causal_sparse_attention`` semantics, including
 ``token_mask``, ``routed_mask`` and ``dedupe_local``. Duplicate routed indices
 are each counted, as in the PyTorch path.
 """

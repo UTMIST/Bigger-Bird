@@ -25,7 +25,7 @@ the BART setup:
 
 Usage in an experiment's model.py:
 
-    from patches.llama.llama_patched_model import LlamaSparseAttention, patch_llama
+    from bigger_bird.patches.llama.llama_patched_model import LlamaSparseAttention, patch_llama
 
     class MySparseAttention(LlamaSparseAttention):
         def __init__(self, base_attn, my_param=64):
@@ -52,7 +52,7 @@ from transformers.models.llama.modeling_llama import (
 )
 from transformers.modeling_outputs import SequenceClassifierOutput
 
-from sparse_attn_utils import token_mask_1d
+from bigger_bird.attention.sparse_attn_utils import token_mask_1d
 
 
 class LlamaSparseAttention(nn.Module):
@@ -64,7 +64,7 @@ class LlamaSparseAttention(nn.Module):
 
     The sparse_attention method receives Q, K, V as ``[BH, T, d]`` tensors
     (batch*heads merged) and a 1D token_mask ``[B, T]`` (or None). This
-    matches the interface expected by the existing ``sparse_attn_utils``
+    matches the interface expected by the existing ``bigger_bird.attention.sparse_attn_utils``
     helpers (head_shared_topk_indices, sparse_attention_head_shared, etc.).
     """
 

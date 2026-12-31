@@ -1,7 +1,7 @@
 """Summarise budget_probe results into markdown tables (theory checks P3-P5 and the e2e ladder).
 
   modal volume get bb-vol results/budget ~/scratch/budget
-  python -m modal_rd.budget_report ~/scratch/budget/s1.json ~/scratch/budget/e1.json ...
+  python -m experiments.prefill.budget_report ~/scratch/budget/s1.json ~/scratch/budget/e1.json ...
 """
 import json
 import math
@@ -178,7 +178,7 @@ def outerr_table(rep):
 
 
 def scale_table(rep):
-    """modal_rd.scale_1m (stage B): per length and arm."""
+    """experiments.prefill.scale_1m (stage B): per length and arm."""
     by_n = defaultdict(list)
     for r in rep["rows"]:
         by_n[r["bytes"]].append(r)

@@ -1,6 +1,6 @@
-"""kernels/bigger_bird_flash_v8.py (FA3 window band + Triton sink/routed keys, merged) == v7 to BF16 rounding.
+"""bigger_bird/kernels/bigger_bird_flash_v8.py (FA3 window band + Triton sink/routed keys, merged) == v7 to BF16 rounding.
 
-CUDA + Hopper + FA3 only (flash_attn_interface or the cached kernels-hub build, see kernels/bigger_bird_flash_v8.py).
+CUDA + Hopper + FA3 only (flash_attn_interface or the cached kernels-hub build, see bigger_bird/kernels/bigger_bird_flash_v8.py).
 """
 import pytest
 import torch
@@ -9,10 +9,10 @@ pytest.importorskip("triton")
 if not torch.cuda.is_available():
     pytest.skip("Triton kernels need CUDA", allow_module_level=True)
 
-from kernels.bigger_bird_flash_ref import bigger_bird_flash_ref  # noqa: E402
-from kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7  # noqa: E402
-from kernels.bigger_bird_flash_v8 import bigger_bird_flash_v8, fa3_available  # noqa: E402
-from modal_rd import attention as rd  # noqa: E402
+from bigger_bird.kernels.bigger_bird_flash_ref import bigger_bird_flash_ref  # noqa: E402
+from bigger_bird.kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7  # noqa: E402
+from bigger_bird.kernels.bigger_bird_flash_v8 import bigger_bird_flash_v8, fa3_available  # noqa: E402
+from bigger_bird.attention import attention as rd  # noqa: E402
 
 if not fa3_available():
     pytest.skip("FA3 not available (needs Hopper and flash_attn_interface or the kernels hub)", allow_module_level=True)

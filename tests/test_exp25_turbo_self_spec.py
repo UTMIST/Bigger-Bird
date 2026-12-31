@@ -10,7 +10,7 @@ import torch
 from transformers import LlamaConfig, LlamaForCausalLM
 
 from experiments.exp_25_self_spec.turbo_self_spec import TurboSelfSpec, dense_ref
-from modal_rd.turbo_kv import TurboKVCache, TurboQuantizer, rotated
+from bigger_bird.attention.turbo_kv import TurboKVCache, TurboQuantizer, rotated
 
 CUDA = torch.cuda.is_available()
 cuda = pytest.mark.skipif(not CUDA, reason="CUDA required")
@@ -296,7 +296,7 @@ def test_tiny_model_spec_equals_plain_cuda(graph):
 @cuda
 def test_graph_plain_matches_eager_hf_turbo_cuda():
     """The decoder's CUDA-graph plain step vs HF eager decoding over a TurboKVCache (fused turbo_decode)."""
-    from modal_rd.turbo_kv import register_attention
+    from bigger_bird.attention.turbo_kv import register_attention
     model = tiny(torch.bfloat16, "cuda", layers=3)
     ids = prompt(700).cuda()
     dec, _ = TurboSelfSpec.from_prefill(model, ids, 80, landmark={"C": 32, "sink": 64, "window": 256,
@@ -367,7 +367,7 @@ def test_eos_inside_a_round_cuts_and_rewinds():
 @pytest.mark.parametrize("t", [2, 3, 5, 16])
 def test_fp8_rows_matches_dequantized_linear(t):
     from experiments.exp_25_self_spec.fp8_rows import fp8_rows, linear, mlp
-    from modal_rd.fp8 import FP8Linear
+    from bigger_bird.runtime.fp8 import FP8Linear
     torch.manual_seed(0)
     lin = torch.nn.Linear(512, 384, bias=False, device="cuda", dtype=torch.bfloat16)
     f = FP8Linear(lin)
@@ -387,7 +387,7 @@ def test_fp8_rows_matches_dequantized_linear(t):
 @cuda
 def test_tiny_model_spec_fp8_weights_cuda():
     """FP8 weights: verify rows go through fp8_rows, steps through FP8Linear's GEMV."""
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     model = install_fp8(tiny(torch.bfloat16, "cuda", layers=3, gain=(4, 8)))
     ids = prompt(1200).cuda()
     lm = {"C": 32, "sink": 64, "window": 256, "budget": 256}
@@ -424,7 +424,7 @@ def test_plain_tree_step_equals_plain(backend):
 def test_rows_linear_is_row_count_invariant(fp8):
     """Row r of a T-row call is bit-identical for every T (the plain step and the verify share projections)."""
     from experiments.exp_25_self_spec.fp8_rows import linear
-    from modal_rd.fp8 import FP8Linear
+    from bigger_bird.runtime.fp8 import FP8Linear
     torch.manual_seed(0)
     lin = torch.nn.Linear(768, 520, bias=False, device="cuda", dtype=torch.bfloat16)
     mod = FP8Linear(lin) if fp8 else lin

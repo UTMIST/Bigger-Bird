@@ -194,7 +194,7 @@ def gather_attention_triton_or_none(
     if not use_triton:
         return None
     try:
-        from kernels import (
+        from bigger_bird.kernels import (
             build_gather_key_mask,
             gather_attention_autograd,
             should_use_train_kernel,
@@ -404,7 +404,7 @@ def causal_sparse_attention(
     Returns: [BH, T, d]
     """
     if use_triton:
-        from kernels import routed_window_attention_flash, should_use_tensor_core_kernel
+        from bigger_bird.kernels import routed_window_attention_flash, should_use_tensor_core_kernel
 
         if should_use_tensor_core_kernel(True, Q):
             return routed_window_attention_flash(

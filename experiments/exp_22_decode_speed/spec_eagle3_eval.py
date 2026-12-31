@@ -12,12 +12,12 @@ Arms compared on identical prompts (lossless greedy verification):
   hybrid   EAGLE-3 + Token Recycling + prompt lookup merged into one deduplicated trie (<= 64 nodes)
 
 Example (Modal H100):
-  modal run modal_rd/app.py --module experiments.exp_22_decode_speed.spec_eagle3_eval \\
+  modal run bigger_bird/runtime/app.py --module experiments.exp_22_decode_speed.spec_eagle3_eval \\
       --args "--lengths 8k,32k,128k --include-short --n-docs 3 --max-new 256 --v3 --evict --out /vol/results/exp_22_decode_speed/eagle3_accept.json"
 
 Example (local GPU):
   SCRATCH=~/scratch BB_QUANT=nf4 python -m experiments.exp_22_decode_speed.spec_eagle3_eval \\
-      --lengths 8k --include-short --n-docs 2 --max-new 256 --out benchmarks/exp_22_decode_speed/eagle3_accept.json
+      --lengths 8k --include-short --n-docs 2 --max-new 256 --out experiments/exp_22_decode_speed/results/eagle3_accept.json
 """
 import argparse
 import json
@@ -72,7 +72,7 @@ def _encode_prompt(tok, text: str) -> torch.Tensor:
 def _maybe_install_v3(model, use_v3: bool, use_evict: bool):
     if not use_v3:
         return
-    from modal_rd import attention as rd
+    from bigger_bird.attention import attention as rd
     cfg = dict(sink=64, window=16384, vertical=512, exact_tail=256)
     if use_evict:
         cfg.update(kv_evict=True, evict_pool=8, evict_keep=16384)
@@ -110,8 +110,8 @@ def main(argv=None):
     from experiments.exp_22_decode_speed.gen_traces import PROMPTS, doc_prompts
 
     if not a.out:
-        base = Path("/vol/results") if ON_MODAL else Path(__file__).parents[2] / "benchmarks"
-        a.out = str(base / "exp_22_decode_speed" / "eagle3_accept.json")
+        base = Path("/vol/results/exp_22_decode_speed") if ON_MODAL else Path(__file__).parent / "results"
+        a.out = str(base / "eagle3_accept.json")
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 
     arms = [x.strip() for x in a.arms.split(",") if x.strip()]

@@ -7,8 +7,8 @@ never enabled for benchmark candidates. Actual attention keeps rotated Q/K.
 import torch
 import triton
 import triton.language as tl
-from kernels.bigger_bird_block_routing import _exclude, _coverage_blocks, _expand_blocks
-from kernels.bigger_bird_routing import _mmr_shortlist
+from bigger_bird.kernels.bigger_bird_block_routing import _exclude, _coverage_blocks, _expand_blocks
+from bigger_bird.kernels.bigger_bird_routing import _mmr_shortlist
 
 
 @triton.jit

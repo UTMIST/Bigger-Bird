@@ -1,6 +1,6 @@
 """Benchmark causal local + routed attention: PyTorch path vs Triton kernels.
 
-    python -m kernels.bench_routed_window --seqs 32768,131072 --top-k 512,2048,4096
+    python -m bigger_bird.kernels.bench_routed_window --seqs 32768,131072 --top-k 512,2048,4096
 """
 
 from __future__ import annotations
@@ -11,8 +11,8 @@ import time
 
 import torch
 
-from kernels import routed_window_attention_fast, routed_window_attention_flash
-from sparse_attn_utils import causal_sparse_attention
+from bigger_bird.kernels import routed_window_attention_fast, routed_window_attention_flash
+from bigger_bird.attention.sparse_attn_utils import causal_sparse_attention
 
 
 def _time(fn, warmup, iters):

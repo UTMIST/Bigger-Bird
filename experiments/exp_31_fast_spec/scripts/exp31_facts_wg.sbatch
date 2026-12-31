@@ -18,7 +18,7 @@ cd "${SLURM_SUBMIT_DIR:-/scratch/dwjj/utmist-bigger-bird}"
 python - <<'PY'
 import os, torch
 src = "/scratch/dwjj/utmist-bigger-bird/benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_5_25_10.pt"
-d = "benchmarks/exp_21_kascade/phase5"
+d = "experiments/exp_21_kascade/results/phase5"
 os.makedirs(d, exist_ok=True)
 p = torch.load(src)
 assert len(p) == 25 and all("long_ids" in x for x in p[:10]) and not any("long_ids" in x for x in p[10:])

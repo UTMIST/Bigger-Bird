@@ -160,7 +160,7 @@ def first_value(*values: Any) -> Any:
 
 def relative(path: Path) -> str:
     try:
-        return str(path.relative_to(ROOT))
+        return str(path.relative_to(ROOT.parent))
     except ValueError:
         return str(path)
 
@@ -773,7 +773,7 @@ def is_bigger_bird_flash_path(path: Path) -> bool:
     return "bigger_bird_flash" in path.parts or path.parent.name == "bigger_bird_flash"
 
 
-# scripts/bench_exp1_flash.py (and the paired dense runner) on the RTX 3080:
+# archive/scripts/bench_exp1_flash.py (and the paired dense runner) on the RTX 3080:
 # 4-bit NF4 weights, so these rows use their own model key and never compete
 # with the full-precision H100 rows for the same experiment/sequence.
 EXP1_FLASH_MODEL = "r1-llama-8b-nf4-rtx3080"
@@ -1144,7 +1144,7 @@ def audit_sparse_models() -> dict:
         "F.scaled_dot_product_attention",
         "full_scores = torch.bmm(Q, K.transpose(1, 2))",
     )
-    studies = (ROOT / "experiments", ROOT / "archive" / "experiments")
+    studies = (ROOT.parent / "experiments", ROOT / "experiments")
     for path in sorted(p for folder in studies for p in folder.glob("exp_*/model_llama.py")):
         text = path.read_text(encoding="utf-8")
         exp_num = experiment_number(path.parent.name)
@@ -1158,14 +1158,14 @@ def audit_sparse_models() -> dict:
             "forbidden_patterns": found,
             "attention_kernel": "bigger_bird_flash" if "bigger_bird_flash" in text else "pytorch",
         })
-    utils_text = (ROOT / "sparse_attn_utils.py").read_text(encoding="utf-8")
+    utils_text = (ROOT.parent / "bigger_bird/attention/sparse_attn_utils.py").read_text(encoding="utf-8")
     start = utils_text.find("def causal_sparse_attention(")
     end = utils_text.find("def last_query_topk_indices(", start)
     causal_body = utils_text[start:end] if start >= 0 and end >= 0 else ""
     if "dense_self_attention" in causal_body:
         violations.append({
             "experiment": "shared helper",
-            "file": "sparse_attn_utils.py",
+            "file": "bigger_bird/attention/sparse_attn_utils.py",
             "forbidden_patterns": ["causal_sparse_attention dense shortcut"],
         })
     return {
@@ -1184,7 +1184,7 @@ def load_final_evaluations() -> dict | None:
     data, so keep them in a dedicated section instead of merging them into the
     older RULER aggregates.
     """
-    result_dir = ROOT / "modal_rd" / "results" / "final_bigger_bird_20261101"
+    result_dir = ROOT.parent / "experiments/prefill/results" / "final_bigger_bird_20261101"
     summary_path = result_dir / "summary.json"
     pilot_csv = result_dir / "longcodeqa_1m_slide.csv"
     if not summary_path.exists() or not pilot_csv.exists():
@@ -1228,8 +1228,8 @@ def load_final_evaluations() -> dict | None:
 
     audit = summary.get("longcodeqa_1m_audit", {})
     return {
-        "source_report": "modal_rd/results/final_bigger_bird_20261101/results-report.md",
-        "source_summary": "modal_rd/results/final_bigger_bird_20261101/summary.json",
+        "source_report": "experiments/prefill/results/final_bigger_bird_20261101/results-report.md",
+        "source_summary": "experiments/prefill/results/final_bigger_bird_20261101/summary.json",
         "verification_status": summary.get("verification_status"),
         "r1_protocol": "BF16 R1-Distill-Llama-8B · H100 80 GB · 130K prompt cap · batch 1 · 16-token CUDA-graph decode probe",
         "r1_rows": r1_rows,

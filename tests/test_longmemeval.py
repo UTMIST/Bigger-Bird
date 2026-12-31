@@ -1,4 +1,4 @@
-"""LongMemEval prompts, selections and the reads built on them (modal_rd.longmemeval, modal_rd.longmem_run); CPU.
+"""LongMemEval prompts, selections and the reads built on them (bigger_bird.eval.longmemeval, experiments.search.longmem_run); CPU.
 
 The official prompt text is checked on the real data elsewhere (BUDGET_RD.md stage H); here a small made-up history
 checks that token spans point at the right text and that every read keeps exactly what its name says.
@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 import torch
 
-for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels.turbo_decode"):
+for name in ("bigger_bird.kernels.bigger_bird_decode", "bigger_bird.kernels.bigger_bird_route", "bigger_bird.kernels.turbo_decode"):
     if name not in sys.modules:
         try:
             __import__(name)
@@ -20,8 +20,8 @@ for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels
             setattr(stub, name.split(".")[-1], None)
             sys.modules[name] = stub
 
-from modal_rd import longmem_run as run              # noqa: E402
-from modal_rd import longmemeval as lme              # noqa: E402
+from experiments.search import longmem_run as run              # noqa: E402
+from bigger_bird.eval import longmemeval as lme              # noqa: E402
 
 
 class Tok:
@@ -60,7 +60,7 @@ def entry(qid="q1", fillers=12):
 
 @pytest.fixture
 def item(monkeypatch):
-    import modal_rd.model_config as mc
+    import bigger_bird.runtime.model_config as mc
     monkeypatch.setattr(mc, "PROMPT_FORMAT", "chat")
     tok = Tok()
     it = lme.make_item(tok, entry(), "direct")

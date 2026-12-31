@@ -1,6 +1,6 @@
-"""Triton kernels for modal_rd.kv_int8: per-row symmetric INT8 quantise / dequantise.
+"""Triton kernels for bigger_bird.attention.kv_int8: per-row symmetric INT8 quantise / dequantise.
 
-Bit-identical to the PyTorch reference in modal_rd/kv_int8.py (exact fp32 division, round-half-even),
+Bit-identical to the PyTorch reference in bigger_bird/attention/kv_int8.py (exact fp32 division, round-half-even),
 but one launch each, which matters at decode: every layer quantises one new token and dequantises its
 whole cache on every step.
 """

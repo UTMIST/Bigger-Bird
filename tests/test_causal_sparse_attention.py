@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import torch
 
-from sparse_attn_utils import causal_sparse_attention
+from bigger_bird.attention.sparse_attn_utils import causal_sparse_attention
 from archive.experiments.exp_13_dynamic_context.model_llama import dynamic_route_indices
 
 

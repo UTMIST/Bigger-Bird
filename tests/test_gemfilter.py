@@ -1,4 +1,5 @@
 """GemFilter's selection against a copy of the authors' formula, and the early stop of `lean_prefill` (CPU, tiny Llama)."""
+import importlib
 import sys
 import types
 
@@ -6,11 +7,11 @@ import torch
 import torch.nn.functional as F
 from transformers import LlamaConfig, LlamaForCausalLM
 
-from modal_rd.dilute_second import ready
-from modal_rd.lean_prefill import lean_prefill
+from bigger_bird.attention.dilute_second import ready
+from bigger_bird.attention.lean_prefill import lean_prefill
 
 
-def test_filter_pass_scores_and_choice():
+def test_filter_pass_scores_and_choice(monkeypatch):
     torch.manual_seed(0)
     m = ready(LlamaForCausalLM(LlamaConfig(vocab_size=128, hidden_size=64, intermediate_size=96, num_hidden_layers=4,
                                            num_attention_heads=8, num_key_value_heads=2)).float().eval())
@@ -32,26 +33,16 @@ def test_filter_pass_scores_and_choice():
     ip = torch.matmul(q[:, :, -1:], repeat_kv(k, 4).transpose(-1, -2))[:, :, 0].sum(1, keepdim=True)
     assert torch.allclose(got, ip[0, 0], atol=1e-4)
     want = F.avg_pool1d(ip, kernel_size=5, padding=2, stride=1).topk(20, dim=-1).indices[0, 0].sort().values
-    stub = types.ModuleType("modal_rd.longmem_run")
+    stub = types.ModuleType("experiments.search.longmem_run")
     stub.GEM_LAYER = 13
-    saved = {k: sys.modules.get(k) for k in ("modal_rd.longmem_run", "modal_rd.zoom_r1", "modal_rd.scale_1m")}
-    z = types.ModuleType("modal_rd.zoom_r1")
+    z = types.ModuleType("experiments.search.zoom_r1")
     z.ZRunner, z.main = object, None
-    sys.modules.update({"modal_rd.longmem_run": stub, "modal_rd.zoom_r1": z, "modal_rd.scale_1m": types.ModuleType("s")})
-    try:
-        import modal_rd
-        for k, v in (("longmem_run", stub), ("scale_1m", sys.modules["modal_rd.scale_1m"])):
-            setattr(modal_rd, k, v)
-        from modal_rd.gemfilter import choose
-    finally:
-        for k, v in saved.items():
-            if v is None:
-                sys.modules.pop(k, None)
-                if hasattr(modal_rd, k.split(".")[1]):
-                    delattr(modal_rd, k.split(".")[1])
-            else:
-                sys.modules[k] = v
-                setattr(modal_rd, k.split(".")[1], v)
+    modules = (stub, z, types.ModuleType("experiments.prefill.scale_1m"))
+    for module in modules:
+        package, name = module.__name__.rsplit(".", 1)
+        monkeypatch.setitem(sys.modules, module.__name__, module)
+        monkeypatch.setattr(importlib.import_module(package), name, module, raising=False)
+    from experiments.search.gemfilter import choose
     assert choose(got, 20).tolist() == want.tolist()
     kept = choose(got, 20, ((0, 10), (140, 150)))
     assert len(kept) == 40 and set(range(10)) <= set(kept.tolist())

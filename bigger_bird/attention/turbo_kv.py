@@ -9,9 +9,9 @@ residual (unbiased inner products) is not used, so keys are slightly biased; thi
 b <= 4; memory figures for b = 3 count 3 bits.
 
 Prefill attends over the exact K/V it just computed and only stores codes. Decode attends densely over the
-whole quantized cache: with `fused` (default on CUDA) through kernels/turbo_decode.py, which reads codes and norms
+whole quantized cache: with `fused` (default on CUDA) through bigger_bird/kernels/turbo_decode.py, which reads codes and norms
 directly (query rotated once, output un-rotated once; ~21x faster than rebuilding the cache, RTX 3080 at 128K);
-otherwise by dequantizing one layer's cache at a time. modal_rd.attention's exact decode path calls `attend`. With `stage_on_cpu`
+otherwise by dequantizing one layer's cache at a time. bigger_bird.attention.attention's exact decode path calls `attend`. With `stage_on_cpu`
 the codes are written to CPU memory during prefill and moved to the GPU by `after_prefill()`, so they do not
 add to the prefill activation peak (needed at ~1M tokens on an 80 GB GPU). That makes decode
 slow (it rebuilds BF16 K/V per layer per token); it measures accuracy, not speed. Batch 1.
@@ -19,7 +19,7 @@ slow (it rebuilds BF16 K/V per layer per token); it measures accuracy, not speed
 Opt-in landmark sparse decode (`landmark=` config, experiments/exp_24_landmark_sparse): each layer also keeps fp8
 mean key / value summaries per C-token chunk (built after prefill, refreshed as decode appends), and a decode step
 attends exactly to the sink, the window and the top budget / C chunks, plus one landmark term per skipped chunk
-(kernels/turbo_decode.turbo_decode_landmark; `landmark_decode_ref` is the PyTorch reference). Off by default.
+(bigger_bird/kernels/turbo_decode.turbo_decode_landmark; `landmark_decode_ref` is the PyTorch reference). Off by default.
 """
 import math
 
@@ -28,7 +28,7 @@ from transformers import DynamicCache
 from transformers.cache_utils import DynamicLayer
 
 try:
-    from kernels.turbo_decode import landmark_summarize, turbo_decode, turbo_decode_landmark
+    from bigger_bird.kernels.turbo_decode import landmark_summarize, turbo_decode, turbo_decode_landmark
 except ModuleNotFoundError as e:          # no Triton (CPU): only the PyTorch paths below work
     if e.name != "triton":
         raise
@@ -76,7 +76,7 @@ class TurboQuantizer:
         q, r = torch.linalg.qr(torch.randn(d, d, generator=g, dtype=torch.float64))
         self.rot = (q * torch.sign(torch.diagonal(r))).float().to(device)   # random orthogonal [d, d]
         c = uniform_gaussian(bits) if uniform else lloyd_max_gaussian(bits)
-        c = (c - c.flip(0)) / 2                                  # exactly symmetric (kernels/turbo_decode.py relies on it)
+        c = (c - c.flip(0)) / 2                                  # exactly symmetric (bigger_bird/kernels/turbo_decode.py relies on it)
         self.c = c.to(device)
         self.c_list = c.tolist()                                 # for the decode kernel without a GPU -> CPU read
         self.edges = (self.c[1:] + self.c[:-1]) / 2
@@ -128,7 +128,7 @@ def rotated(quant, packed, norm):
 
 
 def landmark_summarize_ref(quant, kc, kn, vc, vn, mk, mv, C, lo, hi):
-    """PyTorch version of kernels.turbo_decode.landmark_summarize: fp8 mean rotated key / value of every chunk holding
+    """PyTorch version of bigger_bird.kernels.turbo_decode.landmark_summarize: fp8 mean rotated key / value of every chunk holding
     tokens [lo, hi), over its tokens before hi."""
     if hi <= lo:
         return
@@ -141,7 +141,7 @@ def landmark_summarize_ref(quant, kc, kn, vc, vn, mk, mv, C, lo, hi):
 
 
 def landmark_decode_ref(q, kc, kn, vc, vn, mk, mv, quant, scale, n, cfg, return_selection=False, starts=None):
-    """PyTorch reference of kernels.turbo_decode.turbo_decode_landmark: q [H, d] over the first n cached tokens.
+    """PyTorch reference of bigger_bird.kernels.turbo_decode.turbo_decode_landmark: q [H, d] over the first n cached tokens.
     Computes the skipped chunks' landmark terms directly (the kernel path subtracts the chosen ones from a total).
     `starts` [Hkv, k] (token starts of chosen chunks, -1 = none) overrides the selection (tests)."""
     cfg = landmark_config(cfg)
@@ -259,7 +259,7 @@ class TurboLayer(DynamicLayer):
 
 
 class TurboHandle:
-    """Stands in for the K / V tensors of one decode step; modal_rd.attention calls `attend` instead of SDPA."""
+    """Stands in for the K / V tensors of one decode step; bigger_bird.attention.attention calls `attend` instead of SDPA."""
 
     def __init__(self, layer, shape):
         self.turbo, self.shape = layer, shape
@@ -319,7 +319,7 @@ class TurboKVCache(DynamicCache):
 
 def register_attention(name="turbo_sdpa"):
     """Register an HF attention function that sends a TurboHandle (compressed decode) to `attend` and everything else
-    to SDPA; set `model.config._attn_implementation = name`. modal_rd.attention handles TurboHandle itself."""
+    to SDPA; set `model.config._attn_implementation = name`. bigger_bird.attention.attention handles TurboHandle itself."""
     from transformers import AttentionInterface
     from transformers.integrations.sdpa_attention import sdpa_attention_forward
 

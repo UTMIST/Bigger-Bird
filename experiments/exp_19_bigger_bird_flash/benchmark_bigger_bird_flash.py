@@ -6,8 +6,8 @@ import time
 import torch
 import torch.nn.functional as F
 from torch.nn.attention import sdpa_kernel, SDPBackend
-from kernels.bigger_bird_flash import bigger_bird_flash
-from kernels.bigger_bird_routing import context_schedule, select_bigger_bird
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_routing import context_schedule, select_bigger_bird
 
 
 def timing(fn, warmup=2, iters=5):
@@ -27,7 +27,7 @@ def timing(fn, warmup=2, iters=5):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--seqs", default="2048,4096,8192,16384,32768")
-    p.add_argument("--output", default="benchmarks/bigger_bird_flash/microbench.json")
+    p.add_argument("--output", default="archive/benchmarks/bigger_bird_flash/microbench.json")
     p.add_argument("--block-m", type=int, default=64)
     p.add_argument("--block-n", type=int, default=64)
     p.add_argument("--mode", default="last_query", choices=("last_query", "causal_chunk"))

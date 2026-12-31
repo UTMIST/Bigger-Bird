@@ -11,12 +11,12 @@ designed to be used for classification.
 
 import os
 import torch
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaSparseAttention,
     LlamaPatchedModel,
     apply_lora,
 )
-from sparse_attn_utils import dense_self_attention
+from bigger_bird.attention.sparse_attn_utils import dense_self_attention
 
 
 class DenseAttention(LlamaSparseAttention):

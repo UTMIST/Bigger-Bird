@@ -1,4 +1,4 @@
-"""Linear-time routers for Bigger Bird R&D (modal_rd/BUDGET_RD.md, v5).
+"""Linear-time routers for Bigger Bird R&D (docs/BUDGET_RD.md, v5).
 
 Block pyramid: base blocks of 64 keys after the sink; level l groups 2^l base blocks (aligned). For a far region
 of e0 base blocks, `pyr_ranges` covers it going back from its end with at most m + 1 blocks per level, so a tile

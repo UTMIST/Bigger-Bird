@@ -1,15 +1,15 @@
-"""GPU check of kernels/bigger_bird_flash_v5.py against a float32 brute-force reference, plus a speed probe.
+"""GPU check of bigger_bird/kernels/bigger_bird_flash_v5.py against a float32 brute-force reference, plus a speed probe.
 
-  modal run modal_rd/app.py --module modal_rd.v5check
+  modal run bigger_bird/runtime/app.py --module experiments.prefill.v5check
 """
 import math
 import time
 
 import torch
 
-from kernels.bigger_bird_flash import bigger_bird_flash
-from kernels.bigger_bird_flash_v5 import bigger_bird_flash_v5, build_pyramid
-from modal_rd.budget_probe import pyr_ranges
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_flash_v5 import bigger_bird_flash_v5, build_pyramid
+from experiments.prefill.budget_probe import pyr_ranges
 
 
 def random_routes(H, n, C, S, W, nsel, gen):
@@ -153,12 +153,12 @@ def real(nbytes=324000, layers=(2, 14, 28), tiles=6, heads=(0, 9, 22, 31)):
     without summaries, i.e. the per-layer claim behind v5, now through the kernel."""
     from transformers import AutoModelForCausalLM
 
-    from modal_rd import attention as rd
-    from modal_rd.budget_probe import BASE
-    from modal_rd.cpu_embed import install_cpu_embedding
-    from modal_rd.mlp_chunk import install_chunked_mlp
-    from modal_rd.model_config import tokenize_prompt
-    from modal_rd.niah import MODEL_PATH, load_tokenizer, prepare_task
+    from bigger_bird.attention import attention as rd
+    from experiments.prefill.budget_probe import BASE
+    from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+    from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+    from bigger_bird.runtime.model_config import tokenize_prompt
+    from bigger_bird.eval.niah import MODEL_PATH, load_tokenizer, prepare_task
     tok = load_tokenizer()
     model = AutoModelForCausalLM.from_pretrained(MODEL_PATH, dtype=torch.bfloat16, attn_implementation="sdpa",
                                                  low_cpu_mem_usage=True).cuda().eval()

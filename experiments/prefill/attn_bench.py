@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import torch
 import torch.nn.functional as F
 
-from modal_rd.attention import RDAttention
+from bigger_bird.attention.attention import RDAttention
 
 
 def timed(fn, reps=3):

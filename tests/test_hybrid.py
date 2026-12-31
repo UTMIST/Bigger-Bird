@@ -1,12 +1,12 @@
-"""Stage R's whole run (modal_rd.hybrid, modal_rd.longmem_hybrid) with a fake model, embedder and GPU; CPU."""
+"""Stage R's whole run (experiments.search.hybrid, experiments.search.longmem_hybrid) with a fake model, embedder and GPU; CPU."""
 import numpy as np
 import pytest
 import torch
 
 from tests.test_longmemeval import Tok, entry        # also stubs the GPU kernels on a machine without triton
 
-from modal_rd import hybrid, longmem_hybrid          # noqa: E402
-from modal_rd import ruler_pieces as rp              # noqa: E402
+from experiments.search import hybrid, longmem_hybrid          # noqa: E402
+from bigger_bird.eval import ruler_pieces as rp              # noqa: E402
 
 
 class ListTok(Tok):

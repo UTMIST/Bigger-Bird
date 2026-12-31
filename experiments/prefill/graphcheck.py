@@ -1,21 +1,21 @@
-"""GPU self-check for CUDA-graph decode (modal_rd/graph_decode.py) before using `--graph` in long runs.
+"""GPU self-check for CUDA-graph decode (bigger_bird/attention/graph_decode.py) before using `--graph` in long runs.
 
 For each arm (dense_rd, vs, vs + KV eviction) and a few NIAH prompts, greedy generation through HF `generate`
 (eval_niah.run_one) and through the captured graph must return identical token ids. Exit code 1 on any
 mismatch.
 
-  python -m modal_rd.graphcheck --bytes 64000 --n 2 --cpu-embed
-  modal run modal_rd/app.py --module modal_rd.graphcheck --args "--bytes 512000 --n 2 --cpu-embed"
+  python -m experiments.prefill.graphcheck --bytes 64000 --n 2 --cpu-embed
+  modal run bigger_bird/runtime/app.py --module experiments.prefill.graphcheck --args "--bytes 512000 --n 2 --cpu-embed"
 """
 import argparse
 import json
 import sys
 
-from modal_rd import attention as rd
-from modal_rd.cpu_embed import install_cpu_embedding
-from modal_rd.eval_niah import build, run_one
-from modal_rd.mlp_chunk import install_chunked_mlp
-from modal_rd.niah import load_tokenizer, prepare_task
+from bigger_bird.attention import attention as rd
+from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+from bigger_bird.eval.eval_niah import build, run_one
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+from bigger_bird.eval.niah import load_tokenizer, prepare_task
 
 ATTN = {"sink": 64, "window": 16384, "vertical": 512, "exact_tail": 256}
 EVICT = {"kv_evict": True, "evict_pool": 8, "evict_keep": 16384}

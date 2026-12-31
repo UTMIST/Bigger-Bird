@@ -10,12 +10,12 @@ from statistics import mean, median
 
 import numpy as np
 
-from modal_rd.atlas import FINAL_MAX, PROBE_MAX, mentions, metrics
-from modal_rd.atlas_blocks import layout
-from modal_rd.atlas_pair import pair_plans
-from modal_rd.atlas_report import interval, paired, read
-from modal_rd.atlas_t import direct, shared_first
-from modal_rd.atlas_t_run import ANCHOR, FRESH, ORDER_SEED, PILOT, arms, check_index
+from experiments.atlas.atlas import FINAL_MAX, PROBE_MAX, mentions, metrics
+from experiments.atlas.atlas_blocks import layout
+from experiments.atlas.atlas_pair import pair_plans
+from experiments.atlas.atlas_report import interval, paired, read
+from experiments.atlas.atlas_t import direct, shared_first
+from experiments.atlas.atlas_t_run import ANCHOR, FRESH, ORDER_SEED, PILOT, arms, check_index
 
 ROOT = Path(__file__).parent / "results" / "atlas_20261230"
 
@@ -152,7 +152,7 @@ def report(run):
 
 def live_report(live, fresh):
     """Verify live search against all cached rankings and the exact timed subset."""
-    from modal_rd.atlas_t_live import ORDER_SEED as LIVE_SEED, protocol
+    from experiments.atlas.atlas_t_live import ORDER_SEED as LIVE_SEED, protocol
 
     split = live["args"].get("split", "fresh")
     indices, sample, methods = protocol(split)
@@ -208,7 +208,7 @@ def check_round(dev, fresh, anchor=None, live=None, anchor_live=None):
         assert anchor["index"]["offset_hash"] == fresh["index"]["offset_hash"]
         assert all(anchor[k] == fresh[k] for k in ("model", "torch", "gpu"))
         changed = {k for k, v in fresh["source"].items() if anchor["source"][k] != v}
-        assert changed <= {"modal_rd/atlas_t.py", "modal_rd/atlas_t_run.py"}
+        assert {Path(k).name for k in changed} <= {"atlas_t.py", "atlas_t_run.py"}
     if live is not None:
         live_report(live, fresh)
     if anchor_live is not None:

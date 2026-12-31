@@ -17,7 +17,7 @@ from experiments.exp_21_kascade.common import MODEL, OUT, QUANT, load_model, loa
 from experiments.exp_21_kascade.eval_decode import Session
 from experiments.exp_21_kascade.model import EVICT
 from experiments.exp_21_kascade.graph_decode import StaticDecoder
-from modal_rd.niah import prepare_task
+from bigger_bird.eval.niah import prepare_task
 
 
 def timed(fn):

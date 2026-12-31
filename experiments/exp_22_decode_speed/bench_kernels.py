@@ -4,8 +4,8 @@ Every kernel (or stock op group) is captured alone in a CUDA graph of `reps` lau
 time is the minimum over `trials` (the GPU may be shared, e.g. with a desktop). Bandwidth = bytes the kernel must
 read or write / time; `peak` is a measured streaming-read bandwidth.
 
-Stock = modal_rd.graph_decode.StaticDecoder's ops: HF RMSNorm, q/k/v/o and MLP nn.Linear (cuBLAS) or FP8Linear,
-HF RoPE, index_copy into the cache, kernels/bigger_bird_decode (dense mode) + its PyTorch merge, lm_head + argmax.
+Stock = bigger_bird.attention.graph_decode.StaticDecoder's ops: HF RMSNorm, q/k/v/o and MLP nn.Linear (cuBLAS) or FP8Linear,
+HF RoPE, index_copy into the cache, bigger_bird/kernels/bigger_bird_decode (dense mode) + its PyTorch merge, lm_head + argmax.
 
   python -m experiments.exp_22_decode_speed.bench_kernels --n 32832,131072 [--fp8] [--tune]
 """
@@ -21,7 +21,7 @@ from experiments.exp_22_decode_speed import fused_kernels as fk
 from experiments.exp_22_decode_speed.bench_step import bandwidth_gbs, make_decoder
 from experiments.exp_22_decode_speed.fused_decode import FusedDecoder
 from experiments.exp_22_decode_speed.model_slice import load_slice
-from kernels.bigger_bird_decode import bigger_bird_decode
+from bigger_bird.kernels.bigger_bird_decode import bigger_bird_decode
 
 
 def graph_time(fn, reps=20, trials=5):
@@ -189,7 +189,7 @@ def main(argv=None):
     print(f"{torch.cuda.get_device_name()}: streaming read {peak:.0f} GB/s", flush=True)
     model = load_slice(1, random=a.random)
     if a.fp8:
-        from modal_rd.fp8 import install_fp8
+        from bigger_bird.runtime.fp8 import install_fp8
         install_fp8(model)
     res = {"gpu": torch.cuda.get_device_name(), "peak_gbs": peak, "fp8": a.fp8, "rows": []}
     for n in map(int, a.n.split(",")):

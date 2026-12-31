@@ -1,6 +1,6 @@
 """GPU check of `lean_prefill.diluted_attention` (stage F.2) before spending B200 hours on it.
 
-    BB_GPU=B200 modal run modal_rd/app.py --module modal_rd.dilute_kernel_check
+    BB_GPU=B200 modal run bigger_bird/runtime/app.py --module experiments.prefill.dilute_kernel_check
 
 1. each fused LSE backend of `attn_lse` against FP32 math (causal square and a rectangular no-mask block);
 2. `diluted_attention` against a brute-force FP32 softmax (n 3000, window 256, GQA 8/2, BF16) for every row mode,
@@ -14,7 +14,7 @@ import time
 import torch
 import torch.nn.functional as F
 
-from modal_rd import lean_prefill as lp
+from bigger_bird.attention import lean_prefill as lp
 
 
 def ref(q, k, v, scale, factor, window, protect, rows):

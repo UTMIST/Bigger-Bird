@@ -31,7 +31,7 @@ elif [ "$PART" = V ]; then
 elif [ "$PART" = P ]; then
   python - <<'PY'
 import torch
-d = "benchmarks/exp_21_kascade/phase5"
+d = "experiments/exp_21_kascade/results/phase5"
 p = torch.load(f"{d}/prompts_mk1_4848732_5_10_10.pt")
 torch.save([{k: v for k, v in x.items() if k != "long_ids"} for x in p[:5]], f"{d}/prompts_mk1_4848732_5_5_0.pt")
 PY
@@ -42,7 +42,7 @@ PY
     --tree-sib 3 --tag "paired_spec${TAG}"
   python - <<PY
 import json
-d = "benchmarks/exp_21_kascade/phase5"
+d = "experiments/exp_21_kascade/results/phase5"
 a, b = (json.load(open(f"{d}/paired_{x}${TAG}.json")) for x in ("plain", "spec"))
 fa, fb = (next(iter(r["facts"].values())) for r in (a, b))
 diffs = n = 0
@@ -56,7 +56,7 @@ for x, y in zip(fa, fb):
 print(f"PAIRED: {len(fa)} prompts, {n} answers, {diffs} text diffs; plain {a['decode_summary']}; spec {b['decode_summary']}")
 PY
 elif [ "$PART" = C ]; then
-  mkdir -p benchmarks/exp_31_fast_spec/prompts
+  mkdir -p experiments/exp_31_fast_spec/results/prompts
   python -m experiments.exp_31_fast_spec.bench_long --tokens 131072 1048576 --max-new 2048 \
     ${LINEARS:+--linears $LINEARS} --out "$OUT/exp31_long${TAG}.json"
 fi

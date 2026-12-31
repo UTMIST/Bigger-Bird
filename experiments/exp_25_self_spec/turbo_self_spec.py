@@ -31,13 +31,13 @@ self-drafting fits at 1M tokens on one H100 (a BF16 cache would need ~128 GB). O
 
 All of 1-5 is fixed-shape GPU work with the length / position / step counters in GPU tensors, so one round is one
 CUDA graph replay (no host sync per round). Plain decoding: "plain_tree" (gamma = PLAIN_TREE; the lossless
-reference, and the faster plain step at long context) or "plain" (modal_rd.graph_decode.StaticDecoder's turbo_decode
+reference, and the faster plain step at long context) or "plain" (bigger_bird.attention.graph_decode.StaticDecoder's turbo_decode
 step on the same buffers; a second baseline whose kernel rounds differently, so it can part ways with both at a
 near-tie). Plain steps do not keep the summaries, so the first speculative block after plain steps re-summarizes
 from where they started.
 
 Backends: "triton" (CUDA: turbo_decode / turbo_decode_landmark / landmark_summarize / quant_tree / causal_decode,
-CUDA graphs; FP8 weights (modal_rd.fp8) on the verify's few rows go through fp8_rows.py instead of FP8Linear's
+CUDA graphs; FP8 weights (bigger_bird.runtime.fp8) on the verify's few rows go through fp8_rows.py instead of FP8Linear's
 dequantize-then-GEMM) and "torch" (any device, eager, the PyTorch references; used by the CPU tests).
 
     dec = TurboSelfSpec.from_prefill(model, ids, max_new, landmark={...}, gamma=(2, 4))
@@ -50,10 +50,10 @@ import time
 import torch
 from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
 
-from modal_rd.turbo_kv import TurboKVCache, landmark_config, landmark_decode_ref, landmark_summarize_ref, rotated
+from bigger_bird.attention.turbo_kv import TurboKVCache, landmark_config, landmark_decode_ref, landmark_summarize_ref, rotated
 
 try:
-    from kernels.turbo_decode import landmark_summarize, turbo_decode, turbo_decode_landmark
+    from bigger_bird.kernels.turbo_decode import landmark_summarize, turbo_decode, turbo_decode_landmark
     from experiments.exp_23_turbo_tree.kernel import evenly_spaced, quant_tree, turbo_tree_decode
     from experiments.exp_25_self_spec.fp8_rows import linear as _linear, mlp as _mlp, rms_rows
     from experiments.exp_25_self_spec.causal_kernel import TPAD, causal_decode
@@ -108,7 +108,7 @@ class TurboSelfSpec:
                  exact_codes=False, stock_encode=False, invariant=None, causal=None, log_margins=False,
                  read_kernel="triton"):
         """capacity: cache slots (prompt + generated + max(gamma) + 1 of verify slack). quant: the cache's
-        TurboQuantizer. landmark: exp 24 config for the draft (modal_rd.turbo_kv.LANDMARK keys). gamma: the draft
+        TurboQuantizer. landmark: exp 24 config for the draft (bigger_bird.attention.turbo_kv.LANDMARK keys). gamma: the draft
         lengths to support (one CUDA graph each). buffers: (kc, kn, vc, vn) per-layer lists to adopt instead of
         allocating (a prefilled TurboKVCache's). Quantizer: on CUDA every new token (plain, draft, verify) goes
         through exp 23's one-kernel quant_tree; stock_encode=True makes one-token steps use TurboQuantizer.encode

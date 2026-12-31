@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Batch 4: sweep around the best arm (v2k w4k exact_tail256) at ~127K.
 set -euo pipefail
-cd "$(dirname "$0")/.."
-mkdir -p modal_rd/logs
+cd "$(dirname "$0")/../../.."
+mkdir -p .local/logs
 arm() {  # tag json [bytes]
-  modal run --detach modal_rd/app.py --module modal_rd.eval_niah \
-    --args "--arm vs --attn '$2' --bytes ${3:-512000} --n 6 --tag $1" > "modal_rd/logs/$1.log" 2>&1 &
+  modal run --detach bigger_bird/runtime/app.py --module bigger_bird.eval.eval_niah \
+    --args "--arm vs --attn '$2' --bytes ${3:-512000} --n 6 --tag $1" > ".local/logs/$1.log" 2>&1 &
   sleep 3
 }
 arm b4_v2k_w4k_t512   '{"sink":64,"window":4096,"vertical":2048,"exact_tail":512}'

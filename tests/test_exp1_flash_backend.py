@@ -1,6 +1,6 @@
 """Exp 1 sparse flash backend: kernel semantics and backend selection.
 
-Runs under pytest or `python scripts/run_tests_plain.py tests/test_exp1_flash_backend.py`.
+Runs under pytest or `python bigger_bird/runtime/run_tests_plain.py tests/test_exp1_flash_backend.py`.
 Semantics (spec): window q-W < j <= q; routed r <= q-W; padded keys excluded;
 padded query rows output 0.
 """
@@ -8,7 +8,7 @@ import unittest
 
 import torch
 
-from sparse_attn_utils import causal_sparse_attention
+from bigger_bird.attention.sparse_attn_utils import causal_sparse_attention
 
 WINDOW = 256
 
@@ -20,7 +20,7 @@ def _require_cuda():
 
 def _flash():
     _require_cuda()
-    from kernels.bigger_bird_flash import bigger_bird_flash
+    from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
     return bigger_bird_flash
 
 
@@ -207,7 +207,7 @@ def test_flash_layer_dense_budget():
 def test_audit_records_exp1_kernel():
     import importlib.util
     from pathlib import Path
-    path = Path(__file__).resolve().parents[1] / "scripts" / "build_dashboard.py"
+    path = Path(__file__).resolve().parents[1] / "archive/scripts/build_dashboard.py"
     spec = importlib.util.spec_from_file_location("build_dashboard", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -230,5 +230,5 @@ def test_records_effective_backend():
 
 
 def test_registry_records_exp1_backend():
-    from eval.ruler_llama import run_generative as ruler
+    from bigger_bird.eval.ruler_llama import run_generative as ruler
     assert ruler.EXP_REGISTRY[1][2]["attn_backend"] == "flash"

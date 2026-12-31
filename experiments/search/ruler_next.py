@@ -1,7 +1,7 @@
 """Stage J development round (BUDGET_RD.md): what could close the gap to SubQ's reported 92.6 on RULER at 4M?
 Runs only on prompts stage I already used (4M indices 0-2, 128K index 0), so nothing here is a final result.
 
-  bash modal_rd/launch_longmem.sh <tag> "" modal_rd.ruler_next          (B200; needs /vol/models/Qwen3-32B)
+  bash experiments/search/launch_longmem.sh <tag> "" experiments.search.ruler_next          (B200; needs /vol/models/Qwen3-32B)
 
 Every read starts from stage I's embedding search + check (`ec2k_s`: bge-base ranks 64-token pieces, the 8B checks the
 top 96 with a Yes/No question), using the check scores and selections I.1 saved:
@@ -19,7 +19,6 @@ import json
 import re
 import subprocess
 import sys
-import tarfile
 import tempfile
 import time
 import traceback
@@ -28,10 +27,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from modal_rd import longmem_run as lr
-from modal_rd import ruler_pieces as rp
-from modal_rd import scale_1m as s1
-from modal_rd.lean_prefill import zoom_select
+from experiments.search import longmem_run as lr
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.prefill import scale_1m as s1
+from bigger_bird.attention.lean_prefill import zoom_select
 
 DATA, PREV, OUT = Path("/vol/ruler"), Path("/vol/results/ruler"), Path("/vol/results/ruler_next")
 QWEN = "/vol/models/Qwen3-32B"
@@ -123,8 +122,8 @@ def run_code(code, text_path, timeout=300):
 
 class Readers:
     def __init__(self, qwen=True):
-        from modal_rd.eval_niah import eos_ids
-        from modal_rd.niah import load_tokenizer
+        from bigger_bird.eval.eval_niah import eos_ids
+        from bigger_bird.eval.niah import load_tokenizer
         self.tok8, self.m8 = load_tokenizer(), lr.build_model()
         self.eos8 = eos_ids(self.m8) | {self.tok8.convert_tokens_to_ids(t)
                                         for t in ("<|end_of_text|>", "<|eom_id|>", "<|eot_id|>")}
@@ -281,10 +280,8 @@ def main():
     (out / "q").mkdir(parents=True, exist_ok=True)
     sys.stdout = lr.Tee(out / f"stdout_{stamp}.txt")
     sampler = lr.sample_gpu(out / f"gpu_{stamp}.txt")
-    root = Path(__file__).resolve().parents[1]
-    with tarfile.open(out / f"source_{stamp}.tar.gz", "w:gz") as tar:
-        for f in sorted(x for d in ("modal_rd", "kernels") for x in (root / d).glob("*.py")):
-            tar.add(f, str(f.relative_to(root)))
+    root = Path(__file__).resolve().parents[2]
+    lr.save_sources(root, out / f"source_{stamp}.tar.gz")
     run = {"args": vars(a), "started": t_start, "prompts": todo, "route": ROUTE, "code": CODE, "counts": COUNTS, "counts_rule": COUNTS_RULE if a.counts_rule else None,
            "qwen": QWEN, "timeline": [], "errors": [], **lr.environment(root)}
     qmeta = Path(QWEN) / "bb_checkpoint.json"

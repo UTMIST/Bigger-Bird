@@ -9,7 +9,7 @@ from statistics import mean, median
 
 import numpy as np
 
-from modal_rd.atlas import metrics, FINAL_MAX, PROBE_MAX
+from experiments.atlas.atlas import metrics, FINAL_MAX, PROBE_MAX
 
 
 def paired(x, y):

@@ -1,4 +1,4 @@
-"""Stage G re-read loop (modal_rd.lean_prefill query_mass / zoom_select / zoom recording), CPU FP32 on a tiny Llama.
+"""Stage G re-read loop (bigger_bird.attention.lean_prefill query_mass / zoom_select / zoom recording), CPU FP32 on a tiny Llama.
 
 * query_mass equals a brute-force causal softmax (GQA heads, mean over the last r rows, max over heads).
 * Recording it during the lean prefill leaves the logits and caches unchanged, dense and sparse, and in a sparse layer
@@ -12,7 +12,7 @@ import pytest
 import torch
 from transformers import LlamaConfig, LlamaForCausalLM
 
-for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels.turbo_decode"):
+for name in ("bigger_bird.kernels.bigger_bird_decode", "bigger_bird.kernels.bigger_bird_route", "bigger_bird.kernels.turbo_decode"):
     if name not in sys.modules:
         try:
             __import__(name)
@@ -21,8 +21,8 @@ for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels
             setattr(stub, name.split(".")[-1], None)
             sys.modules[name] = stub
 
-from modal_rd import attention as rd                      # noqa: E402
-from modal_rd.lean_prefill import lean_prefill, query_mass, zoom_select   # noqa: E402
+from bigger_bird.attention import attention as rd                      # noqa: E402
+from bigger_bird.attention.lean_prefill import lean_prefill, query_mass, zoom_select   # noqa: E402
 
 KW = dict(sink=8, window=96, vertical=24, n_route=16, exact_tail=24, block_m=16, block_n=16,
           kv_evict=True, evict_pool=4, evict_keep=32)
@@ -128,7 +128,7 @@ def test_zoom_select():
 def test_run_zoom_chains(monkeypatch):
     """run_zoom's bookkeeping with the model passes faked: shared prefixes run once, each step re-reads a subset of the
     previous read, original positions are the selected positions, and the main answer is ZOOM_MAIN's."""
-    from modal_rd import scale_1m as sm
+    from experiments.prefill import scale_1m as sm
     n = 40000
     calls = []
 
@@ -166,7 +166,7 @@ def test_run_zoom_chains(monkeypatch):
 def test_run_zoom_controls(monkeypatch):
     """G.4: each control ranks the first selection with its own skim (sparse, dense, keyword); later steps use the
     previous read's attention, and the sparse chain is not shared with the controls'."""
-    from modal_rd import scale_1m as sm
+    from experiments.prefill import scale_1m as sm
     n = 60000
     peak = {("sparse"): 20000, ("dense"): 40000}
     calls = []
@@ -194,7 +194,7 @@ def test_run_zoom_controls(monkeypatch):
 
 
 def test_bm25_scores():
-    from modal_rd.scale_1m import bm25_scores
+    from experiments.prefill.scale_1m import bm25_scores
     words = ["tok"] * 1000
     words[600], words[700] = "kitchen", "Mary"
     words[701] = "kitchen"
@@ -212,7 +212,7 @@ def test_bm25_scores():
 
 def test_ext_mass_reference():
     """Stage M: ext_mass = max over query heads of softmax over the given keys only (last row; mean over rows)."""
-    from modal_rd.lean_prefill import ext_mass
+    from bigger_bird.attention.lean_prefill import ext_mass
     torch.manual_seed(4)
     H, Hk, d, r, m = 8, 2, 32, 5, 70
     q, k = torch.randn(H, r, d), torch.randn(Hk, m, d)

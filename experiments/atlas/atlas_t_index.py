@@ -17,14 +17,14 @@ from pathlib import Path
 
 import numpy as np
 
-from modal_rd.atlas_index import Archive, CORPUS, ROOT, parquet, questions
+from experiments.atlas.atlas_index import Archive, CORPUS, ROOT, parquet, questions
 
 
 def build(offsets=None):
     """Return a live, query-independent archive of the pinned BEIR snapshot."""
     if offsets is None:
         from tokenizers import Tokenizer
-        from modal_rd.model_config import MODEL_DIR
+        from bigger_bird.runtime.model_config import MODEL_DIR
 
         os.environ["RAYON_NUM_THREADS"] = "5"
         tok = Tokenizer.from_file(str(Path(MODEL_DIR) / "tokenizer.json"))
@@ -65,7 +65,7 @@ def build(offsets=None):
 
 
 def main():
-    from modal_rd.model_config import MODEL_ID
+    from bigger_bird.runtime.model_config import MODEL_ID
 
     p = argparse.ArgumentParser()
     p.add_argument("--tag", required=True)

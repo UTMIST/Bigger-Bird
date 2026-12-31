@@ -25,7 +25,7 @@ import modal
 STAGE = Path(os.environ.get("EXP35_STAGE") or Path(__file__).resolve().parents[2]) if modal.is_local() else Path("/")
 VOL = modal.Volume.from_name("exp35-dflash", create_if_missing=True)
 TARGET_ID = "nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct"
-TARGET_REV = "fa3a10b9c6ad02f42c81e1d68dcf6967afb230ef"   # modal_rd.model_config's pinned revision
+TARGET_REV = "fa3a10b9c6ad02f42c81e1d68dcf6967afb230ef"   # bigger_bird.runtime.model_config's pinned revision
 DFLASH_ID = "z-lab/LLaMA3.1-8B-Instruct-DFlash-UltraChat"
 TARGET = "/vol/models/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct"
 DFLASH = "/vol/models/LLaMA3.1-8B-Instruct-DFlash-UltraChat"
@@ -49,12 +49,9 @@ image = (
     .env({"SCRATCH": "/vol", "BB_MODEL": "nemotron", "BB_QUANT": "bf16", "HF_HOME": "/vol/hf-cache",
           "PYTHONPATH": "/root/repo", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
           "TRITON_CACHE_DIR": "/root/triton-cache", "TORCH_EXTENSIONS_DIR": "/root/torch-ext"})
-    .add_local_dir(STAGE / "experiments", "/root/repo/experiments", ignore=_IGNORE)
-    .add_local_dir(STAGE / "modal_rd", "/root/repo/modal_rd", ignore=_IGNORE + ["logs", "results"])
-    .add_local_dir(STAGE / "kernels", "/root/repo/kernels", ignore=_IGNORE)
-    .add_local_dir(STAGE / "eval", "/root/repo/eval", ignore=_IGNORE)
-    .add_local_dir(STAGE / "configs", "/root/repo/configs", ignore=_IGNORE)
-    .add_local_dir(STAGE / "benchmarks/exp_33_long_drafter", "/root/repo/benchmarks/exp_33_long_drafter",
+    .add_local_dir(STAGE / "experiments", "/root/repo/experiments", ignore=_IGNORE + ["*/results"])
+    .add_local_dir(STAGE / "bigger_bird", "/root/repo/bigger_bird", ignore=_IGNORE)
+    .add_local_dir(STAGE / "experiments/exp_33_long_drafter/results", "/root/repo/experiments/exp_33_long_drafter/results",
                    ignore=_IGNORE)
     .add_local_dir(STAGE / "tests", "/root/repo/tests", ignore=_IGNORE)
 )
@@ -87,7 +84,7 @@ def check_imports() -> str:
     import triton
     import transformers
 
-    for m in ("experiments.exp_21_kascade.common", "modal_rd.fp8", "modal_rd.attention",
+    for m in ("experiments.exp_21_kascade.common", "bigger_bird.runtime.fp8", "bigger_bird.attention.attention",
               "experiments.exp_25_self_spec.bench_turbo_self_spec", "experiments.exp_25_self_spec.fast_read",
               "experiments.exp_31_fast_spec.fast_spec", "experiments.exp_31_fast_spec.fused_rows",
               "experiments.exp_33_long_drafter.taps", "experiments.exp_35_dflash_ft.gen_dflash_data",

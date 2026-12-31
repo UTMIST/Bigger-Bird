@@ -3,7 +3,7 @@ import math
 import pytest
 import torch
 
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 from experiments.exp_32_trained_sparse.cuda_head_selective import (
     fast_head_selective_attend,
     head_selective_ref,

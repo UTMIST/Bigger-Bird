@@ -29,7 +29,7 @@ import torch
 import triton
 import triton.language as tl
 
-from kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7
+from bigger_bird.kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7
 
 
 FA3_REPO, FA3_REVISION = "kernels-community/flash-attn3", "v1"
@@ -40,8 +40,7 @@ FA3_BUILD = "torch-stable-abi29-cu130-x86_64-linux"      # torch stable ABI (>= 
 def fa3_func():
     """FA3's flash_attn_func: `flash_attn_interface` if installed, else the prebuilt kernels-hub build loaded straight
     from the Hugging Face cache (downloaded on first use; HF_HUB_OFFLINE=1 works once cached) or from $BB_FA3_DIR.
-    The hub's own loader package is also called `kernels` and is shadowed by this repo's kernels/ package, so the
-    build is imported here as the package `bb_flash_attn3` instead."""
+    The prebuilt extension loads as `bb_flash_attn3` without requiring the hub loader package."""
     try:
         from flash_attn_interface import flash_attn_func
         return flash_attn_func
@@ -143,7 +142,7 @@ def compact_far(k, v, indices, *, n, t, front, num_heads, kv_groups, window, blo
 def bigger_bird_flash_v8(q, k, v, indices, *, front=64, window=256, num_heads=32, route_chunk=None, kv_groups=1,
                          scale=1.0, block_m=64, block_n=64, num_warps=4, num_stages=2, token_mask=None,
                          tma=False, ws=False, out=None, chunk=262144):
-    """Drop-in for kernels.bigger_bird_flash_v7.bigger_bird_flash_v7 (batch 1: q [H, T, D], k / v [H / groups, N, D]).
+    """Drop-in for bigger_bird.kernels.bigger_bird_flash_v7.bigger_bird_flash_v7 (batch 1: q [H, T, D], k / v [H / groups, N, D]).
     block_m / block_n / num_warps / num_stages apply to the far-key kernel; tma / ws are unused (FA3 does the band).
     chunk: queries per FA3 call (extra memory ~ chunk * H * D * 2 bytes + LSE)."""
     if token_mask is not None:

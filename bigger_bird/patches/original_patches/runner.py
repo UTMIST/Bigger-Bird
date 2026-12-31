@@ -17,8 +17,8 @@ from transformers import (
 from transformers.trainer_utils import EvalPrediction
 import json
 from datetime import datetime
-from patches.original_patches.patched_model import compute_dataset_seq_stats
-from config_schema.trainer.encoder import TrainConfig
+from bigger_bird.patches.original_patches.patched_model import compute_dataset_seq_stats
+from bigger_bird.config_schema.trainer.encoder import TrainConfig
 
 
 def _reset_peak_memory():
@@ -406,7 +406,7 @@ def run_experiment(exp_name: str, model, tokenizer, ds, cfg: TrainConfig, extra_
     if torch_compile:
         print(f"[{exp_name}] torch.compile: ENABLED")
     
-    out_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "benchmarks", exp_name))
+    out_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../archive/benchmarks", exp_name))
     os.makedirs(out_dir, exist_ok=True)
 
     args = TrainingArguments(
@@ -577,7 +577,7 @@ def run_lra(
 
     Mirrors ``run_experiment`` but for the from-scratch encoder: data is already
     fixed-length integer ids (no HF tokenizer), so it uses the default data collator and
-    a tensor-based latency probe. Artifacts land in ``benchmarks/<track>_<task>_<exp>/``
+    a tensor-based latency probe. Artifacts land in ``archive/benchmarks/<track>_<task>_<exp>/``
     in the same JSON schema the dashboard ingests, tagged with ``task`` and ``seq_length``.
     """
     fp16, bf16, _td, use_mps = device_flags(force_cpu=cfg.use_cpu)
@@ -590,7 +590,7 @@ def run_lra(
     torch_compile = bool(cfg.torch_compile or env_compile) and not cfg.use_cpu
 
     bench_name = f"{track}_{task}_{exp_name}"
-    out_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "benchmarks", bench_name))
+    out_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../archive/benchmarks", bench_name))
     os.makedirs(out_dir, exist_ok=True)
 
     args = TrainingArguments(

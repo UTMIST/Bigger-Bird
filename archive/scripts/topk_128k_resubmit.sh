@@ -17,7 +17,7 @@ cd /home/thomas7/utmist-bigger-bird
 echo "=== TopK 128K resubmit (15 examples) ==="
 echo "=== RULER niah | exp 1 | seq 131072 | resubmit | $(date -Iseconds) ==="
 
-python -m eval.ruler_llama.run_generative \
+python -m bigger_bird.eval.ruler_llama.run_generative \
   --task niah \
   --exp 1 \
   --seq 131072 \

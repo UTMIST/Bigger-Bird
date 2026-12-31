@@ -1,4 +1,4 @@
-"""Exp 24 landmark sparse decode wired into the TurboKV cache (modal_rd/turbo_kv.py, kernels/turbo_decode.py).
+"""Exp 24 landmark sparse decode wired into the TurboKV cache (bigger_bird/attention/turbo_kv.py, bigger_bird/kernels/turbo_decode.py).
 
 CPU tests check the PyTorch reference (`landmark_decode_ref`) and the TurboLayer wiring; CUDA tests check the Triton
 kernels against it, CUDA-graph replay, and the graph decoder used by eval_facts.py --landmark."""
@@ -9,7 +9,7 @@ import torch
 from transformers import DynamicCache, LlamaConfig, LlamaForCausalLM
 
 from experiments.exp_24_landmark_sparse.landmark import attend_tail, build_summaries, select, value_means
-from modal_rd.turbo_kv import (LANDMARK, TurboKVCache, TurboQuantizer, fp8_bits, fp8_values, landmark_config,
+from bigger_bird.attention.turbo_kv import (LANDMARK, TurboKVCache, TurboQuantizer, fp8_bits, fp8_values, landmark_config,
                                landmark_decode_ref, landmark_summarize_ref, register_attention, rotated)
 
 cuda = pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
@@ -201,7 +201,7 @@ def test_tiny_llama_end_to_end_cpu():
 
 @cuda
 def test_fp8_encoder_kernel_matches_torch():
-    from kernels.turbo_decode import fp8_encode
+    from bigger_bird.kernels.turbo_decode import fp8_encode
     x = torch.cat([torch.randn(200000, device="cuda") * s for s in (1e-3, 0.03, 1, 30, 300)])
     edges = torch.arange(256, dtype=torch.uint8, device="cuda").view(torch.float8_e4m3fn).float()
     edges = edges[torch.isfinite(edges)]
@@ -222,7 +222,7 @@ def cuda_case(n, cap, uniform=True, bits=4, hk=8, d=128, C=32, seed=0):
 @pytest.mark.parametrize("uniform", [True, False])
 @pytest.mark.parametrize("n", [1, 77, 4096, 10001])
 def test_summarize_kernel_matches_reference(n, uniform):
-    from kernels.turbo_decode import landmark_summarize
+    from bigger_bird.kernels.turbo_decode import landmark_summarize
     quant, kc, kn, vc, vn, mk, mv = cuda_case(n, n + 64, uniform)
     landmark_summarize(kc, kn, vc, vn, mk, mv, quant.c_list, 32, lo=0, hi=n)
     rk, rv = summaries(quant, kc, kn, vc, vn, n, 32)
@@ -245,7 +245,7 @@ def test_summarize_kernel_matches_reference(n, uniform):
     (20000, 1024, 512, True, False), (20000, 1024, 512, False, True), (9000, 4096, 256, True, True),
     (3000, 8192, 4096, True, False), (5000, 256, 1024, True, True)])
 def test_triton_matches_reference(n, budget, window, tail, device_n, uniform, bits, variant):
-    from kernels.turbo_decode import landmark_summarize, turbo_decode_landmark
+    from bigger_bird.kernels.turbo_decode import landmark_summarize, turbo_decode_landmark
     cap = n + 300
     quant, kc, kn, vc, vn, mk, mv = cuda_case(n, cap, uniform, bits, seed=n)
     landmark_summarize(kc, kn, vc, vn, mk, mv, quant.c_list, 32, lo=0, hi=n)
@@ -271,7 +271,7 @@ def test_triton_matches_reference(n, budget, window, tail, device_n, uniform, bi
     tol = 2e-2 if variant == "fma" else 8e-2
     torch.testing.assert_close(out.float(), same.float(), atol=tol, rtol=tol)
     # yardstick: the dense kernel's own rounding error, same variant, same cache
-    from kernels.turbo_decode import turbo_decode
+    from bigger_bird.kernels.turbo_decode import turbo_decode
     dk = turbo_decode(q, kc[:, :n], kn[:, :n], vc[:, :n], vn[:, :n], quant.c_list, quant.rot, scale=128 ** -0.5,
                       variant=variant)
     dense_err = (dk.float() - dense(q, quant, kc, kn, vc, vn, n, 128 ** -0.5)).abs().mean()
@@ -283,7 +283,7 @@ def test_triton_matches_reference(n, budget, window, tail, device_n, uniform, bi
 @cuda
 @pytest.mark.parametrize("tail", [True, False])
 def test_triton_equals_dense_when_budget_covers_everything(tail):
-    from kernels.turbo_decode import landmark_summarize, turbo_decode, turbo_decode_landmark
+    from bigger_bird.kernels.turbo_decode import landmark_summarize, turbo_decode, turbo_decode_landmark
     n = 6000
     quant, kc, kn, vc, vn, mk, mv = cuda_case(n, n)
     landmark_summarize(kc, kn, vc, vn, mk, mv, quant.c_list, 32, lo=0, hi=n)
@@ -297,7 +297,7 @@ def test_triton_equals_dense_when_budget_covers_everything(tail):
 
 @cuda
 def test_cuda_graph_replay_with_growing_n():
-    from kernels.turbo_decode import landmark_summarize, turbo_decode_landmark
+    from bigger_bird.kernels.turbo_decode import landmark_summarize, turbo_decode_landmark
     n0, cap = 5000, 5600
     quant, kc, kn, vc, vn, mk, mv = cuda_case(n0 + 400, cap)
     landmark_summarize(kc, kn, vc, vn, mk, mv, quant.c_list, 32, lo=0, hi=n0)
@@ -344,7 +344,7 @@ def test_tiny_llama_end_to_end_cuda(stage):
 def test_graph_decoder_matches_dense_turbo_when_budget_covers_everything():
     """eval_facts.py --landmark path: LandmarkDecoder (CUDA graph) vs graph_decode's dense TurboKV decoder."""
     from experiments.exp_24_landmark_sparse.graph import landmark_prefill
-    from modal_rd import graph_decode
+    from bigger_bird.attention import graph_decode
     model = tiny_llama("cuda", layers=2)
     model.config._attn_implementation = "sdpa"
     ids = torch.randint(0, 512, (1, 900), device="cuda", generator=torch.Generator("cuda").manual_seed(3))

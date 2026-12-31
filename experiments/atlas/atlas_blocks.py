@@ -56,7 +56,7 @@ def selfcheck():
     """Verify GQA, partial tiles and a global tail with BF16 against a dense masked reference."""
     import torch
     import torch.nn.functional as F
-    from kernels.article_flash import article_attention
+    from bigger_bird.kernels.article_flash import article_attention
 
     g = torch.Generator(device="cuda").manual_seed(123)
     errors = []
@@ -97,8 +97,8 @@ def attention_scores(model, ids, bounds, mode="sparse", layers=24, *, dual_rows=
     """
     import torch
     import torch.nn.functional as F
-    from modal_rd.lean_prefill import _rope, query_mass
-    from kernels.article_flash import article_attention
+    from bigger_bird.attention.lean_prefill import _rope, query_mass
+    from bigger_bird.kernels.article_flash import article_attention
 
     if mode not in ("sparse", "full", "dense", "oracle"):
         raise ValueError(mode)

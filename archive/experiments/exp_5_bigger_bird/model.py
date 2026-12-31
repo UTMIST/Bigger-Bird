@@ -3,8 +3,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 from transformers.models.bart.modeling_bart import BartAttention
 
-from patches.original_patches.patched_model import bart_key_padding_mask, classification_forward
-from sparse_attn_utils import token_mask_1d
+from bigger_bird.patches.original_patches.patched_model import bart_key_padding_mask, classification_forward
+from bigger_bird.attention.sparse_attn_utils import token_mask_1d
 
 # Idea A: Unified Bigger Bird
 # Combines the THREE components from the original proposal in a SINGLE attention module:

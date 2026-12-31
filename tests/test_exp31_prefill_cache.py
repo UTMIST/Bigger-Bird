@@ -131,8 +131,8 @@ def test_key_covers_the_prefill_kernels_cpu():
     """The prefill path's kernels are in the key's source hash (the review found bigger_bird_flash missing)."""
     from experiments.exp_31_fast_spec.prefill_cache import prefill_sources
     src = prefill_sources()
-    for name in ("modal_rd.attention", "modal_rd.turbo_kv", "modal_rd.fp8", "kernels.bigger_bird_flash",
-                 "kernels.bigger_bird_flash_ref", "kernels.turbo_decode", "kernels.fp8_gemv"):
+    for name in ("bigger_bird.attention.attention", "bigger_bird.attention.turbo_kv", "bigger_bird.runtime.fp8", "bigger_bird.kernels.bigger_bird_flash",
+                 "bigger_bird.kernels.bigger_bird_flash_ref", "bigger_bird.kernels.turbo_decode", "bigger_bird.kernels.fp8_gemv"):
         assert src.get(name), name
 
 

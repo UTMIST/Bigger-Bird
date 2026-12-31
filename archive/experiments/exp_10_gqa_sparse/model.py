@@ -2,8 +2,8 @@ import torch
 import torch.nn as nn
 from transformers.models.bart.modeling_bart import BartAttention
 
-from patches.original_patches.patched_model import classification_forward
-from sparse_attn_utils import (
+from bigger_bird.patches.original_patches.patched_model import classification_forward
+from bigger_bird.attention.sparse_attn_utils import (
     dense_self_attention,
     effective_top_k,
     head_shared_topk_indices,

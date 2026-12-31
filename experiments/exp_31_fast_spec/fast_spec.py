@@ -23,7 +23,7 @@ import time
 
 import torch
 
-from modal_rd.turbo_kv import TurboKVCache
+from bigger_bird.attention.turbo_kv import TurboKVCache
 from experiments.exp_31_fast_spec.verify_kernel import (
     HARVEST_BLK,
     TPAD,
@@ -73,7 +73,7 @@ DEFAULT_VIEW = dict(draft_view="evict", ev_keep=8192, residual_tail=False, ev_ge
 DEFAULT_ARM = dict(gamma=12, n_dfwd=4, hier_k=4, tree_sib=3)                 # the self-draft arm (opt-out)
 # wg_read_v2's default (exact, WG_V2_FAST=0) build is bit-identical to wg_read (output and LSE), so it needs no new
 # facts gate and is the default (1M: ~658 vs 748 us/layer at T = 1). WG_V2_FAST=1 changes the arithmetic (~2e-6):
-# it needs its own 1M facts gate (combined with linears="splitk" in scripts/fir/exp31_facts_combo.sbatch).
+# it needs its own 1M facts gate (combined with linears="splitk" in experiments/exp_31_fast_spec/scripts/exp31_facts_combo.sbatch).
 DEFAULT_READ_KERNEL = "wg2"
 # Up to 512K context, the default view also gets 16 verify-harvested blocks, refreshed every round. Job 11706808,
 # held-out half: -14..-24% ms/token at 128K, -2..-10% at 512K, +0..+4% at 1M. The 512K cutoff was picked AFTER
@@ -283,7 +283,7 @@ class FastSpecDecoder:
                 self.s_lm = None
             # Optional FP8 copy of lm_head for DRAFT only (saves 525 MB HBM read/draft; verify stays exact!)
             if fp8_draft_head and self.s_lm is None:
-                from modal_rd.fp8 import quantize_rows
+                from bigger_bird.runtime.fp8 import quantize_rows
                 q_lm, s_lm = quantize_rows(lm_w)
                 self.w_lm_draft = q_lm.view(torch.uint8).contiguous()
                 self.s_lm_draft = s_lm.view(-1).float().contiguous()

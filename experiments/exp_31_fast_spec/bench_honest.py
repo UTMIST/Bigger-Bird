@@ -404,12 +404,12 @@ def main():
     a.ext_list = [tuple(int(x) for x in c.split(",")) for c in a.ext_arms.split(";") if c]
     from experiments.exp_21_kascade.common import load_model, load_tok
     from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN, build_prompts
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
     tok = load_tok()
     a._tok_name, a._attn_tag = getattr(tok, "name_or_path", None), None
-    ex33 = exp33_prompts(tok, a.tokens, "benchmarks/exp_31_fast_spec/prompts") if a.prompt_set != "ood" else {}
-    exood = ood_prompts(tok, a.tokens, "benchmarks/exp_31_fast_spec/prompts") if a.prompt_set != "exp33" else {}
+    ex33 = exp33_prompts(tok, a.tokens, "experiments/exp_31_fast_spec/results/prompts") if a.prompt_set != "ood" else {}
+    exood = ood_prompts(tok, a.tokens, "experiments/exp_31_fast_spec/results/prompts") if a.prompt_set != "exp33" else {}
     if a.build_only:
         print({L: (len(ex33.get(L, [])), len(exood.get(L, []))) for L in a.tokens}, flush=True)
         return
@@ -433,7 +433,7 @@ def main():
         jobs += [(f"ood_{p['source']}{i}", p["ids"], None) for i, p in enumerate(exood.get(L, [])[:a.max_exp33])]
         if not a.no_niah:
             jobs += [(f"niahdoc{i}", ids, OLD_BEST[L]) for i, ids in
-                     enumerate(build_prompts(tok, L, 2, 4.0, "benchmarks/exp_25_self_spec/prompts"))]
+                     enumerate(build_prompts(tok, L, 2, 4.0, "experiments/exp_25_self_spec/results/prompts"))]
         if a.slice:
             lo, hi = (int(x) if x else None for x in a.slice.split(":"))
             jobs = jobs[lo:hi]

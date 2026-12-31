@@ -1,7 +1,7 @@
 """Stage O (BUDGET_RD.md): embedding search cuts the text to 128K, the model's own attention picks 2K of that.
 
-  bash modal_rd/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-tokens 1048576 --bl-start 48 --bl-count 8" \
-    modal_rd.ezoom
+  bash experiments/search/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-tokens 1048576 --bl-start 48 --bl-count 8" \
+    experiments.search.ezoom
 
 Stage N: reading the 2K tokens that Bigger Bird's own attention picks beats reading everything at 128K (BABILong, fresh,
 50.0 vs dense 32.5), but at 1M-4M the pick needs a skim of the whole text (33 s at 1M, 130 s at 4M) and finds few
@@ -25,13 +25,13 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from modal_rd import hop_pieces as hp
-from modal_rd import longmem_run as lr
-from modal_rd import ruler_pieces as rp
-from modal_rd.attn_hop import R1, TOP
-from modal_rd.qsink import SKIM
-from modal_rd.ruler_loop import on_pieces
-from modal_rd.zoom_r1 import ZRunner, main
+from bigger_bird.eval import hop_pieces as hp
+from experiments.search import longmem_run as lr
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.search.attn_hop import R1, TOP
+from experiments.search.qsink import SKIM
+from experiments.search.ruler_loop import on_pieces
+from experiments.search.zoom_r1 import ZRunner, main
 
 OUT = Path("/vol/results/ezoom")
 CUT = 131072

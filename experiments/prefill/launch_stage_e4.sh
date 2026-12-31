@@ -5,12 +5,12 @@
 #  (B) 4-hop variable tracking at 4M: the routing loop alone on the 11 seeded stage C / D.2 prompts that have stored
 #      fixed answers (idx 0-2, 4-9, 12-13; fixed 8/11). Its pass 1 is fixed, so it re-checks those answers.
 # 8 B200 jobs, spawned server-side. Usage: launch_stage_e4.sh [tag ...] (default all; a tag whose log exists is skipped)
-cd "$(dirname "$0")/.." || exit 1
-mkdir -p modal_rd/logs || exit 1
+cd "$(dirname "$0")/../.." || exit 1
+mkdir -p .local/logs || exit 1
 run() {
-  [ -e modal_rd/logs/$2.log ] && { echo "skip $2 (log exists)"; return; }
-  BB_SPAWN=1 BB_MODEL=nemotron4m BB_GPU=B200 BB_MEMORY_MB=131072 nohup modal run --detach modal_rd/app.py --module modal_rd.scale_1m \
-    --args "--looped --kernel-impl v6tma --kernel 128,64,4,2 $1 --tag $2" > modal_rd/logs/$2.log 2>&1 &
+  [ -e .local/logs/$2.log ] && { echo "skip $2 (log exists)"; return; }
+  BB_SPAWN=1 BB_MODEL=nemotron4m BB_GPU=B200 BB_MEMORY_MB=131072 nohup modal run --detach bigger_bird/runtime/app.py --module experiments.prefill.scale_1m \
+    --args "--looped --kernel-impl v6tma --kernel 128,64,4,2 $1 --tag $2" > .local/logs/$2.log 2>&1 &
   sleep 3
 }
 want() { [ ${#SEL[@]} -eq 0 ] || [[ " ${SEL[*]} " == *" $1 "* ]]; }

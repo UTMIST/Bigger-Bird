@@ -1,7 +1,7 @@
 """Build BABILong prompts on the CPU into /vol/babilong_cache (attn_hop.Item.babilong reads them from there), so GPU jobs
 do not wait a minute per 1M+ prompt.
 
-  BB_GPU=none BB_MODEL=nemotron4m modal run modal_rd/app.py::run_cpu --module modal_rd.bl_build \
+  BB_GPU=none BB_MODEL=nemotron4m modal run bigger_bird/runtime/app.py::run_cpu --module experiments.prefill.bl_build \
     --args "--tokens 1048576 --tasks qa1,qa2,qa3,qa4,qa5 --start 48 --count 8"
 Before the real prompts, a 32K prompt is built twice (saved, then read back) and every field compared.
 """
@@ -10,12 +10,12 @@ import time
 
 import numpy as np
 
-from modal_rd import ruler_pieces as rp
-from modal_rd.attn_hop import Item
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.search.attn_hop import Item
 
 
 def main():
-    from modal_rd.niah import load_tokenizer
+    from bigger_bird.eval.niah import load_tokenizer
     p = argparse.ArgumentParser()
     p.add_argument("--tokens", type=int, required=True)
     p.add_argument("--tasks", default="qa1,qa2,qa3,qa4,qa5")

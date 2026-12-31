@@ -11,17 +11,17 @@ removing Python and per-kernel launch overhead (v3 at ~128K on an H100: 25.5 -> 
 * Memory: without KV eviction, prefill writes straight into the decoder's buffers (no second cache copy).
   With `kv_evict`, prefill uses a normal DynamicCache (each layer is evicted right after its prefill) and the
   kept keys are copied into buffers sized for them afterwards.
-* Attention per layer: dense flash-decoding over the filled buffer (`kernels/bigger_bird_decode.py`,
+* Attention per layer: dense flash-decoding over the filled buffer (`bigger_bird/kernels/bigger_bird_decode.py`,
   front=0, window=capacity, no routes) for dense / v3 / v3 + eviction; exp 21 sparse decode layers
   (`experiments/exp_21_kascade/sparse_decode.py`, pooled routes) use fused anchor routing plus the sparse
   decode kernel. Both read the cache length on the GPU.
-* `--cpu-embed` (modal_rd.cpu_embed) works: the next token's embedding row is looked up on the CPU between
+* `--cpu-embed` (bigger_bird.runtime.cpu_embed) works: the next token's embedding row is looked up on the CPU between
   steps (one host sync and an 8 KB copy per token) instead of inside the graph.
-* Compressed full cache (modal_rd/turbo_kv.py, `graph_prefill(..., turbo_bits=b)`): the decoder keeps 4-bit codes and
-  norms instead of BF16 K/V, quantizes each new token in the graph and attends with kernels/turbo_decode.py. For
+* Compressed full cache (bigger_bird/attention/turbo_kv.py, `graph_prefill(..., turbo_bits=b)`): the decoder keeps 4-bit codes and
+  norms instead of BF16 K/V, quantizes each new token in the graph and attends with bigger_bird/kernels/turbo_decode.py. For
   long prompts the codes are staged on the CPU during prefill and the decoder is rebuilt (and re-captured) per
   prompt, so prefill activations and the GPU codes are never live together.
-* Not supported: the INT8 KV cache (modal_rd.kv_int8), batch > 1, sampling.
+* Not supported: the INT8 KV cache (bigger_bird.attention.kv_int8), batch > 1, sampling.
 * Generation runs in blocks of `block` steps and stops after the block that produced an EOS; the cache is
   rewound to just after the EOS so a further turn can be appended (`feed` + `run`).
 """
@@ -32,9 +32,9 @@ from transformers import DynamicCache
 from transformers.cache_utils import DynamicLayer
 from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
 
-from kernels.bigger_bird_decode import bigger_bird_decode
-from kernels.bigger_bird_route import bigger_bird_route
-from kernels.turbo_decode import turbo_decode
+from bigger_bird.kernels.bigger_bird_decode import bigger_bird_decode
+from bigger_bird.kernels.bigger_bird_route import bigger_bird_route
+from bigger_bird.kernels.turbo_decode import turbo_decode
 
 
 class BufferLayer(DynamicLayer):
@@ -58,7 +58,7 @@ class BufferLayer(DynamicLayer):
 
 
 def _sparse_decode_layer(attn):
-    """exp 21 SparseDecodeAttention (duck-typed so modal_rd does not import the experiment)."""
+    """exp 21 SparseDecodeAttention (duck-typed so the decoder does not import the experiment)."""
     return getattr(attn, "decode_vertical", None) is not None
 
 
@@ -73,7 +73,7 @@ class StaticDecoder:
         dev, dt = model.lm_head.weight.device, torch.bfloat16
         if model.lm_head.weight.dtype in (torch.float16, torch.bfloat16):
             dt = model.lm_head.weight.dtype
-        self.turbo = turbo              # modal_rd.turbo_kv.TurboQuantizer: compressed cache instead of BF16 K/V
+        self.turbo = turbo              # bigger_bird.attention.turbo_kv.TurboQuantizer: compressed cache instead of BF16 K/V
         if turbo is None:
             self.k = [torch.zeros(self.hk, capacity, self.d, device=dev, dtype=dt) for _ in self.layers]
             self.v = [torch.zeros_like(x) for x in self.k]
@@ -94,7 +94,7 @@ class StaticDecoder:
                 raise ValueError("graph decode supports pooled exp 21 routes only")
         if turbo is not None and any(self.sparse):
             raise ValueError("the compressed cache supports dense decode only")
-        # CPU embedding table (modal_rd.cpu_embed): look the next token up on the host between steps
+        # CPU embedding table (bigger_bird.runtime.cpu_embed): look the next token up on the host between steps
         emb = model.model.embed_tokens
         self.host_embed = getattr(emb, "weight_cpu", None)
         if self.host_embed is not None:
@@ -306,7 +306,7 @@ def decoder_for(model, capacity):
 
 def _turbo_prefill(model, input_ids, max_new, headroom, position_offset, bits, key, uniform=True, stage_above=262144):
     """graph_prefill for the compressed full cache (see the module doc)."""
-    from modal_rd.turbo_kv import TurboKVCache
+    from bigger_bird.attention.turbo_kv import TurboKVCache
     n = input_ids.shape[1]
     staged = n > stage_above
     dec = _DECODERS.get(key)

@@ -16,7 +16,7 @@ cd /home/thomas7/utmist-bigger-bird
 
 for SEQ in 4096 8192 16384 32768 65536; do
   echo "=== RULER niah | exp 12 | seq $SEQ | sweep12 | $(date -Iseconds) ==="
-  python -m eval.ruler_llama.run_generative \
+  python -m bigger_bird.eval.ruler_llama.run_generative \
     --task niah \
     --exp 12 \
     --seq $SEQ \

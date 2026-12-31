@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 import torch
 
-from kernels import causal_linear_attention, triton_available
+from bigger_bird.kernels import causal_linear_attention, triton_available
 
 
 def _reference(qf, kf, v, mask=None):

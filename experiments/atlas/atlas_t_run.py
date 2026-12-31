@@ -11,24 +11,24 @@ from pathlib import Path
 
 import numpy as np
 
-from modal_rd.atlas import (
+from experiments.atlas.atlas import (
     FINAL_MAX, PROBE_MAX, ROOT, answer_batch, load, metrics, prompt, routes,
 )
-from modal_rd.atlas_blocks import attention_scores, boundaries, selfcheck
-from modal_rd.atlas_index import CORPUS, DEV, questions
-from modal_rd.atlas_t import WIDTH, select, shared_first
-from modal_rd.atlas_t_probe import setup
-from modal_rd.model_config import NEMOTRON4M_ID, REVISIONS, model_metadata
+from experiments.atlas.atlas_blocks import attention_scores, boundaries, selfcheck
+from experiments.atlas.atlas_index import CORPUS, DEV, questions
+from experiments.atlas.atlas_t import WIDTH, select, shared_first
+from experiments.atlas.atlas_t_probe import setup
+from bigger_bird.runtime.model_config import NEMOTRON4M_ID, REVISIONS, model_metadata
 
 PILOT = range(128)
 FRESH = range(384, 896)
 ANCHOR = range(896, 1408)
 ORDER_SEED = 20261230
 SOURCES = (
-    "modal_rd/atlas_t.py", "modal_rd/atlas_t_run.py", "modal_rd/atlas_t_probe.py",
-    "modal_rd/atlas_blocks.py", "modal_rd/atlas.py", "modal_rd/atlas_pair.py",
-    "modal_rd/atlas_index.py", "modal_rd/atlas_t_index.py", "modal_rd/keyword.py",
-    "modal_rd/lean_prefill.py", "kernels/article_flash.py",
+    "experiments/atlas/atlas_t.py", "experiments/atlas/atlas_t_run.py", "experiments/atlas/atlas_t_probe.py",
+    "experiments/atlas/atlas_blocks.py", "experiments/atlas/atlas.py", "experiments/atlas/atlas_pair.py",
+    "experiments/atlas/atlas_index.py", "experiments/atlas/atlas_t_index.py", "experiments/search/keyword.py",
+    "bigger_bird/attention/lean_prefill.py", "bigger_bird/kernels/article_flash.py",
 )
 
 
@@ -135,7 +135,7 @@ def provenance():
     model = model_metadata()
     assert model["model_id"] == NEMOTRON4M_ID and model["prompt_format"] == "chat"
     assert model["resolved_revision"] == REVISIONS[NEMOTRON4M_ID]
-    repo = Path(__file__).resolve().parents[1]
+    repo = Path(__file__).resolve().parents[2]
     return dict(model=model, gpu=torch.cuda.get_device_name(), torch=torch.__version__,
                 source={k: hashlib.sha256((repo / k).read_bytes()).hexdigest() for k in SOURCES})
 

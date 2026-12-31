@@ -21,10 +21,10 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 for seq in 4096 16384; do
     echo "RULER_EXP19_START seq=${seq} job=${SLURM_JOB_ID}"
-    python -m eval.ruler_llama.run_generative \
+    python -m bigger_bird.eval.ruler_llama.run_generative \
         --task niah --exp 19 --seq "${seq}" --depth 0.5 \
         --eval-samples 128 --max-examples 30
     echo "RULER_EXP19_DONE seq=${seq}"
 done
-python scripts/build_dashboard.py
+python archive/scripts/build_dashboard.py
 echo RULER_EXP19_BATCH_COMPLETE

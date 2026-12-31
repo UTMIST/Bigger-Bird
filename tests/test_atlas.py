@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from modal_rd.atlas import metrics, prompt, routes
-from modal_rd.atlas_index import Archive
+from experiments.atlas.atlas import metrics, prompt, routes
+from experiments.atlas.atlas_index import Archive
 
 
 class Tokenizer:
@@ -37,7 +37,7 @@ def test_search():
 
 
 def test_route_alignment_and_controls(monkeypatch):
-    import modal_rd.model_config as mc
+    import bigger_bird.runtime.model_config as mc
     monkeypatch.setattr(mc, "PROMPT_FORMAT", "chat")
     a = archive()
     q = "Which planet?"
@@ -70,7 +70,7 @@ def test_metrics(pred, gold, out):
 
 def test_batched_greedy_decode_pads_tuples():
     import torch
-    from modal_rd.atlas import answer_batch
+    from experiments.atlas.atlas import answer_batch
 
     class Model:
         device = "cpu"
@@ -94,7 +94,7 @@ def test_batched_greedy_decode_pads_tuples():
 
 
 def test_adaptive_choice():
-    from modal_rd.atlas_pair import pair_plans
+    from experiments.atlas.atlas_pair import pair_plans
     docs = {1:["Rook", "Mariner called Luna."], 2:["Mariner", "Lunar station."],
             3:["Luna", "City."], 4:["Term", "Other."]}
     starts = {1: 0, 2: 10, 4: 20}
@@ -107,7 +107,7 @@ def test_adaptive_choice():
 
 
 def test_intervention_is_isolated():
-    from modal_rd.atlas_intervention import edit
+    from experiments.atlas.atlas_intervention import edit
     item = {"answer":"1987", "docs":{0:["A","One"], 1:["B","Built in 1987.",20,30]}, "first":[0]}
     r = {"trace":{"guided2":[{"src":0,"dst":1}]},"arms":{"guided2":{"ids":[0,1]}}}
     new, changed, _, _ = edit(item, r)
@@ -118,7 +118,7 @@ def test_intervention_is_isolated():
 
 
 def test_empty_and_nested_titles():
-    from modal_rd.atlas_pair import named, pair_plans
+    from experiments.atlas.atlas_pair import named, pair_plans
     docs = {1: ["York", ""], 2: ["New York", ""], 3: ["Berlin (city)", ""]}
     assert named("New York and Berlin?", docs, docs) == [2, 3]
     plans, trace, explicit = pair_plans("Where?", docs, {}, [], None)
@@ -127,7 +127,7 @@ def test_empty_and_nested_titles():
 
 
 def test_paired_statistics():
-    from modal_rd.atlas_report import paired
+    from experiments.atlas.atlas_report import paired
     assert paired([0, 1], [0, 1]) == (0, 0, 1)
     assert paired([1] * 6, [0] * 6) == (6, 0, 0.03125)
     with pytest.raises(ValueError):
@@ -135,8 +135,8 @@ def test_paired_statistics():
 
 
 def test_neutral_probe(monkeypatch):
-    import modal_rd.atlas_intervention as control
-    import modal_rd.model_config as mc
+    import experiments.atlas.atlas_intervention as control
+    import bigger_bird.runtime.model_config as mc
 
     monkeypatch.setattr(mc, "PROMPT_FORMAT", "chat")
     a = archive()
@@ -156,10 +156,10 @@ def test_neutral_probe(monkeypatch):
 
 def test_saved_round_and_replay():
     from pathlib import Path
-    from modal_rd.atlas_report import check_round
-    from modal_rd.atlas_demo import example, refresh
+    from experiments.atlas.atlas_report import check_round
+    from experiments.atlas.atlas_demo import example, refresh
 
-    rd = Path(__file__).resolve().parents[1] / "modal_rd"
+    rd = Path(__file__).resolve().parents[1] / "experiments/atlas"
     path = rd / "results" / "atlas_20261230"
     check_round(path)
     html = (rd / "atlas_demo.html").read_text()

@@ -2,10 +2,10 @@
 """LRA context-window sweep: tasks × sequence lengths × experiments (full suite).
 
 Usage:
-  python -m eval.lra.sweep --tasks listops,text,image,pathfinder --exps 0,1,7 --size lra-smoke
-  python -m eval.lra.sweep --tasks listops --seqs 512,1024,2048 --size lra-report --skip-existing
-  python -m eval.lra.sweep --tasks retrieval --exps 0,1,7 --data-dir lra_data/retrieval
-  python -m eval.lra.sweep --tasks pathfinder_x --seqs 4097 --size lra-oom
+  python -m bigger_bird.eval.lra.sweep --tasks listops,text,image,pathfinder --exps 0,1,7 --size lra-smoke
+  python -m bigger_bird.eval.lra.sweep --tasks listops --seqs 512,1024,2048 --size lra-report --skip-existing
+  python -m bigger_bird.eval.lra.sweep --tasks retrieval --exps 0,1,7 --data-dir lra_data/retrieval
+  python -m bigger_bird.eval.lra.sweep --tasks pathfinder_x --seqs 4097 --size lra-oom
 """
 
 from __future__ import annotations
@@ -17,9 +17,9 @@ from datetime import datetime
 from pathlib import Path
 from omegaconf import OmegaConf
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
-from eval.sweep_utils import (
+from bigger_bird.eval.sweep_utils import (
     is_oom,
     load_matching_eval,
     parse_csv_ints,
@@ -96,7 +96,7 @@ def run_single(task, exp, seq, size, data_dir, cpu, skip_existing=False, batch=N
         cmd.append("--grad-checkpoint")
 
     print(f"\n{'='*70}\nLRA sweep: {task} | {exp_name} | seq={seq}\n{'='*70}")
-    res = run_module("eval.lra.run", cmd)
+    res = run_module("bigger_bird.eval.lra.run", cmd)
     print(res.stdout)
     if res.stderr:
         print(res.stderr)

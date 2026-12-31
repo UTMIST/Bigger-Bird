@@ -7,7 +7,7 @@
 #   S. synthetic PATHS cell: chain 16 / 13, PATHS chain / tree-like / production / bushy, two L0 phases, two caps
 #   N. ncu of wg2_kernel: chain T = 16 vs the production PATHS call (synthetic data, production L0 / cap / tree)
 # Scripts live outside the repo: $WGV2_DIR/wg_real.py, $WGV2_DIR/wg_paths_bench.py.
-#   sbatch scripts/fir/wgv2_paths.sbatch
+#   sbatch bigger_bird/runtime/fir/wgv2_paths.sbatch
 #SBATCH --account=def-guerzhoy
 #SBATCH --gpus=h100:1
 #SBATCH --cpus-per-task=8

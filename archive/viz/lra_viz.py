@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Visualize LRA long-context results: accuracy/F1 retention vs context window.
 
-Reads the per-experiment artifacts written by run_lra (benchmarks/lra_<task>_<exp>/eval_*.json),
+Reads the per-experiment artifacts written by run_lra (archive/benchmarks/lra_<task>_<exp>/eval_*.json),
 emits one accuracy-vs-seq plot per task plus a retention table, and exports
-benchmarks/lra_comparison.csv for dashboard ingestion (alongside the IMDb comparison.csv).
+archive/benchmarks/lra_comparison.csv for dashboard ingestion (alongside the IMDb comparison.csv).
 """
 
 import csv
@@ -343,7 +343,7 @@ def plot_sweep_efficiency(sweep_path=None, out_dir=None):
 def main():
     rows = load_lra_results()
     if not rows:
-        print("No LRA results found. Run python -m eval.lra.run or eval.lra.sweep first.")
+        print("No LRA results found. Run python -m bigger_bird.eval.lra.run or bigger_bird.eval.lra.sweep first.")
         sys.exit(1)
     print(f"Loaded {len(rows)} LRA result(s).")
     print_retention_table(rows)

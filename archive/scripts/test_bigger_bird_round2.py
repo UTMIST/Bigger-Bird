@@ -4,8 +4,8 @@ import torch
 import torch.nn.functional as F
 from transformers import LlamaConfig
 from transformers.models.llama.modeling_llama import LlamaAttention, apply_rotary_pos_emb
-from kernels.bigger_bird_query_routing import question_metadata, select_question_blocks, force_diagnostic_span
-from kernels.bigger_bird_routing import context_schedule
+from bigger_bird.kernels.bigger_bird_query_routing import question_metadata, select_question_blocks, force_diagnostic_span
+from bigger_bird.kernels.bigger_bird_routing import context_schedule
 from experiments.exp_19_bigger_bird_flash.model_investigation import InvestigationAttention
 
 

@@ -7,7 +7,7 @@ The prompt is a synthetic haystack of varied sentences with one needle ("The spe
 <7 digits>.") at `--depth` and three distractor facts of other templates elsewhere; the question asks for the needle.
 Prefill runs in chunks; a registered attention function (SDPA underneath, so outputs are unchanged) records the
 post-RoPE queries of the last `--tail` prompt positions and of `--gen` greedy decode steps, and the final KV cache.
-K / V are compressed with modal_rd/turbo_kv's 4-bit quantizer (evenly spaced codebook, seed 0) and saved as codes.
+K / V are compressed with bigger_bird/attention/turbo_kv's 4-bit quantizer (evenly spaced codebook, seed 0) and saved as codes.
 
   python -m experiments.exp_24_landmark_sparse.capture --tokens 32768 --depth 0.5 --out <dir>
 """

@@ -95,7 +95,7 @@ def test_reference_lloyd_max_fallback():
     try:
         q, cache, kw = setup(400, 4, seed=2, uniform=False)
     except ImportError:
-        pytest.skip("Lloyd-Max quantizer needs modal_rd.turbo_kv (Triton)")
+        pytest.skip("Lloyd-Max quantizer needs bigger_bird.attention.turbo_kv (Triton)")
     torch.testing.assert_close(turbo_tree_reference(q, *cache, split_len=128, **kw), dequant_sdpa(q, *cache, **kw),
                                atol=2e-5, rtol=2e-5)
 
@@ -122,7 +122,7 @@ def test_magic_unpack_exact():
 def test_quantizer_copy_matches_turbo_kv():
     pytest.importorskip("triton")
     from experiments.exp_23_turbo_tree.reference import _Quantizer
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     a, b = _Quantizer(128, 4, "cuda"), TurboQuantizer(128, 4, "cuda")
     assert torch.equal(a.rot, b.rot) and torch.equal(a.c, b.c)
     x = torch.randn(2, 300, 128, device="cuda")
@@ -151,7 +151,7 @@ def test_kernel_matches_reference(t, n, splits):
 def test_kernel_without_tree_block_matches_turbo_decode(t):
     """No tree block: every node attends to the whole prefix; T = 1 equals the existing one-token kernel."""
     from experiments.exp_23_turbo_tree.kernel import turbo_tree_decode
-    from kernels.turbo_decode import turbo_decode
+    from bigger_bird.kernels.turbo_decode import turbo_decode
     q, cache, kw = setup(5003, t, h=32, hk=8, d=128, device="cuda", tree=False, seed=t)
     out = turbo_tree_decode(q, *cache, **kw)
     torch.testing.assert_close(out.float(), dequant_sdpa(q, *cache, **kw), **TOL)

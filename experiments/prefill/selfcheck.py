@@ -1,4 +1,4 @@
-"""GPU self-checks for modal_rd.attention before spending on long runs.
+"""GPU self-checks for bigger_bird.attention.attention before spending on long runs.
 
 1. Kernel + routing: with a vertical budget covering every key, the vs union is
    all causal keys, so output must equal exact SDPA.
@@ -12,7 +12,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
 
 
 def reference(Q, K, V, sink, window, idx):
@@ -46,9 +46,9 @@ def main():
     assert err1 < 2e-2 and err2 < 2e-2
 
     from transformers import AutoModelForCausalLM
-    from modal_rd import attention as rd
-    from modal_rd.niah import MODEL_PATH, load_tokenizer, prepare
-    from modal_rd.model_config import model_metadata, tokenize_prompt
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.eval.niah import MODEL_PATH, load_tokenizer, prepare
+    from bigger_bird.runtime.model_config import model_metadata, tokenize_prompt
     tok = load_tokenizer()
     row = prepare(tok, args.bytes, 1, verify=False)[0]
     ids = tokenize_prompt(tok, row["text"], return_tensors="pt").to("cuda")

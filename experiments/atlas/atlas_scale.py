@@ -11,11 +11,11 @@ from itertools import islice
 from statistics import median
 from time import perf_counter
 
-from modal_rd.atlas_index import Archive, CORPUS, ROOT, parquet, questions
+from experiments.atlas.atlas_index import Archive, CORPUS, ROOT, parquet, questions
 
 
 def main():
-    from modal_rd.model_config import MODEL_DIR
+    from bigger_bird.runtime.model_config import MODEL_DIR
     from tokenizers import Tokenizer
     from pathlib import Path
     import os

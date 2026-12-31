@@ -5,13 +5,13 @@ Each example is tokenised once and run through every arm in the same process (pa
   1. prefill the prompt with a KV cache (CUDA-event timed)            -> prefill_s, peak_gb
   2. read the next-token distribution over the letters A-D            -> pred, letter probs (no-CoT answer)
   3. greedy-decode `--decode-tokens` more tokens from the cache       -> decode_ms_per_token
-     (`--graph`: decode as a captured CUDA graph, modal_rd/graph_decode.py; same tokens, no Python overhead)
+     (`--graph`: decode as a captured CUDA graph, bigger_bird/attention/graph_decode.py; same tokens, no Python overhead)
 The prompt ends with R1's chat template, an empty think block and the cue "The correct answer is (", so the
 answer is the next token (LongBench v2's no-CoT setting, read from logits instead of a regex).
 
 Arms: `dense` is the unmodified HF SDPA model (exp 0 equivalent). Any other arm installs
-modal_rd.attention.RDAttention with that arm's JSON config (sparse prefill, exact cached decode).
-Default sparse arm `bb_v3` is the best all-sparse config from modal_rd (sink64 + window16K + vertical512 +
+bigger_bird.attention.attention.RDAttention with that arm's JSON config (sparse prefill, exact cached decode).
+Default sparse arm `bb_v3` is the best all-sparse config from experiments/prefill (sink64 + window16K + vertical512 +
 exact tail 256). Prompts no longer than sink + window run dense in that arm by construction.
 
   python -m experiments.exp_20_sota_long_context.run --tasks lbv2,codedebug,lcqa32k,lcqa64k \
@@ -29,14 +29,14 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, DynamicCache
 
-from modal_rd.graph_decode import graph_prefill
+from bigger_bird.attention.graph_decode import graph_prefill
 
 from experiments.exp_20_sota_long_context.tasks import DATA_DIR, LETTERS, load_task
-from modal_rd import attention as rd
-from modal_rd.inplace_residual import install_inplace_residual
-from modal_rd.mlp_chunk import install_chunked_mlp
-from modal_rd.niah import MODEL_PATH, load_tokenizer
-from modal_rd.model_config import MODEL_ID, R1_ID, PROMPT_FORMAT, MAX_CONTEXT, model_metadata
+from bigger_bird.attention import attention as rd
+from bigger_bird.runtime.inplace_residual import install_inplace_residual
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+from bigger_bird.eval.niah import MODEL_PATH, load_tokenizer
+from bigger_bird.runtime.model_config import MODEL_ID, R1_ID, PROMPT_FORMAT, MAX_CONTEXT, model_metadata
 
 BB_V3 = {"sink": 64, "window": 16384, "vertical": 512, "exact_tail": 256}
 # Same prefill as bb_v3 (so the same answer letter); the KV cache is then cut to sink + window + routed keys
@@ -175,7 +175,7 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--min-tokens", type=int, default=0, help="skip prompts shorter than this after truncation")
     p.add_argument("--decode-tokens", type=int, default=16)
-    p.add_argument("--graph", action="store_true", help="CUDA-graph decode (modal_rd/graph_decode.py)")
+    p.add_argument("--graph", action="store_true", help="CUDA-graph decode (bigger_bird/attention/graph_decode.py)")
     p.add_argument("--inplace-residual", action="store_true", help="in-place residual adds (bit-identical, less memory)")
     p.add_argument("--mlp-chunk", type=int, default=8192, help="exact sequence-chunked MLP, applied to every arm")
     p.add_argument("--data-dir", default=str(DATA_DIR))

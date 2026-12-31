@@ -3,7 +3,7 @@
 0) (bench_honest's lsfx arm)."""
 import pytest
 
-pytest.importorskip("omegaconf")                 # eval_facts -> modal_rd.niah -> eval.lra_llama
+pytest.importorskip("omegaconf")                 # eval_facts -> bigger_bird.eval.niah -> bigger_bird.eval.lra_llama
 
 
 def test_drafter_arm_lsfx_on_and_off_cpu():

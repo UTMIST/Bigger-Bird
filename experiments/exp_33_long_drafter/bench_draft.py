@@ -165,8 +165,8 @@ def bench_verify(lengths, rows, kernels, model=None):
     length. The read kernels' cost depends only on the length (every code tile is read), not on the values."""
     from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
     from experiments.exp_33_long_drafter.taps import tapped_forward
-    from modal_rd.fp8 import install_fp8
-    from modal_rd.turbo_kv import TurboKVCache
+    from bigger_bird.runtime.fp8 import install_fp8
+    from bigger_bird.attention.turbo_kv import TurboKVCache
     if model is None:
         from experiments.exp_21_kascade.common import load_model
         model = load_model()

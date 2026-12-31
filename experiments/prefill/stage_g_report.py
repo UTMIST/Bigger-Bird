@@ -1,6 +1,6 @@
 """Stage G report (BUDGET_RD.md): the re-read loop (`zoom` arm) against dense and fixed on the same prompts.
 
-  python -m modal_rd.stage_g_report <results dir> [babilong tag prefix, default g1_bl_] [multikey tag prefix, g1_mk_4m_]
+  python -m experiments.prefill.stage_g_report <results dir> [babilong tag prefix, default g1_bl_] [multikey tag prefix, g1_mk_4m_]
 
 BABILong: the zoom rows are paired with D.1 (d1_qa*_0 / _8: dense and fixed at 128K, same seeded prompts). Multikey 4M:
 paired with the stage C files (dense teacher-forced answer, fixed). Per variant: exact answers, sign test against dense
@@ -11,9 +11,9 @@ import sys
 from pathlib import Path
 from statistics import mean
 
-from modal_rd.budget_factorial import sign_p
-from modal_rd.stage_c_report import bucket, load, value_correct
-from modal_rd.stage_d_4m import FILES
+from experiments.prefill.budget_factorial import sign_p
+from experiments.prefill.stage_c_report import bucket, load, value_correct
+from experiments.prefill.stage_d_4m import FILES
 
 VARIANTS = [("fixed", "fixed (pass 1)"), ("z4k", "re-read 4K"), ("z16k", "re-read 16K"),
             ("z16k_pos", "re-read 16K, original positions"), ("z16k_2k", "re-read 16K -> 2K (3 passes)"),

@@ -1,6 +1,6 @@
 """Run test_* functions from a test file without pytest.
 
-Usage: python scripts/run_tests_plain.py tests/test_file.py [name_substring]
+Usage: python bigger_bird/runtime/run_tests_plain.py tests/test_file.py [name_substring]
 Exits non-zero if any test fails. unittest.SkipTest marks a skip.
 """
 import importlib.util
@@ -9,7 +9,7 @@ import traceback
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 
 def main() -> int:

@@ -10,7 +10,7 @@ This is the Llama-3 port of the original BART-based experiment.
 Key changes from the BART version:
   - Inherits from ``LlamaSparseAttention`` (handles GQA, RoPE, projections)
   - ``sparse_attention()`` receives already-projected, RoPE'd, GQA-expanded
-    Q/K/V as [BH, T, d] — same interface the sparse_attn_utils expect
+    Q/K/V as [BH, T, d] — same interface the bigger_bird.attention.sparse_attn_utils expect
   - Bidirectional attention (no causal mask) for sequence classification
   - LoRA training instead of full fine-tuning
   - use_triton=False (PyTorch fallback; safer on MIG slices)
@@ -21,13 +21,13 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaSparseAttention,
     patch_llama,
     LlamaPatchedModel,
     apply_lora,
 )
-from sparse_attn_utils import (
+from bigger_bird.attention.sparse_attn_utils import (
     causal_sparse_attention,
     last_query_topk_indices,
 )

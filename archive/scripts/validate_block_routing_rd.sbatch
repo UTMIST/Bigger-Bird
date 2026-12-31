@@ -17,5 +17,5 @@ export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4 PYTHONUNB
 export TRITON_CACHE_DIR=/scratch/thomas7/triton-bb-rd-20260928
 mkdir -p "${TRITON_CACHE_DIR}"
 nvidia-smi -L
-python scripts/test_block_routing_rd.py
+python archive/scripts/test_block_routing_rd.py
 echo GPU_VALIDATION_COMPLETE

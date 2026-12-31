@@ -50,7 +50,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--eff", type=float, default=0.34, help="fraction of 3.35 TB/s achieved")
     ap.add_argument("--launch-us", type=float, default=4.0, help="per extra kernel per layer")
-    ap.add_argument("--out", default="benchmarks/exp_24_landmark_sparse/bytes_model.json")
+    ap.add_argument("--out", default="experiments/exp_24_landmark_sparse/results/bytes_model.json")
     a = ap.parse_args()
     bw = 3.35e12 * a.eff
     rows = []

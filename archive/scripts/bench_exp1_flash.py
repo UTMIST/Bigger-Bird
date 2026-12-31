@@ -6,8 +6,8 @@ separately as warm-up. Note: the flash kernel compiles once per new sequence
 length (~0.7-0.9 s on the 3080), and uncached generation creates a new length on
 every decode step, so ``mean_seconds`` for flash includes compile time too.
 
-    python -m scripts.bench_exp1_flash --seqs 4096,16384 --backends flash,torch
-    python -m scripts.bench_exp1_flash --seqs 32768,49152,65536 --backends flash
+    python -m archive.scripts.bench_exp1_flash --seqs 4096,16384 --backends flash,torch
+    python -m archive.scripts.bench_exp1_flash --seqs 32768,49152,65536 --backends flash
 """
 from __future__ import annotations
 
@@ -18,9 +18,9 @@ from pathlib import Path
 
 import torch
 
-from eval.lra_llama.lra_llama_dataset import _ids_to_text
-from eval.ruler.ruler_dataset import build_ruler_dataset
-from eval.ruler_llama import run_generative as ruler
+from bigger_bird.eval.lra_llama.lra_llama_dataset import _ids_to_text
+from bigger_bird.eval.ruler.ruler_dataset import build_ruler_dataset
+from bigger_bird.eval.ruler_llama import run_generative as ruler
 
 
 def chunk_mlps(model, chunk: int) -> None:
@@ -68,7 +68,7 @@ def run_backend(model, tokenizer, dataset, n: int) -> dict:
 
 def probe_compile(seq: int) -> dict:
     """Kernel-only timing: first call at a new length vs a repeat call."""
-    from kernels.bigger_bird_flash import bigger_bird_flash
+    from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
     out = {}
     for t in (seq, seq + 1):
         q, k, v = (torch.randn(32, t, 128, device="cuda", dtype=torch.bfloat16) for _ in range(3))
@@ -96,7 +96,7 @@ def main() -> None:
     parser.add_argument("--mlp-chunk", type=int, default=0,
                         help="run MLPs over this many tokens at a time (0 = off)")
     parser.add_argument("--probe-compile", action="store_true")
-    parser.add_argument("--output-dir", default="benchmarks/exp_1_flash")
+    parser.add_argument("--output-dir", default="archive/benchmarks/exp_1_flash")
     args = parser.parse_args()
 
     config = {"top_k": args.top_k, "low_rank_dim": args.low_rank_dim,

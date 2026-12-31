@@ -1,6 +1,6 @@
 """Stage F figure: what breaks dense retrieval at extreme length (PNG).
 
-  python -m modal_rd.stage_f_figure <results dir> <out.png>
+  python -m experiments.prefill.stage_f_figure <results dir> <out.png>
 
 The 8 F.1-F.3 multikey prompts (~1M tokens, tags rope1_* / rope2_* / rope3_*), dense attention under each
 manipulation. Left: the gold value's log-probability at the value position (teacher forced), one dot per prompt,

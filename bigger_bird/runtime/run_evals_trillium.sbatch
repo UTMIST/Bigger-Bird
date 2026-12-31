@@ -4,7 +4,7 @@
 # Submit from the GPU login node, from a writable scratch copy of the repo:
 #   ssh …@trillium-gpu.scinet.utoronto.ca
 #   cd $SCRATCH/utmist-bigger-bird   # or wherever the repo lives on scratch
-#   sbatch scripts/run_evals_trillium.sbatch
+#   sbatch bigger_bird/runtime/run_evals_trillium.sbatch
 #
 # Optional overrides (export before sbatch, or: sbatch --export=ALL,TRACK=ruler …):
 #   TRACK=all|lra|ruler|nolima   (default: all = lra then ruler then nolima)
@@ -16,10 +16,10 @@
 #   EXPS=0,1,2,...,14
 #
 # Archive chance-level report/smoke runs before relying on the dashboard:
-#   mkdir -p benchmarks/_archive_$(date +%Y%m%d)
-#   mv benchmarks/lra_* benchmarks/ruler_* benchmarks/nolima_* \
-#      benchmarks/lra_sweep*.json benchmarks/ruler_sweep*.json benchmarks/nolima_sweep*.json \
-#      benchmarks/_archive_$(date +%Y%m%d)/ 2>/dev/null || true
+#   mkdir -p archive/benchmarks/_archive_$(date +%Y%m%d)
+#   mv archive/benchmarks/lra_* archive/benchmarks/ruler_* archive/benchmarks/nolima_* \
+#      archive/benchmarks/lra_sweep*.json archive/benchmarks/ruler_sweep*.json archive/benchmarks/nolima_sweep*.json \
+#      archive/benchmarks/_archive_$(date +%Y%m%d)/ 2>/dev/null || true
 #
 #SBATCH --job-name=biggerbird-evals
 #SBATCH --nodes=1
@@ -60,7 +60,7 @@ if [[ ! -f "${VENV_DIR}/bin/activate" ]]; then
   echo "ERROR: missing venv at ${VENV_DIR}" >&2
   echo "Compute nodes have no internet, so this job cannot pip-install deps." >&2
   echo "On the GPU login node, run once:" >&2
-  echo "  bash scripts/setup_trillium_env.sh" >&2
+  echo "  bash bigger_bird/runtime/setup_trillium_env.sh" >&2
   exit 1
 fi
 # shellcheck disable=SC1091
@@ -88,22 +88,22 @@ nvidia-smi || true
 
 run_lra() {
   echo "=== $(date -Iseconds) LRA sweep (${SIZE_LRA}) ==="
-  python -m eval.lra.sweep \
+  python -m bigger_bird.eval.lra.sweep \
     --tasks listops,text,image,pathfinder \
     --exps "$EXPS" \
     --size "$SIZE_LRA" \
     --grad-checkpoint \
     --skip-existing
-  python viz/lra_viz.py || true
+  python archive/viz/lra_viz.py || true
 }
 
 run_ruler() {
   echo "=== $(date -Iseconds) RULER smoke ==="
-  python -m eval.ruler.run \
+  python -m bigger_bird.eval.ruler.run \
     --task niah_single_1 --exp 0 --seq 1024 --depth 0.5 --size ruler-smoke
 
   echo "=== $(date -Iseconds) RULER sweep (${SIZE_RULER}) ==="
-  python -m eval.ruler.sweep \
+  python -m bigger_bird.eval.ruler.sweep \
     --exps "$EXPS" \
     --seqs 2048,4096,8192 \
     --depths 0.1,0.5,0.9 \
@@ -111,13 +111,13 @@ run_ruler() {
     --grad-checkpoint \
     --skip-existing
 
-  cp -f benchmarks/ruler_sweep_results.json benchmarks/ruler_report_results.json
-  python viz/ruler_viz.py || true
+  cp -f archive/benchmarks/ruler_sweep_results.json archive/benchmarks/ruler_report_results.json
+  python archive/viz/ruler_viz.py || true
 }
 
 run_nolima() {
   echo "=== $(date -Iseconds) NoLiMa sweep (${SIZE_NOLIMA}) ==="
-  python -m eval.nolima.sweep \
+  python -m bigger_bird.eval.nolima.sweep \
     --tasks onehop,twohop,hard \
     --exps "$EXPS" \
     --size "$SIZE_NOLIMA" \
@@ -140,5 +140,5 @@ case "$TRACK" in
     ;;
 esac
 
-python scripts/build_dashboard.py || true
+python archive/scripts/build_dashboard.py || true
 echo "=== $(date -Iseconds) EVALS COMPLETE (track=${TRACK}) ==="

@@ -4,8 +4,8 @@ Empirical complexity verification.
 Micro-benchmarks the attention forward pass directly to verify O(n) vs O(n²).
 
 Usage:
-  python benchmarks/complexity_verify.py --exp 1,2,3,4
-  python benchmarks/complexity_verify.py --exp 0 --seq 128,256,512,1024,2048,4096
+  python archive/benchmarks/complexity_verify.py --exp 1,2,3,4
+  python archive/benchmarks/complexity_verify.py --exp 0 --seq 128,256,512,1024,2048,4096
 """
 
 import sys
@@ -16,7 +16,7 @@ import time
 import gc
 from datetime import datetime
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import torch
 import torch.nn as nn

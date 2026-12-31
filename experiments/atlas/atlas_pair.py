@@ -3,8 +3,8 @@ import math
 import re
 from html import unescape
 
-from modal_rd.atlas_index import key
-from modal_rd.keyword import words
+from experiments.atlas.atlas_index import key
+from experiments.search.keyword import words
 
 
 def named(question, docs, seeds):

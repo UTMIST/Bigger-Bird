@@ -6,7 +6,7 @@
 #SBATCH --output=/scratch/dwjj/logs/%x-%j.out
 # Exp 35: export the replay plans (prefill ids, recording budgets, recorded fed / pred, a small tap sample) for both
 # exp 33 train parts. CPU only; the GPU replay runs elsewhere (experiments/exp_35_dflash_ft/modal_app.py).
-#   sbatch --job-name=exp35-export --export=ALL,REPO=/scratch/dwjj/exp33_snap scripts/fir/exp35_export.sbatch
+#   sbatch --job-name=exp35-export --export=ALL,REPO=/scratch/dwjj/exp33_snap experiments/exp_35_dflash_ft/scripts/exp35_export.sbatch
 set -eo pipefail
 module load StdEnv/2023 gcc/12.3 python/3.12 cuda/13.2 arrow/24.0.0
 source /scratch/dwjj/venvs/bb/bin/activate

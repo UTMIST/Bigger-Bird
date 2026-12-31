@@ -1,6 +1,6 @@
 """Export compact paired scores for Stages H/I/R without distributing the source documents.
 
-Run python3 -m modal_rd.score_archive on the machine with the dated raw exports.
+Run python3 -m experiments.search.score_archive on the machine with the dated raw exports.
 The resulting archive is sufficient for the benchmark explorer and the Stage U QA overlap check.
 """
 import gzip

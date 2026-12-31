@@ -1,7 +1,7 @@
 """Official RULER prompts (made by ruler_data.py) read by Bigger Bird + loop and by embedding search + loop
 (BUDGET_RD.md stage I).
 
-  bash modal_rd/launch_longmem.sh <tag> "--tokens 4194304 --start 0 --count 1" modal_rd.ruler_loop
+  bash experiments/search/launch_longmem.sh <tag> "--tokens 4194304 --start 0 --count 1" experiments.search.ruler_loop
 
 The loop, as fixed in stage H: something ranks the text's pieces (at most 256 tokens each); the model re-reads the top
 96 one by one ("does this help answer the question?"); the best 2K tokens are read to answer.
@@ -20,7 +20,6 @@ for Bigger Bird; what each read kept).
 import argparse
 import json
 import sys
-import tarfile
 import time
 import traceback
 from pathlib import Path
@@ -29,11 +28,11 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from modal_rd import longmem_run as lr
-from modal_rd import ruler_pieces as rp
-from modal_rd import scale_1m as s1
-from modal_rd.batch_forward import last_logits
-from modal_rd.lean_prefill import zoom_select
+from experiments.search import longmem_run as lr
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.prefill import scale_1m as s1
+from bigger_bird.runtime.batch_forward import last_logits
+from bigger_bird.attention.lean_prefill import zoom_select
 
 DATA, OUT = Path("/vol/ruler"), Path("/vol/results/ruler")
 TASKS = ["niah_single_1", "niah_single_2", "niah_single_3", "niah_multikey_1", "niah_multikey_2", "niah_multikey_3",
@@ -143,7 +142,7 @@ class Prompt:
         top = self.ranked(name)[:2 * TOP if name.startswith("union") else TOP]
         torch.cuda.synchronize()
         t0 = time.perf_counter()
-        from modal_rd.model_config import render_prompt
+        from bigger_bird.runtime.model_config import render_prompt
         text = CHECK.format(q=self.q.replace(MARK, " "))
         pre, post = (self.tok(x, add_special_tokens=False)["input_ids"] for x in render_prompt(self.tok, text).split(MARK))
         seqs = [pre + self.ids[a:b].tolist() + post for a, b in self.ps[k][top]]
@@ -247,9 +246,9 @@ class Prompt:
 
 
 def main():
-    from modal_rd.eval_niah import eos_ids
-    from modal_rd.model_config import model_metadata
-    from modal_rd.niah import load_tokenizer
+    from bigger_bird.eval.eval_niah import eos_ids
+    from bigger_bird.runtime.model_config import model_metadata
+    from bigger_bird.eval.niah import load_tokenizer
     p = argparse.ArgumentParser()
     p.add_argument("--tag", required=True)
     p.add_argument("--tokens", type=int, default=4194304)
@@ -264,10 +263,8 @@ def main():
         (out / d).mkdir(parents=True, exist_ok=True)
     sys.stdout = lr.Tee(out / f"stdout_{stamp}.txt")
     sampler = lr.sample_gpu(out / f"gpu_{stamp}.txt")
-    root = Path(__file__).resolve().parents[1]
-    with tarfile.open(out / f"source_{stamp}.tar.gz", "w:gz") as tar:
-        for f in sorted(x for d in ("modal_rd", "kernels") for x in (root / d).glob("*.py")):
-            tar.add(f, str(f.relative_to(root)))
+    root = Path(__file__).resolve().parents[2]
+    lr.save_sources(root, out / f"source_{stamp}.tar.gz")
     run = {"args": vars(a), "started": t_start, "arm_fixed": s1.ARMS["v3_evict"], "zoom_rows": s1.ZOOM_R, "top": TOP,
            "budget": BUDGET, "mid": MID, "check": CHECK, "checked": CHECKED, "ranked": RANKED, "embed": lr.EMBED,
            "timeline": [], "errors": [], **model_metadata(), **lr.environment(root)}

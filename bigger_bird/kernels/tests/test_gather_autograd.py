@@ -6,8 +6,8 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from kernels import triton_available
-from kernels.gather_autograd import gather_attention_autograd
+from bigger_bird.kernels import triton_available
+from bigger_bird.kernels.gather_autograd import gather_attention_autograd
 
 
 def _ref_gather_attention(q, k, v, token_idx, key_mask, scale):

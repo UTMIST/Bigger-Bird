@@ -4,9 +4,9 @@ Generate publication-quality figures for the Bigger Bird report.
 All 15 experiments (0-15) are represented wherever data exists.
 
 Usage:
-  python viz/report_figures.py
+  python archive/viz/report_figures.py
 
-Outputs to report/figures/ (created if absent).
+Outputs to archive/report/figures/ (created if absent).
 """
 
 import json
@@ -104,7 +104,7 @@ def load_long_context_sweep():
 
 
 def load_efficiency_results():
-    """Return list of dicts from benchmarks/efficiency_results.json."""
+    """Return list of dicts from archive/benchmarks/efficiency_results.json."""
     with open(os.path.join(BDIR, "efficiency_results.json")) as f:
         d = json.load(f)
     return d.get("results", [])

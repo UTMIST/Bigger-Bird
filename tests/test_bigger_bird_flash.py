@@ -1,8 +1,8 @@
 """GPU correctness checks against an independent unique-union reference."""
 import json
 import torch
-from kernels.bigger_bird_flash import bigger_bird_flash
-from kernels.bigger_bird_routing import context_schedule, select_bigger_bird, _mmr_shortlist
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_routing import context_schedule, select_bigger_bird, _mmr_shortlist
 
 
 def reference(q, k, v, idx, window, front, chunk, padding=None, heads=2):

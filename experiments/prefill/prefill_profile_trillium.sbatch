@@ -1,8 +1,8 @@
 #!/bin/bash
-# Prefill time breakdown on one Trillium H100 (R1-Distill-Llama-8B, ~127K tokens): modal_rd.prefill_profile.
+# Prefill time breakdown on one Trillium H100 (R1-Distill-Llama-8B, ~127K tokens): experiments.prefill.prefill_profile.
 #
 #   cd <checkout of this branch under $SCRATCH>
-#   sbatch --partition=debug scripts/prefill_profile_trillium.sbatch [BYTES] [CONFIGS]
+#   sbatch --partition=debug experiments/prefill/prefill_profile_trillium.sbatch [BYTES] [CONFIGS]
 #
 # Defaults: 512000 bytes (~127K tokens), CONFIGS "v8_c8192 v8_c32768 v8_c0 dense_c8192":
 #   v8_c<N>     Bigger Bird v3 default memory config (v8 kernel + eviction, cpu-embed, in-place residual), MLP chunk N
@@ -53,7 +53,7 @@ for cfg in $CONFIGS; do
     *) echo "unknown config $cfg"; continue ;;
   esac
   echo "=== $(date -Iseconds) ${cfg} ==="
-  python -m modal_rd.prefill_profile "${args[@]}" --mlp-chunk "$chunk" --cpu-embed --inplace-residual \
+  python -m experiments.prefill.prefill_profile "${args[@]}" --mlp-chunk "$chunk" --cpu-embed --inplace-residual \
     --bytes "$BYTES" --tag "prof_${cfg}_${SLURM_JOB_ID}" || echo "CONFIG_FAILED ${cfg}"
 done
 

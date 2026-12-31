@@ -10,7 +10,7 @@ The drafter is the default at every length (David, 2026-12-19), with the gated s
 runs without it) against the self-draft opt-out (fixed_*) on the same prompts and flags a length where it loses.
 Simulator predictions exist only for the drafter-only arms (the exp 33 simulator has no suffix round).
 
-    python -m experiments.exp_31_fast_spec.pred_stack S.json M.json --accept benchmarks/exp_33_long_drafter/v2/accept_v2.json
+    python -m experiments.exp_31_fast_spec.pred_stack S.json M.json --accept experiments/exp_33_long_drafter/results/v2/accept_v2.json
 """
 import argparse
 import json
@@ -30,7 +30,7 @@ def sim_key(name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="+")
-    ap.add_argument("--accept", default="benchmarks/exp_33_long_drafter/v2/accept_v2.json")
+    ap.add_argument("--accept", default="experiments/exp_33_long_drafter/results/v2/accept_v2.json")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     acc = json.load(open(a.accept))

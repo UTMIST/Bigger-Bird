@@ -4,13 +4,13 @@ from pathlib import Path
 from collections import defaultdict
 from statistics import mean
 import json
-from modal_rd.atlas_report import read
-from modal_rd.score_archive import load
-from modal_rd.stage_u_report import add_full_control, load_validation, task_means
+from experiments.atlas.atlas_report import read
+from experiments.search.score_archive import load
+from experiments.dual_memory.stage_u_report import add_full_control, load_validation, task_means
 
 HERE = Path(__file__).resolve().parent
-R = HERE / "results"
-out = HERE.parent / "output" / "bigger-bird-benchmarks.html"
+R = HERE / "atlas" / "results"
+out = HERE.parent / "docs/figures" / "bigger-bird-benchmarks.html"
 names = dict(
     prf16k_u2k="Feedback search + reread",
     att16k_u2k="Attention search + reread",

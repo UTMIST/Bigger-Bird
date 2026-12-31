@@ -12,7 +12,7 @@ never truncated (our checkpoint reads 4M tokens). Reading styles, each with its 
 `order` fixes which questions run first: the 470 non-preference questions (preference answers are graded on taste),
 interleaved so that any prefix has every type in proportion. The pilot is its first 10.
 
-  python -m modal_rd.longmemeval --out <file.json> [--split s] [--styles direct,con]   # CPU: lengths of every prompt
+  python -m bigger_bird.eval.longmemeval --out <file.json> [--split s] [--styles direct,con]   # CPU: lengths of every prompt
 """
 import argparse
 import hashlib
@@ -109,7 +109,7 @@ def build(entry, style):
 
 def make_item(tokenizer, entry, style):
     """One prompt ready to run: token ids, token spans, gold answer and bookkeeping."""
-    from modal_rd.model_config import render_prompt, tokenize_prompt
+    from bigger_bird.runtime.model_config import render_prompt, tokenize_prompt
     text, spans = build(entry, style)
     rendered = render_prompt(tokenizer, text)
     at = rendered.index(text)                         # the chat template adds a header and a footer
@@ -284,7 +284,7 @@ def piece_scores(ps, score, top=16):
 
 def check_prompts(tokenizer, item, ps):
     """One short prompt per piece, as token ids: its chat's date line, the piece, the question, "Yes or No?"."""
-    from modal_rd.model_config import render_prompt, tokenize_prompt
+    from bigger_bird.runtime.model_config import render_prompt, tokenize_prompt
     text = CHECK.format(q=item["question"].replace(MARK, " "), date=item["question_date"])
     pre, post = render_prompt(tokenizer, text).split(MARK)
     pre, post = tokenize_prompt(tokenizer, pre)["input_ids"], tokenizer(post, add_special_tokens=False)["input_ids"]
@@ -379,12 +379,12 @@ _REFUSE = re.compile(r"not (?:enough|mention|provide|specif|state|includ|contain
 
 def auto_score(item, response):
     """A rough automatic mark (gold words present; or a refusal, for trick questions). The real mark is blind grading
-    by the official rubric (`modal_rd.longmem_report`)."""
+    by the official rubric (`experiments.search.longmem_report`)."""
     return bool(_REFUSE.search(response.lower())) if item["abs"] else contains_gold(item["answer"], response)
 
 
 def main():
-    from modal_rd.niah import load_tokenizer
+    from bigger_bird.eval.niah import load_tokenizer
     p = argparse.ArgumentParser()
     p.add_argument("--split", default="s")
     p.add_argument("--styles", default="direct")

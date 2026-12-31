@@ -1,9 +1,9 @@
 """GPU checks against independent dense/reference computations."""
 import json
 import torch
-from kernels.bigger_bird_block_routing import block_metadata, select_distinct_blocks
-from kernels.bigger_bird_routing import context_schedule
-from kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_block_routing import block_metadata, select_distinct_blocks
+from bigger_bird.kernels.bigger_bird_routing import context_schedule
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
 
 
 def main():

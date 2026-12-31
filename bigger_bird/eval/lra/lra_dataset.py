@@ -199,7 +199,7 @@ def _build_retrieval(seq_len, train_samples, eval_samples, seed, data_dir):
         raise FileNotFoundError(
             "Retrieval (AAN) data not found. Set --data-dir to an LRA retrieval directory "
             "containing 'new_aan_pairs.train.tsv'/'.eval.tsv' (id pairs) and either "
-            "'papers/<id>.txt' files or 'aan_texts.tsv'. See scripts/get_lra_data.sh."
+            "'papers/<id>.txt' files or 'aan_texts.tsv'. See bigger_bird/runtime/get_lra_data.sh."
         )
     papers = _load_aan_texts(data_dir)
     if not papers:

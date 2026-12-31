@@ -7,7 +7,7 @@
 #SBATCH --output=/scratch/dwjj/logs/%x-%j.out
 # Exp 35: fine-tune DFlash block-diffusion drafter on 5-layer Nemotron taps, then score offline on evalv2 test half.
 # DO NOT SUBMIT without approval. Submit from /scratch/dwjj/utmist-bigger-bird:
-#   sbatch --job-name=exp35-train scripts/fir/exp35_train.sbatch
+#   sbatch --job-name=exp35-train experiments/exp_35_dflash_ft/scripts/exp35_train.sbatch
 # Safe to re-submit after timeout/preemption: --resume picks up from $OUT/last and $OUT/train_state.pt.
 set -eo pipefail
 

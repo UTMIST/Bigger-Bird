@@ -85,7 +85,7 @@ def test_graph_capture_leaves_no_state_cuda(tree_sib):
     """CUDA-graph warmup + capture run a round for real; with every mutated buffer restored, a graph run accepts
     exactly what the eager run accepts (same kernels), and reports the same sibling hits. Also plain -> rewind ->
     spec matches a fresh decoder in graph mode."""
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     m = _tiny("cuda", torch.bfloat16, hidden=1024)
     install_fp8(m)
     ids = _repetitive_prompt(3000, device="cuda")

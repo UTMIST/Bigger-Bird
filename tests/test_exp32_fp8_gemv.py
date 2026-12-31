@@ -99,7 +99,7 @@ def test_decoder_splitk_linear_spec_matches_direct():
     from experiments.exp_32_trained_sparse.decoder import Exp32Decoder
     from experiments.exp_32_trained_sparse.drafter import CompactEagleDrafter
     from experiments.exp_32_trained_sparse.prefix_attend import prefix_mask, sort_kv_heads
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     dev = torch.device("cuda")
     torch.manual_seed(5)
     cfg = LlamaConfig(vocab_size=512, hidden_size=512, intermediate_size=1024, num_hidden_layers=4,

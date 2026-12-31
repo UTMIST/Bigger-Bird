@@ -1,8 +1,8 @@
 """One compressed-cache decode launch per codebook at 1M tokens, for Nsight Compute (ncu) to profile."""
 import torch
 
-from kernels import turbo_decode as td
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.kernels import turbo_decode as td
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 
 n = 1048576
 torch.manual_seed(0)

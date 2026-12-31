@@ -10,7 +10,7 @@
   * vertical_scope: if > 0, only queries in the final ~`vertical_scope` tokens
                (rounded to `scope_chunk` groups) use the routed columns
 One joint softmax over the union via the existing Triton kernel
-(kernels/bigger_bird_flash.py). Prefill attention work is
+(bigger_bird/kernels/bigger_bird_flash.py). Prefill attention work is
 O(n * (sink + window + vertical)) plus O(n_route * n) routing: linear in n for
 fixed budgets. Decode uses exact attention over the full KV cache (O(n) per
 token). Routing uses the final prompt queries, so prompt routing is not
@@ -23,7 +23,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
 
-from kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
 
 
 def vertical_budget(n, vertical, vertical_sqrt):

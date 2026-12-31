@@ -391,12 +391,12 @@ def main(argv=None):
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--lr", type=float, default=6e-4)
     ap.add_argument("--fp8", action="store_true")
-    ap.add_argument("--out-dir", default="benchmarks/exp_32_trained_sparse")
+    ap.add_argument("--out-dir", default="experiments/exp_32_trained_sparse/results")
     ap.add_argument("--tag", default="drafter_nemotron")
     a = ap.parse_args(argv)
 
     from experiments.exp_21_kascade.common import load_model, load_tok
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
 
     tok = load_tok()
     model = load_model()

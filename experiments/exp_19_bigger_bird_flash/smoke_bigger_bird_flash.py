@@ -48,7 +48,7 @@ def main():
     p.add_argument("--block-n", type=int, default=64)
     p.add_argument("--route-chunk", type=int, default=1024)
     p.add_argument("--model", default="/scratch/thomas7/models/DeepSeek-R1-Distill-Llama-8B")
-    p.add_argument("--output", default="benchmarks/bigger_bird_flash/smoke.json")
+    p.add_argument("--output", default="archive/benchmarks/bigger_bird_flash/smoke.json")
     args = p.parse_args()
     tokenizer = load_checkpoint_tokenizer(args.model)
     print("Loading frozen R1-Llama-8B with native SDPA dense attention", flush=True)

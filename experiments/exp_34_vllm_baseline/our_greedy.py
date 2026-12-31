@@ -23,8 +23,8 @@ def main(argv=None):
     from experiments.exp_32_trained_sparse.decoder import Exp32Decoder
     from experiments.exp_32_trained_sparse.facts_multi import eos_ids
     from experiments.exp_21_kascade.common import MODEL, load_tok
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", type=Path, required=True)

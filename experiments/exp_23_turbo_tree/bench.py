@@ -1,4 +1,4 @@
-"""Microbenchmark: turbo_tree_decode (exp 23) vs kernels/turbo_decode.py over a TurboKV 4-bit cache, one layer.
+"""Microbenchmark: turbo_tree_decode (exp 23) vs bigger_bird/kernels/turbo_decode.py over a TurboKV 4-bit cache, one layer.
 
 Llama-8B shapes (32 query heads, 8 KV heads, d = 128), evenly spaced 4-bit codebook, random codes. For each context
 length n and node count T:
@@ -17,7 +17,7 @@ from triton.testing import do_bench_cudagraph
 
 from experiments.exp_23_turbo_tree.kernel import turbo_tree_decode
 from experiments.exp_23_turbo_tree.reference import ancestor_mask, make_quantizer, mask_to_bits, random_tree
-from kernels.turbo_decode import turbo_decode
+from bigger_bird.kernels.turbo_decode import turbo_decode
 
 H, HK, D = 32, 8, 128
 

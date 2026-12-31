@@ -2,14 +2,14 @@
 """
 Interactive chat client for the R1-Distill vLLM server.
 
-Talks to the OpenAI-compatible endpoint exposed by `r1/serve.sh`.
+Talks to the OpenAI-compatible endpoint exposed by `bigger_bird/r1/serve.sh`.
 Streams tokens, renders R1's <think> reasoning in a dim colour and the final
 answer in full colour so you can see the model's chain-of-thought vs. output.
 
 Usage (from a node that can reach the server — typically the same GPU node):
-    python r1/chat.py                          # default http://127.0.0.1:8000
-    python r1/chat.py --url http://127.0.0.1:8000 --model r1-distill-llama-8b
-    python r1/chat.py --system "You are a helpful math tutor."
+    python bigger_bird/r1/chat.py                          # default http://127.0.0.1:8000
+    python bigger_bird/r1/chat.py --url http://127.0.0.1:8000 --model r1-distill-llama-8b
+    python bigger_bird/r1/chat.py --system "You are a helpful math tutor."
 
 Commands inside the session:
     /reset   clear conversation history

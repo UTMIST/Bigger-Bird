@@ -9,11 +9,11 @@ from statistics import mean, median
 
 import numpy as np
 
-from modal_rd import dual_memory as dm
-from modal_rd import ruler_pieces as rp
-from modal_rd.atlas_blocks import layout
-from modal_rd.atlas_report import paired
-from modal_rd.stage_u_run import CHUNK, COMMIT, SAMPLES, TOKENS, arm_order
+from experiments.dual_memory import dual_memory as dm
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.atlas.atlas_blocks import layout
+from experiments.atlas.atlas_report import paired
+from experiments.dual_memory.stage_u_run import CHUNK, COMMIT, SAMPLES, TOKENS, arm_order
 
 ROOT = Path(__file__).parent / "results" / "stage_u_20261230"
 TASKS = ("niah_single_1", "niah_single_2", "niah_single_3", "niah_multikey_1", "niah_multikey_2",
@@ -112,7 +112,7 @@ def validate(smoke, shards):
         assert run["source"] == shards[0]["source"]
         # Only the CPU exporter's resume path changed after the smoke test.
         assert run["source"].keys() == smoke["source"].keys()
-        assert all(run["source"][k] == v for k, v in smoke["source"].items() if k != "modal_rd/ruler_data.py")
+        assert all(run["source"][k] == v for k, v in smoke["source"].items() if k not in {"modal_rd/ruler_data.py", "bigger_bird/eval/ruler_data.py"})
         assert all(run[k] == smoke[k] for k in ("model", "embedding", "gpu", "torch", "caps"))
         rows.extend(run["rows"])
     assert [(r["idx"], r["task"]) for r in rows] == [(i, t) for i in range(SAMPLES) for t in TASKS]
@@ -138,17 +138,16 @@ def add_full_control(rows):
     return extended
 
 
-def check_qa(rows, root):
+def check_qa(rows):
     """Cross-check text overlap with earlier RULER and Stage S/T evaluation questions."""
-    from modal_rd.atlas_report import read as read_s
-    from modal_rd.atlas_t_report import load_run
-    from modal_rd.score_archive import ARCHIVE, load, question_hash
+    from experiments.atlas.atlas_report import read as read_s
+    from experiments.atlas.atlas_t_report import ROOT as atlas, load_run
+    from experiments.search.score_archive import ARCHIVE, load, question_hash
 
-    atlas = root / "atlas_20261230"
     old = read_s(atlas / "s2p") + read_s(atlas / "s2fresh")
     for tag in ("tfresh1", "tanchor1"):
         old.extend(load_run(atlas / f"{tag}.json.gz")["rows"])
-    previous = set(load(root / ARCHIVE.name)["qa_hashes"])
+    previous = set(load(ARCHIVE)["qa_hashes"])
     previous.update(question_hash(r["question"]) for r in old)
     return [r["sha256"] for r in rows if rp.family(r["task"]) == "qa"
             and question_hash(r["question"]) in previous]
@@ -302,7 +301,7 @@ if __name__ == "__main__":
     args = p.parse_args()
     root = args.root
     records = load_validation(root)
-    print("QA overlap with older runs", check_qa(records, root.parent))
+    print("QA overlap with older runs", check_qa(records))
     report(records)
     if args.chart:
         args.chart.parent.mkdir(exist_ok=True, parents=True)

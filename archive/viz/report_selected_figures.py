@@ -11,16 +11,16 @@ Figures show four highlighted experiments:
 All remaining experiments are collected into a LaTeX appendix table.
 
 Usage (from project root):
-  python viz/report_selected_figures.py
+  python archive/viz/report_selected_figures.py
 
 Outputs:
-  report/figures/sel_loglog.{pdf,png}
-  report/figures/sel_linear_short.{pdf,png}
-  report/figures/sel_linear_long.{pdf,png}
-  report/figures/sel_f1.{pdf,png}
-  report/figures/sel_latency.{pdf,png}
-  report/figures/sel_memory.{pdf,png}
-  report/figures/sel_traintime.{pdf,png}
+  archive/report/figures/sel_loglog.{pdf,png}
+  archive/report/figures/sel_linear_short.{pdf,png}
+  archive/report/figures/sel_linear_long.{pdf,png}
+  archive/report/figures/sel_f1.{pdf,png}
+  archive/report/figures/sel_latency.{pdf,png}
+  archive/report/figures/sel_memory.{pdf,png}
+  archive/report/figures/sel_traintime.{pdf,png}
   report/appendix_omitted.tex
 """
 
@@ -546,7 +546,7 @@ def main():
     print("\nGenerating appendix table …")
     build_appendix_table(cx, imdb)
 
-    print(f"\nDone. Figures in report/figures/, appendix in report/appendix_omitted.tex")
+    print(f"\nDone. Figures in archive/report/figures/, appendix in archive/report/appendix_omitted.tex")
     print("\nTo include in report.tex add before \\end{document}:")
     print("  \\appendix")
     print("  \\input{appendix_omitted}")

@@ -1,8 +1,8 @@
 """Stage C figure: prefill time, decode speed and KV-cache size vs context length (dense vs Bigger Bird), PNG.
 
-  python -m modal_rd.stage_c_chart <results dir> <out.png> [--note "..."]
+  python -m experiments.prefill.stage_c_chart <results dir> <out.png> [--note "..."]
 
-Reads the lean-prefill runs (multikey tags) through modal_rd.stage_c_report. Dense decode comes from stage B
+Reads the lean-prefill runs (multikey tags) through experiments.prefill.stage_c_report. Dense decode comes from stage B
 (b1_scale: full-cache CUDA-graph decode, same architecture, 1M checkpoint); beyond ~1.2M the dense KV cache does not
 fit on one B200, so dense decode has no point there.
 """
@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, NullLocator
 
-from modal_rd.stage_c_report import load, summarize
+from experiments.prefill.stage_c_report import load, summarize
 
 TAGS = ["c5_short", "c1_1m_2m", "c3_4m_a", "c3_4m_b", "c4_4m_s2", "c4_4m_s5"] + [f"f3_mk_dense_{k}" for k in range(2, 8)]
 DENSE_DECODE = {131072: 11.7, 262144: 16.3, 524288: 25.1, 989549: 41.2}     # stage B, ms/token, B200

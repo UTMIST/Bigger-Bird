@@ -16,12 +16,12 @@ import subprocess
 import time
 import torch
 from torch.nn.attention import SDPBackend, sdpa_kernel
-from eval.ruler_llama import run_generative as r
+from bigger_bird.eval.ruler_llama import run_generative as r
 from experiments.exp_19_bigger_bird_flash.tokenizer import load_checkpoint_tokenizer
 import experiments.exp_19_bigger_bird_flash.model_llama as bb_model
-from kernels.bigger_bird_block_routing import select_distinct_blocks, legacy_spans32
+from bigger_bird.kernels.bigger_bird_block_routing import select_distinct_blocks, legacy_spans32
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BASE = dict(middle_min=512, middle_max=2048, middle_ratio=64, window_min=1024,
     window_max=8192, local_min=128, local_max=512, globals_min=32, globals_max=64,
     recent_window=128, diversity=0.05, low_rank_dim=128, routing_mode="last_query",
@@ -44,9 +44,9 @@ def write_json(path, data):
 
 
 def source_hashes():
-    files = ["kernels/bigger_bird_block_routing.py", "kernels/bigger_bird_routing.py",
-             "kernels/bigger_bird_flash.py", "experiments/exp_19_bigger_bird_flash/model_llama.py",
-             "eval/ruler_llama/run_generative.py", "scripts/run_block_routing_rd.py"]
+    files = ["bigger_bird/kernels/bigger_bird_block_routing.py", "bigger_bird/kernels/bigger_bird_routing.py",
+             "bigger_bird/kernels/bigger_bird_flash.py", "experiments/exp_19_bigger_bird_flash/model_llama.py",
+             "bigger_bird/eval/ruler_llama/run_generative.py", "archive/scripts/run_block_routing_rd.py"]
     return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in files}
 
 

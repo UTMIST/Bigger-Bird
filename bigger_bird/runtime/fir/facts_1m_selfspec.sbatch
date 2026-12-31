@@ -6,11 +6,11 @@
 #SBATCH --time=2:00:00
 #SBATCH --output=/scratch/dwjj/logs/%x-%j.out
 # 1M follow-up-facts eval (exp 21 eval_facts.py) decoded by exp 25's TurboSelfSpec on the same 4-bit TurboKV cache and
-# settings as scripts/fir/facts_1m.sbatch ARM=dense (StaticDecoder baseline: facts_1m_turbo4u_fir, needle 19/25,
+# settings as bigger_bird/runtime/fir/facts_1m.sbatch ARM=dense (StaticDecoder baseline: facts_1m_turbo4u_fir, needle 19/25,
 # facts 92/100, long 3/10). Each run first runs the TurboSelfSpec CUDA tests and stops if they fail.
 # Submit from the repo dir, one job per arm:
-#   sbatch --job-name=facts1m-selfspec --export=ALL,ARM=selfspec scripts/fir/facts_1m_selfspec.sbatch   # gamma 2
-#   sbatch --job-name=facts1m-plainnew --export=ALL,ARM=plainnew scripts/fir/facts_1m_selfspec.sbatch   # no drafts
+#   sbatch --job-name=facts1m-selfspec --export=ALL,ARM=selfspec bigger_bird/runtime/fir/facts_1m_selfspec.sbatch   # gamma 2
+#   sbatch --job-name=facts1m-plainnew --export=ALL,ARM=plainnew bigger_bird/runtime/fir/facts_1m_selfspec.sbatch   # no drafts
 # Optional: GAMMA=.. (selfspec, default 2)
 set -eo pipefail
 
@@ -25,7 +25,7 @@ cd "${SLURM_SUBMIT_DIR:-/scratch/dwjj/utmist-bigger-bird}"
 
 nvidia-smi
 python -c "import torch, transformers, triton; print(torch.__version__, transformers.__version__, triton.__version__, torch.cuda.get_device_name())"
-md5sum experiments/exp_25_self_spec/*.py experiments/exp_21_kascade/eval_facts.py kernels/turbo_decode.py
+md5sum experiments/exp_25_self_spec/*.py experiments/exp_21_kascade/eval_facts.py bigger_bird/kernels/turbo_decode.py
 
 python -m pytest -q tests/test_exp25_extend_chat.py                 # gate: extend / multi-turn chat tests
 python -m pytest -q tests/test_exp25_turbo_self_spec.py || echo "turbo self-spec tests failed (exit $?)"

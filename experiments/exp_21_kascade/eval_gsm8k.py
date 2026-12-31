@@ -23,7 +23,7 @@ from datasets import load_dataset
 from experiments.exp_21_kascade import sparse_decode as sd
 from experiments.exp_21_kascade.model import load_head_map
 from experiments.exp_21_kascade.common import MODEL, load_tok, load_model, QUANT, OUT as EXP_OUT
-from modal_rd import attention as rd
+from bigger_bird.attention import attention as rd
 
 OUT = EXP_OUT / "phase2b"
 SUFFIX = "\nPlease reason step by step, and put your final answer within \\boxed{}."

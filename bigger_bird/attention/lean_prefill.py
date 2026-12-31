@@ -1,6 +1,6 @@
 """Memory-lean, layer-by-layer prefill for multi-million-token prompts on one GPU (BUDGET_RD.md, stage C).
 
-Same math as the HF forward with RDAttention installed (plus modal_rd.mlp_chunk, inplace_residual and cpu_embed), but
+Same math as the HF forward with RDAttention installed (plus bigger_bird.runtime.mlp_chunk, inplace_residual and cpu_embed), but
 only one full-length residual stream and one layer's Q / K / V / attention output are live at a time:
   * input norm + Q/K/V projections + RoPE run in `chunk`-token slices straight into [n, heads, d] buffers (the HF
     layout), so the full-length norm output is never materialised;
@@ -16,7 +16,7 @@ Training-free looping (`loop`, stage E; Chen et al. 2026, "Training-Free Looped 
 a..b form a block B and run K times as damped Euler steps, x <- x + (B(x) - x) / K, starting from the block input
 (their K-stage Runge-Kutta with a_ij = 1/K; `beta` mixes in the single-pass output: beta * B(h) + (1 - beta) * x_K).
 Every pass re-routes from its own queries (the sparse routes follow the refined hidden states) and writes its K/V to
-its own cache slot (`loop_slot`), so decode (`modal_rd.looped_decode`) attends exactly as the prompt did.
+its own cache slot (`loop_slot`), so decode (`experiments.prefill.looped_decode`) attends exactly as the prompt did.
 """
 import math
 import time

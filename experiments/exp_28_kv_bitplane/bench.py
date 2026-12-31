@@ -1,5 +1,5 @@
 """Microbenchmark: bit-plane decode reading the hi plane only (2-bit draft view) vs both planes (4-bit) vs exp 23's
-packed 4-bit kernel and kernels/turbo_decode.py, one layer, Llama-8B shapes (32 query / 8 KV heads, d = 128).
+packed 4-bit kernel and bigger_bird/kernels/turbo_decode.py, one layer, Llama-8B shapes (32 query / 8 KV heads, d = 128).
 
 Random codes and norms (speed does not depend on values). Times: whole call in a CUDA graph (do_bench_cudagraph:
 rotate + partial + merge + un-rotate) and the split-K partial kernel alone (torch.profiler). GB/s counts the bytes the
@@ -17,7 +17,7 @@ from experiments.exp_23_turbo_tree.kernel import turbo_tree_decode
 from experiments.exp_23_turbo_tree.reference import make_quantizer
 from experiments.exp_28_kv_bitplane.bitplane import NestedCodebook
 from experiments.exp_28_kv_bitplane.kernel import bitplane_decode
-from kernels.turbo_decode import turbo_decode
+from bigger_bird.kernels.turbo_decode import turbo_decode
 
 H, HK, D = 32, 8, 128
 

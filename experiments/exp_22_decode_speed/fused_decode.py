@@ -1,18 +1,18 @@
-"""FusedDecoder: modal_rd.graph_decode.StaticDecoder with the one-token step done by fused_kernels (6 kernels/layer).
+"""FusedDecoder: bigger_bird.attention.graph_decode.StaticDecoder with the one-token step done by fused_kernels (6 kernels/layer).
 
 Same interface and state as StaticDecoder (load / feed / capture / run / generate / rewind), dense decode over the
 filled cache (the v3 and v3 + eviction decode path). The residual stream lives in one [hidden] buffer that the last
 kernel of a step refills with the next token's embedding, so a captured step needs no host work between tokens.
 
 Weights are not copied: q/k/v and gate/up are concatenated once and the original nn.Linear weights become views of
-the concatenated tensors (prefill keeps using them unchanged). FP8 weights (modal_rd.fp8.FP8Linear) are concatenated
+the concatenated tensors (prefill keeps using them unchanged). FP8 weights (bigger_bird.runtime.fp8.FP8Linear) are concatenated
 the same way, with their row scales.
 """
 import torch
 import torch.nn as nn
 
 from experiments.exp_22_decode_speed import fused_kernels as fk
-from modal_rd.graph_decode import StaticDecoder
+from bigger_bird.attention.graph_decode import StaticDecoder
 
 
 def _concat(mods):

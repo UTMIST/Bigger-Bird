@@ -29,7 +29,7 @@ run_ruler() {
         return 0
     fi
     echo "=== RULER niah | exp $exp | seq $seq | $(date -Iseconds) ==="
-    if python -m eval.ruler_llama.run_generative \
+    if python -m bigger_bird.eval.ruler_llama.run_generative \
         --task niah --exp "$exp" --seq "$seq" --depth 0.5 \
         --eval-samples $EVAL_SAMPLES --max-examples $MAX_EXAMPLES \
         2>&1 | tail -8; then
@@ -54,6 +54,6 @@ done
 echo "========================================"
 echo "Regenerating dashboard..."
 echo "========================================"
-python3 scripts/build_dashboard.py
+python3 archive/scripts/build_dashboard.py
 
 echo "=== RULER FIXED EXPS COMPLETE: $(date -Iseconds) ==="

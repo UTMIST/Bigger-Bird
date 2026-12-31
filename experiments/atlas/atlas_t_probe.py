@@ -7,16 +7,16 @@ import threading
 import time
 import numpy as np
 
-from modal_rd.atlas import ROOT, PROBE_MAX, load, prompt, probe
-from modal_rd.atlas_blocks import attention_scores, boundaries, layout, selfcheck
+from experiments.atlas.atlas import ROOT, PROBE_MAX, load, prompt, probe
+from experiments.atlas.atlas_blocks import attention_scores, boundaries, layout, selfcheck
 
 
 def setup(limit):
     import torch
-    from modal_rd.zoom_r1 import stop_after
+    from experiments.search.zoom_r1 import stop_after
     from transformers import AutoModelForCausalLM
-    from modal_rd.niah import load_tokenizer
-    from modal_rd.model_config import MODEL_DIR
+    from bigger_bird.eval.niah import load_tokenizer
+    from bigger_bird.runtime.model_config import MODEL_DIR
 
     threading.Thread(target=stop_after, args=(limit,), daemon=True).start()
     torch.set_grad_enabled(False)
@@ -36,7 +36,7 @@ def setup(limit):
 
 def main():
     import torch
-    from modal_rd.model_config import model_metadata
+    from bigger_bird.runtime.model_config import model_metadata
 
     p = argparse.ArgumentParser()
     p.add_argument("--tag", required=True)

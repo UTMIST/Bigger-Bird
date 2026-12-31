@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import os
 
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaPatchedModel,
     LlamaSparseAttention,
     apply_lora,

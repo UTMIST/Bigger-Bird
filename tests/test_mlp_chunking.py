@@ -1,12 +1,12 @@
 """Sequence-chunked MLP: same outputs as the unchunked MLP, smaller activation peak.
 
-Runs under pytest or `python scripts/run_tests_plain.py tests/test_mlp_chunking.py`.
+Runs under pytest or `python bigger_bird/runtime/run_tests_plain.py tests/test_mlp_chunking.py`.
 """
 import torch
 from transformers import LlamaConfig
 from transformers.models.llama.modeling_llama import LlamaMLP
 
-from scripts.bench_exp1_flash import chunk_mlps
+from archive.scripts.bench_exp1_flash import chunk_mlps
 
 
 class _Layer(torch.nn.Module):

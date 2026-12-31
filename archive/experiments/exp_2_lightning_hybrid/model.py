@@ -3,14 +3,14 @@ import torch.nn as nn
 import torch.nn.functional as F
 from transformers.models.bart.modeling_bart import BartAttention
 
-from kernels import (
+from bigger_bird.kernels import (
     band_attention,
     build_key_mask,
     elu_linear_attention,
     should_use_triton,
 )
-from patches.original_patches.patched_model import bart_key_padding_mask, classification_forward
-from sparse_attn_utils import token_mask_1d
+from bigger_bird.patches.original_patches.patched_model import bart_key_padding_mask, classification_forward
+from bigger_bird.attention.sparse_attn_utils import token_mask_1d
 
 
 class LightningHybridAttention(BartAttention):

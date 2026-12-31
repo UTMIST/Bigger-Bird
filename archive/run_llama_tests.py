@@ -1,10 +1,10 @@
 """Unified test runner for Llama-3 IMDb experiments on multi-GPU.
 
 Usage (single GPU):
-    python run_llama_tests.py --exp 0 --size small
+    python archive/run_llama_tests.py --exp 0 --size small
 
 Usage (4x H100 DDP via torchrun):
-    torchrun --nproc_per_node=4 run_llama_tests.py --exp 0 --size small
+    torchrun --nproc_per_node=4 archive/run_llama_tests.py --exp 0 --size small
 
 Size presets:
     tiny:   100 train / 50 eval / 128 max_len / 1 epoch   (~1 min)
@@ -15,19 +15,19 @@ Size presets:
 
 import sys
 import os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import argparse
 import torch
-from eval.imdb.dataset import build_imdb_dataset
-from patches.llama.llama_runner import run_llama_experiment
+from bigger_bird.eval.imdb.dataset import build_imdb_dataset
+from bigger_bird.patches.llama.llama_runner import run_llama_experiment
 
-from config_schema.imdb.data import DataConfig
-from config_schema.trainer.llama import LlamaTrainConfig
+from bigger_bird.config_schema.imdb.data import DataConfig
+from bigger_bird.config_schema.trainer.llama import LlamaTrainConfig
 
 from pathlib import Path
 from omegaconf import OmegaConf
-from patches.llama.tokenizer import load_llama_tokenizer
+from bigger_bird.patches.llama.tokenizer import load_llama_tokenizer
 
 # --- Experiment registry ---
 EXPERIMENTS = {
@@ -54,7 +54,7 @@ MODEL_PATH = os.path.join(
     "models", "DeepSeek-R1-Distill-Llama-8B"
 )
 
-CONFIG_DIR = Path(__file__).parent / "configs"
+CONFIG_DIR = Path(__file__).resolve().parents[1] / "bigger_bird/configs"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

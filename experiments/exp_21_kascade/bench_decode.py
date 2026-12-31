@@ -2,12 +2,12 @@
 
 One new token, Llama-8B shapes (32 query heads, 8 KV heads, head dim 128), BF16 cache [Hkv, n, D]:
   dense     SDPA over the whole cache (v3 decode)
-  densek    kernels/bigger_bird_decode.py in dense mode (front 0, window = n, no routes; graph decode's v3 path)
+  densek    bigger_bird/kernels/bigger_bird_decode.py in dense mode (front 0, window = n, no routes; graph decode's v3 path)
   torch     exp 21 PyTorch sparse decode: gather sink + window + routed, then attend (pooled routes)
-  bbflash   kernels/bigger_bird_flash.py called with one query (no gather; one program per head)
-  bbdecode  kernels/bigger_bird_decode.py (split-K, pooled routes read once per KV group)
+  bbflash   bigger_bird/kernels/bigger_bird_flash.py called with one query (no gather; one program per head)
+  bbdecode  bigger_bird/kernels/bigger_bird_decode.py (split-K, pooled routes read once per KV group)
   anchor    the anchor layers' extra routing step in PyTorch: score every cached key, pool, top-k
-  route     the same step fused (kernels/bigger_bird_route.py)
+  route     the same step fused (bigger_bird/kernels/bigger_bird_route.py)
 Max error is against fp32 attention over the same sparse key set. Times are per call, launched from
 Python ("ms") and replayed from a CUDA graph ("graph", GPU time without Python launch overhead).
 
@@ -19,9 +19,9 @@ import json
 import torch
 import torch.nn.functional as F
 
-from kernels.bigger_bird_decode import bigger_bird_decode
-from kernels.bigger_bird_flash import bigger_bird_flash
-from kernels.bigger_bird_route import bigger_bird_route
+from bigger_bird.kernels.bigger_bird_decode import bigger_bird_decode
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_route import bigger_bird_route
 
 H, HK, D, SINK = 32, 8, 128, 64
 G = H // HK

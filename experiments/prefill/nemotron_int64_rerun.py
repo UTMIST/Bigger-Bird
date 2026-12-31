@@ -5,13 +5,13 @@ import json
 import traceback
 from pathlib import Path
 import torch
-from modal_rd.cpu_embed import install_cpu_embedding
-from modal_rd.eval_niah import build, run_one
-from modal_rd.kernelcheck import check
-from modal_rd.mlp_chunk import install_chunked_mlp
-from modal_rd.model_config import model_metadata
-from modal_rd.niah import load_tokenizer, prepare
-from modal_rd.nemotron_scaling import CONFIG
+from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+from bigger_bird.eval.eval_niah import build, run_one
+from experiments.prefill.kernelcheck import check
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+from bigger_bird.runtime.model_config import model_metadata
+from bigger_bird.eval.niah import load_tokenizer, prepare
+from experiments.prefill.nemotron_scaling import CONFIG
 
 ROOT = Path('/vol/results')
 
@@ -33,7 +33,7 @@ def main():
         p.error('Result tag already exists; use a fresh tag to preserve prior evidence')
     gate=json.loads((ROOT/'long_indexing_check_20261028.json').read_text())
     assert gate['status']=='pass'
-    assert gate['kernel_sha256']==hashlib.sha256(Path('/root/repo/kernels/bigger_bird_flash.py').read_bytes()).hexdigest()
+    assert gate['kernel_sha256']==hashlib.sha256(Path('/root/repo/bigger_bird/kernels/bigger_bird_flash.py').read_bytes()).hexdigest()
     refs=[]
     for n,w,k in ((4096,512,256),(131072,4096,2048)):
         err=check(n,w,k,rows=16);assert err<.03,(n,err);refs.append({'n':n,'max_error':err})

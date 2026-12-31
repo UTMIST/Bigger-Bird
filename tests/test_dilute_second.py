@@ -1,11 +1,11 @@
-"""Stage P (modal_rd.dilute_second) on a tiny Qwen2, CPU FP32: lean dense = HF, and each arm dilutes exactly its rows."""
+"""Stage P (bigger_bird.attention.dilute_second) on a tiny Qwen2, CPU FP32: lean dense = HF, and each arm dilutes exactly its rows."""
 import math
 
 import torch
 from transformers import Qwen2Config, Qwen2ForCausalLM
 
-from modal_rd import dilute_second as ds
-from modal_rd.lean_prefill import diluted_attention, lean_prefill
+from bigger_bird.attention import dilute_second as ds
+from bigger_bird.attention.lean_prefill import diluted_attention, lean_prefill
 
 
 def tiny():

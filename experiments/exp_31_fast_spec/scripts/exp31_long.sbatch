@@ -15,6 +15,6 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export PYTHONPATH="${SLURM_SUBMIT_DIR:-/scratch/dwjj/utmist-bigger-bird}${PYTHONPATH:+:$PYTHONPATH}"
 cd "${SLURM_SUBMIT_DIR:-/scratch/dwjj/utmist-bigger-bird}"
 OUT=/scratch/dwjj/results/exp_31
-mkdir -p "$OUT" benchmarks/exp_31_fast_spec/prompts
+mkdir -p "$OUT" experiments/exp_31_fast_spec/results/prompts
 python -m experiments.exp_31_fast_spec.bench_long --tokens 131072 1048576 --max-new 2048 \
   ${LINEARS:+--linears $LINEARS} --out "$OUT/exp31_long${TAG}.json"

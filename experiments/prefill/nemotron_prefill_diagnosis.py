@@ -8,12 +8,12 @@ from pathlib import Path
 
 import torch
 from torch.nn.attention import sdpa_kernel, SDPBackend
-from modal_rd import attention as rd
-from modal_rd.cpu_embed import install_cpu_embedding
-from modal_rd.eval_niah import build
-from modal_rd.mlp_chunk import install_chunked_mlp
-from modal_rd.model_config import model_metadata, tokenize_prompt
-from modal_rd.niah import load_tokenizer, prepare
+from bigger_bird.attention import attention as rd
+from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+from bigger_bird.eval.eval_niah import build
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+from bigger_bird.runtime.model_config import model_metadata, tokenize_prompt
+from bigger_bird.eval.niah import load_tokenizer, prepare
 
 CONFIG = {'sink': 64, 'window': 16384, 'vertical': 512, 'exact_tail': 256}
 ROOT = Path('/vol/results')

@@ -38,7 +38,7 @@ def stock_logits(model, dec):
 
 def assert_greedy(model, tokens):
     """Teacher-force the stock decoder along `tokens`; each must be its argmax or a BF16 near-tie."""
-    from modal_rd.graph_decode import StaticDecoder
+    from bigger_bird.attention.graph_decode import StaticDecoder
     ref = filled(model, StaticDecoder)
     with torch.inference_mode():
         for i, t in enumerate(tokens):
@@ -64,7 +64,7 @@ def test_tree_decoder_is_greedy(fp8):
     from experiments.exp_22_decode_speed.tree_decode import TreeDecoder, default_template
     model = tiny_llama()
     if fp8:
-        from modal_rd.fp8 import install_fp8
+        from bigger_bird.runtime.fp8 import install_fp8
         install_fp8(model)
     dec = filled(model, TreeDecoder, tree=default_template(7), pld=4)
     with torch.inference_mode():
@@ -75,8 +75,8 @@ def test_tree_decoder_is_greedy(fp8):
 
 @pytest.mark.parametrize("kind", ["stock", "fused", "tree", "tree_eagle3"])
 def test_graph_generate_hook_matches_hf_generate(kind):
-    """modal_rd.graph_decode.set_decoder_class: prefill + graph decode equals HF greedy generate."""
-    from modal_rd import graph_decode as gd
+    """bigger_bird.attention.graph_decode.set_decoder_class: prefill + graph decode equals HF greedy generate."""
+    from bigger_bird.attention import graph_decode as gd
     from experiments.exp_22_decode_speed.eagle3 import Eagle3Config, Eagle3Drafter
     from experiments.exp_22_decode_speed.fused_decode import FusedDecoder
     from experiments.exp_22_decode_speed.tree_decode import TreeDecoder, default_template

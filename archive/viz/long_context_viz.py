@@ -32,7 +32,7 @@ EXP_LABELS = {
 def load_sweep(path=None):
     path = path or SWEEP_JSON
     if not os.path.isfile(path):
-        print(f"Missing {path}. Run run_long_context_sweep.py first.")
+        print(f"Missing {path}. Run archive/run_long_context_sweep.py first.")
         return None
     with open(path) as f:
         return json.load(f)

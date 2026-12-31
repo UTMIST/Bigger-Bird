@@ -60,7 +60,7 @@ def test_rewind_reset_lookup_makes_arms_independent_cpu():
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
 def test_fast_spec_bit_identical_cuda():
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     m = _tiny_llama("cuda", torch.bfloat16)
     install_fp8(m)
     ids = torch.randint(0, 256, (1, 512), dtype=torch.long, device="cuda")
@@ -86,7 +86,7 @@ def test_fast_spec_bit_identical_cuda_read_kernels(read_kernel):
     up to gamma 15 (T = 16 verify rows) and hierarchical drafting."""
     if read_kernel in ("wg", "wg2") and torch.cuda.get_device_capability() != (9, 0):
         pytest.skip("wg_read needs sm_90a")
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     torch.manual_seed(0)
     cfg = LlamaConfig(vocab_size=256, hidden_size=1024, intermediate_size=1024, num_hidden_layers=2,
                       num_attention_heads=8, num_key_value_heads=2, max_position_embeddings=4096, rms_norm_eps=1e-5)
@@ -113,7 +113,7 @@ def test_wg2_exact_build_matches_wg_tokens_cuda():
     """read_kernel "wg2" (wg_read_v2's exact build, the default) emits wg's tokens: plain steps and tree rounds, on
     the default evicted view. WG_V2_FAST=1 changes the arithmetic and is not expected to match."""
     import os
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     from experiments.exp_31_fast_spec.fast_spec import DEFAULT_ARM, DEFAULT_READ_KERNEL, DEFAULT_VIEW
     if int(os.environ.get("WG_V2_FAST", 0)):
         pytest.skip("FAST build: not bit-identical to wg_read by design")
@@ -189,7 +189,7 @@ def test_fast_spec_evict_view_lossless_cuda(tail, view_kw):
     blocks refreshed every ev_refresh rounds, exp 32 split-K linears) still emits exactly the plain step's tokens
     (chain, hier and tree rounds); only the draft's view changes."""
     from transformers import LlamaConfig as C
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     torch.manual_seed(0)
     cfg = C(vocab_size=256, hidden_size=1024, intermediate_size=1024, num_hidden_layers=2, num_attention_heads=8,
             num_key_value_heads=2, max_position_embeddings=8192, rms_norm_eps=1e-5)
@@ -294,7 +294,7 @@ def test_fast_host_check_matches_the_blocking_reads_cuda(block):
     """generate()'s host check (one pinned async read + one event wait per block) gives the same tokens, round log
     and decoder state as the old blocking reads, for plain / chain / hierarchical rounds, with a stop on max_tokens
     and on an EOS that lands inside a round."""
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     m = _tiny_llama("cuda", torch.bfloat16)
     install_fp8(m)
     g = torch.Generator().manual_seed(3)

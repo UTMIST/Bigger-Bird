@@ -7,7 +7,7 @@
 #SBATCH --job-name=eagle3-accept
 #SBATCH --output=/scratch/dwjj/logs/%x-%j.out
 # EAGLE-3 vs TR+PLD vs Hybrid acceptance on DeepSeek-R1-Distill-Llama-8B (bf16), one full H100-80GB.
-# Submit from the repo dir: cd /scratch/dwjj/utmist-bigger-bird && sbatch scripts/fir/eagle3_accept.sbatch
+# Submit from the repo dir: cd /scratch/dwjj/utmist-bigger-bird && sbatch bigger_bird/runtime/fir/eagle3_accept.sbatch
 set -eo pipefail
 
 # torch 2.13.0+computecanada is linked against the cuda/13.2 libraries; arrow provides pyarrow for `datasets`.

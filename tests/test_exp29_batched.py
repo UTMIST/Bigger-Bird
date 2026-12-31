@@ -188,7 +188,7 @@ def test_triton_batched_equals_batch1_and_graph(kv):
 
 @cuda
 def test_triton_fp8_weights():
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     model = tiny_llama("cuda", torch.bfloat16)
     install_fp8(model)
     ids = prompts()

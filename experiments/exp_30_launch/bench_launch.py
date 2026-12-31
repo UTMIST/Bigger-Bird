@@ -293,7 +293,7 @@ def main(argv=None):
     if "step" not in skip:
         model = load_slice(1, random=True)
         if a.fp8:
-            from modal_rd.fp8 import install_fp8
+            from bigger_bird.runtime.fp8 import install_fp8
             install_fp8(model)
         res["step"] = []
         for n in map(int, a.n.split(",")):

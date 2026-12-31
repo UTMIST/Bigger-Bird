@@ -12,8 +12,8 @@ Zero-shot: no training needed. The model uses its pretrained ability
 to retrieve information from context.
 
 Usage:
-  python -m eval.ruler_llama.run_generative --task niah --exp 0 --seq 4096
-  python -m eval.ruler_llama.run_generative --task niah --exp 0 --seq 4096 --max-examples 20
+  python -m bigger_bird.eval.ruler_llama.run_generative --task niah --exp 0 --seq 4096
+  python -m bigger_bird.eval.ruler_llama.run_generative --task niah --exp 0 --seq 4096 --max-examples 20
 """
 
 from __future__ import annotations
@@ -28,15 +28,15 @@ import time
 from pathlib import Path
 from omegaconf import OmegaConf
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
 import torch
 from transformers import AutoModelForCausalLM, StoppingCriteria, StoppingCriteriaList
 
-from eval.ruler.ruler_dataset import build_ruler_dataset
-from eval.lra_llama.lra_llama_dataset import _ids_to_text
-from patches.llama.llama_patched_model import patch_llama
-from patches.llama.tokenizer import load_llama_tokenizer
+from bigger_bird.eval.ruler.ruler_dataset import build_ruler_dataset
+from bigger_bird.eval.lra_llama.lra_llama_dataset import _ids_to_text
+from bigger_bird.patches.llama.llama_patched_model import patch_llama
+from bigger_bird.patches.llama.tokenizer import load_llama_tokenizer
 
 CONFIG_DIR = Path(__file__).parents[2] / "configs"
 RULER_CFG = OmegaConf.load(CONFIG_DIR / "benchmarks" / "ruler.yaml")
@@ -403,7 +403,7 @@ def main():
     }
 
     exp_name = EXP_REGISTRY[args.exp][1].replace("Attention", "")
-    output_dir = f"benchmarks/exp_{args.exp}_{exp_name}_generative_ruler_{args.task}_seq{args.seq}"
+    output_dir = f"archive/benchmarks/exp_{args.exp}_{exp_name}_generative_ruler_{args.task}_seq{args.seq}"
     os.makedirs(output_dir, exist_ok=True)
     timestamp = time.strftime("%Y%m%d_%H%M%S")
     output_path = os.path.join(output_dir, f"results_{timestamp}.json")

@@ -13,7 +13,7 @@
 # This script only needs to be run for the RETRIEVAL task.
 #
 # Usage:
-#   bash scripts/get_lra_data.sh [DEST_DIR]
+#   bash bigger_bird/runtime/get_lra_data.sh [DEST_DIR]
 # Default DEST_DIR: ./lra_data
 set -euo pipefail
 
@@ -48,12 +48,12 @@ echo "      $RETR_DIR/aan_texts.tsv                (rows of '<paper_id>\\t<text>
 echo
 
 echo "Once both pieces are in place, run e.g.:"
-echo "  python -m eval.lra.run --task retrieval --exp 0 --seq 4096 --data-dir '$RETR_DIR'"
+echo "  python -m bigger_bird.eval.lra.run --task retrieval --exp 0 --seq 4096 --data-dir '$RETR_DIR'"
 echo
 echo "Other full-suite examples:"
-echo "  python -m eval.lra.run --task image --exp 0 --seq 1025 --size lra-smoke"
-echo "  python -m eval.lra.run --task pathfinder --exp 0 --seq 1025 --size lra-smoke"
-echo "  python -m eval.lra.run --task pathfinder_x --exp 0 --seq 4097 --size lra-oom"
-echo "  python -m eval.ruler.run --task niah_single_1 --exp 0 --seq 2048 --size ruler-smoke"
-echo "  python -m eval.ruler.sweep --tasks vt,cwe,fwe,qa_1 --exps 0 --size ruler-smoke"
-echo "  bash scripts/get_nolima_data.sh && python -m eval.nolima.run --task onehop --exp 0 --seq 2048 --size nolima-smoke"
+echo "  python -m bigger_bird.eval.lra.run --task image --exp 0 --seq 1025 --size lra-smoke"
+echo "  python -m bigger_bird.eval.lra.run --task pathfinder --exp 0 --seq 1025 --size lra-smoke"
+echo "  python -m bigger_bird.eval.lra.run --task pathfinder_x --exp 0 --seq 4097 --size lra-oom"
+echo "  python -m bigger_bird.eval.ruler.run --task niah_single_1 --exp 0 --seq 2048 --size ruler-smoke"
+echo "  python -m bigger_bird.eval.ruler.sweep --tasks vt,cwe,fwe,qa_1 --exps 0 --size ruler-smoke"
+echo "  bash bigger_bird/runtime/get_nolima_data.sh && python -m bigger_bird.eval.nolima.run --task onehop --exp 0 --seq 2048 --size nolima-smoke"

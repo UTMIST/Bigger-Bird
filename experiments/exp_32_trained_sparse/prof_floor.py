@@ -105,8 +105,8 @@ def main(argv=None):
     ap.add_argument("--out", default="/scratch/dwjj/results/exp_32/prof_floor.json")
     a = ap.parse_args(argv)
 
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
 
     alpha = torch.load(a.gates, map_location="cpu")["alpha"]
     tok = load_tok(__import__("experiments.exp_21_kascade.common", fromlist=["MODEL"]).MODEL)

@@ -1,4 +1,4 @@
-"""modal_rd.attention: GQA-in-kernel + kernel-based exact tail must match the previous implementation.
+"""bigger_bird.attention.attention: GQA-in-kernel + kernel-based exact tail must match the previous implementation.
 
 Runs on CPU (pure-PyTorch kernel reference) or CUDA (Triton). The previous implementation is vendored
 in tests/fixtures as an equivalence oracle; delete it once the memory fix is confirmed on GPU.
@@ -15,8 +15,8 @@ import torch.nn.functional as F
 from torch.utils._python_dispatch import TorchDispatchMode
 from transformers import LlamaConfig, LlamaForCausalLM
 
-from kernels.bigger_bird_flash_ref import bigger_bird_flash_ref
-from modal_rd import attention as new_attn
+from bigger_bird.kernels.bigger_bird_flash_ref import bigger_bird_flash_ref
+from bigger_bird.attention import attention as new_attn
 
 kernel = new_attn.bigger_bird_flash  # Triton on CUDA BF16, reference otherwise
 
@@ -26,11 +26,11 @@ DT = torch.bfloat16 if DEV == "cuda" else torch.float32
 
 
 def load_old():
-    """Previous modal_rd/attention.py, wired to whichever flash kernel is available."""
-    stub = types.ModuleType("kernels.bigger_bird_flash")
+    """Previous bigger_bird/attention/attention.py, wired to whichever flash kernel is available."""
+    stub = types.ModuleType("bigger_bird.kernels.bigger_bird_flash")
     stub.bigger_bird_flash = kernel
-    saved = sys.modules.get("kernels.bigger_bird_flash")
-    sys.modules["kernels.bigger_bird_flash"] = stub
+    saved = sys.modules.get("bigger_bird.kernels.bigger_bird_flash")
+    sys.modules["bigger_bird.kernels.bigger_bird_flash"] = stub
     try:
         path = Path(__file__).parent / "fixtures" / "rd_attention_before_gqa_fix.py"
         spec = importlib.util.spec_from_file_location("rd_attention_old", path)
@@ -38,9 +38,9 @@ def load_old():
         spec.loader.exec_module(mod)
     finally:
         if saved is None:
-            del sys.modules["kernels.bigger_bird_flash"]
+            del sys.modules["bigger_bird.kernels.bigger_bird_flash"]
         else:
-            sys.modules["kernels.bigger_bird_flash"] = saved
+            sys.modules["bigger_bird.kernels.bigger_bird_flash"] = saved
     return mod
 
 

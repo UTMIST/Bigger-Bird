@@ -5,9 +5,9 @@ from statistics import median
 
 import numpy as np
 
-from modal_rd.atlas_t_report import ROOT, check_round, load_run, summary
+from experiments.atlas.atlas_t_report import ROOT, check_round, load_run, summary
 
-OUT = Path(__file__).resolve().parents[1] / "output" / "atlas-t.html"
+OUT = Path(__file__).resolve().parents[2] / "docs/figures" / "atlas-t.html"
 
 
 def matrix(mode):

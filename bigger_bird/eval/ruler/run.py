@@ -2,12 +2,12 @@
 """Run a single RULER long-context experiment (full 13-task suite).
 
 Usage:
-  python -m eval.ruler.run --task niah_single_1 --exp 1 --seq 4096 --depth 0.5
-  python -m eval.ruler.run --task niah_multikey_1 --exp 7 --seq 8192 --depth 0.9
-  python -m eval.ruler.run --task vt --exp 0 --seq 4096 --size ruler-report
-  python -m eval.ruler.run --task cwe --exp 0 --seq 4096
-  python -m eval.ruler.run --task qa_2 --exp 1 --seq 4096 --depth 0.5
-  python -m eval.ruler.run --list
+  python -m bigger_bird.eval.ruler.run --task niah_single_1 --exp 1 --seq 4096 --depth 0.5
+  python -m bigger_bird.eval.ruler.run --task niah_multikey_1 --exp 7 --seq 8192 --depth 0.9
+  python -m bigger_bird.eval.ruler.run --task vt --exp 0 --seq 4096 --size ruler-report
+  python -m bigger_bird.eval.ruler.run --task cwe --exp 0 --seq 4096
+  python -m bigger_bird.eval.ruler.run --task qa_2 --exp 1 --seq 4096 --depth 0.5
+  python -m bigger_bird.eval.ruler.run --list
 """
 
 from __future__ import annotations
@@ -18,15 +18,15 @@ import sys
 from pathlib import Path
 from omegaconf import OmegaConf
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
 import torch
 
-from eval.lra.lra_model import build_lra_model
-from eval.ruler.ruler_dataset import build_ruler_dataset
-from patches.original_patches.runner import run_lra
+from bigger_bird.eval.lra.lra_model import build_lra_model
+from bigger_bird.eval.ruler.ruler_dataset import build_ruler_dataset
+from bigger_bird.patches.original_patches.runner import run_lra
 
-from config_schema.trainer.encoder import TrainConfig
+from bigger_bird.config_schema.trainer.encoder import TrainConfig
 
 CONFIG_DIR = Path(__file__).parents[2] / "configs"
 EXPERIMENT_CONFIGS = OmegaConf.load(CONFIG_DIR / "experiments.yaml")

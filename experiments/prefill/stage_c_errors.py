@@ -1,10 +1,10 @@
 """Stage C (BUDGET_RD.md C.5): paired accuracy vs dense, and which needle each wrong answer names.
 
-  python -m modal_rd.stage_c_errors <results dir> <work dir>
+  python -m experiments.prefill.stage_c_errors <results dir> <work dir>
 
 1. Paired exact test per length (1M, 2M, 4M) of each eviction arm against dense on the same prompts (dense scored by
    stage_c_report.value_correct, the arms by greedy exact match); two-sided exact McNemar on the discordant prompts.
-2. Error attribution. The niah_multikey_1 prompts are regenerated locally (same builder and seed as modal_rd.niah,
+2. Error attribution. The niah_multikey_1 prompts are regenerated locally (same builder and seed as bigger_bird.eval.niah,
    streamed one prompt at a time, cached as <work>/needles_<len>.json) to list every needle (key, value, depth).
    A sparse arm's wrong answer is matched by its generated value; dense's by its argmax at the first value position
    of the teacher-forced pass, compared with the first token of each other needle's value (Llama-3 splits numbers into
@@ -19,8 +19,8 @@ from collections import Counter
 from math import comb
 from pathlib import Path
 
-from modal_rd.stage_c_accuracy import TAGS
-from modal_rd.stage_c_report import bucket, load, value_correct
+from experiments.prefill.stage_c_accuracy import TAGS
+from experiments.prefill.stage_c_report import bucket, load, value_correct
 
 LENGTH_BYTES = {"1M": (4900000, 7), "2M": (10000000, 7), "4M": (20000000, 15)}
 ARMS = ("v3_evict", "v3sqrt_evict")
@@ -30,8 +30,8 @@ def needles(work, name):
     path = work / f"needles_{name}.json"
     if path.exists():
         return {int(k): v for k, v in json.loads(path.read_text()).items()}
-    from eval.ruler.ruler_dataset import _build_example
-    from modal_rd.niah import _ids_to_text
+    from bigger_bird.eval.ruler.ruler_dataset import _build_example
+    from bigger_bird.eval.niah import _ids_to_text
     nbytes, last = LENGTH_BYTES[name]
     rng = random.Random(42 + 1_000_003)            # build_ruler_dataset's validation seed (seed 42)
     out = {}

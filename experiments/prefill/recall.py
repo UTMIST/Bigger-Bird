@@ -18,8 +18,8 @@ import torch.nn.functional as F
 from transformers import AutoModelForCausalLM
 from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
 
-from modal_rd.niah import MODEL_PATH, load_tokenizer, prepare
-from modal_rd.model_config import model_metadata, tokenize_prompt
+from bigger_bird.eval.niah import MODEL_PATH, load_tokenizer, prepare
+from bigger_bird.runtime.model_config import model_metadata, tokenize_prompt
 
 PATTERNS = {
     # name: dict(sink, local, vertical (last-64-query mean prob cols), lastq (last-query score cols), oracle)

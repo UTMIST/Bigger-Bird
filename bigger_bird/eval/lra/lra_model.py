@@ -35,8 +35,8 @@ _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
-from run_experiment import EXPERIMENT_CONFIGS  # noqa: E402  (maps exp_num -> (name, ModelClass, params))
-from patches.original_patches.patched_model import classification_forward  # noqa: E402
+from archive.run_experiment import EXPERIMENT_CONFIGS  # noqa: E402  (maps exp_num -> (name, ModelClass, params))
+from bigger_bird.patches.original_patches.patched_model import classification_forward  # noqa: E402
 
 # LRA convention: small encoder trained from scratch (d_model=512, 8 heads, 6 layers, ffn=2048).
 LRA_D_MODEL = 512
@@ -317,7 +317,7 @@ def _model_params(exp_num, seq_len=None):
     """Return (exp_name, ModelClass, kwargs) for an experiment, dropping non-kwarg meta.
 
     For exp_15 (proper BiggerBird), ``context_len`` is overridden to ``seq_len`` to match
-    the compute window (mirroring what ``run_experiment.py`` does for the IMDb track).
+    the compute window (mirroring what ``archive/run_experiment.py`` does for the IMDb track).
     """
     name, model_class, params = EXPERIMENT_CONFIGS[exp_num]
     kwargs = {k: v for k, v in params.items() if k != "attention"}

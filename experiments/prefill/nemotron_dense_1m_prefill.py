@@ -8,11 +8,11 @@ from pathlib import Path
 import torch
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
-from modal_rd.cpu_embed import install_cpu_embedding
-from modal_rd.eval_niah import build, tokenize_prompt
-from modal_rd.mlp_chunk import install_chunked_mlp
-from modal_rd.niah import load_tokenizer, prepare
-from modal_rd.model_config import model_metadata
+from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+from bigger_bird.eval.eval_niah import build, tokenize_prompt
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+from bigger_bird.eval.niah import load_tokenizer, prepare
+from bigger_bird.runtime.model_config import model_metadata
 
 ROOT = Path('/vol/results')
 TAG = 'nemotron_dense_1m_prefill_20261029'

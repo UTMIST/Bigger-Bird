@@ -52,7 +52,7 @@ def main():
         control = json.loads(a.control.read_text())
         assert control['resolved_revision'] == d['resolved_revision']
         assert control['gpu'] == d['gpu']
-        for path in ('modal_rd/attention.py', 'kernels/bigger_bird_flash.py'):
+        for path in ('bigger_bird/attention/attention.py', 'bigger_bird/kernels/bigger_bird_flash.py'):
             assert control['source_sha256'][path] == d['source_sha256'][path]
         baseline = control['runs'][0]
         phase = d['phases'][0]

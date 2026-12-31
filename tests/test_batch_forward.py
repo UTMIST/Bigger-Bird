@@ -1,4 +1,4 @@
-"""modal_rd.batch_forward and lean_prefill.head_mass against the single-prompt dense prefill / brute force (CPU FP32)."""
+"""bigger_bird.runtime.batch_forward and lean_prefill.head_mass against the single-prompt dense prefill / brute force (CPU FP32)."""
 import sys
 import types
 
@@ -6,7 +6,7 @@ import pytest
 import torch
 from transformers import LlamaConfig, LlamaForCausalLM
 
-for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels.turbo_decode"):
+for name in ("bigger_bird.kernels.bigger_bird_decode", "bigger_bird.kernels.bigger_bird_route", "bigger_bird.kernels.turbo_decode"):
     if name not in sys.modules:
         try:
             __import__(name)
@@ -15,9 +15,9 @@ for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels
             setattr(stub, name.split(".")[-1], None)
             sys.modules[name] = stub
 
-from modal_rd import attention as rd                                                              # noqa: E402
-from modal_rd.batch_forward import answer_logp, batches, last_logits                              # noqa: E402
-from modal_rd.lean_prefill import head_mass, lean_prefill                                         # noqa: E402
+from bigger_bird.attention import attention as rd                                                              # noqa: E402
+from bigger_bird.runtime.batch_forward import answer_logp, batches, last_logits                              # noqa: E402
+from bigger_bird.attention.lean_prefill import head_mass, lean_prefill                                         # noqa: E402
 
 
 def model6():

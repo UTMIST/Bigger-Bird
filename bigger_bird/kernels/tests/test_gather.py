@@ -6,8 +6,8 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from kernels import triton_available
-from kernels.gather import sparse_gather_attention
+from bigger_bird.kernels import triton_available
+from bigger_bird.kernels.gather import sparse_gather_attention
 
 
 def _ref_gather_attention(

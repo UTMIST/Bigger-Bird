@@ -1,4 +1,4 @@
-"""Stage F (modal_rd.lean_prefill positions / probe, modal_rd.scale_1m stretch_positions), CPU FP32 on a tiny Llama.
+"""Stage F (bigger_bird.attention.lean_prefill positions / probe, experiments.prefill.scale_1m stretch_positions), CPU FP32 on a tiny Llama.
 
 * Explicit position ids 0..n-1 reproduce the default prefill exactly; stretched ids equal the HF forward given the same
   position_ids (dense), so the RoPE override is the only change.
@@ -11,7 +11,7 @@ import types
 import torch
 from transformers import LlamaConfig, LlamaForCausalLM
 
-for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels.turbo_decode"):
+for name in ("bigger_bird.kernels.bigger_bird_decode", "bigger_bird.kernels.bigger_bird_route", "bigger_bird.kernels.turbo_decode"):
     if name not in sys.modules:
         try:
             __import__(name)
@@ -20,9 +20,9 @@ for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels
             setattr(stub, name.split(".")[-1], None)
             sys.modules[name] = stub
 
-from modal_rd import attention as rd                      # noqa: E402
-from modal_rd.lean_prefill import attention_probe, lean_prefill   # noqa: E402
-from modal_rd.scale_1m import stretch_positions           # noqa: E402
+from bigger_bird.attention import attention as rd                      # noqa: E402
+from bigger_bird.attention.lean_prefill import attention_probe, lean_prefill   # noqa: E402
+from experiments.prefill.scale_1m import stretch_positions           # noqa: E402
 
 KW = dict(sink=8, window=96, vertical=24, n_route=16, exact_tail=24, block_m=16, block_n=16,
           kv_evict=True, evict_pool=4, evict_keep=32)
@@ -107,7 +107,7 @@ def ref_diluted(q, k, v, scale, factor, window, protect, rows):
 
 
 def test_diluted_attention_reference():
-    from modal_rd.lean_prefill import diluted_attention
+    from bigger_bird.attention.lean_prefill import diluted_attention
     torch.manual_seed(2)
     H, Hk, d = 4, 2, 16
     # lengths: a multiple of the window, a padded tail chunk, no far key (W + 1), one far key (W + 2)

@@ -1,4 +1,4 @@
-"""Stage E training-free looping (modal_rd.lean_prefill loop + modal_rd.looped_decode), CPU FP32 on a tiny Llama.
+"""Stage E training-free looping (bigger_bird.attention.lean_prefill loop + experiments.prefill.looped_decode), CPU FP32 on a tiny Llama.
 
 * K = 1 reproduces the unlooped lean prefill exactly (dense and sparse + eviction).
 * The looped lean prefill equals a plain reference built from the HF decoder layers (damped Euler steps over the block,
@@ -14,7 +14,7 @@ import torch
 from transformers import LlamaConfig, LlamaForCausalLM
 
 # graph_decode imports Triton kernels at module load; stub them (decode attention gets a torch reference below).
-for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels.turbo_decode"):
+for name in ("bigger_bird.kernels.bigger_bird_decode", "bigger_bird.kernels.bigger_bird_route", "bigger_bird.kernels.turbo_decode"):
     if name not in sys.modules:
         try:
             __import__(name)
@@ -23,10 +23,10 @@ for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels
             setattr(stub, name.split(".")[-1], None)
             sys.modules[name] = stub
 
-from modal_rd import attention as rd                      # noqa: E402
-from modal_rd import graph_decode as gd                   # noqa: E402
-from modal_rd.lean_prefill import lean_prefill            # noqa: E402
-from modal_rd.looped_decode import LoopDecoder            # noqa: E402
+from bigger_bird.attention import attention as rd                      # noqa: E402
+from bigger_bird.attention import graph_decode as gd                   # noqa: E402
+from bigger_bird.attention.lean_prefill import lean_prefill            # noqa: E402
+from experiments.prefill.looped_decode import LoopDecoder            # noqa: E402
 
 KW = dict(sink=8, window=96, vertical=24, n_route=16, exact_tail=24, block_m=16, block_n=16)
 N = 400

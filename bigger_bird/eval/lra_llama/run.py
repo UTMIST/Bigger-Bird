@@ -2,8 +2,8 @@
 """Run a single LRA/RULER experiment on R1-Distill-Llama-8B with LoRA.
 
 Usage:
-  python -m eval.lra_llama.run --task listops --exp 0 --seq 4096 --size lra-smoke
-  python -m eval.ruler_llama.run --task niah --exp 1 --seq 4096 --depth 0.5 --size ruler-smoke
+  python -m bigger_bird.eval.lra_llama.run --task listops --exp 0 --seq 4096 --size lra-smoke
+  python -m bigger_bird.eval.ruler_llama.run --task niah --exp 1 --seq 4096 --depth 0.5 --size ruler-smoke
 
 This replaces the from-scratch BART encoder with R1-Llama-8B + LoRA, so the
 long-context eval tracks use the same pretrained backbone as the IMDb experiments.
@@ -18,18 +18,18 @@ import time
 from pathlib import Path
 from omegaconf import OmegaConf
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
 import torch
 
-from eval.lra.lra_dataset import build_lra_dataset
-from eval.ruler.ruler_dataset import build_ruler_dataset
-from eval.lra_llama.lra_llama_model import build_lra_llama_model
-from eval.lra_llama.lra_llama_dataset import build_llama_dataset, get_num_labels
-from patches.llama.llama_runner import run_llama_experiment
+from bigger_bird.eval.lra.lra_dataset import build_lra_dataset
+from bigger_bird.eval.ruler.ruler_dataset import build_ruler_dataset
+from bigger_bird.eval.lra_llama.lra_llama_model import build_lra_llama_model
+from bigger_bird.eval.lra_llama.lra_llama_dataset import build_llama_dataset, get_num_labels
+from bigger_bird.patches.llama.llama_runner import run_llama_experiment
 
-from config_schema.trainer.llama import LlamaTrainConfig
-from patches.llama.tokenizer import load_llama_tokenizer
+from bigger_bird.config_schema.trainer.llama import LlamaTrainConfig
+from bigger_bird.patches.llama.tokenizer import load_llama_tokenizer
 
 CONFIG_DIR = Path(__file__).parents[2] / "configs"
 LRA_CFG = OmegaConf.load(CONFIG_DIR / "benchmarks" / "lra.yaml")

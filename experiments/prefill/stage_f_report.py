@@ -1,6 +1,6 @@
 """Stage F report (BUDGET_RD.md): stretched RoPE positions at 1M (multikey), dense vs fixed.
 
-  python -m modal_rd.stage_f_report <results dir> [tag prefixes, comma-separated, default rope1_]
+  python -m experiments.prefill.stage_f_report <results dir> [tag prefixes, comma-separated, default rope1_]
 
 F.1 (rope1_): stretched positions. F.2 (rope2_): dense with the far filler weighted D x (attention dilution);
 `rope1_,rope2_` merges both on the same prompts (by idx).

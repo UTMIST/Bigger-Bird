@@ -8,7 +8,7 @@ import torch
 import triton
 import triton.language as tl
 
-from kernels.bigger_bird_flash import _step
+from bigger_bird.kernels.bigger_bird_flash import _step
 
 
 @triton.jit

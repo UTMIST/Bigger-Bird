@@ -1,8 +1,8 @@
 """Official RULER prompts (github.com/NVIDIA/RULER, pinned commit) at 128K and 4M, made on CPU (BUDGET_RD.md stage I).
 
-    modal run --detach modal_rd/ruler_data.py --tokens 131072 --samples 2
-    modal run --detach modal_rd/ruler_data.py --tokens 4194304 --samples 5
-    modal run --detach modal_rd/ruler_data.py --tokens 4194304 --samples 8 --chunk-idx 200
+    modal run --detach bigger_bird/eval/ruler_data.py --tokens 131072 --samples 2
+    modal run --detach bigger_bird/eval/ruler_data.py --tokens 4194304 --samples 5
+    modal run --detach bigger_bird/eval/ruler_data.py --tokens 4194304 --samples 8 --chunk-idx 200
 
 RULER's own prepare.py writes /vol/ruler/<tokens>/<task>/validation.jsonl (our checkpoint's tokenizer, the meta-llama3
 template). Each prompt is then stored as it is read: /vol/ruler/<tokens>/ready/<task>_<i>.npz (token ids; the pieces,
@@ -31,8 +31,8 @@ image = (
                   # english_words.json (cwe) is a Git LFS file
                   "apt-get install -y git-lfs && cd /opt/RULER && git lfs install && git lfs pull --include '*english_words.json' && ls -la scripts/data/synthetic/json")
     .env({"PYTHONPATH": "/root/repo", "TOKENIZERS_PARALLELISM": "true"})
-    .add_local_file(HERE / "ruler_pieces.py", "/root/repo/modal_rd/ruler_pieces.py")
-    .add_local_file(HERE / "longmemeval.py", "/root/repo/modal_rd/longmemeval.py")
+    .add_local_file(HERE / "ruler_pieces.py", "/root/repo/bigger_bird/eval/ruler_pieces.py")
+    .add_local_file(HERE / "longmemeval.py", "/root/repo/bigger_bird/eval/longmemeval.py")
 )
 app = modal.App("bigger-bird-ruler-data", image=image)
 
@@ -56,8 +56,8 @@ def _make(task, tokens, samples, chunk_idx):
     import numpy as np
     from transformers import PreTrainedTokenizerFast
 
-    from modal_rd import longmemeval as lme
-    from modal_rd import ruler_pieces as rp
+    from bigger_bird.eval import longmemeval as lme
+    from bigger_bird.eval import ruler_pieces as rp
     t0, base = time.time(), Path(f"/vol/ruler/{tokens}")
     old = base / "ready"
     if chunk_idx:

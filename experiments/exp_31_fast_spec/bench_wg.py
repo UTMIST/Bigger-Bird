@@ -33,7 +33,7 @@ def main():
     ap.add_argument("--paths", type=int, default=0, help="also time a chain(T-1-paths) + `paths` leaf-sibling tree")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     from experiments.exp_31_fast_spec.wg_read import wg_causal_decode, paths_from_parents
     if not a.no_v8:
         from experiments.exp_25_self_spec.fast_read import fast_causal_decode

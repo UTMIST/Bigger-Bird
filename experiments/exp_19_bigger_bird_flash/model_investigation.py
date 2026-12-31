@@ -5,10 +5,10 @@ routing changes; the sparse Flash kernel always uses correctly rotated Q/K.
 Gold-aware diagnostic arms are marked and cannot use ordinary run metadata.
 """
 from functools import partial
-from kernels.bigger_bird_routing import context_schedule
-from kernels.bigger_bird_block_routing import select_distinct_blocks
-from kernels.bigger_bird_query_routing import select_question_blocks, force_diagnostic_span
-from kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_routing import context_schedule
+from bigger_bird.kernels.bigger_bird_block_routing import select_distinct_blocks
+from bigger_bird.kernels.bigger_bird_query_routing import select_question_blocks, force_diagnostic_span
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
 from experiments.exp_19_bigger_bird_flash.model_llama import BiggerBirdFlashAttention
 
 

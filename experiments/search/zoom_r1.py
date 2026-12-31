@@ -1,6 +1,6 @@
 """Stage N (BUDGET_RD.md): zoom by the last position, without the check.
 
-  bash modal_rd/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-count 8" modal_rd.zoom_r1
+  bash experiments/search/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-count 8" experiments.search.zoom_r1
 
 Stage L / M: the last prompt position's attention (layers 8-23) finds most of BABILong's facts after Bigger Bird reads
 the text (top-96 recall 0.83 on qa2 / qa3, embedding 0.30), but the Yes/No check keeps only about half of them in the 2K
@@ -24,7 +24,6 @@ import argparse
 import os
 import sys
 import threading
-import tarfile
 import time
 import traceback
 from pathlib import Path
@@ -32,14 +31,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from modal_rd import hop_pieces as hp
-from modal_rd import longmem_run as lr
-from modal_rd import ruler_pieces as rp
-from modal_rd import scale_1m as s1
-from modal_rd.attn_hop import R1, RULER_TASKS, TOP, Item
-from modal_rd.lean_prefill import zoom_select
-from modal_rd.qsink import QRunner, SKIM
-from modal_rd.ruler_loop import Embedder, on_pieces
+from bigger_bird.eval import hop_pieces as hp
+from experiments.search import longmem_run as lr
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.prefill import scale_1m as s1
+from experiments.search.attn_hop import R1, RULER_TASKS, TOP, Item
+from bigger_bird.attention.lean_prefill import zoom_select
+from experiments.search.qsink import QRunner, SKIM
+from experiments.search.ruler_loop import Embedder, on_pieces
 
 OUT = Path("/vol/results/zoom_r1")
 MIDL = (8, 24)
@@ -145,9 +144,9 @@ def stop_after(seconds):
 
 def main(runner_cls=None, out_root=OUT, meta=None):
     """The job: `runner_cls` (default ZRunner) on every prompt, records in `out_root`/<tag>."""
-    from modal_rd.eval_niah import eos_ids
-    from modal_rd.model_config import model_metadata
-    from modal_rd.niah import load_tokenizer
+    from bigger_bird.eval.eval_niah import eos_ids
+    from bigger_bird.runtime.model_config import model_metadata
+    from bigger_bird.eval.niah import load_tokenizer
     p = argparse.ArgumentParser()
     p.add_argument("--tag", required=True)
     p.add_argument("--bl-tasks", default="")
@@ -168,10 +167,8 @@ def main(runner_cls=None, out_root=OUT, meta=None):
     (out / "q").mkdir(parents=True, exist_ok=True)
     sys.stdout = lr.Tee(out / f"stdout_{stamp}.txt")
     sampler = lr.sample_gpu(out / f"gpu_{stamp}.txt")
-    root = Path(__file__).resolve().parents[1]
-    with tarfile.open(out / f"source_{stamp}.tar.gz", "w:gz") as tar:
-        for f in sorted(x for d in ("modal_rd", "kernels") for x in (root / d).glob("*.py")):
-            tar.add(f, str(f.relative_to(root)))
+    root = Path(__file__).resolve().parents[2]
+    lr.save_sources(root, out / f"source_{stamp}.tar.gz")
     run = {"args": vars(a), "started": t_start, "skim": SKIM, "mid": MIDL, "steps": STEPS, "top": TOP, "r1": R1,
            "embed": lr.EMBED, "timeline": [], "errors": [], **(meta or {}), **model_metadata(), **lr.environment(root)}
 

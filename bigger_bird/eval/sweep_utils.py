@@ -8,8 +8,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-BENCH = ROOT / "benchmarks"
+ROOT = Path(__file__).resolve().parents[2]
+BENCH = ROOT / "archive/benchmarks"
 
 
 def parse_csv_ints(text: str) -> list[int]:
@@ -55,7 +55,7 @@ def save_sweep(payload: dict, prefix: str) -> tuple[Path, Path]:
 
 
 def rebuild_dashboard() -> None:
-    script = ROOT / "scripts" / "build_dashboard.py"
+    script = ROOT / "archive/scripts/build_dashboard.py"
     if script.is_file():
         subprocess.run([sys.executable, str(script)], cwd=ROOT, check=False)
 

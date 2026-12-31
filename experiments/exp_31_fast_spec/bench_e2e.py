@@ -63,11 +63,11 @@ def _make_head_mask(head_order, frac, L=32, hk=8, device="cuda"):
 @torch.inference_mode()
 def run_speed(model, tok, a, probe_data):
     from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN, build_prompts
-    from modal_rd import attention as rd
+    from bigger_bird.attention import attention as rd
 
     gc_eos = model.generation_config.eos_token_id
     eos = {tok.eos_token_id, *([gc_eos] if isinstance(gc_eos, int) else (gc_eos or []))}
-    prompts = {t: build_prompts(tok, t, a.n_prompts, 4.0, "benchmarks/exp_25_self_spec/prompts") for t in a.tokens}
+    prompts = {t: build_prompts(tok, t, a.n_prompts, 4.0, "experiments/exp_25_self_spec/results/prompts") for t in a.tokens}
     rd_installed = False
 
     # Extract calibrated skip_layer / skip_mlp and head_order from probe_data if provided
@@ -239,7 +239,7 @@ def run_facts(model, tok, a, probe_data):
     """Real 1M follow-up facts validation on held-out prompts (indices 1..n_facts of prompts_mk1_4848732_5_25_10.pt)."""
     from experiments.exp_21_kascade.eval_facts import ATTN, OUT as FACTS_OUT, hit
     from experiments.exp_21_kascade.eval_decode import turn_suffix
-    from modal_rd import attention as rd
+    from bigger_bird.attention import attention as rd
 
     if not getattr(model, "_exp31_vs_installed", False):
         rd.install(model, "vs", **ATTN)
@@ -361,7 +361,7 @@ def main():
         report["kernels_v2"] = run_kernel_bench(ns=(131072, 1048576))
 
     from experiments.exp_21_kascade.common import load_model, load_tok
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     tok = load_tok()
     model = load_model()
     install_fp8(model)

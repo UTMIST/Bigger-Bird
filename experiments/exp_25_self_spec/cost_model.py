@@ -27,7 +27,7 @@ Acceptance comes from `eval_accept.py` JSONs (8B NF4 at 8-16K on the 3080, or th
 assumed to carry over to 128K / 1M. That is the largest assumption: attention is more diffuse at 1M and a fixed budget
 is a smaller fraction of the context, so draft agreement can only be equal or lower (exp 24: B/N 32x smaller at 1M).
 
-  python -m experiments.exp_25_self_spec.cost_model --accept benchmarks/exp_25_self_spec/accept_8b_*.json
+  python -m experiments.exp_25_self_spec.cost_model --accept experiments/exp_25_self_spec/results/accept_8b_*.json
 """
 import argparse
 import glob

@@ -36,7 +36,7 @@ PROMPTS = [
 
 def doc_prompts(tok, n_docs=3, nbytes=24000):
     """Long-document QA / summary prompts built from the NIAH haystack (~6K tokens each)."""
-    from modal_rd.niah import prepare_task
+    from bigger_bird.eval.niah import prepare_task
     rows, _ = prepare_task(tok, "niah_single_1", nbytes, n_docs)
     out = []
     for r in rows:

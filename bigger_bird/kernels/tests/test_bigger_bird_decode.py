@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 import torch
 
-from kernels import triton_available
+from bigger_bird.kernels import triton_available
 
 pytestmark = pytest.mark.skipif(not triton_available(), reason="Triton CUDA kernels not available")
 
@@ -32,7 +32,7 @@ def _reference(q, k, v, idx, front, window, scale):
     (70000, 64, 16384, 512, True, None, torch.bfloat16),
 ])
 def test_matches_reference(n, front, window, routed, pooled, splits, dtype):
-    from kernels.bigger_bird_decode import bigger_bird_decode
+    from bigger_bird.kernels.bigger_bird_decode import bigger_bird_decode
 
     torch.manual_seed(0)
     h, hk, d = 32, 8, 128
@@ -50,7 +50,7 @@ def test_matches_reference(n, front, window, routed, pooled, splits, dtype):
 
 def test_device_length_and_dense_mode():
     """n as a GPU tensor inside a larger buffer; front=0 / window=capacity / no routes = dense decode."""
-    from kernels.bigger_bird_decode import bigger_bird_decode
+    from bigger_bird.kernels.bigger_bird_decode import bigger_bird_decode
 
     torch.manual_seed(1)
     h, hk, d, cap, n = 32, 8, 128, 9000, 7777
@@ -72,7 +72,7 @@ def test_device_length_and_dense_mode():
 
 
 def test_rejects_short_cache():
-    from kernels.bigger_bird_decode import bigger_bird_decode
+    from bigger_bird.kernels.bigger_bird_decode import bigger_bird_decode
 
     k = torch.zeros(8, 100, 128, device="cuda", dtype=torch.bfloat16)
     q = torch.zeros(32, 128, device="cuda", dtype=torch.bfloat16)

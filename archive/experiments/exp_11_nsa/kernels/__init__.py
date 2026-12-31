@@ -1,6 +1,6 @@
 """NSA Triton kernels: re-exports shared kernels plus NSA-exclusive ops."""
 
-from kernels import (
+from bigger_bird.kernels import (
     build_gather_key_mask,
     build_key_mask,
     should_use_triton,

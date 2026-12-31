@@ -47,7 +47,7 @@ class HiddenStateTap:
     """Capture target hidden states immediately before `tap_layers` via forward pre-hooks.
 
     Clones captured tensors (or projects them immediately through `fc` slices) so in-place residual adds
-    (`modal_rd.inplace_residual`) cannot overwrite earlier layers' states, and unlike `output_hidden_states=True`,
+    (`bigger_bird.runtime.inplace_residual`) cannot overwrite earlier layers' states, and unlike `output_hidden_states=True`,
     only the 3 tapped layers are retained (safe for 128K prefill).
     """
 

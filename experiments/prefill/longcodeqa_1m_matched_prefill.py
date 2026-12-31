@@ -6,7 +6,7 @@ patch success or decode speed. The tokenizer manifest is checked before any GPU
 work, and every selected prompt is warmed for both arms before the timed pass.
 
   BB_MODEL=nemotron MODAL_PROFILE=maker041006 modal run --detach --env main \
-    modal_rd/app.py --module modal_rd.longcodeqa_1m_matched_prefill \
+    bigger_bird/runtime/app.py --module experiments.prefill.longcodeqa_1m_matched_prefill \
     --args "--start 0 --count 6 --tag lcqa1m_matched_h100_20261101"
 """
 import argparse
@@ -22,8 +22,8 @@ from torch.nn.attention import SDPBackend, sdpa_kernel
 
 from experiments.exp_20_sota_long_context.run import BB_V3, Prompter, build_model, set_arm
 from experiments.exp_20_sota_long_context.tasks import load_task
-from modal_rd.cpu_embed import install_cpu_embedding
-from modal_rd.model_config import MAX_CONTEXT, MODEL_ID, NEMOTRON_ID, model_metadata
+from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+from bigger_bird.runtime.model_config import MAX_CONTEXT, MODEL_ID, NEMOTRON_ID, model_metadata
 
 ROOT = Path("/vol/results/final_bigger_bird_20261101")
 MANIFEST = ROOT / "longcodeqa_1m_manifest.json"
@@ -41,19 +41,19 @@ def token_hash(ids):
 
 def source_metadata(source_commit):
     files = (
-        "modal_rd/longcodeqa_1m_matched_prefill.py",
-        "modal_rd/final_code_manifest.py",
-        "modal_rd/model_config.py",
-        "modal_rd/niah.py",
-        "modal_rd/attention.py",
-        "kernels/bigger_bird_flash.py",
-        "modal_rd/cpu_embed.py",
-        "modal_rd/mlp_chunk.py",
-        "modal_rd/inplace_residual.py",
+        "experiments/prefill/longcodeqa_1m_matched_prefill.py",
+        "experiments/prefill/final_code_manifest.py",
+        "bigger_bird/runtime/model_config.py",
+        "bigger_bird/eval/niah.py",
+        "bigger_bird/attention/attention.py",
+        "bigger_bird/kernels/bigger_bird_flash.py",
+        "bigger_bird/runtime/cpu_embed.py",
+        "bigger_bird/runtime/mlp_chunk.py",
+        "bigger_bird/runtime/inplace_residual.py",
         "experiments/exp_20_sota_long_context/run.py",
         "experiments/exp_20_sota_long_context/tasks.py",
     )
-    repo = Path(__file__).resolve().parents[1]
+    repo = Path(__file__).resolve().parents[2]
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
     except Exception:
@@ -128,7 +128,7 @@ def main():
     if args.start >= end:
         raise ValueError(f"start {args.start} is outside the {len(frozen_rows)}-row manifest")
 
-    from modal_rd.niah import load_tokenizer
+    from bigger_bird.eval.niah import load_tokenizer
     tokenizer = load_tokenizer()
     prompter = Prompter(tokenizer, 1_000_000)
     rows = load_task("lcqa1m")

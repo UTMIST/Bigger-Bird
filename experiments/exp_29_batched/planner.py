@@ -22,7 +22,7 @@ The KV read per sequence is taken at the middle of generation (context + gen / 2
 constant is an assumption (listed in the output); the 3080 measurement (bench.py) checks the shape of t(B), not the
 H100 constants.
 
-  python -m experiments.exp_29_batched.planner [--out benchmarks/exp_29_batched/planner.json]
+  python -m experiments.exp_29_batched.planner [--out experiments/exp_29_batched/results/planner.json]
 """
 import argparse
 import json

@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 import torch
 
-from kernels import triton_available
+from bigger_bird.kernels import triton_available
 
 pytestmark = pytest.mark.skipif(not triton_available(), reason="Triton CUDA kernels not available")
 
@@ -26,7 +26,7 @@ def _reference(q, k, n, front, window, scale):
     (131072, 131072, 64, 1024, 1024, torch.bfloat16, False),
 ])
 def test_matches_reference(cap, n, front, window, routed, dtype, device_n):
-    from kernels.bigger_bird_route import bigger_bird_route, pooled_probs
+    from bigger_bird.kernels.bigger_bird_route import bigger_bird_route, pooled_probs
 
     torch.manual_seed(0)
     h, hk, d = 32, 8, 128

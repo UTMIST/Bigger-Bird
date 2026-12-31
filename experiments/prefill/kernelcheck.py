@@ -1,7 +1,7 @@
 """Kernel vs explicit masked softmax at long context / large budgets (sampled rows)."""
 import torch
 
-from kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
 
 
 def check(n, window, budget, sink=64, h=32, d=128, rows=64):

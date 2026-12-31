@@ -1,6 +1,6 @@
-"""Bigger Bird v5 prefill kernel: bigger_bird_flash plus a block-pyramid summary branch (R&D, modal_rd/BUDGET_RD.md).
+"""Bigger Bird v5 prefill kernel: bigger_bird_flash plus a block-pyramid summary branch (R&D, docs/BUDGET_RD.md).
 
-Same joint softmax over sink + causal window + routed keys as kernels/bigger_bird_flash.py (kept unchanged so
+Same joint softmax over sink + causal window + routed keys as bigger_bird/kernels/bigger_bird_flash.py (kept unchanged so
 its hash gates still hold), plus summary slots for the far region [front, wstart) of each query tile:
 
   * wstart = front + 64 * floor((tile's first query - window + 1 - front) / 64): the window is extended back to a

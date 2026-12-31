@@ -8,7 +8,7 @@ import re
 import subprocess
 import time
 import torch
-from scripts import run_block_routing_rd as h
+from archive.scripts import run_block_routing_rd as h
 
 ROOT = h.ROOT
 ARMS = {
@@ -23,11 +23,11 @@ ARMS = {
 
 
 def source_hashes():
-    files = list(h.source_hashes()) + ["kernels/bigger_bird_query_routing.py",
+    files = list(h.source_hashes()) + ["bigger_bird/kernels/bigger_bird_query_routing.py",
         "experiments/exp_19_bigger_bird_flash/model_investigation.py",
-        "scripts/run_bigger_bird_round2.py", "scripts/test_bigger_bird_round2.py",
-        "scripts/validate_bigger_bird_round2.sbatch", "scripts/screen_bigger_bird_round2.sbatch",
-        "scripts/confirm_bigger_bird_round2.sbatch"]
+        "archive/scripts/run_bigger_bird_round2.py", "archive/scripts/test_bigger_bird_round2.py",
+        "archive/scripts/validate_bigger_bird_round2.sbatch", "archive/scripts/screen_bigger_bird_round2.sbatch",
+        "archive/scripts/confirm_bigger_bird_round2.sbatch"]
     return {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in files}
 
 

@@ -8,10 +8,10 @@
 # 1M follow-up-facts eval (exp 21) on Nemotron-8B-UltraLong, 4-bit TurboKV cache, dense vs exp 24 landmark sparse decode.
 # Same 25 prompts (+10 long) as the stored Modal dense result facts_1m_turbo4u (91/100).
 # Submit from the repo dir, one job per arm:
-#   sbatch --job-name=facts1m-dense --export=ALL,ARM=dense scripts/fir/facts_1m.sbatch
-#   sbatch --job-name=facts1m-lm8k  --export=ALL,ARM=lm8k  scripts/fir/facts_1m.sbatch
-#   sbatch --job-name=facts1m-lm4k  --export=ALL,ARM=lm4k  scripts/fir/facts_1m.sbatch
-#   sbatch --job-name=lm-bench --time=0:45:00 --export=ALL,ARM=bench scripts/fir/facts_1m.sbatch
+#   sbatch --job-name=facts1m-dense --export=ALL,ARM=dense bigger_bird/runtime/fir/facts_1m.sbatch
+#   sbatch --job-name=facts1m-lm8k  --export=ALL,ARM=lm8k  bigger_bird/runtime/fir/facts_1m.sbatch
+#   sbatch --job-name=facts1m-lm4k  --export=ALL,ARM=lm4k  bigger_bird/runtime/fir/facts_1m.sbatch
+#   sbatch --job-name=lm-bench --time=0:45:00 --export=ALL,ARM=bench bigger_bird/runtime/fir/facts_1m.sbatch
 set -eo pipefail
 
 module load StdEnv/2023 gcc/12.3 python/3.12 cuda/13.2 arrow/24.0.0

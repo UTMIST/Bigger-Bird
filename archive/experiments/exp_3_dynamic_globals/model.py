@@ -3,8 +3,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 from transformers.models.bart.modeling_bart import BartAttention
 
-from patches.original_patches.patched_model import bart_key_padding_mask, classification_forward
-from sparse_attn_utils import (
+from bigger_bird.patches.original_patches.patched_model import bart_key_padding_mask, classification_forward
+from bigger_bird.attention.sparse_attn_utils import (
     dense_self_attention,
     token_mask_1d,
 )

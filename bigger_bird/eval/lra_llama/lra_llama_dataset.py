@@ -26,7 +26,7 @@ EOS_ID = LRA_CFG.eos_id
 NUM_SPECIAL = LRA_CFG.num_special
 LRA_TASK_INFO = LRA_CFG.task_info
 
-from eval.lra.lra_dataset import _LISTOPS_TOKENS
+from bigger_bird.eval.lra.lra_dataset import _LISTOPS_TOKENS
 
 RULER_CFG = OmegaConf.load(CONFIG_DIR / "benchmarks" / "ruler.yaml")
 RULER_TASK_INFO = RULER_CFG.task_info

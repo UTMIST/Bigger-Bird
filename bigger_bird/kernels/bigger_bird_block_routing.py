@@ -9,7 +9,7 @@ import torch
 import torch.nn.functional as F
 import triton
 import triton.language as tl
-from kernels.bigger_bird_routing import context_schedule, _mmr_shortlist
+from bigger_bird.kernels.bigger_bird_routing import context_schedule, _mmr_shortlist
 
 
 @triton.jit

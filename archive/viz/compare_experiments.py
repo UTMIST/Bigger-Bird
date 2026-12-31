@@ -229,7 +229,7 @@ def main():
         "--csv",
         type=str,
         default="",
-        help="CSV output path (default: benchmarks/comparison.csv or comparison_fixed_length.csv)",
+        help="CSV output path (default: archive/benchmarks/comparison.csv or comparison_fixed_length.csv)",
     )
     args = parser.parse_args()
 

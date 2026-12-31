@@ -1,10 +1,10 @@
 #!/bin/bash
-# FP8 W8A8 prefill accuracy vs BF16 on one Trillium H100: modal_rd.fp8_accuracy (paired, same prompts).
+# FP8 W8A8 prefill accuracy vs BF16 on one Trillium H100: experiments.prefill.fp8_accuracy (paired, same prompts).
 # NIAH single (30) + multikey (20) at ~127K tokens, LongCodeQA 128K + 64K (exp 20; fetch the data on a login node
 # first: python -c "from experiments.exp_20_sota_long_context.tasks import fetch; fetch('lcqa')").
 #
 #   cd <checkout of this branch under $SCRATCH>
-#   sbatch --partition=compute scripts/fp8_accuracy_trillium.sbatch [ARMS] [TAG]
+#   sbatch --partition=compute experiments/prefill/fp8_accuracy_trillium.sbatch [ARMS] [TAG]
 #
 # Defaults: ARMS bf16,w8a8,w8a8_fast, TAG fp8acc_<jobid>. Rerun with the same TAG to resume.
 # Results: $SCRATCH/bb-results/fp8acc/<TAG>.json.
@@ -33,4 +33,4 @@ export BB_RESULTS="${SCRATCH}/bb-results"
 mkdir -p "${TRITON_CACHE_DIR}" "${BB_RESULTS}/fp8acc"
 
 nvidia-smi --query-gpu=name,memory.total --format=csv
-python -m modal_rd.fp8_accuracy --arms "$ARMS" --tag "$TAG"
+python -m experiments.prefill.fp8_accuracy --arms "$ARMS" --tag "$TAG"

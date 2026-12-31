@@ -3,19 +3,19 @@
 Each decoder layer's q/k/v/o and MLP projections keep their weights as FP8 with one scale per output row
 (~7 GB of the 16 GB of Llama-8B weights are saved); activations stay BF16. The embedding table and lm_head
 stay BF16.
-  * one token (decode): `kernels/fp8_gemv.py` reads the FP8 weights directly, so batch-1 decode, which reads
+  * one token (decode): `bigger_bird/kernels/fp8_gemv.py` reads the FP8 weights directly, so batch-1 decode, which reads
     every weight once per token, moves half the bytes through the linear layers;
   * more tokens (prefill, appended turns), `prefill="bf16"` (default): the weight is converted to BF16 for that
     call and multiplied with the usual BF16 GEMM, so prefill speed is about unchanged;
   * `prefill="w8a8"`: at `W8A8_MIN_ROWS` tokens or more, activations are quantized to FP8 per token (one absmax
-    scale per row, kernels/fused_ops.quant_rows_fp8) and multiplied on the FP8 tensor cores with
+    scale per row, bigger_bird/kernels/fused_ops.quant_rows_fp8) and multiplied on the FP8 tensor cores with
     `torch._scaled_mm` (row-wise scales, BF16 output): ~2x the BF16 GEMM throughput on Hopper. At batch 1 this was
     slower than the GEMV (quantizing one token costs more than it saves), so one-token decode keeps the GEMV.
     `fast_accum` uses Hopper's faster, lower-precision FP8 accumulation (off by default).
 Lossy (every weight rounded to 3 mantissa bits; with w8a8 every activation too); check accuracy before use
-(modal_rd/fp8_accuracy.py).
+(experiments/prefill/fp8_accuracy.py).
 
-  from modal_rd.fp8 import install_fp8
+  from bigger_bird.runtime.fp8 import install_fp8
   install_fp8(model)                                   # weight-only
   install_fp8(model, prefill="w8a8")                   # FP8 prefill GEMMs
 """
@@ -23,7 +23,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from kernels.fp8_gemv import fp8_dequant, fp8_gemv
+from bigger_bird.kernels.fp8_gemv import fp8_dequant, fp8_gemv
 
 FP8 = torch.float8_e4m3fn
 W8A8_MIN_ROWS = 16
@@ -59,7 +59,7 @@ class FP8Linear(nn.Module):
                 y = y + self.bias
             return y.view(*x.shape[:-1], self.out_features)
         if self.prefill == "w8a8" and x.is_cuda and x.numel() >= W8A8_MIN_ROWS * self.in_features:
-            from kernels.fused_ops import quant_rows_fp8
+            from bigger_bird.kernels.fused_ops import quant_rows_fp8
             xq, sx = quant_rows_fp8(x.reshape(-1, self.in_features))
             y = torch._scaled_mm(xq, self.weight_fp8.t(), scale_a=sx, scale_b=self.weight_scale.view(1, -1),
                                  out_dtype=self.out_dtype, use_fast_accum=self.fast_accum)
@@ -83,7 +83,7 @@ def set_fp8_mode(model, prefill="bf16", fast_accum=False):
 def install_fp8(model, prefill="bf16", fast_accum=False):
     """Replace every decoder layer's nn.Linear (attention and MLP projections) with FP8Linear; idempotent.
 
-    Projections are swapped on the original attention module (`_rd_base` under modal_rd.attention wrappers)
+    Projections are swapped on the original attention module (`_rd_base` under bigger_bird.attention.attention wrappers)
     and the wrapper is pointed at the same modules, so arms installed later reuse the FP8 projections."""
     for layer in model.model.layers:
         for parent in (getattr(layer.self_attn, "_rd_base", layer.self_attn), layer.mlp):

@@ -1,11 +1,11 @@
-"""Stage L (modal_rd.qsink): the question is inserted right after the first user header, and the sink covers it."""
+"""Stage L (experiments.search.qsink): the question is inserted right after the first user header, and the sink covers it."""
 import sys
 import types
 
 import numpy as np
 import pytest
 
-for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels.turbo_decode"):
+for name in ("bigger_bird.kernels.bigger_bird_decode", "bigger_bird.kernels.bigger_bird_route", "bigger_bird.kernels.turbo_decode"):
     if name not in sys.modules:
         try:
             __import__(name)
@@ -14,7 +14,7 @@ for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels
             setattr(stub, name.split(".")[-1], None)
             sys.modules[name] = stub
 
-from modal_rd.qsink import find, sink_for, with_question   # noqa: E402
+from experiments.search.qsink import find, sink_for, with_question   # noqa: E402
 
 
 def test_find():

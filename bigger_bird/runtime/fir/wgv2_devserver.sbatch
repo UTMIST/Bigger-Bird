@@ -7,7 +7,7 @@
 #SBATCH --output=/scratch/dwjj/logs/%x-%j.out
 #SBATCH --job-name=wgv2-dev
 # wg_read_v2 dev loop (synthetic KV microbenches only): runs each script dropped into $Q/inbox (sorted),
-# output -> $Q/done/<name>.out; exits when idle 10 min. Submit: sbatch scripts/fir/wgv2_devserver.sbatch
+# output -> $Q/done/<name>.out; exits when idle 10 min. Submit: sbatch bigger_bird/runtime/fir/wgv2_devserver.sbatch
 set -o pipefail
 module load StdEnv/2023 gcc/12.3 python/3.12 cuda/13.2 arrow/24.0.0
 source /scratch/dwjj/venvs/bb/bin/activate

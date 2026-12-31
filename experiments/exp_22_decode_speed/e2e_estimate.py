@@ -20,7 +20,7 @@ from experiments.exp_22_decode_speed.bench_step import make_decoder, time_replay
 from experiments.exp_22_decode_speed.fused_decode import FusedDecoder
 from experiments.exp_22_decode_speed.model_slice import load_slice
 from experiments.exp_22_decode_speed.tree_decode import TreeDecoder, default_template
-from modal_rd.graph_decode import StaticDecoder
+from bigger_bird.attention.graph_decode import StaticDecoder
 
 
 def step_ms(model, impl, n, tree_size, pld, reps=5, iters=20):
@@ -65,7 +65,7 @@ def main(argv=None):
         for L in map(int, a.layers.split(",")):
             model = load_slice(L, random=True)          # timing does not depend on the weight values
             if quant == "fp8":
-                from modal_rd.fp8 import install_fp8
+                from bigger_bird.runtime.fp8 import install_fp8
                 install_fp8(model)
             for n in map(int, a.n.split(",")):
                 for impl in a.impls.split(","):

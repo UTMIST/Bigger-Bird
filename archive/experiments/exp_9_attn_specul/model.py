@@ -4,8 +4,8 @@ import torch.nn.functional as F
 from transformers.models.bart.modeling_bart import BartAttention
 from transformers.modeling_outputs import SequenceClassifierOutput
 
-from patches.original_patches.patched_model import classification_forward
-from sparse_attn_utils import gather_attention_triton_or_none
+from bigger_bird.patches.original_patches.patched_model import classification_forward
+from bigger_bird.attention.sparse_attn_utils import gather_attention_triton_or_none
 
 # Idea E: Attention Speculation
 # Inspired by speculative decoding: run a CHEAP attention path first, and a

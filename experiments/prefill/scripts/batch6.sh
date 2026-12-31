@@ -2,11 +2,11 @@
 # Batch 6: confirmation (30 prompts @65K/127K), context scaling, depth sweep, ablations.
 # Best arm from batches 1-5 (tuned on the first 6 prompts @127K): BEST below.
 set -euo pipefail
-cd "$(dirname "$0")/.."
-mkdir -p modal_rd/logs
+cd "$(dirname "$0")/../../.."
+mkdir -p .local/logs
 BEST='{"sink":64,"window":4096,"vertical":512,"exact_tail":256}'
 job() {  # tag args
-  modal run --detach modal_rd/app.py --module modal_rd.eval_niah --args "$2 --tag $1" > "modal_rd/logs/$1.log" 2>&1 &
+  modal run --detach bigger_bird/runtime/app.py --module bigger_bird.eval.eval_niah --args "$2 --tag $1" > ".local/logs/$1.log" 2>&1 &
   sleep 3
 }
 # Confirmation: examples 0-5 tuned the arm; report 6-29 separately.

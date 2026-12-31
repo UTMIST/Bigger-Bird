@@ -44,7 +44,7 @@ print(json.dumps({
 }))
 PY
 )
-    python -m eval.ruler_llama.run_generative \
+    python -m bigger_bird.eval.ruler_llama.run_generative \
       --task niah --exp 18 --seq "${SEQ}" --depth 0.5 \
       --eval-samples 128 --max-examples 10 \
       --attn-kwargs "${ATTN_KWARGS}" || true

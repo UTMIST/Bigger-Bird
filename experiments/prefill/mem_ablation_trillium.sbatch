@@ -1,10 +1,10 @@
 #!/bin/bash
-# Peak GPU memory ablation (modal_rd/mem_ablation.py) on one frozen config, one H100, one job.
+# Peak GPU memory ablation (experiments/prefill/mem_ablation.py) on one frozen config, one H100, one job.
 #
 #   cd $SCRATCH/bigger-bird-r1
-#   sbatch --partition=debug scripts/mem_ablation_trillium.sbatch [BYTES] [N]
+#   sbatch --partition=debug experiments/prefill/mem_ablation_trillium.sbatch [BYTES] [N]
 #
-# Frozen config = modal_rd/MEMORY_DEFAULTS.md default (vs + eviction, --mlp-chunk 8192 --cpu-embed), ~127K tokens.
+# Frozen config = experiments/prefill/MEMORY_DEFAULTS.md default (vs + eviction, --mlp-chunk 8192 --cpu-embed), ~127K tokens.
 # Results: $SCRATCH/bb-results/memabl_<variant>_<jobid>.json (peak_gb per example).
 #SBATCH --job-name=mem-ablation
 #SBATCH --nodes=1
@@ -38,7 +38,7 @@ for spec in pre24: main: delq: main:--inplace-residual delq:--inplace-residual; 
   variant="${spec%%:*}"; extra="${spec#*:}"
   tag="memabl_${variant}${extra:+_ir}_${SLURM_JOB_ID}"
   echo "=== $(date -Iseconds) ${tag} ==="
-  python -m modal_rd.mem_ablation --variant "$variant" "${COMMON[@]}" ${extra} --tag "$tag"
+  python -m experiments.prefill.mem_ablation --variant "$variant" "${COMMON[@]}" ${extra} --tag "$tag"
 done
 python - "$BB_RESULTS" "$SLURM_JOB_ID" <<'EOF'
 import json, sys, pathlib

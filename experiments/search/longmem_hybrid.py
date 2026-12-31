@@ -1,6 +1,6 @@
 """Stage R on LongMemEval (BUDGET_RD.md): hybrid.py's method on the stage H questions, chat messages as text units.
 
-  bash modal_rd/launch_longmem.sh <tag> "--limit 90" modal_rd.longmem_hybrid
+  bash experiments/search/launch_longmem.sh <tag> "--limit 90" experiments.search.longmem_hybrid
 
 Same searches, words, budgets and picks as hybrid.py. Only what every stored LongMemEval arm already does differs
 (`longmemeval.sel_pieces`): a found sentence brings its message (long messages: its 256-token piece) with the chat's date
@@ -11,7 +11,6 @@ Files in /vol/results/lme_hybrid/<tag>/.
 import argparse
 import json
 import sys
-import tarfile
 import time
 import traceback
 from pathlib import Path
@@ -20,12 +19,12 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
-from modal_rd import keyword as kw
-from modal_rd import longmem_run as lr
-from modal_rd import longmemeval as lme
-from modal_rd import ruler_pieces as rp
-from modal_rd.hybrid import HyRunner
-from modal_rd.ruler_loop import Embedder, on_pieces
+from experiments.search import keyword as kw
+from experiments.search import longmem_run as lr
+from bigger_bird.eval import longmemeval as lme
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.search.hybrid import HyRunner
+from experiments.search.ruler_loop import Embedder, on_pieces
 
 OUT = Path("/vol/results/lme_hybrid")
 
@@ -86,9 +85,9 @@ class ChatRunner(HyRunner):
 
 
 def main():
-    from modal_rd.eval_niah import eos_ids
-    from modal_rd.niah import load_tokenizer
-    from modal_rd.zoom_r1 import threading, stop_after
+    from bigger_bird.eval.eval_niah import eos_ids
+    from bigger_bird.eval.niah import load_tokenizer
+    from experiments.search.zoom_r1 import threading, stop_after
     p = argparse.ArgumentParser()
     p.add_argument("--tag", required=True)
     p.add_argument("--src", default="lme_h2_90")
@@ -99,10 +98,8 @@ def main():
     stamp, out, t_start = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()), OUT / a.tag, time.time()
     (out / "q").mkdir(parents=True, exist_ok=True)
     sys.stdout = lr.Tee(out / f"stdout_{stamp}.txt")
-    root = Path(__file__).resolve().parents[1]
-    with tarfile.open(out / f"source_{stamp}.tar.gz", "w:gz") as tar:
-        for f in sorted(x for d in ("modal_rd", "kernels") for x in (root / d).glob("*.py")):
-            tar.add(f, str(f.relative_to(root)))
+    root = Path(__file__).resolve().parents[2]
+    lr.save_sources(root, out / f"source_{stamp}.tar.gz")
     run = {"args": vars(a), "started": t_start, "errors": [], **lr.environment(root)}
     tok, entries = load_tokenizer(), {e["question_id"]: e for e in lme.load("s")}
     table = rp.break_table(tok.convert_ids_to_tokens(list(range(len(tok)))))

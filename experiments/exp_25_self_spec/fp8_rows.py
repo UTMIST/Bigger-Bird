@@ -1,7 +1,7 @@
 """Row-count-invariant linears and RMSNorm for a few rows (the T = gamma + 1 rows of a self-speculative verify).
 
 Two uses:
-1. Speed. modal_rd.fp8.FP8Linear reads FP8 weights directly for one token (kernels/fp8_gemv.py) but, for more rows,
+1. Speed. bigger_bird.runtime.fp8.FP8Linear reads FP8 weights directly for one token (bigger_bird/kernels/fp8_gemv.py) but, for more rows,
    converts the whole weight to BF16 and runs a BF16 GEMM: a verify of 3-5 rows then moves ~3x the bytes of a
    one-token step (H100, 128K: verify of 3 rows 19.6 ms vs 13.7 ms for a plain step). `rows_linear` reads each weight
    tile once for all T <= 16 rows.
@@ -18,7 +18,7 @@ import torch
 import triton
 import triton.language as tl
 
-from kernels.fp8_gemv import _e4m3_to_f32
+from bigger_bird.kernels.fp8_gemv import _e4m3_to_f32
 
 TP = 16                 # rows are always padded to one 16-row MMA tile
 
@@ -84,7 +84,7 @@ def _rows_of(x):
 def linear(mod, x, invariant=False):
     """mod(x) for a decoder projection / lm_head. invariant: route FP8Linear and BF16 / FP16 nn.Linear through
     rows_linear for any 1..16 rows (row-count invariant); otherwise only FP8Linear on 2..16 rows (speed)."""
-    from modal_rd.fp8 import FP8Linear
+    from bigger_bird.runtime.fp8 import FP8Linear
     t = _rows_of(x)
     if x.is_cuda and t <= TP and (invariant or t > 1):
         if isinstance(mod, FP8Linear):
@@ -98,7 +98,7 @@ def linear(mod, x, invariant=False):
 
 def mlp(m, x, invariant=False):
     """LlamaMLP forward through `linear` (when its projections are FP8Linear, or with `invariant`)."""
-    from modal_rd.fp8 import FP8Linear
+    from bigger_bird.runtime.fp8 import FP8Linear
     if x.is_cuda and (invariant or isinstance(getattr(m, "gate_proj", None), FP8Linear)) and hasattr(m, "act_fn"):
         return linear(m.down_proj, m.act_fn(linear(m.gate_proj, x, invariant)) * linear(m.up_proj, x, invariant),
                       invariant)

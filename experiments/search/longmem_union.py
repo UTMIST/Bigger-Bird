@@ -11,16 +11,15 @@ import argparse
 import json
 import os
 import sys
-import tarfile
 import time
 from pathlib import Path
 
 import numpy as np
 import torch
 
-from modal_rd import longmem_run as lr
-from modal_rd import longmemeval as lme
-from modal_rd.batch_forward import last_logits
+from experiments.search import longmem_run as lr
+from bigger_bird.eval import longmemeval as lme
+from bigger_bird.runtime.batch_forward import last_logits
 
 READS = {"uc2k": ("union", True), "uc2k_48": ("union48", True), "c2k": ("fixed", True), "ec2k": ("embed", True),
          "u2k": ("rrf", False)}
@@ -65,8 +64,8 @@ class Union(lr.Prompt):
 
 
 def main():
-    from modal_rd.eval_niah import eos_ids
-    from modal_rd.niah import load_tokenizer
+    from bigger_bird.eval.eval_niah import eos_ids
+    from bigger_bird.eval.niah import load_tokenizer
     p = argparse.ArgumentParser()
     p.add_argument("--tag", required=True)
     p.add_argument("--src", default="lme_h2_90")
@@ -77,10 +76,8 @@ def main():
     (out / "arrays").mkdir(exist_ok=True)
     sys.stdout = lr.Tee(out / f"stdout_{stamp}.txt")
     sampler = lr.sample_gpu(out / f"gpu_{stamp}.txt")
-    root = Path(__file__).resolve().parents[1]
-    with tarfile.open(out / f"source_{stamp}.tar.gz", "w:gz") as tar:
-        for f in sorted(x for d in ("modal_rd", "kernels") for x in (root / d).glob("*.py")):
-            tar.add(f, str(f.relative_to(root)))
+    root = Path(__file__).resolve().parents[2]
+    lr.save_sources(root, out / f"source_{stamp}.tar.gz")
     run = {"args": vars(a), "started": time.time(), "reads": READS, "errors": [], **lr.environment(root)}
     lr.say("start")
     tok, entries = load_tokenizer(), {e["question_id"]: e for e in lme.load("s")}

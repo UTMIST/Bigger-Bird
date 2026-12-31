@@ -2,7 +2,7 @@
 # wg_read_v2 warp-specialized (WG_V2_WS) variants, one bundled job: per config build (ptxas), bit-equality check vs
 # wg_read, interleaved 1M bench against wg_read and the default exact build, and an ncu stall profile. Plain kernels
 # only (WG_V2_ONLY_PLAIN=1). Compile-check new configs on a login node first (CPU nvcc), see HANDOFF wg_read_v2.
-#   sbatch --export=ALL,WGV2_REPO=<checkout>,WS_CFGS="2:104:152 2:112:144" scripts/fir/wgv2_ws.sbatch
+#   sbatch --export=ALL,WGV2_REPO=<checkout>,WS_CFGS="2:104:152 2:112:144" bigger_bird/runtime/fir/wgv2_ws.sbatch
 #SBATCH --account=def-guerzhoy
 #SBATCH --gpus=h100:1
 #SBATCH --cpus-per-task=8

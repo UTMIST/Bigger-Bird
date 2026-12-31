@@ -18,4 +18,4 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export TRITON_CACHE_DIR=/scratch/thomas7/triton-bb-rd-20260928
 mkdir -p "${TRITON_CACHE_DIR}"
 nvidia-smi -L
-python scripts/run_block_routing_rd.py screen
+python archive/scripts/run_block_routing_rd.py screen

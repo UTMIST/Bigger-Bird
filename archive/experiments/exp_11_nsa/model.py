@@ -5,7 +5,7 @@ import torch.nn.functional as F
 from transformers.models.bart.modeling_bart import BartAttention
 from transformers.modeling_outputs import SequenceClassifierOutput
 
-from kernels import (
+from bigger_bird.kernels import (
     build_gather_key_mask,
     build_key_mask,
     should_use_triton,
@@ -16,7 +16,7 @@ from kernels import (
 try:
     from .kernels import build_block_ok, compressed_causal_attention
 except ImportError:
-    from kernels import build_block_ok, compressed_causal_attention
+    from archive.experiments.exp_11_nsa.kernels import build_block_ok, compressed_causal_attention
 
 
 class NSAAttention(BartAttention):
@@ -377,7 +377,7 @@ class PatchedModel(nn.Module):
         return getattr(self.model, "supports_gradient_checkpointing", True)
 
     def forward(self, input_ids=None, attention_mask=None, labels=None, **kwargs):
-        from patches.original_patches.patched_model import classification_forward
+        from bigger_bird.patches.original_patches.patched_model import classification_forward
         return classification_forward(self.model, input_ids, attention_mask, labels, **kwargs)
 
     @property

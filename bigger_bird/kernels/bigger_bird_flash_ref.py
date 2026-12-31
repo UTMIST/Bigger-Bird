@@ -1,4 +1,4 @@
-"""Pure-PyTorch reference for `kernels.bigger_bird_flash.bigger_bird_flash`.
+"""Pure-PyTorch reference for `bigger_bird.kernels.bigger_bird_flash.bigger_bird_flash`.
 
 Same arguments and semantics (front anchors + causal local window + routed columns, one
 joint softmax), but materialises masked scores, so it is for correctness tests and

@@ -26,13 +26,13 @@ import torch.nn as nn
 import torch.nn.functional as F
 from transformers.modeling_outputs import SequenceClassifierOutput
 
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaSparseAttention,
     LlamaPatchedModel,
     apply_lora,
 )
-from sparse_attn_utils import causal_sparse_attention
-from sparse_attn_utils import gather_attention_triton_or_none
+from bigger_bird.attention.sparse_attn_utils import causal_sparse_attention
+from bigger_bird.attention.sparse_attn_utils import gather_attention_triton_or_none
 
 
 class AttnSpeculAttention(LlamaSparseAttention):

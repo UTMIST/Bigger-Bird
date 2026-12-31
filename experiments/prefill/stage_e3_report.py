@@ -1,6 +1,6 @@
 """Stage E.3 report (BUDGET_RD.md): the routing loop and the fact-route oracle against dense and fixed (BABILong).
 
-  python -m modal_rd.stage_e3_report <results dir> [tag prefix, default e3_]
+  python -m experiments.prefill.stage_e3_report <results dir> [tag prefix, default e3_]
 
 Per task and overall: exact answers, sign test against fixed, agreement with dense's first token, first-token
 KL(dense || arm) (mean / median), the share of fact tokens in the routes (mean over layers; per head / any head),
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 from statistics import mean, median
 
-from modal_rd.stage_d_report import sign_p
+from experiments.prefill.stage_d_report import sign_p
 
 PEOPLE = {"mary", "john", "daniel", "sandra", "fred", "jeff", "bill", "julie", "emily", "winona", "gertrude"}
 ARMS = [("dense", "dense"), ("v3_evict", "fixed"), ("v3_evict_oracle", "fixed + fact-route oracle"),

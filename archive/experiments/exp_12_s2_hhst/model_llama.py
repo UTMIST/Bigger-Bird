@@ -17,12 +17,12 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaSparseAttention,
     LlamaPatchedModel,
     apply_lora,
 )
-from sparse_attn_utils import causal_sparse_attention, causal_sparse_attention_with_indices
+from bigger_bird.attention.sparse_attn_utils import causal_sparse_attention, causal_sparse_attention_with_indices
 
 
 class S2HHSTAttention(LlamaSparseAttention):
@@ -256,7 +256,7 @@ def build_model(
     hidden_size = config.hidden_size
     classification_head = nn.Linear(hidden_size, num_labels).float()
 
-    from patches.llama.llama_patched_model import LlamaPatchedModel
+    from bigger_bird.patches.llama.llama_patched_model import LlamaPatchedModel
     model = LlamaPatchedModel(base_model, classification_head, config)
     model = apply_lora(model, r=lora_r, lora_alpha=lora_alpha)
     return model

@@ -2,7 +2,7 @@ import os
 import torch
 from torch.utils.data import Dataset as TorchDataset
 
-from config_schema.imdb.data import DataConfig
+from bigger_bird.config_schema.imdb.data import DataConfig
 
 try:
     from datasets import load_dataset

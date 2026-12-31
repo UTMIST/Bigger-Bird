@@ -1,6 +1,6 @@
 """Download a Hugging Face model into /vol/models/<name> and record the resolved revision (CPU job).
 
-  BB_GPU=none modal run modal_rd/app.py::run_cpu --module modal_rd.get_model --args "Qwen/Qwen3-32B"
+  BB_GPU=none modal run bigger_bird/runtime/app.py::run_cpu --module bigger_bird.runtime.get_model --args "Qwen/Qwen3-32B"
 """
 import json
 import sys

@@ -44,8 +44,8 @@ def tokenize_prompt(tokenizer, text, **kwargs):
 
 
 def source_hashes():
-    root = Path(__file__).resolve().parents[1]
-    files = ('modal_rd/model_config.py', 'modal_rd/model_preflight.py', 'modal_rd/niah.py', 'modal_rd/attention.py',
-             'modal_rd/eval_niah.py', 'modal_rd/selfcheck.py', 'modal_rd/nemotron_bringup.py',
-             'kernels/bigger_bird_flash.py')
+    root = Path(__file__).resolve().parents[2]
+    files = ('bigger_bird/runtime/model_config.py', 'bigger_bird/runtime/model_preflight.py', 'bigger_bird/eval/niah.py', 'bigger_bird/attention/attention.py',
+             'bigger_bird/eval/eval_niah.py', 'experiments/prefill/selfcheck.py', 'experiments/prefill/nemotron_bringup.py',
+             'bigger_bird/kernels/bigger_bird_flash.py')
     return {f: hashlib.sha256((root / f).read_bytes()).hexdigest() for f in files if (root / f).exists()}

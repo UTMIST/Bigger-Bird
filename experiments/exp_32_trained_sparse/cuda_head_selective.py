@@ -1228,7 +1228,7 @@ def fast_stream_attend(q, kc, kn, vc, vn, codebook, rot, *, scale, length, sink=
 
 def head_selective_ref(quant, q, kc, kn, vc, vn, head_dense, length, scale, *, sink=128, window=512, anc=None):
     """Exact FP32 reference for head-selective attention (CPU or CUDA, used by unit tests)."""
-    from modal_rd.turbo_kv import rotated
+    from bigger_bird.attention.turbo_kv import rotated
 
     t, h, d = q.shape
     hk = kc.shape[0]

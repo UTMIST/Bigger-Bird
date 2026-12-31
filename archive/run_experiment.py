@@ -2,12 +2,12 @@
 """
 Unified experiment runner with flexible compute configs.
 Usage:
-  python run_experiment.py --exp 3 --size small    # Quick test (1GB mem)
-  python run_experiment.py --exp 3 --size medium   # Good GPU (8GB mem)  
-  python run_experiment.py --exp 3 --size big      # Big GPU (24GB+ mem)
-  python run_experiment.py --exp 3 --size big --epochs 5 --batch 4
-  python run_experiment.py --exp 5 --size big
-  python run_experiment.py --exp 6 --size small    
+  python archive/run_experiment.py --exp 3 --size small    # Quick test (1GB mem)
+  python archive/run_experiment.py --exp 3 --size medium   # Good GPU (8GB mem)
+  python archive/run_experiment.py --exp 3 --size big      # Big GPU (24GB+ mem)
+  python archive/run_experiment.py --exp 3 --size big --epochs 5 --batch 4
+  python archive/run_experiment.py --exp 5 --size big
+  python archive/run_experiment.py --exp 6 --size small
 """
 
 import sys
@@ -15,16 +15,16 @@ import os
 import argparse
 import torch.nn as nn
 
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
-from eval.imdb.dataset import build_imdb_dataset
-from patches.original_patches.patched_model import classification_forward
-from patches.original_patches.runner import run_experiment
+from bigger_bird.eval.imdb.dataset import build_imdb_dataset
+from bigger_bird.patches.original_patches.patched_model import classification_forward
+from bigger_bird.patches.original_patches.runner import run_experiment
 
-from config_schema.imdb.data import DataConfig
-from config_schema.trainer.encoder import TrainConfig
+from bigger_bird.config_schema.imdb.data import DataConfig
+from bigger_bird.config_schema.trainer.encoder import TrainConfig
 
 from omegaconf import OmegaConf
 from pathlib import Path
@@ -46,7 +46,7 @@ from archive.experiments.exp_13_dynamic_context.model import PatchedModel as Dyn
 from archive.experiments.exp_14_token_drop_deepseek.model import PatchedModel as TokenDropDeepSeekModel
 from archive.experiments.exp_15_bigger_bird.model_wrapper import PatchedModel as BiggerBirdProperModel
 
-CONFIG_DIR = Path(__file__).parent / "configs"
+CONFIG_DIR = Path(__file__).resolve().parents[1] / "bigger_bird/configs"
 
 def extend_position_embeddings(model, new_max_length):
     """Extend BART position embeddings to support sequences longer than 1024."""
@@ -119,16 +119,16 @@ def main():
         epilog="""
 Examples:
   # Quick test
-  python run_experiment.py --exp 3 --size small
+  python archive/run_experiment.py --exp 3 --size small
   
   # Full training on GPU  
-  python run_experiment.py --exp 3 --size big
+  python archive/run_experiment.py --exp 3 --size big
   
   # Custom override
-  python run_experiment.py --exp 3 --size medium --epochs 5 --seq 768
+  python archive/run_experiment.py --exp 3 --size medium --epochs 5 --seq 768
   
   # List available configs
-  python run_experiment.py --list
+  python archive/run_experiment.py --list
         """
     )
     
@@ -154,7 +154,7 @@ Examples:
     parser.add_argument("--grad-checkpoint", action="store_true",
                        help="Enable gradient checkpointing (saves memory)")
     parser.add_argument("--save-weights", action="store_true",
-                       help="Save model weights to benchmarks/<exp>/weights_<timestamp>/ for later eval")
+                       help="Save model weights to archive/benchmarks/<exp>/weights_<timestamp>/ for later eval")
     parser.add_argument("--cpu", action="store_true",
                        help="Force CPU training (needed for seq>=2048 on Apple MPS due to buffer limits)")
     parser.add_argument("--compile", action="store_true",

@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest
 import torch
 
-from kernels import routed_window_attention_flash, triton_available
-from sparse_attn_utils import causal_sparse_attention
+from bigger_bird.kernels import routed_window_attention_flash, triton_available
+from bigger_bird.attention.sparse_attn_utils import causal_sparse_attention
 
 pytestmark = pytest.mark.skipif(not triton_available(), reason="Triton CUDA kernels not available")
 

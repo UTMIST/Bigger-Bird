@@ -12,20 +12,20 @@ import time
 
 import numpy as np
 
-from modal_rd import dual_memory as dm
-from modal_rd import ruler_pieces as rp
-from modal_rd.atlas_blocks import attention_scores, selfcheck
-from modal_rd.model_config import NEMOTRON4M_ID, REVISIONS, model_metadata
+from experiments.dual_memory import dual_memory as dm
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.atlas.atlas_blocks import attention_scores, selfcheck
+from bigger_bird.runtime.model_config import NEMOTRON4M_ID, REVISIONS, model_metadata
 
 CHUNK, SAMPLES, TOKENS = 200, 8, 4_194_304
 COMMIT = "db43f92ff634bbce1c33d1fb15858aec4bba509a"
 DATA = Path("/vol/ruler")
 OUT = Path("/vol/results/stage_u")
 SOURCES = (
-    "modal_rd/dual_memory.py", "modal_rd/stage_u_run.py", "modal_rd/ruler_data.py",
-    "modal_rd/ruler_pieces.py", "modal_rd/hybrid.py", "modal_rd/keyword.py", "modal_rd/attn_hop.py",
-    "modal_rd/ruler_loop.py", "modal_rd/longmem_run.py", "modal_rd/lean_prefill.py",
-    "modal_rd/atlas_blocks.py", "modal_rd/atlas_t.py", "kernels/article_flash.py",
+    "experiments/dual_memory/dual_memory.py", "experiments/dual_memory/stage_u_run.py", "bigger_bird/eval/ruler_data.py",
+    "bigger_bird/eval/ruler_pieces.py", "experiments/search/hybrid.py", "experiments/search/keyword.py", "experiments/search/attn_hop.py",
+    "experiments/search/ruler_loop.py", "experiments/search/longmem_run.py", "bigger_bird/attention/lean_prefill.py",
+    "experiments/atlas/atlas_blocks.py", "experiments/atlas/atlas_t.py", "bigger_bird/kernels/article_flash.py",
 )
 
 
@@ -55,13 +55,13 @@ def load(folder, task, idx, table, validation):
 
 def setup():
     import torch
-    from modal_rd import longmem_run as lr
-    from modal_rd.ezoom import QUERY
-    from modal_rd.eval_niah import eos_ids
-    from modal_rd.hybrid import HyRunner
-    from modal_rd.niah import load_tokenizer
-    from modal_rd.ruler_loop import Embedder
-    from modal_rd.zoom_r1 import MIDL
+    from experiments.search import longmem_run as lr
+    from experiments.search.ezoom import QUERY
+    from bigger_bird.eval.eval_niah import eos_ids
+    from experiments.search.hybrid import HyRunner
+    from bigger_bird.eval.niah import load_tokenizer
+    from experiments.search.ruler_loop import Embedder
+    from experiments.search.zoom_r1 import MIDL
 
     class Reader(HyRunner):
         def embedding_order(self, item):
@@ -86,8 +86,8 @@ def setup():
 def preflight(reader, table):
     """Check the new two-signal pass against both Stage R reads and a masked oracle."""
     import torch
-    from modal_rd import longmem_run as lr
-    from modal_rd.zoom_r1 import MIDL
+    from experiments.search import longmem_run as lr
+    from experiments.search.zoom_r1 import MIDL
 
     item, _ = load(DATA / "131072", "niah_single_1", 0, table, False)
     sel = np.r_[0:item.head + 1536, item.tail:len(item.ids)]
@@ -131,9 +131,9 @@ def main():
     timer.daemon = True
     timer.start()
     import torch
-    from modal_rd import longmem_run as lr
-    from modal_rd.attn_hop import RULER_TASKS
-    from modal_rd.ruler_loop import NEW
+    from experiments.search import longmem_run as lr
+    from experiments.search.attn_hop import RULER_TASKS
+    from experiments.search.ruler_loop import NEW
 
     torch.set_grad_enabled(False)
     out = OUT / args.tag
@@ -145,7 +145,7 @@ def main():
     model = model_metadata()
     assert model["model_id"] == NEMOTRON4M_ID and model["resolved_revision"] == REVISIONS[NEMOTRON4M_ID]
     assert model["prompt_format"] == "chat"
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     run = dict(args=vars(args), model=model, embedding=lr.EMBED, gpu=torch.cuda.get_device_name(),
                torch=torch.__version__, ruler=COMMIT, data=str(folder), tasks=RULER_TASKS, caps=NEW,
                seed=42 if args.smoke else 42 + CHUNK, rows=[],

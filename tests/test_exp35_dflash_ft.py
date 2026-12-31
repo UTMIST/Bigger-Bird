@@ -507,7 +507,7 @@ def test_train_split_is_structural():
     assert all(disjoint.check_train_split(m) == [] for m in ok)
     assert all(disjoint.check_train_split(m) for m in bad)
     # exp 33's recorded train logs (the documents the replay reproduces) pass every check
-    logs = sorted((Path(__file__).resolve().parents[1] / "benchmarks/exp_33_long_drafter/logs").glob("train*_log.json"))
+    logs = sorted((Path(__file__).resolve().parents[1] / "experiments/exp_33_long_drafter/results/logs").glob("train*_log.json"))
     if logs:
         res = disjoint.check_log_files(logs, disjoint.load_evalv2_doc_names())
         assert res["ok"] and res["n_docs"] > 1000, res["errors"]

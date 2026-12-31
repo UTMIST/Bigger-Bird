@@ -10,7 +10,7 @@
   * vertical_scope: if > 0, only queries in the final ~`vertical_scope` tokens
                (rounded to `scope_chunk` groups) use the routed columns
 One joint softmax over the union via the existing Triton kernel
-(kernels/bigger_bird_flash.py). Prefill attention work is
+(bigger_bird/kernels/bigger_bird_flash.py). Prefill attention work is
 O(n * (sink + window + vertical)) plus O(n_route * n) routing: linear in n for
 fixed budgets. Decode uses exact attention over the full KV cache (O(n) per
 token). Routing uses the final prompt queries, so prompt routing is not
@@ -32,17 +32,17 @@ from torch.nn.attention import SDPBackend, sdpa_kernel
 from torch.nn.attention.bias import causal_lower_right
 from transformers.models.llama.modeling_llama import apply_rotary_pos_emb, rotate_half
 
-from kernels.bigger_bird_flash_ref import bigger_bird_flash_ref
+from bigger_bird.kernels.bigger_bird_flash_ref import bigger_bird_flash_ref
 
 try:
-    from kernels.bigger_bird_flash import bigger_bird_flash as _triton_flash
+    from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash as _triton_flash
 except ImportError:  # no Triton (CPU/MPS dev box)
     _triton_flash = None
 
 
 def bigger_bird_flash(q, *args, impl="v8", tma=False, out=None, **kwargs):
     """Triton kernel for CUDA FP16/BF16; otherwise the slow pure-PyTorch reference (same semantics).
-    impl: v3 (kernels/bigger_bird_flash.py), v6 (unmasked window interior) or v7 (v6 + compacted routed K/V with
+    impl: v3 (bigger_bird/kernels/bigger_bird_flash.py), v6 (unmasked window interior) or v7 (v6 + compacted routed K/V with
     causal tile skipping) or v8 (FA3 for the window band + v7's routed loop, exact merge; the default since
     2026-12-13, Hopper only, otherwise it runs v7). tma: v6/v7 tensor-descriptor loads (Hopper+).
     `out` (shape of q, any strides; may be q itself) receives the result instead of a new tensor."""
@@ -52,11 +52,11 @@ def bigger_bird_flash(q, *args, impl="v8", tma=False, out=None, **kwargs):
         if impl == "v3" or q.shape[-1] & (q.shape[-1] - 1):     # v6/v7 need a power-of-two head dim
             return _triton_flash(q, *args, out=out, **kwargs)
         if impl == "v6":
-            from kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6 as fn
+            from bigger_bird.kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6 as fn
         elif impl == "v7":
-            from kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7 as fn
+            from bigger_bird.kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7 as fn
         else:       # v8: FA3 window band + Triton sink/routed keys, exact merge (Hopper; else falls back to v7)
-            from kernels.bigger_bird_flash_v8 import bigger_bird_flash_v8 as fn
+            from bigger_bird.kernels.bigger_bird_flash_v8 import bigger_bird_flash_v8 as fn
         return fn(q, *args, tma=tma, out=out, **kwargs)
     res = bigger_bird_flash_ref(q, *args, **kwargs)
     return res if out is None else out.copy_(res)
@@ -128,15 +128,15 @@ class RDAttention(nn.Module):
         if route_mode not in ("shared", "chunk") or block_score not in ("quest", "mean"):
             raise ValueError("route_mode must be shared or chunk; block_score quest or mean")
         self.route_mode, self.route_block, self.key_block, self.block_score = route_mode, route_block, key_block, block_score
-        # v5 (R&D): block-pyramid summaries of the far region (kernels/bigger_bird_flash_v5.py). "pyr" excludes the
+        # v5 (R&D): block-pyramid summaries of the far region (bigger_bird/kernels/bigger_bird_flash_v5.py). "pyr" excludes the
         # routed blocks from their summaries (needs route_mode="chunk", key_block=64); "pyr_dc" leaves them in.
         self.summary, self.summary_m = summary, summary_m
         # Length-dependent window: W(n) = window * (n / budget_ref) ** window_pow, rounded up to 64 (0 = fixed).
         # With vertical_sqrt the routed budget scales too; together they give a sqrt(n) budget at window_pow=0.5.
         self.window_pow, self.budget_ref = window_pow, budget_ref
-        # "v6": kernels/bigger_bird_flash_v6.py (same attention, unmasked window interior) for the sparse prefill
+        # "v6": bigger_bird/kernels/bigger_bird_flash_v6.py (same attention, unmasked window interior) for the sparse prefill
         # and the exact tail. "v7": v6 + routed K/V compacted into contiguous per-head buffers and routed tiles after
-        # a query tile's window skipped (kernels/bigger_bird_flash_v7.py; bit-identical to v6).
+        # a query tile's window skipped (bigger_bird/kernels/bigger_bird_flash_v7.py; bit-identical to v6).
         # Default v8 (2026-12-13, H100): FA3 runs the window band, Triton the sink + routed keys, merged exactly
         # (BF16 rounding vs v7). Attention vs v7: 1.6-1.74x at 128K-4M; prefill vs v7 1.16x at ~127K, 1.16x (fixed) /
         # 1.27x (sqrt(n)) at 1M, same generated text. Without Hopper + FA3 it runs v7 (block_m 64, no TMA on the H100;
@@ -207,7 +207,7 @@ class RDAttention(nn.Module):
         return int(math.ceil(self.window * (n / self.budget_ref) ** self.window_pow / 64) * 64)
 
     def exact_attention(self, q, k, v, t, n):
-        if getattr(k, "turbo", None) is not None:      # compressed KV cache (modal_rd/turbo_kv.py), one decode token
+        if getattr(k, "turbo", None) is not None:      # compressed KV cache (bigger_bird/attention/turbo_kv.py), one decode token
             return k.attend(q, self.scaling)
         if 1 < t < n:
             return self.chunk_attention(q, k, v, t, n)
@@ -376,10 +376,10 @@ class RDAttention(nn.Module):
                 raise ValueError("route_block must be a power of two multiple of block_m")
             idx = self.chunk_routes(q, k)
         elif self.route_mode == "tile2":
-            # v5t: linear-time coarse-to-fine token router per 64-query tile (modal_rd/routing_v5.py).
+            # v5t: linear-time coarse-to-fine token router per 64-query tile (bigger_bird/attention/routing_v5.py).
             if self.vertical_scope or self.kv_evict or self.block_m != 64:
                 raise ValueError("route_mode=tile2 needs block_m=64 and no vertical_scope / kv_evict")
-            from modal_rd.routing_v5 import tile2_routes
+            from bigger_bird.attention.routing_v5 import tile2_routes
             idx = tile2_routes(q, k, sink=self.sink, window=self.window, vertical=self.vertical,
                                groups=self.groups, scale=self.scaling)
         else:
@@ -400,7 +400,7 @@ class RDAttention(nn.Module):
         elif self.route_extra != "none":
             if self.vertical_scope or self.block_m != 64:
                 raise ValueError("route_extra needs block_m=64 and no vertical_scope")
-            from modal_rd.routing_v5 import tile2_routes
+            from bigger_bird.attention.routing_v5 import tile2_routes
             extra = tile2_routes(q, k, sink=self.sink, window=self.window, vertical=self.route_extra_k,
                                  groups=self.groups, scale=self.scaling)                     # [H, n/64, Rx]
             member = torch.zeros(n, dtype=torch.bool, device=q.device)
@@ -438,7 +438,7 @@ class RDAttention(nn.Module):
             tail = kernel(Q[:, n - r:], K, V, none, front=0, window=n,
                           token_mask=None, route_chunk=None, **flash, **impl)
         if self.summary != "none":
-            from kernels.bigger_bird_flash_v5 import bigger_bird_flash_v5, build_pyramid
+            from bigger_bird.kernels.bigger_bird_flash_v5 import bigger_bird_flash_v5, build_pyramid
             if self.summary not in ("pyr", "pyr_dc"):
                 raise ValueError("summary must be none, pyr or pyr_dc")
             if self.summary == "pyr" and (self.route_mode != "chunk" or self.key_block != 64):

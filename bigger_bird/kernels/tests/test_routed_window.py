@@ -6,7 +6,7 @@ import pytest
 import torch
 
 from experiments.exp_18_confidence_gated.attention_core import _reference_routed_attention
-from kernels import routed_window_attention, triton_available
+from bigger_bird.kernels import routed_window_attention, triton_available
 
 
 @pytest.mark.skipif(not triton_available(), reason="Triton CUDA kernels not available")

@@ -23,7 +23,7 @@ echo "$(date -Iseconds)"
 echo "========================================"
 
 echo "=== RULER niah | exp 10 | seq 131072 | $(date -Iseconds) ==="
-python -m eval.ruler_llama.run_generative \
+python -m bigger_bird.eval.ruler_llama.run_generative \
     --task niah --exp 10 --seq 131072 --depth 0.5 \
     --eval-samples 128 --max-examples 5 \
     --attn-kwargs '{"top_k": 2048, "low_rank_dim": 128, "use_triton": false}' 2>&1 | tail -8

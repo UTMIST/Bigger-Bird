@@ -43,7 +43,7 @@ from omegaconf import OmegaConf
 
 from datasets import Dataset
 
-from eval.lra.lra_dataset import _pad_ids
+from bigger_bird.eval.lra.lra_dataset import _pad_ids
 
 CONFIG_DIR = Path(__file__).parents[2] / "configs"
 RULER_CFG = OmegaConf.load(CONFIG_DIR / "benchmarks" / "ruler.yaml")

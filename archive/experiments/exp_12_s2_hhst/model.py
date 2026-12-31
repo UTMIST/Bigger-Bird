@@ -4,7 +4,7 @@ import torch.nn.functional as F
 from transformers.models.bart.modeling_bart import BartAttention
 from transformers.modeling_outputs import SequenceClassifierOutput
 
-from kernels import build_gather_key_mask, should_use_triton, sparse_gather_attention
+from bigger_bird.kernels import build_gather_key_mask, should_use_triton, sparse_gather_attention
 
 
 class S2HHSTAttention(BartAttention):
@@ -283,7 +283,7 @@ class PatchedModel(nn.Module):
         return getattr(self.model, "supports_gradient_checkpointing", True)
 
     def forward(self, input_ids=None, attention_mask=None, labels=None, **kwargs):
-        from patches.original_patches.patched_model import classification_forward
+        from bigger_bird.patches.original_patches.patched_model import classification_forward
         return classification_forward(self.model, input_ids, attention_mask, labels, **kwargs)
 
     @property

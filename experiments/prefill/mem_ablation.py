@@ -1,6 +1,6 @@
 """Peak-memory ablation of the attention-output memory savers on one frozen eval_niah config.
 
-    python -m modal_rd.mem_ablation --variant pre24 <eval_niah args...>
+    python -m experiments.prefill.mem_ablation --variant pre24 <eval_niah args...>
 
 Reproduces earlier code states by patching the current code from outside, so every variant runs the same
 source, prompts and kernel:
@@ -19,8 +19,8 @@ Combine with eval_niah's --inplace-residual to measure that saver too. Generated
 import argparse
 import sys
 
-from modal_rd import attention as rd
-from modal_rd import eval_niah
+from bigger_bird.attention import attention as rd
+from bigger_bird.eval import eval_niah
 
 
 def release(m, args, out):

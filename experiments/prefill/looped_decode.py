@@ -8,8 +8,8 @@ attends to the prompt K/V of the same pass. With loop=None this is StaticDecoder
 import torch
 from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
 
-from modal_rd.graph_decode import StaticDecoder
-from modal_rd.lean_prefill import loop_slot, loop_slots
+from bigger_bird.attention.graph_decode import StaticDecoder
+from bigger_bird.attention.lean_prefill import loop_slot, loop_slots
 
 
 class LoopDecoder(StaticDecoder):

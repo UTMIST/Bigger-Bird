@@ -75,7 +75,7 @@ def facts_of(task, idx):
 def fact_positions(tokenizer, text, facts):
     """Token positions (in `tokenize_prompt(text)`) of every token that overlaps a fact sentence. The facts are found in
     order after "<context>", as `build` inserted them."""
-    from modal_rd.model_config import tokenize_prompt
+    from bigger_bird.runtime.model_config import tokenize_prompt
     enc = tokenize_prompt(tokenizer, text, truncation=False, return_offsets_mapping=True)
     spans, at = [], text.index("<context>")
     for f in facts:
@@ -124,7 +124,7 @@ def build(task, idx, n_chars, seed=42):
 
 def prepare_babilong(tokenizer, task, n_tokens, count, start=0, seed=42):
     """Rows for scale_1m: `task` is "babilong_qaN"; `n_tokens` is the target prompt length in tokens."""
-    from modal_rd.model_config import MAX_CONTEXT, render_prompt, tokenize_prompt
+    from bigger_bird.runtime.model_config import MAX_CONTEXT, render_prompt, tokenize_prompt
     qa = task.split("_", 1)[1]
     rows = []
     for idx in range(start, start + count):

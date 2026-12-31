@@ -24,7 +24,7 @@ collapses to the uniform prior. See ``_format_options``.
 
 Download data first::
 
-    bash scripts/get_nolima_data.sh
+    bash bigger_bird/runtime/get_nolima_data.sh
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ from omegaconf import OmegaConf
 
 from datasets import Dataset
 
-from eval.lra.lra_dataset import _pad_ids
+from bigger_bird.eval.lra.lra_dataset import _pad_ids
 
 CONFIG_DIR = Path(__file__).parents[2] / "configs"
 NOLIMA_CFG = OmegaConf.load(CONFIG_DIR / "benchmarks" / "nolima.yaml")
@@ -60,7 +60,7 @@ _TASK_TEMPLATE = (
     "Return only the final answer with no additional explanation or reasoning."
 )
 
-_REPO_ROOT = Path(__file__).resolve().parents[1]
+_REPO_ROOT = Path(__file__).resolve().parents[3]
 _DEFAULT_DATA_DIR = _REPO_ROOT / "nolima_data"
 
 
@@ -83,7 +83,7 @@ def _require_data(data_dir: Path) -> None:
     if not needles.is_dir() or not hay.is_dir():
         raise FileNotFoundError(
             f"NoLiMa data not found under {data_dir}. Run:\n"
-            f"  bash scripts/get_nolima_data.sh {data_dir}"
+            f"  bash bigger_bird/runtime/get_nolima_data.sh {data_dir}"
         )
 
 
@@ -367,7 +367,7 @@ def build_nolima_dataset(
     needle_path = root / "needlesets" / info["needle_file"]
     if not needle_path.is_file():
         raise FileNotFoundError(
-            f"Missing {needle_path}. Re-run: bash scripts/get_nolima_data.sh {root}"
+            f"Missing {needle_path}. Re-run: bash bigger_bird/runtime/get_nolima_data.sh {root}"
         )
 
     groups = _load_needle_groups(str(needle_path))

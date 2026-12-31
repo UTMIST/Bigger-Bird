@@ -1,6 +1,6 @@
 """Pull results from the Modal volume and build presentation charts + summary.
 
-    python modal_rd/report.py            # modal volume get -> modal_rd/results, charts -> modal_rd/figures
+    python experiments/prefill/report.py            # modal volume get -> experiments/prefill/results, charts -> experiments/prefill/figures
 """
 import json
 import subprocess
@@ -16,7 +16,7 @@ BEST = "b6_scale_best"
 
 
 def pull():
-    # Volume path results/<tag>.json lands in modal_rd/results/<tag>.json.
+    # Volume path results/<tag>.json lands in experiments/prefill/results/<tag>.json.
     subprocess.run(["modal", "volume", "get", "--force", "bb-vol", "results/", str(HERE)], check=True,
                    stdout=subprocess.DEVNULL)
 

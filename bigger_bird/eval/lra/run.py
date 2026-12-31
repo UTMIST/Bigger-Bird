@@ -2,13 +2,13 @@
 """Run a single Long Range Arena (LRA) experiment (full suite).
 
 Usage:
-  python -m eval.lra.run --task listops --exp 0 --seq 2048
-  python -m eval.lra.run --task text --exp 1 --seq 4096 --size lra-full
-  python -m eval.lra.run --task image --exp 0 --seq 1025 --size lra-smoke
-  python -m eval.lra.run --task pathfinder --exp 0 --seq 1025
-  python -m eval.lra.run --task pathfinder_x --exp 7 --seq 16385 --size lra-oom
-  python -m eval.lra.run --task retrieval --exp 7 --seq 4096 --data-dir lra_data/retrieval
-  python -m eval.lra.run --list
+  python -m bigger_bird.eval.lra.run --task listops --exp 0 --seq 2048
+  python -m bigger_bird.eval.lra.run --task text --exp 1 --seq 4096 --size lra-full
+  python -m bigger_bird.eval.lra.run --task image --exp 0 --seq 1025 --size lra-smoke
+  python -m bigger_bird.eval.lra.run --task pathfinder --exp 0 --seq 1025
+  python -m bigger_bird.eval.lra.run --task pathfinder_x --exp 7 --seq 16385 --size lra-oom
+  python -m bigger_bird.eval.lra.run --task retrieval --exp 7 --seq 4096 --data-dir lra_data/retrieval
+  python -m bigger_bird.eval.lra.run --list
 """
 
 from __future__ import annotations
@@ -18,14 +18,14 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
 import torch
 
-from eval.lra.lra_dataset import build_lra_dataset
-from eval.lra.lra_model import build_lra_model
-from config_schema.trainer.encoder import TrainConfig
-from patches.original_patches.runner import run_lra
+from bigger_bird.eval.lra.lra_dataset import build_lra_dataset
+from bigger_bird.eval.lra.lra_model import build_lra_model
+from bigger_bird.config_schema.trainer.encoder import TrainConfig
+from bigger_bird.patches.original_patches.runner import run_lra
 
 from omegaconf import OmegaConf
 

@@ -1,6 +1,6 @@
 """Phase 0: record v3's routed columns at every layer (no behaviour change).
 
-Runs Bigger Bird v3 (`modal_rd.attention`, arm "vs") with every layer routing as
+Runs Bigger Bird v3 (`bigger_bird.attention.attention`, arm "vs") with every layer routing as
 usual and saves each layer's per-head routed key columns plus the needle spans.
 `analyze_overlap.py` then measures how similar the selections are across layers,
 i.e. whether Kascade-style anchor-layer reuse could work.
@@ -16,8 +16,8 @@ import torch
 
 from experiments.exp_21_kascade import model as kascade
 from experiments.exp_21_kascade.common import MODEL, load_tok, exact_number, greedy, load_model, QUANT, OUT as EXP_OUT
-from modal_rd import attention as rd
-from modal_rd.niah import prepare
+from bigger_bird.attention import attention as rd
+from bigger_bird.eval.niah import prepare
 
 OUT = EXP_OUT / "phase0"
 

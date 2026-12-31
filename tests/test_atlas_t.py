@@ -1,12 +1,12 @@
 import numpy as np
 import pytest
 
-from modal_rd.atlas import mentions, prompt, routes
-from modal_rd.atlas_blocks import boundaries, layout, reference_mask
-from modal_rd.atlas_index import Archive
-from modal_rd.atlas_t import direct, lexical_eight, select, shared_first, shortlist
-from modal_rd.atlas_t_run import grade
-from modal_rd.atlas_t_search import ImpactArchive
+from experiments.atlas.atlas import mentions, prompt, routes
+from experiments.atlas.atlas_blocks import boundaries, layout, reference_mask
+from experiments.atlas.atlas_index import Archive
+from experiments.atlas.atlas_t import direct, lexical_eight, select, shared_first, shortlist
+from experiments.atlas.atlas_t_run import grade
+from experiments.atlas.atlas_t_search import ImpactArchive
 
 
 @pytest.mark.parametrize("n,bounds", [
@@ -52,7 +52,7 @@ class CharTokenizer:
 
 
 def test_boundaries_and_lexical_equivalence(monkeypatch):
-    monkeypatch.setattr("modal_rd.model_config.PROMPT_FORMAT", "raw")
+    monkeypatch.setattr("bigger_bird.runtime.model_config.PROMPT_FORMAT", "raw")
     docs = {i: [f"Title {i}", "Paris Lima."] for i in range(10)}
     docs.update({10: ["Paris", "France."], 11: ["Lima", "Peru."]})
     links = {i: [(0, 5, 10), (6, 10, 11)] for i in range(10)}
@@ -95,9 +95,9 @@ def test_grade_uses_actual_reader_ids_not_search_hits():
 
 
 def test_neutral_only_changes_probe_question(monkeypatch):
-    import modal_rd.atlas_t as t
+    import experiments.atlas.atlas_t as t
 
-    monkeypatch.setattr("modal_rd.model_config.PROMPT_FORMAT", "raw")
+    monkeypatch.setattr("bigger_bird.runtime.model_config.PROMPT_FORMAT", "raw")
     monkeypatch.setattr("torch.cuda.synchronize", lambda: None)
     probes = []
 
@@ -139,7 +139,7 @@ def test_warm_search_matches_archive_with_ties_and_repeated_queries(min_postings
 
 
 def test_saved_probe_and_frozen_choice():
-    from modal_rd.atlas_t_report import ROOT, check_round, choose, load_run
+    from experiments.atlas.atlas_t_report import ROOT, check_round, choose, load_run
 
     dev, fresh, live = [load_run(ROOT / f"{tag}.json.gz") for tag in ("tdev1", "tfresh1", "tlive1")]
     check_round(dev, fresh, live=live)
@@ -148,7 +148,7 @@ def test_saved_probe_and_frozen_choice():
 
 
 def test_saved_anchor_run_and_chart():
-    from modal_rd.atlas_t_figure import OUT, matrix, render
+    from experiments.atlas.atlas_t_figure import OUT, matrix, render
 
     # Rebuilding the figure also audits T2 IDs, mask budgets, labels and live rankings.
     assert OUT.read_text(encoding="utf-8") == render()

@@ -7,9 +7,9 @@ from time import perf_counter
 
 import numpy as np
 
-from modal_rd import keyword as kw
-from modal_rd.atlas_blocks import layout
-from modal_rd.atlas_t import shared_first
+from experiments.search import keyword as kw
+from experiments.atlas.atlas_blocks import layout
+from experiments.atlas.atlas_t import shared_first
 
 PROBE, READ, BLOCK, ROWS = 16384, 2048, 512, 64
 LIMIT, TERMS, HOPS, GAP = 20000, 5, 2, 2.0

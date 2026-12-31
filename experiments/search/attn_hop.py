@@ -1,6 +1,6 @@
 """Stage K (BUDGET_RD.md): the attention-guided hop, against the other ways to search a second time.
 
-  bash modal_rd/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-start 0 --bl-count 16" modal_rd.attn_hop
+  bash experiments/search/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-start 0 --bl-count 16" experiments.search.attn_hop
 
 Round 1 is embedding + check (`ec2k_s`): bge-base ranks 64-token pieces by the question, the 8B checks the top 96
 (Yes/No), the best 2K tokens are read and answered, with the 8B's question attention recorded (last 64 rows, layers 8-23).
@@ -23,7 +23,6 @@ import argparse
 import json
 import re
 import sys
-import tarfile
 import time
 import traceback
 from pathlib import Path
@@ -31,14 +30,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from modal_rd import babilong as bl
-from modal_rd import hop_pieces as hp
-from modal_rd import longmem_run as lr
-from modal_rd import ruler_pieces as rp
-from modal_rd import scale_1m as s1
-from modal_rd.batch_forward import last_logits
-from modal_rd.model_config import render_prompt, tokenize_prompt
-from modal_rd.ruler_loop import CHECK, MARK, NEW, Embedder
+from bigger_bird.eval import babilong as bl
+from bigger_bird.eval import hop_pieces as hp
+from experiments.search import longmem_run as lr
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.prefill import scale_1m as s1
+from bigger_bird.runtime.batch_forward import last_logits
+from bigger_bird.runtime.model_config import render_prompt, tokenize_prompt
+from experiments.search.ruler_loop import CHECK, MARK, NEW, Embedder
 
 RULER, OUT = Path("/vol/ruler"), Path("/vol/results/attn_hop")
 TOP, R1, HOP, MID = 96, 2048, 1024, (8, 24)
@@ -326,9 +325,9 @@ class Runner:
 
 
 def main():
-    from modal_rd.eval_niah import eos_ids
-    from modal_rd.model_config import model_metadata
-    from modal_rd.niah import load_tokenizer
+    from bigger_bird.eval.eval_niah import eos_ids
+    from bigger_bird.runtime.model_config import model_metadata
+    from bigger_bird.eval.niah import load_tokenizer
     p = argparse.ArgumentParser()
     p.add_argument("--tag", required=True)
     p.add_argument("--bl-tasks", default="")
@@ -345,10 +344,8 @@ def main():
     (out / "q").mkdir(parents=True, exist_ok=True)
     sys.stdout = lr.Tee(out / f"stdout_{stamp}.txt")
     sampler = lr.sample_gpu(out / f"gpu_{stamp}.txt")
-    root = Path(__file__).resolve().parents[1]
-    with tarfile.open(out / f"source_{stamp}.tar.gz", "w:gz") as tar:
-        for f in sorted(x for d in ("modal_rd", "kernels") for x in (root / d).glob("*.py")):
-            tar.add(f, str(f.relative_to(root)))
+    root = Path(__file__).resolve().parents[2]
+    lr.save_sources(root, out / f"source_{stamp}.tar.gz")
     run = {"args": vars(a), "started": t_start, "top": TOP, "r1": R1, "hop": HOP, "mid": MID, "block": BLOCK, "k": K,
            "dragin_n": DRAGIN_N, "rows": ROWS, "agg": AGG, "layers": LAYERS, "check": CHECK, "need": NEED, "embed": lr.EMBED, "timeline": [],
            "errors": [], **model_metadata(), **lr.environment(root)}

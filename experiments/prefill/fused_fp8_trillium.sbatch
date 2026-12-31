@@ -1,9 +1,9 @@
 #!/bin/bash
 # Fused Triton kernels (RMSNorm / RoPE / SiLU*up) and FP8 W8A8 prefill on one Trillium H100: tests, token match,
-# speed. The FP8 accuracy run is scripts/fp8_accuracy_trillium.sbatch (submit it with --dependency=afterok:<this>).
+# speed. The FP8 accuracy run is experiments/prefill/fp8_accuracy_trillium.sbatch (submit it with --dependency=afterok:<this>).
 #
 #   cd <checkout of this branch under $SCRATCH>
-#   sbatch --partition=debug scripts/fused_fp8_trillium.sbatch [BYTES] [N]
+#   sbatch --partition=debug experiments/prefill/fused_fp8_trillium.sbatch [BYTES] [N]
 #
 # 1. pytest: tests/test_fused_ops.py plus the current-stack tests it touches. Exits 1 on failure (blocks dependents).
 # 2. eval_niah, default memory config, unfused vs --fused, same N prompts: generated ids should match.
@@ -44,7 +44,7 @@ ATTN='{"sink":64,"window":16384,"vertical":512,"exact_tail":256,"kv_evict":true,
 for v in base fused; do
   extra=(); [[ "$v" == fused ]] && extra=(--fused)
   echo "=== $(date -Iseconds) eval_niah ${v} ==="
-  python -m modal_rd.eval_niah --arm vs --attn "$ATTN" "${extra[@]}" --mlp-chunk 8192 --cpu-embed --inplace-residual \
+  python -m bigger_bird.eval.eval_niah --arm vs --attn "$ATTN" "${extra[@]}" --mlp-chunk 8192 --cpu-embed --inplace-residual \
     --bytes "$BYTES" --n "$N" --depths 0.5 --warm first --tag "ff_e2e_${v}_${SLURM_JOB_ID}"
 done
 python - "$BB_RESULTS" "$SLURM_JOB_ID" <<'EOF'
@@ -58,4 +58,4 @@ print(f"TOKEN MATCH fused vs base: same_ids={same}/{a['n']} exact base={a['exact
 EOF
 
 echo "=== $(date -Iseconds) prefill profiles ==="
-bash scripts/prefill_profile_trillium.sbatch "$BYTES" "v8_c8192 v8f_c8192 v8f8_c8192 v8f8x_c8192"
+bash experiments/prefill/prefill_profile_trillium.sbatch "$BYTES" "v8_c8192 v8f_c8192 v8f8_c8192 v8f8x_c8192"

@@ -39,7 +39,7 @@ run_ruler() {
     fi
     echo "=== RULER niah | exp $exp | seq $seq | $(date -Iseconds) ==="
 
-    local cmd="python -m eval.ruler_llama.run_generative \
+    local cmd="python -m bigger_bird.eval.ruler_llama.run_generative \
         --task niah --exp $exp --seq $seq --depth 0.5 \
         --eval-samples $EVAL_SAMPLES --max-examples $MAX_EXAMPLES"
 

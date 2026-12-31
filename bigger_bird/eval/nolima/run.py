@@ -5,11 +5,11 @@ Uses the official Adobe/HF needlesets + haystacks, reduced to 10-way character
 classification (same host path as LRA / RULER).
 
 Usage:
-  bash scripts/get_nolima_data.sh
-  python -m eval.nolima.run --task onehop --exp 0 --seq 2048 --size nolima-smoke
-  python -m eval.nolima.run --task twohop --exp 1 --seq 4096 --depth 0.5
-  python -m eval.nolima.run --task hard --exp 0 --seq 4096 --size nolima-report
-  python -m eval.nolima.run --list
+  bash bigger_bird/runtime/get_nolima_data.sh
+  python -m bigger_bird.eval.nolima.run --task onehop --exp 0 --seq 2048 --size nolima-smoke
+  python -m bigger_bird.eval.nolima.run --task twohop --exp 1 --seq 4096 --depth 0.5
+  python -m bigger_bird.eval.nolima.run --task hard --exp 0 --seq 4096 --size nolima-report
+  python -m bigger_bird.eval.nolima.run --list
 """
 
 from __future__ import annotations
@@ -20,14 +20,14 @@ import sys
 from pathlib import Path
 from omegaconf import OmegaConf
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
 import torch
 
-from eval.lra.lra_model import build_lra_model
-from eval.nolima.nolima_dataset import build_nolima_dataset
-from config_schema.trainer.encoder import TrainConfig
-from patches.original_patches.runner import run_lra
+from bigger_bird.eval.lra.lra_model import build_lra_model
+from bigger_bird.eval.nolima.nolima_dataset import build_nolima_dataset
+from bigger_bird.config_schema.trainer.encoder import TrainConfig
+from bigger_bird.patches.original_patches.runner import run_lra
 
 CONFIG_DIR = Path(__file__).parents[2] / "configs"
 NOLIMA_CFG = OmegaConf.load(CONFIG_DIR / "benchmarks" / "nolima.yaml")
@@ -84,7 +84,7 @@ def main():
         for num, (name, _, params) in EXPERIMENT_CONFIGS.items():
             print(f"  {num}: {name} ({params})")
         print("\nData setup:")
-        print("  bash scripts/get_nolima_data.sh")
+        print("  bash bigger_bird/runtime/get_nolima_data.sh")
         return
 
     if args.task is None or args.exp is None:

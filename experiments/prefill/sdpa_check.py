@@ -5,7 +5,7 @@ For n in --lengths: random BF16 Q/K/V in the HF layout ([n, heads, d] storage), 
 rows of causal SDPA (default dispatch and each backend) are compared with the Triton kernel in exact mode
 (front 0, window n, no routes; int64 addressing), and the last row with the planted value.
 
-  BB_GPU=B200 modal run modal_rd/app.py --module modal_rd.sdpa_check --args "--lengths 2000000,2200000,4039633"
+  BB_GPU=B200 modal run bigger_bird/runtime/app.py --module experiments.prefill.sdpa_check --args "--lengths 2000000,2200000,4039633"
 """
 import argparse
 import json
@@ -14,7 +14,7 @@ import torch
 import torch.nn.functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
-from kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
 
 H, HK, D = 32, 8, 128
 

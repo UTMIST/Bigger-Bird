@@ -45,7 +45,7 @@ def test_sort_kv_heads_same_function_and_prefix_masks():
 
 
 def _cache(hk, cap, d, dev, seed):
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     torch.manual_seed(seed)
     quant = TurboQuantizer(d, 4, dev, seed=0, uniform=True)
     kc, kn = quant.encode(torch.randn(hk, cap, d, device=dev, dtype=torch.bfloat16) * 0.5)

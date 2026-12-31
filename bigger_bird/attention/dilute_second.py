@@ -1,8 +1,8 @@
 """Stage P (BUDGET_RD.md): does stage F hold on a second model family? Dense attention only, no Bigger Bird.
 
-  BB_GPU=none BB_MODEL=nemotron4m modal run modal_rd/app.py::run_cpu --module modal_rd.get_model --args "Qwen/Qwen2.5-7B-Instruct-1M"
-  BB_GPU=none BB_MODEL=nemotron4m modal run modal_rd/app.py::run_cpu --module modal_rd.dilute_second --args "--prep --model <name>"
-  bash modal_rd/launch_longmem.sh <tag> "--model <name>" modal_rd.dilute_second
+  BB_GPU=none BB_MODEL=nemotron4m modal run bigger_bird/runtime/app.py::run_cpu --module bigger_bird.runtime.get_model --args "Qwen/Qwen2.5-7B-Instruct-1M"
+  BB_GPU=none BB_MODEL=nemotron4m modal run bigger_bird/runtime/app.py::run_cpu --module bigger_bird.attention.dilute_second --args "--prep --model <name>"
+  bash experiments/search/launch_longmem.sh <tag> "--model <name>" bigger_bird.attention.dilute_second
 
 BB_MODEL=nemotron4m only sets the chat prompt format and a context limit that never binds; the model here is --model.
 Prompts: niah_multikey_1 (4 needles, one queried), depth 0.5, seed 42, the generator and text of stages C and F.
@@ -47,9 +47,9 @@ def tokenizer_of(name):
 
 
 def prep(name, only=0):
-    from modal_rd.model_config import tokenize_prompt
-    from modal_rd.niah import prepare_task
-    from modal_rd.scale_1m import needle_spans
+    from bigger_bird.runtime.model_config import tokenize_prompt
+    from bigger_bird.eval.niah import prepare_task
+    from experiments.prefill.scale_1m import needle_spans
     tok = tokenizer_of(name)
     for size in (only,) if only else (120000, *BYTES):
         path = OUT / "prompts" / name / f"{size}.pt"
@@ -102,8 +102,8 @@ def dilution(arm, n, length, needles, factor):
 
 @torch.inference_mode()
 def forced(model, tok, row, arm, factor):
-    from modal_rd.lean_prefill import lean_prefill
-    from modal_rd.scale_1m import stretch_positions
+    from bigger_bird.attention.lean_prefill import lean_prefill
+    from experiments.prefill.scale_1m import stretch_positions
     dev = model.lm_head.weight.device
     enc = lambda s: tok(s, add_special_tokens=False)["input_ids"]
     ans, at = enc(PREFIX + row["gold"] + "."), 0
@@ -136,7 +136,7 @@ def forced(model, tok, row, arm, factor):
 @torch.inference_mode()
 def checks(model, ids):
     """lean dense = the HF forward; factor 1 = plain dense; factor 1 through `redo` too."""
-    from modal_rd.lean_prefill import lean_prefill
+    from bigger_bird.attention.lean_prefill import lean_prefill
     n, dev = len(ids), model.lm_head.weight.device
     x = ids.long()[None].to(dev)
     ref = model(input_ids=x, use_cache=False, logits_to_keep=1).logits[0, -1].float().log_softmax(-1)
@@ -166,8 +166,8 @@ def main():
     if a.prep:
         prep(a.model, a.bytes)
         return
-    from modal_rd import longmem_run as lr
-    from modal_rd.zoom_r1 import stop_after
+    from experiments.search import longmem_run as lr
+    from experiments.search.zoom_r1 import stop_after
     threading.Thread(target=stop_after, args=(60 * (a.max_minutes + 15),), daemon=True).start()
     t_start, out = time.time(), OUT / a.tag
     out.mkdir(parents=True, exist_ok=True)

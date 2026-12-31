@@ -14,11 +14,11 @@ Arms (one model, switched in place, same prompts):
 Per prompt and arm: RULER string-match answer, KL(dense || arm) of the first answer token, prefill seconds,
 steady decode ms/token (64 graph replays after the answer), peak GPU memory.
 
-  BB_MODEL=nemotron BB_GPU=B200 modal run --detach modal_rd/app.py --module modal_rd.scale_1m \
+  BB_MODEL=nemotron BB_GPU=B200 modal run --detach bigger_bird/runtime/app.py --module experiments.prefill.scale_1m \
       --args "--plan 648000:6,2592000:6,4900000:4 --tag b1_scale"
 
 Stage C (`--lean`, 2M-4M tokens with the 4M checkpoint, BB_MODEL=nemotron4m): every arm prefills through
-modal_rd.lean_prefill (one residual stream + one layer's Q/K/V live), dense is a single-pass no-cache prefill
+bigger_bird.attention.lean_prefill (one residual stream + one layer's Q/K/V live), dense is a single-pass no-cache prefill
 (first-token logits: the KL reference), and only eviction arms decode. `--lean-check-bytes` first compares the lean
 path with the HF path (dense logits; v3_evict and v3sqrt_evict logits, kept keys and 16 greedy tokens).
 """
@@ -34,8 +34,8 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from modal_rd import attention as rd
-from modal_rd import graph_decode as gd
+from bigger_bird.attention import attention as rd
+from bigger_bird.attention import graph_decode as gd
 
 RESULTS = Path(os.environ.get("BB_RESULTS", "/vol/results")) / "budget"   # Trillium: $SCRATCH/bb-results
 V3 = {"dense": False, "sink": 64, "window": 16384, "vertical": 512, "vertical_sqrt": 0.0, "n_route": 64,
@@ -45,7 +45,7 @@ ARMS = {
     "dense": {**V3, "dense": True},
     "v3": V3,
     "v3_evict": {**V3, "kv_evict": True, "evict_pool": 8, "evict_keep": 16384},
-    # v5t: window 2K + 2K tokens per 64-query tile from the linear coarse-to-fine router (modal_rd/routing_v5.py).
+    # v5t: window 2K + 2K tokens per 64-query tile from the linear coarse-to-fine router (bigger_bird/attention/routing_v5.py).
     "v5t": {**V3, "window": 2048, "vertical": 2048, "route_mode": "tile2"},
 }
 # Length-dependent v3 (the budget schedule question): window and routed keys grow like sqrt(n), equal to v3 at 128K.
@@ -235,8 +235,8 @@ def decode_timed(dec, logp, prefill_s, max_new, eos):
 
 @torch.inference_mode()
 def run_lean(model, ids, arm, max_new, eos, chunk):
-    """Stage C: lean prefill (modal_rd.lean_prefill); dense is prefill-only, eviction arms decode."""
-    from modal_rd.lean_prefill import lean_prefill
+    """Stage C: lean prefill (bigger_bird.attention.lean_prefill); dense is prefill-only, eviction arms decode."""
+    from bigger_bird.attention.lean_prefill import lean_prefill
     free_decoders()
     torch.cuda.reset_peak_memory_stats()
     pos = stretch_positions(ids.shape[1], ARMS[arm].get("stretch"))
@@ -258,8 +258,8 @@ def run_lean(model, ids, arm, max_new, eos, chunk):
 def run_looped(model, ids, cfg, max_new, eos, chunk):
     """Stage E: lean prefill with the arm's `loop` (or none), the full dense cache kept for dense arms (short prompts
     only), then greedy decode with the looped graph decoder (every arm, so all arms share one code path)."""
-    from modal_rd.lean_prefill import lean_prefill
-    from modal_rd.looped_decode import LoopDecoder
+    from bigger_bird.attention.lean_prefill import lean_prefill
+    from experiments.prefill.looped_decode import LoopDecoder
     free_decoders()
     torch.cuda.reset_peak_memory_stats()
     loop = tuple(cfg["loop"]) if cfg.get("loop") else None
@@ -290,7 +290,7 @@ def stretch_positions(n, stretch, extra=0, block=STRETCH_BLOCK):
 def needle_spans(tokenizer, text):
     """RULER needles ("The special magic <key> is: <value>.") in document order: key, value, depth (character
     fraction), token positions (as `tokenize_prompt` numbers them), and whether it is the queried key."""
-    from modal_rd.model_config import tokenize_prompt
+    from bigger_bird.runtime.model_config import tokenize_prompt
     cue = re.search(r"What (?:is|are all values for) the special magic (?:[\w-]+ for )?(?P<k>[\w-]+)\?", text)
     q = cue["k"] if cue else None
     found = [(m.start(), m.end(), m.group(1), m.group(2))
@@ -341,8 +341,8 @@ def run_reroute(model, ids, cfg, max_new, eos, chunk):
     to the reply (causal): the replies change only which far keys are routed (for every query) and kept. The replies'
     K/V are cut from the cache before decoding. Stops after `reroute` passes or when a reply repeats (a fixed point).
     Returns the last pass's result with every pass in "passes"."""
-    from modal_rd.lean_prefill import lean_prefill
-    from modal_rd.looped_decode import LoopDecoder
+    from bigger_bird.attention.lean_prefill import lean_prefill
+    from experiments.prefill.looped_decode import LoopDecoder
     n = ids.shape[1]
     passes, bridge, seen = [], [], set()
     for _ in range(cfg["reroute"]):
@@ -386,8 +386,8 @@ def run_reroute(model, ids, cfg, max_new, eos, chunk):
 @torch.inference_mode()
 def _prefill_decode(model, ids, max_new, eos, chunk, dense, positions=None, zoom=None):
     """Lean prefill (dense keeps its full cache; sparse = the armed eviction model) + greedy decode, as run_looped."""
-    from modal_rd.lean_prefill import lean_prefill
-    from modal_rd.looped_decode import LoopDecoder
+    from bigger_bird.attention.lean_prefill import lean_prefill
+    from experiments.prefill.looped_decode import LoopDecoder
     free_decoders()
     torch.cuda.reset_peak_memory_stats()
     cache, logits, prefill_s = lean_prefill(model, ids, chunk=chunk, dense=dense, keep_dense=dense,
@@ -454,7 +454,7 @@ def run_zoom(model, ids, cfg, max_new, eos, chunk, facts=None, needles=None, lex
     next step. Variants sharing a prefix of steps share its passes. "oracle" re-reads head + tail + exactly the fact /
     needle tokens (the ceiling of any selection). Returns ZOOM_MAIN's result with every final pass in "passes" (each
     with its "name", coverage and the summed prefill seconds of its whole chain)."""
-    from modal_rd.lean_prefill import zoom_select
+    from bigger_bird.attention.lean_prefill import zoom_select
     n = ids.shape[1]
     set_arm(model, cfg)
     zoom = {"r": ZOOM_R}
@@ -550,7 +550,7 @@ def dense_forced(model, tokenizer, ids, chunk, gens, gold, dense=True, prefix=No
     over heads, then the effective number of keys). `dilute` = (factor, rows "all" / "q" / "ctx"): the dense pass
     uses `lean_prefill.diluted_attention` with the sink and every needle token protected.
     Returns (first-position log-probs for KL, report)."""
-    from modal_rd.lean_prefill import lean_prefill
+    from bigger_bird.attention.lean_prefill import lean_prefill
     import re as _re
     first = next((g for g in gens.values() if _re.search(r"\d", g)), " ")
     if prefix is None:
@@ -606,7 +606,7 @@ def dense_forced(model, tokenizer, ids, chunk, gens, gold, dense=True, prefix=No
 def lean_check(model, ids, chunk):
     """The lean path must reproduce the HF path: dense logits, and for the eviction arms the logits, the kept keys
     of every layer and 16 greedy tokens."""
-    from modal_rd.lean_prefill import lean_prefill
+    from bigger_bird.attention.lean_prefill import lean_prefill
     n = ids.shape[1]
     rep = {"tokens": n}
     set_arm(model, ARMS["dense"])
@@ -645,8 +645,8 @@ def loop_check(model, ids, chunk, eos):
     """Stage E gate on the warm-up prompt: (1) a one-pass loop (K = 1) reproduces the unlooped lean prefill exactly
     (logits and kept keys) for dense and v3_evict; (2) dense_loop2: each looped decode step's distribution matches a
     looped prefill over prompt + the decoded tokens (teacher forcing), so decode attends as prefill does."""
-    from modal_rd.lean_prefill import lean_prefill
-    from modal_rd.looped_decode import LoopDecoder
+    from bigger_bird.attention.lean_prefill import lean_prefill
+    from experiments.prefill.looped_decode import LoopDecoder
     rep = {"tokens": ids.shape[1]}
     for arm in ("dense", "v3_evict"):
         set_arm(model, ARMS[arm])
@@ -694,7 +694,7 @@ def loop_check(model, ids, chunk, eos):
 def dilute_check(model, ids, chunk):
     """Stage F.2 gate on the warm-up prompt: `diluted_attention` (near / far run decomposition merged by log-sum-exp)
     with factor 1 reproduces dense SDPA (first-token KL < 1e-3, same argmax), and factor 4 changes it; with timings."""
-    from modal_rd.lean_prefill import lean_prefill
+    from bigger_bird.attention.lean_prefill import lean_prefill
     set_arm(model, ARMS["dense"])
     n = ids.shape[1]
     _, ref, t_ref = lean_prefill(model, ids, chunk=chunk, dense=True)
@@ -736,9 +736,9 @@ def kl_vs_dense(dense_logp, logp):
 def prepare_rows(tokenizer, a, size, count, start=0):
     """RULER-style rows (size = haystack bytes) or BABILong rows (task babilong_qaN; size = target tokens)."""
     if a.task.startswith("babilong_"):
-        from modal_rd.babilong import prepare_babilong
+        from bigger_bird.eval.babilong import prepare_babilong
         return prepare_babilong(tokenizer, a.task, size, count, start=start), 0
-    from modal_rd.niah import prepare_task
+    from bigger_bird.eval.niah import prepare_task
     return prepare_task(tokenizer, a.task, size, count, depth=a.depth, start=start)
 
 
@@ -772,12 +772,12 @@ def check_chunked(model, tokenizer, prompt_ids, chunk):
 def main():
     from transformers import AutoModelForCausalLM
 
-    from modal_rd.cpu_embed import install_cpu_embedding
-    from modal_rd.eval_niah import eos_ids
-    from modal_rd.inplace_residual import install_inplace_residual
-    from modal_rd.mlp_chunk import install_chunked_mlp
-    from modal_rd.model_config import MAX_CONTEXT, model_metadata, tokenize_prompt
-    from modal_rd.niah import MODEL_PATH, load_tokenizer, prepare_task
+    from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+    from bigger_bird.eval.eval_niah import eos_ids
+    from bigger_bird.runtime.inplace_residual import install_inplace_residual
+    from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+    from bigger_bird.runtime.model_config import MAX_CONTEXT, model_metadata, tokenize_prompt
+    from bigger_bird.eval.niah import MODEL_PATH, load_tokenizer, prepare_task
 
     p = argparse.ArgumentParser()
     p.add_argument("--task", default="niah_multikey_1")
@@ -879,7 +879,7 @@ def main():
             raise RuntimeError("chunked dense prefill disagrees with single-pass dense prefill")
     warm_facts = None
     if rows[0].get("facts"):
-        from modal_rd.babilong import fact_positions
+        from bigger_bird.eval.babilong import fact_positions
         warm_facts = fact_positions(tokenizer, rows[0]["text"], rows[0]["facts"])
     for arm in arms:
         set_arm(model, ARMS[arm])
@@ -906,7 +906,7 @@ def main():
             dense_logp, pending = None, {}
             facts = None
             if row.get("facts"):
-                from modal_rd.babilong import fact_positions
+                from bigger_bird.eval.babilong import fact_positions
                 facts = fact_positions(tokenizer, row["text"], row["facts"])
                 if max(facts) >= n:
                     raise RuntimeError(f"fact positions beyond the prompt (idx {row['idx']})")
@@ -973,14 +973,14 @@ def main():
                     ps["generated"] = tokenizer.decode(ps.pop("ids"), skip_special_tokens=True)
                     plp = ps.pop("logp")
                     if row.get("vocab"):
-                        from modal_rd.babilong import score_vocab
+                        from bigger_bird.eval.babilong import score_vocab
                         ps["exact"] = score_vocab(ps["generated"], row["answers"][0], row["vocab"])
                     else:
                         ps["exact"] = score(ps["generated"], row["answers"])[0]
                     if dense_logp is not None:
                         ps.update(kl_vs_dense(dense_logp, plp))
                 if row.get("vocab"):                          # BABILong: first answer-vocabulary word in the reply
-                    from modal_rd.babilong import score_vocab
+                    from bigger_bird.eval.babilong import score_vocab
                     exact = score_vocab(gen, row["answers"][0], row["vocab"])
                     partial = float(exact)
                 else:

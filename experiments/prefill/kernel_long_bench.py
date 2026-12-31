@@ -1,6 +1,6 @@
-"""Sparse-prefill attention time per layer at 1M / 4M tokens: kernels v3, v6, v7, v8 on the budgets of modal_rd/scale_1m.py.
+"""Sparse-prefill attention time per layer at 1M / 4M tokens: kernels v3, v6, v7, v8 on the budgets of experiments/prefill/scale_1m.py.
 
-  python -m modal_rd.kernel_long_bench --tag klong_h100        # Trillium: see scripts/kernel_v7_trillium.sbatch notes
+  python -m experiments.prefill.kernel_long_bench --tag klong_h100        # Trillium: see experiments/prefill/kernel_v7_trillium.sbatch notes
 
 Budgets: fixed v3 (window 16384, 512 routed keys) and sqrt(n) (`v3sqrt_evict`: window and routed keys scale with
 sqrt(n / 131072), equal to v3 at 128K). Llama-8B shapes (32 query / 8 KV heads, d = 128), BF16, random Q/K/V and
@@ -19,10 +19,10 @@ from pathlib import Path
 
 import torch
 
-from kernels.bigger_bird_flash import bigger_bird_flash
-from kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6
-from kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7
-from kernels.bigger_bird_flash_v8 import bigger_bird_flash_v8
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6
+from bigger_bird.kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7
+from bigger_bird.kernels.bigger_bird_flash_v8 import bigger_bird_flash_v8
 
 RESULTS = Path(os.environ.get("BB_RESULTS", "/vol/results")) / "kernels"
 H, HK, D, S = 32, 8, 128, 64

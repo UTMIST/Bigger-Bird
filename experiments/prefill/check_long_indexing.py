@@ -5,8 +5,8 @@ from pathlib import Path
 import torch
 import triton
 import triton.language as tl
-from kernels.bigger_bird_flash import bigger_bird_flash
-from kernels._bigger_bird_flash_int32 import _attention as old_attention
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels._bigger_bird_flash_int32 import _attention as old_attention
 
 
 @triton.jit
@@ -56,7 +56,7 @@ def main():
         save();print(f'IDENTITY_PASS tokens={n}',flush=True)
         del q,k,v,idx,out
         torch.cuda.empty_cache()
-    result['kernel_sha256'] = hashlib.sha256(Path('/root/repo/kernels/bigger_bird_flash.py').read_bytes()).hexdigest()
+    result['kernel_sha256'] = hashlib.sha256(Path('/root/repo/bigger_bird/kernels/bigger_bird_flash.py').read_bytes()).hexdigest()
     result['status'] = 'pass';save();print('LONG_INDEXING_PASS',flush=True)
 
 

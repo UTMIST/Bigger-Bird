@@ -7,8 +7,8 @@
 #SBATCH --output=/scratch/dwjj/logs/%x-%j.out
 # Exp 35: generate or replay 5-layer-tap training shards for DFlash fine-tuning (resumable).
 # DO NOT SUBMIT without approval. Submit from /scratch/dwjj/utmist-bigger-bird:
-#   sbatch --job-name=exp35-data0 --export=ALL,PART=0 scripts/fir/exp35_data.sbatch
-#   sbatch --job-name=exp35-data1 --export=ALL,PART=1 scripts/fir/exp35_data.sbatch
+#   sbatch --job-name=exp35-data0 --export=ALL,PART=0 experiments/exp_35_dflash_ft/scripts/exp35_data.sbatch
+#   sbatch --job-name=exp35-data1 --export=ALL,PART=1 experiments/exp_35_dflash_ft/scripts/exp35_data.sbatch
 # Re-submitting the same command resumes cleanly from dflash_train${PART}_state.json. An incomplete replay exits 3,
 # so a training job submitted with --dependency=afterok never starts on partial data.
 # Set MODE=generate for fresh self-distillation instead of replay (~5 H100-h vs ~1.2 H100-h).

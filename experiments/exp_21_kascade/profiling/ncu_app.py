@@ -12,8 +12,8 @@ image = (
     modal.Image.from_registry("nvidia/cuda:12.8.1-devel-ubuntu22.04", add_python="3.11")
     .pip_install("torch==2.13.0", "transformers==5.15.1", "numpy")
     .env({"PYTHONPATH": "/root/repo"})
-    .add_local_dir(REPO, "/root/repo", ignore=[".git", "**/__pycache__", "benchmarks", "viz", "context", "*.html",
-                                               "report_data.js", "venv", ".venv", "modal_rd/logs", "modal_rd/results"])
+    .add_local_dir(REPO, "/root/repo", ignore=[".git", "**/__pycache__", "archive/benchmarks", "archive/viz", "context", "*.html",
+                                               "archive/report_data.js", "venv", ".venv", ".local", "experiments/*/results", "docs"])
 )
 app = modal.App("bigger-bird-ncu", image=image)
 

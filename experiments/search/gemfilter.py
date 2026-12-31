@@ -1,6 +1,6 @@
 """GemFilter (Shi et al., arXiv 2409.17422) on our prompts and model: the published baseline closest to cut + pick.
 
-  bash modal_rd/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-start 48 --bl-count 16" modal_rd.gemfilter
+  bash experiments/search/launch_longmem.sh <tag> "--bl-tasks qa1,qa2,qa3,qa4,qa5 --bl-start 48 --bl-count 16" experiments.search.gemfilter
 
 As in the authors' code (SalesforceAIResearch/GemFilter, gem_filter_utils.py and my_generation.py, read 2026-12-29): full
 attention runs layers 0-13 of the whole prompt (13 = their filter layer for Llama 3.1 8B, which our checkpoint is); each
@@ -17,10 +17,10 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from modal_rd import longmem_run as lr
-from modal_rd import scale_1m as s1
-from modal_rd.lean_prefill import lean_prefill
-from modal_rd.zoom_r1 import ZRunner, main
+from experiments.search import longmem_run as lr
+from experiments.prefill import scale_1m as s1
+from bigger_bird.attention.lean_prefill import lean_prefill
+from experiments.search.zoom_r1 import ZRunner, main
 
 OUT = Path("/vol/results/gemfilter")
 LAYER = lr.GEM_LAYER

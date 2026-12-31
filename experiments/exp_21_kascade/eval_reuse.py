@@ -10,7 +10,7 @@ held-out prompts (default idx 6-11). Also reports the time spent inside routes()
 Arm specs are parsed by `model.install_spec` (e.g. "dense", "v3", "0,2,8,13,14:remap:pool"):
 "remap" uses Kascade head remapping built from the Phase 0 run given by --map-tag; "pool" shares
 one column set per KV head (Kascade GQA pooling). Arm "dense" = exact attention everywhere. Multi-value tasks are
-scored like modal_rd.eval_niah: exact only if every gold value appears in the output.
+scored like bigger_bird.eval.eval_niah: exact only if every gold value appears in the output.
 """
 
 import argparse
@@ -23,7 +23,7 @@ import torch
 
 from experiments.exp_21_kascade import model as kascade
 from experiments.exp_21_kascade.common import MODEL, load_tok, exact_number, greedy, load_model, QUANT, OUT as EXP_OUT
-from modal_rd.niah import prepare_task
+from bigger_bird.eval.niah import prepare_task
 
 OUT = EXP_OUT / "phase2a"
 

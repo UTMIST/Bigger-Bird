@@ -6,12 +6,12 @@ from pathlib import Path
 
 import modal
 import torch
-from modal_rd.hard_1m_pilot import TASKS
-from modal_rd.model_config import MODEL_ID, NEMOTRON_ID, model_metadata
-from modal_rd.niah import load_tokenizer, prepare_task
-from modal_rd.eval_niah import build, run_one
-from modal_rd.mlp_chunk import install_chunked_mlp
-from modal_rd.cpu_embed import install_cpu_embedding
+from experiments.prefill.hard_1m_pilot import TASKS
+from bigger_bird.runtime.model_config import MODEL_ID, NEMOTRON_ID, model_metadata
+from bigger_bird.eval.niah import load_tokenizer, prepare_task
+from bigger_bird.eval.eval_niah import build, run_one
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+from bigger_bird.runtime.cpu_embed import install_cpu_embedding
 
 ROOT = Path('/vol/results')
 OUT = ROOT / 'nemotron_hard_1m_dense_offload_probe_20261030.json'

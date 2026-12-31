@@ -2,10 +2,10 @@
 # Trillium RULER generative eval (zero-shot) for one experiment over several lengths.
 #
 #   cd $SCRATCH/bigger-bird-r1
-#   sbatch scripts/ruler_generative_trillium.sbatch EXP SEQS [MAX_EXAMPLES] [ATTN_KWARGS_JSON]
+#   sbatch bigger_bird/runtime/ruler_generative_trillium.sbatch EXP SEQS [MAX_EXAMPLES] [ATTN_KWARGS_JSON]
 #
-#   sbatch --partition=debug --time=1:00:00 scripts/ruler_generative_trillium.sbatch 13 4096 5
-#   sbatch --time=24:00:00 scripts/ruler_generative_trillium.sbatch 13 65536,131072 30 '{"use_triton": true}'
+#   sbatch --partition=debug --time=1:00:00 bigger_bird/runtime/ruler_generative_trillium.sbatch 13 4096 5
+#   sbatch --time=24:00:00 bigger_bird/runtime/ruler_generative_trillium.sbatch 13 65536,131072 30 '{"use_triton": true}'
 #
 # Trillium's sbatch forces --export=NONE, so settings are positional arguments.
 #SBATCH --job-name=ruler-gen
@@ -42,5 +42,5 @@ for seq in ${SEQS//,/ }; do
   if [[ -n "$ATTN_KWARGS" ]]; then
     args+=(--attn-kwargs "$ATTN_KWARGS")
   fi
-  python -m eval.ruler_llama.run_generative "${args[@]}"
+  python -m bigger_bird.eval.ruler_llama.run_generative "${args[@]}"
 done

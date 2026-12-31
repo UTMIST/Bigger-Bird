@@ -7,18 +7,18 @@ have gpu_name (unless --force).
 
 Examples (on the cluster, after/during the job):
   # Tag all missing files as this Trillium H100 job
-  python scripts/backfill_compute_env.py \\
+  python archive/scripts/backfill_compute_env.py \\
     --profile trillium-h100 \\
     --slurm-job-id 669255 \\
     --hostname trig0004 \\
     --only-missing
 
   # Live enrich as new results appear (Ctrl-C to stop)
-  python scripts/backfill_compute_env.py --profile trillium-h100 \\
+  python archive/scripts/backfill_compute_env.py --profile trillium-h100 \\
     --slurm-job-id $SLURM_JOB_ID --watch 60
 
   # Dry run
-  python scripts/backfill_compute_env.py --profile trillium-h100 --dry-run
+  python archive/scripts/backfill_compute_env.py --profile trillium-h100 --dry-run
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 PROFILES = {
     "trillium-h100": {
@@ -177,7 +177,7 @@ def parse_args() -> argparse.Namespace:
         choices=sorted(PROFILES),
         help="Named hardware profile to merge into environment",
     )
-    p.add_argument("--glob", default="benchmarks/**/eval_*.json", help="Path glob under repo root")
+    p.add_argument("--glob", default="archive/benchmarks/**/eval_*.json", help="Path glob under repo root")
     p.add_argument("--force", action="store_true", help="Overwrite files that already have compute fields")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--watch", type=float, default=0, help="Seconds between passes (0 = once)")

@@ -10,7 +10,7 @@ We use few-shot prompting: provide K example expressions with their
 answers, then ask the model to compute a new expression.
 
 Usage:
-  python -m eval.lra_llama.run_generative_listops --exp 0 --seq 2048 --shots 5
+  python -m bigger_bird.eval.lra_llama.run_generative_listops --exp 0 --seq 2048 --shots 5
 """
 
 from __future__ import annotations
@@ -23,15 +23,15 @@ import re
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
 import torch
 from transformers import AutoModelForCausalLM
 
-from eval.lra.lra_dataset import build_lra_dataset, _listops_tree, _listops_value
-from eval.lra_llama.lra_llama_dataset import _ids_to_listops_text
-from patches.llama.llama_patched_model import patch_llama
-from patches.llama.tokenizer import load_llama_tokenizer
+from bigger_bird.eval.lra.lra_dataset import build_lra_dataset, _listops_tree, _listops_value
+from bigger_bird.eval.lra_llama.lra_llama_dataset import _ids_to_listops_text
+from bigger_bird.patches.llama.llama_patched_model import patch_llama
+from bigger_bird.patches.llama.tokenizer import load_llama_tokenizer
 
 MODEL_PATH = os.path.join(
     os.environ.get("SCRATCH", "/scratch/$USER"),
@@ -295,7 +295,7 @@ def main():
     }
 
     exp_name = EXP_REGISTRY[args.exp][1].replace("Attention", "")
-    output_dir = f"benchmarks/exp_{args.exp}_{exp_name}_generative_listops_seq{args.seq}"
+    output_dir = f"archive/benchmarks/exp_{args.exp}_{exp_name}_generative_listops_seq{args.seq}"
     os.makedirs(output_dir, exist_ok=True)
     timestamp = time.strftime("%Y%m%d_%H%M%S")
     output_path = os.path.join(output_dir, f"results_{timestamp}.json")

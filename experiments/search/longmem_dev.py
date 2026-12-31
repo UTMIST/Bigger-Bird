@@ -16,11 +16,11 @@ import time
 import numpy as np
 import torch
 
-from modal_rd import longmem_run as run
-from modal_rd import longmemeval as lme
-from modal_rd import scale_1m as s1
-from modal_rd.batch_forward import answer_logp, last_logits
-from modal_rd.lean_prefill import lean_prefill
+from experiments.search import longmem_run as run
+from bigger_bird.eval import longmemeval as lme
+from experiments.prefill import scale_1m as s1
+from bigger_bird.runtime.batch_forward import answer_logp, last_logits
+from bigger_bird.attention.lean_prefill import lean_prefill
 
 MARK = "@@@@"
 CHECKS = {
@@ -35,7 +35,7 @@ LIKELY = "Here is one message from my past chats with an assistant:\n" + MARK + 
 
 def pieces(tokenizer, text):
     """Token ids of the rendered chat prompt before and after MARK."""
-    from modal_rd.model_config import render_prompt, tokenize_prompt
+    from bigger_bird.runtime.model_config import render_prompt, tokenize_prompt
     a, b = render_prompt(tokenizer, text).split(MARK)
     return tokenize_prompt(tokenizer, a)["input_ids"], tokenizer(b, add_special_tokens=False)["input_ids"]
 
@@ -76,7 +76,7 @@ def skim(model, ids, dense, gr):
 
 
 def main():
-    from modal_rd.niah import load_tokenizer
+    from bigger_bird.eval.niah import load_tokenizer
     p = argparse.ArgumentParser()
     p.add_argument("--tag", required=True)
     p.add_argument("--pilot", default="lme_pilot10")

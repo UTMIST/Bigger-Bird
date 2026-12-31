@@ -1,5 +1,5 @@
-"""Stage E.3 routing loop and fact-route oracle (modal_rd.attention route_bridge / route_force / route_track,
-modal_rd.scale_1m drop_tail), CPU FP32 on a tiny Llama.
+"""Stage E.3 routing loop and fact-route oracle (bigger_bird.attention.attention route_bridge / route_force / route_track,
+experiments.prefill.scale_1m drop_tail), CPU FP32 on a tiny Llama.
 
 * Routes with a reply appended (`route_bridge` = m) are the equal split of the prompt-query and reply-query rankings,
   against a brute-force softmax reference; m = 0 is the original router.
@@ -15,7 +15,7 @@ import pytest
 import torch
 from transformers import LlamaConfig, LlamaForCausalLM
 
-for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels.turbo_decode"):
+for name in ("bigger_bird.kernels.bigger_bird_decode", "bigger_bird.kernels.bigger_bird_route", "bigger_bird.kernels.turbo_decode"):
     if name not in sys.modules:
         try:
             __import__(name)
@@ -24,10 +24,10 @@ for name in ("kernels.bigger_bird_decode", "kernels.bigger_bird_route", "kernels
             setattr(stub, name.split(".")[-1], None)
             sys.modules[name] = stub
 
-from modal_rd import attention as rd                      # noqa: E402
-from modal_rd import graph_decode as gd                   # noqa: E402
-from modal_rd.lean_prefill import lean_prefill            # noqa: E402
-from modal_rd.scale_1m import drop_tail                   # noqa: E402
+from bigger_bird.attention import attention as rd                      # noqa: E402
+from bigger_bird.attention import graph_decode as gd                   # noqa: E402
+from bigger_bird.attention.lean_prefill import lean_prefill            # noqa: E402
+from experiments.prefill.scale_1m import drop_tail                   # noqa: E402
 
 KW = dict(sink=8, window=96, vertical=24, n_route=16, exact_tail=24, block_m=16, block_n=16,
           kv_evict=True, evict_pool=4, evict_keep=32)
@@ -204,8 +204,8 @@ def test_run_e3_orchestration(monkeypatch, tmp_path):
     the report reads the result."""
     import json
 
-    from modal_rd import scale_1m as s1
-    from modal_rd import stage_e3_report as rep
+    from experiments.prefill import scale_1m as s1
+    from experiments.prefill import stage_e3_report as rep
 
     monkeypatch.setattr(torch.cuda, "reset_peak_memory_stats", lambda *a, **k: None)
 

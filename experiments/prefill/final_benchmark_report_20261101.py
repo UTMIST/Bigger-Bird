@@ -24,14 +24,14 @@ EXPECTED_EViction = {
     "kv_evict": True, "evict_pool": 8, "evict_keep": 65536, "evict_window": 16384,
 }
 SOURCE_FILES = (
-    "modal_rd/model_config.py", "modal_rd/niah.py", "modal_rd/attention.py",
-    "modal_rd/graph_decode.py", "modal_rd/inplace_residual.py", "modal_rd/mlp_chunk.py",
-    "modal_rd/cpu_embed.py", "kernels/bigger_bird_flash.py",
+    "bigger_bird/runtime/model_config.py", "bigger_bird/eval/niah.py", "bigger_bird/attention/attention.py",
+    "bigger_bird/attention/graph_decode.py", "bigger_bird/runtime/inplace_residual.py", "bigger_bird/runtime/mlp_chunk.py",
+    "bigger_bird/runtime/cpu_embed.py", "bigger_bird/kernels/bigger_bird_flash.py",
     "experiments/exp_20_sota_long_context/run.py",
     "experiments/exp_20_sota_long_context/tasks.py",
-    "modal_rd/app.py", "modal_rd/final_code_manifest.py",
-    "modal_rd/longcodeqa_1m_matched_prefill.py",
-    "modal_rd/final_benchmark_report_20261101.py",
+    "bigger_bird/runtime/app.py", "experiments/prefill/final_code_manifest.py",
+    "experiments/prefill/longcodeqa_1m_matched_prefill.py",
+    "experiments/prefill/final_benchmark_report_20261101.py",
 )
 
 
@@ -122,7 +122,7 @@ def table_row(label, s):
 def main():
     ROOT.mkdir(parents=True, exist_ok=True)
     LOGS.mkdir(parents=True, exist_ok=True)
-    repo = Path(__file__).resolve().parents[1]
+    repo = Path(__file__).resolve().parents[2]
     git_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
     meta_by_dataset = {}
     complete_by_task = {}
@@ -492,7 +492,7 @@ def main():
         out_lines.append("LongCodeQA 1M tokenizer audit not found in the local artifact bundle.")
 
     # Add independently verifiable historical 1M evidence as distinct rows, not merged with R1.
-    pilot_dir = repo / "modal_rd/results/nemotron_hard_1m_20261029"
+    pilot_dir = repo / "experiments/prefill/results/nemotron_hard_1m_20261029"
     pilot_file = pilot_dir / "nemotron_hard_1m_pilot_20261029.json"
     if pilot_file.exists():
         pilot = json.loads(pilot_file.read_text())

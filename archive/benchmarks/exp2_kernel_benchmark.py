@@ -4,7 +4,7 @@ Compares the fused band + ELU-linear Triton path against the pure-PyTorch
 fallback on the encoder self-attention module, across sequence lengths.
 
 Run:
-    python benchmarks/exp2_kernel_benchmark.py
+    python archive/benchmarks/exp2_kernel_benchmark.py
 """
 
 from __future__ import annotations
@@ -16,13 +16,13 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from transformers.models.bart.configuration_bart import BartConfig
 from transformers.models.bart.modeling_bart import BartAttention
 
 from archive.experiments.exp_2_lightning_hybrid.model import LightningHybridAttention
-from kernels import triton_available
+from bigger_bird.kernels import triton_available
 
 EMBED_DIM = 768
 NUM_HEADS = 12

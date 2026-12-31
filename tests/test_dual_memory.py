@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-from modal_rd import dual_memory as dm
-from modal_rd import keyword as kw
-from modal_rd import ruler_pieces as rp
-from modal_rd.atlas_blocks import reference_mask
+from experiments.dual_memory import dual_memory as dm
+from experiments.search import keyword as kw
+from bigger_bird.eval import ruler_pieces as rp
+from experiments.atlas.atlas_blocks import reference_mask
 
 
 class Tokenizer:
@@ -134,7 +134,7 @@ def test_loop_stops_and_uses_last_answer(monkeypatch, answers, stop, count):
 
 
 def test_offline_audit_rejects_missing_rows_and_changed_grades():
-    from modal_rd.stage_u_report import ROOT, audit, read
+    from experiments.dual_memory.stage_u_report import ROOT, audit, read
 
     run = read(ROOT / "smoke_frame.json.gz")
     audit(run)
@@ -149,7 +149,7 @@ def test_offline_audit_rejects_missing_rows_and_changed_grades():
 
 def test_equal_task_weight_even_if_prompt_counts_differ():
     from statistics import mean
-    from modal_rd.stage_u_report import TASKS, task_means
+    from experiments.dual_memory.stage_u_report import TASKS, task_means
 
     rows = [{"task": task, "arms": {"r": {"score": float(i == 0)}}} for i, task in enumerate(TASKS)]
     rows.extend([rows[0]] * 20)
@@ -157,7 +157,7 @@ def test_equal_task_weight_even_if_prompt_counts_differ():
 
 
 def test_stage_u_validation_and_counter_diagnostics():
-    from modal_rd.stage_u_report import diagnostics, load_validation, task_means
+    from experiments.dual_memory.stage_u_report import diagnostics, load_validation, task_means
     from statistics import mean
 
     rows = load_validation()
@@ -175,7 +175,7 @@ def test_stage_u_validation_and_counter_diagnostics():
 
 
 def test_audit_rejects_incorrect_stop_and_unsorted_count_table():
-    from modal_rd.stage_u_report import ROOT, audit, read
+    from experiments.dual_memory.stage_u_report import ROOT, audit, read
 
     run = read(ROOT / "smoke_frame.json.gz")
     row = next(r for r in run["rows"] if r["memory"])
@@ -190,7 +190,7 @@ def test_audit_rejects_incorrect_stop_and_unsorted_count_table():
 
 
 def test_post_hoc_full_control_uses_only_recorded_route_and_path():
-    from modal_rd.stage_u_report import ROOT, add_full_control, read
+    from experiments.dual_memory.stage_u_report import ROOT, add_full_control, read
 
     rows = read(ROOT / "smoke_frame.json.gz")["rows"]
     for before, after in zip(rows, add_full_control(rows), strict=True):

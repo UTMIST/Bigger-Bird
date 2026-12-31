@@ -1,6 +1,6 @@
 """Draft-step cost per configuration (FP8 vs INT4 drafter linears, fused vs unfused attention glue) on Nemotron-8B.
 
-python -m experiments.exp_31_fast_spec.bench_draft --n 32768 --out benchmarks/exp_31_fast_spec/draft_bench.json
+python -m experiments.exp_31_fast_spec.bench_draft --n 32768 --out experiments/exp_31_fast_spec/results/draft_bench.json
 Graph-timed: draft (1 row), draft_hier4 (4 rows, as hier_k = 4), plain. Plus per-linear W4 vs FP8 at T = 1 / 4.
 """
 import argparse
@@ -43,7 +43,7 @@ def main():
     from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
     from experiments.exp_31_fast_spec.fused_rows import fused_gate_up_silu, fused_linear
     from experiments.exp_31_fast_spec.w4_rows import W4DraftLayer, w4_gate_up_silu, w4_linear
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
 
     model = load_model()
     install_fp8(model)

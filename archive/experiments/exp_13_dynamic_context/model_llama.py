@@ -23,12 +23,12 @@ import os
 import torch
 import torch.nn as nn
 
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaSparseAttention,
     LlamaPatchedModel,
     apply_lora,
 )
-from sparse_attn_utils import (
+from bigger_bird.attention.sparse_attn_utils import (
     sdpa_head_shared_or_none,
     sparse_attention_head_shared,
     causal_sparse_attention,

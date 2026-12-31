@@ -27,7 +27,7 @@ EVAL_SAMPLES=128
 run_ruler() {
     local exp=$1 seq=$2 kwargs_json=$3
     echo "=== RULER niah | exp $exp | seq $seq | $(date -Iseconds) ==="
-    local cmd="python -m eval.ruler_llama.run_generative \
+    local cmd="python -m bigger_bird.eval.ruler_llama.run_generative \
         --task niah --exp $exp --seq $seq --depth 0.5 \
         --eval-samples $EVAL_SAMPLES --max-examples $MAX_EXAMPLES"
     if [ -n "$kwargs_json" ]; then

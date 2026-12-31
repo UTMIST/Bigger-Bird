@@ -16,8 +16,8 @@ from pathlib import Path
 
 import numpy as np
 
-from modal_rd.atlas_index import ROOT, key
-from modal_rd.keyword import words
+from experiments.atlas.atlas_index import ROOT, key
+from experiments.search.keyword import words
 
 INSTRUCTION = ("Answer the question with just the short answer, without explanation. "
                "Use the following articles if provided.\n\n")
@@ -51,7 +51,7 @@ def load(path):
 
 def prompt(tok, question, docs, ids, limit):
     """Pack whole title/body pairs, with absolute token offsets for a mention in a body."""
-    from modal_rd.model_config import render_prompt
+    from bigger_bird.runtime.model_config import render_prompt
     content = INSTRUCTION
     starts = {}
     for i in ids:
@@ -116,7 +116,7 @@ def routes(question, docs, links, starts, offsets, active, neutral):
 
 def probe(model, ids):
     import torch
-    from modal_rd.lean_prefill import lean_prefill
+    from bigger_bird.attention.lean_prefill import lean_prefill
     signal = {"r": 1}
     with torch.inference_mode():
         _, _, sec = lean_prefill(model, torch.tensor([ids], device="cuda"), dense=True, zoom=signal, upto=MIDDLE[1])
@@ -149,7 +149,7 @@ def prepare(model, tok, question, docs, links, first):
 
 
 def prepare_pair(model, tok, question, docs, links, first):
-    from modal_rd.atlas_pair import named, pair_plans
+    from experiments.atlas.atlas_pair import named, pair_plans
     ids, starts, off = prompt(tok, question, docs, first, PROBE_MAX)
     # The 8-article lexical control is run on the same title matches as in S1.
     flat = np.ones(len(ids))
@@ -199,10 +199,10 @@ def main():
     import threading
     import torch
     from transformers import AutoModelForCausalLM
-    from modal_rd.lean_prefill import lean_prefill
-    from modal_rd.model_config import MODEL_DIR, model_metadata
-    from modal_rd.niah import load_tokenizer
-    from modal_rd.zoom_r1 import stop_after
+    from bigger_bird.attention.lean_prefill import lean_prefill
+    from bigger_bird.runtime.model_config import MODEL_DIR, model_metadata
+    from bigger_bird.eval.niah import load_tokenizer
+    from experiments.search.zoom_r1 import stop_after
     p = argparse.ArgumentParser()
     p.add_argument("--index", default="wiki_s1")
     p.add_argument("--tag", required=True)

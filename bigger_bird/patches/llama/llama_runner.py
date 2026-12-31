@@ -7,7 +7,7 @@ Wraps the existing ``shared.runner.run_experiment`` with Llama-specific defaults
   - bf16 mixed precision
 
 Usage:
-    from patches.llama.llama_runner import run_llama_experiment, LlamaTrainConfig
+    from bigger_bird.patches.llama.llama_runner import run_llama_experiment, LlamaTrainConfig
 
     run_llama_experiment("exp_1_deepseek_topk", model, tokenizer, ds, cfg)
 """
@@ -17,7 +17,7 @@ import time
 import json
 import torch
 import numpy as np
-from config_schema.trainer.llama import LlamaTrainConfig
+from bigger_bird.config_schema.trainer.llama import LlamaTrainConfig
 from datetime import datetime
 from sklearn.metrics import accuracy_score, f1_score
 from transformers import (
@@ -28,7 +28,7 @@ from transformers import (
 )
 from transformers.trainer_utils import EvalPrediction
 
-from patches.original_patches.runner import (
+from bigger_bird.patches.original_patches.runner import (
     _reset_peak_memory,
     _peak_memory_mb,
     _compute_softmax_comparisons,
@@ -37,7 +37,7 @@ from patches.original_patches.runner import (
     preprocess_logits_for_metrics,
     compute_metrics,
 )
-from patches.original_patches.patched_model import compute_dataset_seq_stats
+from bigger_bird.patches.original_patches.patched_model import compute_dataset_seq_stats
 
 
 def run_llama_experiment(
@@ -62,7 +62,7 @@ def run_llama_experiment(
     with Llama-8B-appropriate settings.
     """
     out_dir = os.path.abspath(
-        os.path.join(os.path.dirname(__file__), "..", "benchmarks", exp_name)
+        os.path.join(os.path.dirname(__file__), "../../../archive/benchmarks", exp_name)
     )
     os.makedirs(out_dir, exist_ok=True)
 

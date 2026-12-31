@@ -6,9 +6,9 @@ import time
 
 import numpy as np
 
-from modal_rd.atlas import (ROOT, FINAL_MAX, PROBE_MAX, NEUTRAL, answer_batch, load,
+from experiments.atlas.atlas import (ROOT, FINAL_MAX, PROBE_MAX, NEUTRAL, answer_batch, load,
                             mentions, metrics, probe, prompt)
-from modal_rd.atlas_pair import named, pair_plans
+from experiments.atlas.atlas_pair import named, pair_plans
 
 
 def edit(item, result):
@@ -52,9 +52,9 @@ def main():
     import threading
     import torch
     from transformers import AutoModelForCausalLM
-    from modal_rd.niah import load_tokenizer
-    from modal_rd.model_config import MODEL_DIR
-    from modal_rd.zoom_r1 import stop_after
+    from bigger_bird.eval.niah import load_tokenizer
+    from bigger_bird.runtime.model_config import MODEL_DIR
+    from experiments.search.zoom_r1 import stop_after
 
     p = argparse.ArgumentParser()
     p.add_argument("--index", default="wiki_s1")

@@ -1,6 +1,6 @@
 """Final-model study (BUDGET_RD.md C.6): window x routed-key budget factorial on four tasks at 1M / 2M / 4M.
 
-  python -m modal_rd.budget_factorial <results dir>
+  python -m experiments.prefill.budget_factorial <results dir>
 
 Arms: fixed (v3_evict: 16K window, 512 routed), routes-sqrt (v3route_evict: 16K window, 512 * sqrt(n / 128K) routed),
 window-sqrt (v3win_evict: window 16K * sqrt(n / 128K), 512 routed), sqrt(n) (v3sqrt_evict: both). Only prompts where all
@@ -12,7 +12,7 @@ from math import comb
 from pathlib import Path
 from statistics import mean
 
-from modal_rd.stage_c_report import bucket, load
+from experiments.prefill.stage_c_report import bucket, load
 
 ARMS = [("v3_evict", "fixed"), ("v3route_evict", "routes-sqrt"), ("v3win_evict", "window-sqrt"),
         ("v3sqrt_evict", "sqrt(n)")]

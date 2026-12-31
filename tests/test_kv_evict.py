@@ -6,7 +6,7 @@ import torch
 import torch.nn.functional as F
 from transformers import DynamicCache
 
-from modal_rd import attention as rd
+from bigger_bird.attention import attention as rd
 from tests.test_rd_attention_gqa import DEV, tiny_llama
 
 KW = dict(sink=8, window=96, vertical=24, n_route=16, exact_tail=24, block_m=16, block_n=16)

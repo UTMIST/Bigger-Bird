@@ -20,15 +20,15 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from kernels.gather_autograd import gather_attention_autograd
-from kernels.routed_window_autograd import routed_window_attention_autograd
+from bigger_bird.kernels.gather_autograd import gather_attention_autograd
+from bigger_bird.kernels.routed_window_autograd import routed_window_attention_autograd
 
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaSparseAttention,
     LlamaPatchedModel,
     apply_lora,
 )
-from sparse_attn_utils import last_query_topk_indices
+from bigger_bird.attention.sparse_attn_utils import last_query_topk_indices
 
 
 class BiggerBirdAttention(LlamaSparseAttention):

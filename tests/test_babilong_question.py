@@ -2,7 +2,7 @@ import re
 
 import pytest
 
-from modal_rd.babilong import question_after
+from bigger_bird.eval.babilong import question_after
 
 
 def prompt(book):

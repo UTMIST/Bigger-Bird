@@ -4,7 +4,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
-from modal_rd.model_config import model_metadata
+from bigger_bird.runtime.model_config import model_metadata
 
 
 def run(module, *args):
@@ -18,14 +18,14 @@ def main():
     p.add_argument('--check-bytes', type=int, default=64000)
     p.add_argument('--max-new', type=int, default=64)
     a = p.parse_args()
-    run('modal_rd.model_preflight')
-    run('modal_rd.selfcheck', '--bytes', str(a.check_bytes), '--tag', a.tag + '_selfcheck')
+    run('bigger_bird.runtime.model_preflight')
+    run('experiments.prefill.selfcheck', '--bytes', str(a.check_bytes), '--tag', a.tag + '_selfcheck')
     for arm in ('dense_rd', 'vs'):
         args = ['--arm', arm, '--bytes', '512000', '--n', str(a.n), '--max-new', str(a.max_new), '--warm', 'all',
                 '--mlp-chunk', '8192', '--cpu-embed', '--tag', f'{a.tag}_{arm}']
         if arm == 'vs':
             args += ['--attn', json.dumps({'sink': 64, 'window': 16384, 'vertical': 512, 'exact_tail': 256})]
-        run('modal_rd.eval_niah', *args)
+        run('bigger_bird.eval.eval_niah', *args)
     root = Path('/vol/results')
     dense, sparse = [json.loads((root / f'{a.tag}_{arm}.json').read_text()) for arm in ('dense_rd', 'vs')]
     d, s = dense['runs'][0], sparse['runs'][0]

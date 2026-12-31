@@ -131,7 +131,7 @@ def run_e2e(model, tok, trajs, drafter, a):
     from experiments.exp_33_long_drafter.runtime import DraftRuntime
     from experiments.exp_33_long_drafter.taps import TapSession
     from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN
-    from modal_rd import attention as rd
+    from bigger_bird.attention import attention as rd
     rows, rd_on = [], False
     for t in trajs:
         pid = t["prompt_ids"].tolist()
@@ -301,7 +301,7 @@ def main(argv=None):
                                     int(x[5]) if len(x) > 5 else 0))
     from experiments.exp_21_kascade.common import load_model, load_tok
     from experiments.exp_33_long_drafter.drafter import LongDrafter
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     trajs = []
     for f in sorted(glob.glob(str(Path(a.eval) / "*.pt"))):
         trajs += [t for t in torch.load(f, weights_only=False) if t["meta"]["L"] in a.lengths]

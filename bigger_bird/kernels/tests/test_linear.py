@@ -6,8 +6,8 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from kernels import triton_available
-from kernels.linear import LINEAR_EPS, elu_linear_attention
+from bigger_bird.kernels import triton_available
+from bigger_bird.kernels.linear import LINEAR_EPS, elu_linear_attention
 
 
 def _ref_elu_linear_attention(

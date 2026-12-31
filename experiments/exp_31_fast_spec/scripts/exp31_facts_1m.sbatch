@@ -6,7 +6,7 @@
 #SBATCH --time=2:00:00
 #SBATCH --output=/scratch/dwjj/logs/%x-%j.out
 # Step 2 full 25-prompt 1M follow-up-facts accuracy gate + long_n=10 on Nemotron-8B FP8 + 4-bit TurboKV.
-# Exact same settings as scripts/fir/facts_1m.sbatch ARM=dense (--arm turbo --kv-bits 4 --bytes 4848732
+# Exact same settings as bigger_bird/runtime/fir/facts_1m.sbatch ARM=dense (--arm turbo --kv-bits 4 --bytes 4848732
 # --start 5 --n 25 --long-n 10 --fp8), using exp 31 FastSpecDecoder with extended fast_read CUDA kernel.
 set -eo pipefail
 

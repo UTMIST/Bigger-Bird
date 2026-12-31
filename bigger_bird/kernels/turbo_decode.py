@@ -1,4 +1,4 @@
-"""Fused one-token decode attention over a TurboQuant-style compressed KV cache (modal_rd/turbo_kv.py).
+"""Fused one-token decode attention over a TurboQuant-style compressed KV cache (bigger_bird/attention/turbo_kv.py).
 
 The cache stores, per key/value vector x (head dim d): y = x @ R (R a random orthogonal [d, d]) as 4-bit codes
 of y / |y| * sqrt(d) plus |y| in FP16 (byte i: coordinate i in the low nibble, i + d/2 in the high nibble, so the
@@ -10,10 +10,10 @@ so the kernel reads only codes and norms (~d/2 + 2 bytes per vector) and decodes
 
 Code -> value uses no memory lookup: the codebook is symmetric (c[2^b - 1 - i] = -c[i]), so a code gives a sign
 and one of 2^(b-1) magnitudes, chosen with a 3-level select tree (exact, same values as a table lookup). An evenly
-spaced codebook (modal_rd.turbo_kv uniform=True) is detected and not decoded per element at all: the kernel
+spaced codebook (bigger_bird.attention.turbo_kv uniform=True) is detected and not decoded per element at all: the kernel
 multiplies the raw codes and applies (code - offset) * step and the norms to per-key scalars (see `_partial`).
 
-Split-K flash-decoding layout as kernels/bigger_bird_decode.py: one program per (KV head, chunk of keys), partial
+Split-K flash-decoding layout as bigger_bird/kernels/bigger_bird_decode.py: one program per (KV head, chunk of keys), partial
 softmax merged in PyTorch. Two variants for the `groups` query heads of a KV head (4 for Llama-8B): "dot" pads
 them to 16 rows for tensor-core tl.dot, "fma" uses plain multiply-adds on the real rows only. `variant="auto"`
 times both once per shape and keeps the faster (do that first call outside CUDA-graph capture). `n` may be a
@@ -234,7 +234,7 @@ def turbo_decode(q, kc, kn, vc, vn, codebook, rot, *, scale, n=None, splits=None
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Landmark sparse decode (experiments/exp_24_landmark_sparse): attend to sink + window + the top chunks, plus one
-# landmark term for every skipped chunk. Pure-PyTorch reference: modal_rd.turbo_kv.landmark_decode_ref.
+# landmark term for every skipped chunk. Pure-PyTorch reference: bigger_bird.attention.turbo_kv.landmark_decode_ref.
 #
 # Per KV head the cache is split into chunks of C tokens. Each chunk has an fp8 (e4m3) summary: the mean rotated key
 # m_k and mean rotated value m_v of its dequantized vectors (`landmark_summarize`). One decode step:

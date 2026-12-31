@@ -1,17 +1,17 @@
-"""Does FP8 prefill (W8A8 GEMMs, modal_rd/fp8.py) change answers? Paired BF16 vs FP8 on the same prompts.
+"""Does FP8 prefill (W8A8 GEMMs, bigger_bird/runtime/fp8.py) change answers? Paired BF16 vs FP8 on the same prompts.
 
 One model (Bigger Bird v3 default config: v8 kernel + KV eviction, fused kernels, MLP chunk, CPU embedding, in-place
 residual). Every decoder projection exists twice, BF16 and FP8, and the arms swap them in, so each prompt is
 tokenized once and run through every arm back to back; FP8 is the only difference. FP8 arms also decode with the
 FP8 GEMV (weight-only), as they would in use.
 
-Tasks: RULER `niah` (single needle) and `niah_multikey_1` at ~127K tokens (exact match, as modal_rd.eval_niah), and
+Tasks: RULER `niah` (single needle) and `niah_multikey_1` at ~127K tokens (exact match, as bigger_bird.eval.eval_niah), and
 LongCodeQA 64K / 128K from exp 20 (no-CoT answer letter, as experiments/exp_20_sota_long_context/run.py).
 Per item and arm: correctness, first-token KL(BF16 || arm) over the full vocabulary, top-1 agreement, and whether the
 greedy continuation is identical. Acceptance target: accuracy within 5 points of BF16 on every task.
 
-  python -m modal_rd.fp8_accuracy --arms bf16,w8a8,w8a8_fast --tag fp8acc
-  Trillium: sbatch scripts/fp8_accuracy_trillium.sbatch
+  python -m experiments.prefill.fp8_accuracy --arms bf16,w8a8,w8a8_fast --tag fp8acc
+  Trillium: sbatch experiments/prefill/fp8_accuracy_trillium.sbatch
 
 Results: $BB_RESULTS/fp8acc/<tag>.json (rewritten after every item; reruns with the same tag resume).
 """
@@ -26,15 +26,15 @@ import torch
 from torch.nn.attention import SDPBackend, sdpa_kernel
 from transformers import DynamicCache
 
-from modal_rd import attention as rd
-from modal_rd.cpu_embed import install_cpu_embedding
-from modal_rd.eval_niah import build
-from modal_rd.fp8 import FP8Linear
-from modal_rd.fused import install_fused
-from modal_rd.inplace_residual import install_inplace_residual
-from modal_rd.mlp_chunk import install_chunked_mlp
-from modal_rd.model_config import model_metadata, tokenize_prompt
-from modal_rd.niah import load_tokenizer, prepare_task
+from bigger_bird.attention import attention as rd
+from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+from bigger_bird.eval.eval_niah import build
+from bigger_bird.runtime.fp8 import FP8Linear
+from bigger_bird.runtime.fused import install_fused
+from bigger_bird.runtime.inplace_residual import install_inplace_residual
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+from bigger_bird.runtime.model_config import model_metadata, tokenize_prompt
+from bigger_bird.eval.niah import load_tokenizer, prepare_task
 
 RESULTS = Path(os.environ.get("BB_RESULTS", "/vol/results")) / "fp8acc"
 ATTN = {"sink": 64, "window": 16384, "vertical": 512, "exact_tail": 256, "kv_evict": True, "evict_pool": 8,

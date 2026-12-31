@@ -2,10 +2,10 @@
 
 Prefill attention still sees full-precision K/V (update() returns the inputs it was given); only
 the stored copy is quantised. Cached decode dequantises one layer at a time (one Triton kernel on
-CUDA, kernels/kv_int8_triton.py), so the transient is a single layer's cache; new tokens are
+CUDA, bigger_bird/kernels/kv_int8_triton.py), so the transient is a single layer's cache; new tokens are
 written into spare capacity instead of re-concatenating the cache every step. Storage is
 1 byte/element plus one fp16 scale per head_dim elements (~0.51x of BF16). Composes with `kv_evict`
-(modal_rd.attention): eviction assigns `layer.keys` / `layer.values`, which re-quantises the kept
+(bigger_bird.attention.attention): eviction assigns `layer.keys` / `layer.values`, which re-quantises the kept
 rows from the original full-precision tensors.
 """
 import torch
@@ -27,7 +27,7 @@ def dequantize(q, scale, dtype):
 
 
 try:
-    from kernels import kv_int8_triton as _triton
+    from bigger_bird.kernels import kv_int8_triton as _triton
 except ImportError:  # no Triton (CPU/MPS dev box)
     _triton = None
 

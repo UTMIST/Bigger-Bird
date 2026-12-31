@@ -2,9 +2,9 @@
 """NoLiMa context × depth × experiment sweep.
 
 Usage:
-  python -m eval.nolima.sweep --tasks onehop,twohop --exps 0,1 --size nolima-smoke
-  python -m eval.nolima.sweep --tasks hard --seqs 2048,4096 --depths 0.1,0.5,0.9
-  python -m eval.nolima.sweep --size nolima-report --skip-existing
+  python -m bigger_bird.eval.nolima.sweep --tasks onehop,twohop --exps 0,1 --size nolima-smoke
+  python -m bigger_bird.eval.nolima.sweep --tasks hard --seqs 2048,4096 --depths 0.1,0.5,0.9
+  python -m bigger_bird.eval.nolima.sweep --size nolima-report --skip-existing
 """
 
 from __future__ import annotations
@@ -16,9 +16,9 @@ from datetime import datetime
 from pathlib import Path
 from omegaconf import OmegaConf
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
-from eval.sweep_utils import (
+from bigger_bird.eval.sweep_utils import (
     is_oom,
     load_matching_eval,
     parse_csv_floats,
@@ -99,7 +99,7 @@ def run_single(task, exp, seq, depth, size, cpu, skip_existing=False, batch=None
         cmd.append("--grad-checkpoint")
 
     print(f"\n{'='*70}\nNoLiMa sweep: {task} | {exp_name} | seq={seq} depth={depth}\n{'='*70}")
-    res = run_module("eval.nolima.run", cmd)
+    res = run_module("bigger_bird.eval.nolima.run", cmd)
     print(res.stdout)
     if res.stderr:
         print(res.stderr)

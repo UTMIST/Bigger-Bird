@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from modal_rd.keyword import STOP, words
+from experiments.search.keyword import STOP, words
 
 CORPUS = ("BeIR/hotpotqa", "corpus/corpus-00000-of-00001.parquet", "a7e8bab212f5a89f9be1bc9b654aa6dfa317f32b")
 DEV = ("hotpotqa/hotpot_qa", "distractor/validation-00000-of-00001.parquet", "1908d6afbbead072334abe2965f91bd2709910ab")
@@ -125,7 +125,7 @@ def main():
     from concurrent.futures import ThreadPoolExecutor
     from itertools import islice
     from tokenizers import Tokenizer
-    from modal_rd.model_config import MODEL_DIR, MODEL_ID
+    from bigger_bird.runtime.model_config import MODEL_DIR, MODEL_ID
     p = argparse.ArgumentParser()
     p.add_argument("--tag", required=True)
     p.add_argument("--count", type=int, default=384)

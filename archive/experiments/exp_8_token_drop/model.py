@@ -4,7 +4,7 @@ import torch.nn.functional as F
 from transformers.modeling_outputs import SequenceClassifierOutput, BaseModelOutput
 from transformers.models.bart.modeling_bart import BartAttention
 
-from sparse_attn_utils import dense_self_attention, sdpa_dense_or_none
+from bigger_bird.attention.sparse_attn_utils import dense_self_attention, sdpa_dense_or_none
 
 # Idea D: Token Dropping (Skip Layers)
 # After the EARLY layers extract local syntax, drop low-importance tokens for the
@@ -146,7 +146,7 @@ class TokenDropEncoder(nn.Module):
                 cur_len = hidden_states.size(1)
                 keep_n = max(1, int(cur_len * (1.0 - self.drop_ratio)))
                 _, top_idx = torch.topk(norms, k=keep_n, dim=-1)  # [B, keep_n]
-                from patches.original_patches.patched_model import force_keep_cls_indices
+                from bigger_bird.patches.original_patches.patched_model import force_keep_cls_indices
                 top_idx = force_keep_cls_indices(top_idx)
                 top_idx, _ = torch.sort(top_idx, dim=-1)  # preserve relative order
                 gather_idx = top_idx.unsqueeze(-1).expand(-1, -1, hidden_states.size(-1))

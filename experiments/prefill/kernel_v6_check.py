@@ -1,6 +1,6 @@
-"""Correctness and speed of kernels/bigger_bird_flash_v6.py against kernels/bigger_bird_flash.py.
+"""Correctness and speed of bigger_bird/kernels/bigger_bird_flash_v6.py against bigger_bird/kernels/bigger_bird_flash.py.
 
-  BB_GPU=B200 modal run modal_rd/app.py --module modal_rd.kernel_v6_check --args "--tag k6_b200"
+  BB_GPU=B200 modal run bigger_bird/runtime/app.py --module experiments.prefill.kernel_v6_check --args "--tag k6_b200"
 """
 import argparse
 import json
@@ -10,8 +10,8 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from kernels.bigger_bird_flash import bigger_bird_flash
-from kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6
 
 RESULTS = Path("/vol/results/budget")
 H, HK, D = 32, 8, 128

@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 from transformers import AutoConfig
-from modal_rd.model_config import MODEL_DIR, MAX_CONTEXT, PROMPT_FORMAT, model_metadata, tokenize_prompt
-from modal_rd.niah import load_tokenizer, prepare
+from bigger_bird.runtime.model_config import MODEL_DIR, MAX_CONTEXT, PROMPT_FORMAT, model_metadata, tokenize_prompt
+from bigger_bird.eval.niah import load_tokenizer, prepare
 
 
 def main():

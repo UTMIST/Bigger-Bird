@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import torch
 
-from kernels import should_use_triton, triton_available
+from bigger_bird.kernels import should_use_triton, triton_available
 
 
 def test_triton_available_returns_bool():

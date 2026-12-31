@@ -10,7 +10,7 @@
 # (sink+window, exp 24 landmark), and checks every end-to-end run against plain greedy token by token.
 # The 3080 runs (accept_8b_*.json) were NF4 and stopped at 12K; this extends them to 32K and 128K in bf16.
 # 1M is out of reach here: this eval keeps a bf16 cache (~128 GB at 1M).
-# Submit from the repo dir: sbatch --job-name=selfspec scripts/fir/self_spec.sbatch
+# Submit from the repo dir: sbatch --job-name=selfspec experiments/exp_25_self_spec/scripts/self_spec.sbatch
 set -eo pipefail
 
 module load StdEnv/2023 gcc/12.3 python/3.12 cuda/13.2 arrow/24.0.0

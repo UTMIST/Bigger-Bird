@@ -1,6 +1,6 @@
 import numpy as np
 
-from modal_rd import keyword as kw
+from experiments.search import keyword as kw
 
 DOCS = ["The sky was grey.", "John got the football there.", "He sat down and wrote a long letter to his sister about it.",
         "John moved to the bathroom.", "Mary moved to the garden.", "A long walk by the sea."]

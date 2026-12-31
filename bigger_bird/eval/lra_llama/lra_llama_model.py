@@ -13,7 +13,7 @@ _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
-from patches.llama.llama_patched_model import LlamaPatchedModel, apply_lora
+from bigger_bird.patches.llama.llama_patched_model import LlamaPatchedModel, apply_lora
 
 # Experiment registry for Llama — maps exp_num to (module_name, exp_name)
 LLAMA_EXPERIMENTS = {

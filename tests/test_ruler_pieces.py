@@ -1,6 +1,6 @@
 import numpy as np
 
-from modal_rd import ruler_pieces as rp
+from bigger_bird.eval import ruler_pieces as rp
 
 
 def test_cut_covers_and_prefers_newlines():

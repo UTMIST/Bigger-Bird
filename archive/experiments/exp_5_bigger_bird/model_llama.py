@@ -9,7 +9,7 @@ Total selected per query: M = k + G + T -> softmax over M keys instead of N.
 Key changes from the BART version:
   - Inherits from ``LlamaSparseAttention`` (handles GQA, RoPE, projections)
   - ``sparse_attention()`` receives already-projected, RoPE'd, GQA-expanded
-    Q/K/V as [BH, T, d] — same interface the sparse_attn_utils expect
+    Q/K/V as [BH, T, d] — same interface the bigger_bird.attention.sparse_attn_utils expect
   - The learned ``global_gate`` operates on ``hidden_states`` [B, T, 4096];
     we capture ``hidden_states`` in a thin ``forward`` override so it is
     available inside ``sparse_attention``.
@@ -23,13 +23,13 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaSparseAttention,
     patch_llama,
     LlamaPatchedModel,
     apply_lora,
 )
-from sparse_attn_utils import (
+from bigger_bird.attention.sparse_attn_utils import (
     causal_sparse_attention,
     gather_attention_triton_or_none,
 )

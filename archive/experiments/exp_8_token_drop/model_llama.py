@@ -9,7 +9,7 @@ port of the original BART-based experiment.
 Key changes from the BART version:
   - Inherits from ``LlamaSparseAttention`` (handles GQA, RoPE, projections)
   - ``sparse_attention()`` receives already-projected, RoPE'd, GQA-expanded
-    Q/K/V as [BH, T, d] -- same interface the sparse_attn_utils expect
+    Q/K/V as [BH, T, d] -- same interface the bigger_bird.attention.sparse_attn_utils expect
   - Token dropping is implemented as attention masking (selecting a subset of
     keys) rather than physically removing tokens from the hidden-state sequence,
     since the HF LlamaModel controls the layer loop
@@ -23,12 +23,12 @@ import os
 import torch
 import torch.nn as nn
 
-from patches.llama.llama_patched_model import (
+from bigger_bird.patches.llama.llama_patched_model import (
     LlamaSparseAttention,
     LlamaPatchedModel,
     apply_lora,
 )
-from sparse_attn_utils import (
+from bigger_bird.attention.sparse_attn_utils import (
     sdpa_head_shared_or_none,
     sparse_attention_head_shared,
     causal_sparse_attention,

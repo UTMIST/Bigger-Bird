@@ -76,7 +76,7 @@ run_ruler_tuned() {
         echo "  Using tuned kwargs: $kwargs_json"
     fi
 
-    local cmd="python -m eval.ruler_llama.run_generative \
+    local cmd="python -m bigger_bird.eval.ruler_llama.run_generative \
         --task niah --exp $exp --seq $seq --depth 0.5 \
         --eval-samples $EVAL_SAMPLES --max-examples $MAX_EXAMPLES"
 

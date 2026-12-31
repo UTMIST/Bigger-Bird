@@ -6,7 +6,7 @@ selects tokens (landmark.select) and attends exactly over them; the reference is
 the dense top-32 tokens, and for "needle heads" (>= 5% of dense mass on the needle's digits) the fraction of that
 needle mass kept. Sink 64 + window 256 tokens are always kept; the budget B counts only selected tokens beyond them.
 
-  python -m experiments.exp_24_landmark_sparse.eval_fidelity --caps <dir> --out benchmarks/exp_24_landmark_sparse
+  python -m experiments.exp_24_landmark_sparse.eval_fidelity --caps <dir> --out experiments/exp_24_landmark_sparse/results
 """
 import argparse
 import glob
@@ -171,7 +171,7 @@ def summarize(cs, stats, d_proj=128):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--caps", required=True, help="directory of capture.py .pt files")
-    ap.add_argument("--out", default="benchmarks/exp_24_landmark_sparse")
+    ap.add_argument("--out", default="experiments/exp_24_landmark_sparse/results")
     ap.add_argument("--tag", default="fidelity")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--extra", action="store_true", help="the second-pass config set (extra_configs)")

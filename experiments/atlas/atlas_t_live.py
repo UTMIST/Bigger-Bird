@@ -9,11 +9,11 @@ from pathlib import Path
 
 import numpy as np
 
-from modal_rd.atlas_index import ROOT
-from modal_rd.atlas_t_index import build
-from modal_rd.atlas_t_probe import setup
-from modal_rd.atlas_t_run import ANCHOR, FRESH, check_index, fresh_questions, one, provenance, save
-from modal_rd.atlas_t_search import ImpactArchive
+from experiments.atlas.atlas_index import ROOT
+from experiments.atlas.atlas_t_index import build
+from experiments.atlas.atlas_t_probe import setup
+from experiments.atlas.atlas_t_run import ANCHOR, FRESH, check_index, fresh_questions, one, provenance, save
+from experiments.atlas.atlas_t_search import ImpactArchive
 
 ORDER_SEED = 2718
 
@@ -81,7 +81,7 @@ def main():
     model, tok = setup(args.hard_seconds)
     run = dict(**provenance(), args=vars(args), setup_s=time.perf_counter() - start, rows=[])
     for name in ("atlas_t_live.py", "atlas_t_search.py"):
-        run["source"][f"modal_rd/{name}"] = hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+        run["source"][f"experiments/atlas/{name}"] = hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
     base, fast = make_index(ROOT / args.index, run, indices)
     if args.question is not None:
         result = ask(fast, model, tok, args.question, methods["original"])

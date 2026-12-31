@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import torch
 
-from kernels.common import MODE_COMPRESSED, triton_available
-from kernels.online_softmax import _launch
+from bigger_bird.kernels.common import MODE_COMPRESSED, triton_available
+from bigger_bird.kernels.online_softmax import _launch
 
 
 @torch.inference_mode()

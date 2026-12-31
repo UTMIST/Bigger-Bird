@@ -1,10 +1,10 @@
 #!/bin/bash
 # End-to-end long-context prefill + decode on one Trillium H100 (80 GB): Nemotron UltraLong 4M, lean layer-by-layer
-# prefill, KV eviction, RULER-style prompts. Runs modal_rd.scale_1m once per kernel in IMPLS on the same prompts, so
+# prefill, KV eviction, RULER-style prompts. Runs experiments.prefill.scale_1m once per kernel in IMPLS on the same prompts, so
 # the kernels are compared end to end (prefill time, generated ids, accuracy, peak memory).
 #
 #   cd <checkout under $SCRATCH>
-#   sbatch --partition=debug scripts/scale_1m_trillium.sbatch [PLAN] [ARMS] [IMPLS] [KERNEL] [TASK]
+#   sbatch --partition=debug experiments/prefill/scale_1m_trillium.sbatch [PLAN] [ARMS] [IMPLS] [KERNEL] [TASK]
 #
 # Defaults: PLAN 4900000:2 (2 prompts of ~990K tokens), ARMS v3_evict,v3sqrt_evict, IMPLS "v7 v8",
 # KERNEL 64,64,4,2 (block_m 64, no TMA: fastest on the H100), TASK niah_multikey_1.
@@ -46,7 +46,7 @@ for impl in ${IMPLS}; do
   tag="s1m_${impl}_${SLURM_JOB_ID}"
   tags+=("${tag}")
   echo "=== ${impl} (${tag})"
-  python -m modal_rd.scale_1m --lean --lean-check-bytes "${check}" --task "${TASK}" --arms "${ARMS}" \
+  python -m experiments.prefill.scale_1m --lean --lean-check-bytes "${check}" --task "${TASK}" --arms "${ARMS}" \
     --plan "${PLAN}" --kernel-impl "${impl}" --kernel "${KERNEL}" --tag "${tag}"
   check=0
 done

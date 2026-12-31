@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Visualize long-context efficiency results.
-Reads benchmarks/efficiency_results.json and generates plots.
+Reads archive/benchmarks/efficiency_results.json and generates plots.
 
 Usage:
-  python viz/efficiency_viz.py
+  python archive/viz/efficiency_viz.py
 """
 
 import json
@@ -26,7 +26,7 @@ RESULTS_PATH = os.path.join(BENCHMARK_DIR, "efficiency_results.json")
 def load_efficiency_results() -> List[Dict]:
     if not os.path.exists(RESULTS_PATH):
         print(f"No efficiency results found at {RESULTS_PATH}")
-        print("Run: python benchmarks/efficiency_eval.py")
+        print("Run: python archive/benchmarks/efficiency_eval.py")
         return []
     with open(RESULTS_PATH) as f:
         data = json.load(f)

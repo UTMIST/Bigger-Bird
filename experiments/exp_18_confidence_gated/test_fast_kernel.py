@@ -27,12 +27,12 @@ def _event_seconds(fn, warmup: int, iters: int) -> float:
 
 def correctness_test(seq_len, batch, heads, head_dim, window, top_k, dtype=torch.float16):
     """Verify fast kernel matches PyTorch causal_sparse_attention."""
-    from sparse_attn_utils import (
+    from bigger_bird.attention.sparse_attn_utils import (
         effective_top_k,
         last_query_topk_indices,
         causal_sparse_attention,
     )
-    from kernels import routed_window_attention_fast, triton_available
+    from bigger_bird.kernels import routed_window_attention_fast, triton_available
 
     if not triton_available():
         print("  SKIP: Triton not available")
@@ -68,12 +68,12 @@ def correctness_test(seq_len, batch, heads, head_dim, window, top_k, dtype=torch
 
 def benchmark(seq_len, batch, heads, head_dim, window, top_k, warmup=3, iters=10):
     """Benchmark fast kernel vs PyTorch reference vs dense SDPA."""
-    from sparse_attn_utils import (
+    from bigger_bird.attention.sparse_attn_utils import (
         effective_top_k,
         last_query_topk_indices,
         causal_sparse_attention,
     )
-    from kernels import routed_window_attention_fast, triton_available
+    from bigger_bird.kernels import routed_window_attention_fast, triton_available
 
     device = torch.device("cuda")
     dtype = torch.float16

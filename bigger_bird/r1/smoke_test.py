@@ -5,8 +5,8 @@ Sends a single prompt and prints the response. Use this to verify the server
 is up and the model is producing sane output before launching the interactive
 chat client.
 
-    python r1/smoke_test.py
-    python r1/smoke_test.py --url http://127.0.0.1:8000 --prompt "What is 27*13?"
+    python bigger_bird/r1/smoke_test.py
+    python bigger_bird/r1/smoke_test.py --url http://127.0.0.1:8000 --prompt "What is 27*13?"
 """
 import argparse
 import sys

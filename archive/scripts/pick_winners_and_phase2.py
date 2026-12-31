@@ -6,8 +6,8 @@ import os
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SWEEP = os.path.join(ROOT, "benchmarks", "long_context_sweep_results.json")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SWEEP = os.path.join(ROOT, "archive", "benchmarks", "long_context_sweep_results.json")
 PY = os.path.join(ROOT, "venv", "bin", "python")
 EXP1_2048_TIME = 105.0  # reference from overnight sweep
 EXP1_2048_F1 = 0.80
@@ -42,7 +42,7 @@ def main():
     winners = sorted(set(winners))[:2]
     print(f"\nPhase 2 winners: {winners}")
 
-    out = os.path.join(ROOT, "benchmarks", "exp_5_10_winners.json")
+    out = os.path.join(ROOT, "archive", "benchmarks", "exp_5_10_winners.json")
     with open(out, "w") as f:
         json.dump({"winners": winners, "scored_2048": scored}, f, indent=2)
 
@@ -50,7 +50,7 @@ def main():
         print(f"\n========== Phase 2 exp {exp} ==========")
         subprocess.run(
             [
-                PY, "run_experiment.py", "--exp", str(exp), "--size", "big",
+                PY, "archive/run_experiment.py", "--exp", str(exp), "--size", "big",
                 "--fixed-length", "--seq", "2048", "--grad-checkpoint",
                 "--train-samples", "6000", "--eval-samples", "1000", "--epochs", "3",
             ],

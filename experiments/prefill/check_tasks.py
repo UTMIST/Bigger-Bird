@@ -1,7 +1,7 @@
 """CPU check: token lengths, skipped prompts and gold answers per RULER NIAH variant."""
 import sys
 
-from modal_rd.niah import load_tokenizer, prepare_task
+from bigger_bird.eval.niah import load_tokenizer, prepare_task
 
 TASKS = sys.argv[1].split(",") if len(sys.argv) > 1 else [
     "niah_single_2", "niah_single_3", "niah_multikey_1", "niah_multikey_2", "niah_multikey_3",

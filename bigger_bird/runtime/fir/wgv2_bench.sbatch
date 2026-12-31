@@ -2,7 +2,7 @@
 # wg_read_v2 final microbench (synthetic 4-bit TurboKV, no model): tests, ptxas registers, occupancy, and an
 # interleaved timing table at 128K/512K/1M x T=1/4/8/12/16 for wg_read (old), exp25 v8, wg_read_v2 exact
 # build (new) and wg_read_v2 WG_V2_FAST=1 build (fast).
-#   sbatch scripts/fir/wgv2_bench.sbatch            (WGV2_REPO=<checkout> to run another copy)
+#   sbatch bigger_bird/runtime/fir/wgv2_bench.sbatch            (WGV2_REPO=<checkout> to run another copy)
 #SBATCH --account=def-guerzhoy
 #SBATCH --gpus=h100:1
 #SBATCH --cpus-per-task=8

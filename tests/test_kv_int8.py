@@ -3,8 +3,8 @@ import pytest
 import torch
 from transformers import DynamicCache
 
-from modal_rd import attention as rd
-from modal_rd.kv_int8 import Int8KVLayer, dequantize, make_int8_cache, quantize
+from bigger_bird.attention import attention as rd
+from bigger_bird.attention.kv_int8 import Int8KVLayer, dequantize, make_int8_cache, quantize
 from tests.test_kv_evict import KW, N, prompt
 from tests.test_rd_attention_gqa import DEV, tiny_llama
 
@@ -95,8 +95,8 @@ def test_decode_appends_past_spare_capacity_and_crop():
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="Triton kernels need CUDA")
 def test_triton_kernels_match_reference_bitwise():
-    from kernels import kv_int8_triton
-    from modal_rd.kv_int8 import MIN_SCALE
+    from bigger_bird.kernels import kv_int8_triton
+    from bigger_bird.attention.kv_int8 import MIN_SCALE
     torch.manual_seed(2)
     for shape in [(1, 8, 128), (777, 8, 128), (4096, 8, 128)]:
         x = torch.randn(*shape, device="cuda", dtype=torch.bfloat16) * torch.rand(shape[0], 8, 1, device="cuda") * 4

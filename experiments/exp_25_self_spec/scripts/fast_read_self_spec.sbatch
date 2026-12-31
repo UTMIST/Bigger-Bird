@@ -9,8 +9,8 @@
 # per-layer microbench (old Triton read vs new CUDA read) and the end-to-end self-spec benchmark on Nemotron-8B-1M
 # FP8, one H100. Same prompts as turbo_self_spec.sbatch (read from the main repo copy's prompt cache).
 # Submit from the repo copy to run (its code is used):
-#   sbatch --job-name=frss-test --export=ALL,ARM=test scripts/fir/fast_read_self_spec.sbatch   # tests, microbench, 128K
-#   sbatch --job-name=frss-long --export=ALL,ARM=long scripts/fir/fast_read_self_spec.sbatch   # 512K + 1M
+#   sbatch --job-name=frss-test --export=ALL,ARM=test experiments/exp_25_self_spec/scripts/fast_read_self_spec.sbatch   # tests, microbench, 128K
+#   sbatch --job-name=frss-long --export=ALL,ARM=long experiments/exp_25_self_spec/scripts/fast_read_self_spec.sbatch   # 512K + 1M
 # Optional: READ=cuda|triton (READS="cuda triton": both, long arm) TOKENS=".." GAMMA=".." NPROMPTS=.. MAXNEW=.. TAG=..
 #   PREFILL=auto|vs|dense (long arm)
 set -eo pipefail

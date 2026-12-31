@@ -1,6 +1,6 @@
 """Where does one long-context prefill spend its time? (v8 kernel, default memory config, ~127K tokens.)
 
-Same model setup as modal_rd.eval_niah (same flags), one RULER NIAH prompt, prefill only (one forward with a fresh
+Same model setup as bigger_bird.eval.eval_niah (same flags), one RULER NIAH prompt, prefill only (one forward with a fresh
 cache and logits for the last position, as HF generate's first step). After an untimed warm-up forward:
   1. clean:   `--reps` forwards with no instrumentation; CUDA-event time of the whole forward (the reference number);
   2. regions: `--reps` forwards with CUDA events around every part of a layer: input norm, q/k/v projections, RoPE,
@@ -12,8 +12,8 @@ cache and logits for the last position, as HF generate's first step). After an u
 GEMM rows also report achieved TFLOP/s (2 * n * in * out per layer), so they can be compared with the H100's
 dense BF16 peak (~990 TFLOP/s SXM).
 
-  python -m modal_rd.prefill_profile --arm vs --attn '{...}' --mlp-chunk 8192 --cpu-embed --inplace-residual --tag p
-  Trillium: sbatch scripts/prefill_profile_trillium.sbatch
+  python -m experiments.prefill.prefill_profile --arm vs --attn '{...}' --mlp-chunk 8192 --cpu-embed --inplace-residual --tag p
+  Trillium: sbatch experiments/prefill/prefill_profile_trillium.sbatch
 
 Results: $BB_RESULTS/profile/<tag>.json, <tag>_kernels.txt, <tag>_trace.json.gz.
 """
@@ -31,15 +31,15 @@ from pathlib import Path
 import torch
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
-from modal_rd import attention as rd
-from modal_rd.cpu_embed import install_cpu_embedding
-from modal_rd.eval_niah import build, parse_layers
-from modal_rd.fused import apply_speed_options
-from modal_rd.inplace_residual import install_inplace_residual
-from modal_rd.lean_prefill import _cache
-from modal_rd.mlp_chunk import install_chunked_mlp
-from modal_rd.model_config import model_metadata, tokenize_prompt
-from modal_rd.niah import load_tokenizer, prepare_task
+from bigger_bird.attention import attention as rd
+from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+from bigger_bird.eval.eval_niah import build, parse_layers
+from bigger_bird.runtime.fused import apply_speed_options
+from bigger_bird.runtime.inplace_residual import install_inplace_residual
+from bigger_bird.attention.lean_prefill import _cache
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
+from bigger_bird.runtime.model_config import model_metadata, tokenize_prompt
+from bigger_bird.eval.niah import load_tokenizer, prepare_task
 
 RESULTS = Path(os.environ.get("BB_RESULTS", "/vol/results")) / "profile"
 LINEARS = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
@@ -178,9 +178,9 @@ def main():
     p.add_argument("--dense-layers", default="")
     p.add_argument("--cpu-embed", action="store_true")
     p.add_argument("--inplace-residual", action="store_true")
-    p.add_argument("--fused", action="store_true", help="fused Triton RMSNorm / RoPE / SiLU*up (modal_rd/fused.py)")
+    p.add_argument("--fused", action="store_true", help="fused Triton RMSNorm / RoPE / SiLU*up (bigger_bird/runtime/fused.py)")
     p.add_argument("--fp8", default="none", choices=["none", "weight", "w8a8", "w8a8_fast"],
-                   help="FP8 linears (modal_rd/fp8.py): weight-only, or W8A8 prefill GEMMs")
+                   help="FP8 linears (bigger_bird/runtime/fp8.py): weight-only, or W8A8 prefill GEMMs")
     p.add_argument("--mlp-chunk", type=int, default=0)
     p.add_argument("--task", default="niah")
     p.add_argument("--bytes", type=int, default=512000)

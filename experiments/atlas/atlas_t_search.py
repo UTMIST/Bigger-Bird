@@ -4,8 +4,8 @@ import math
 
 import numpy as np
 
-from modal_rd.atlas_index import MAX_TERMS, SEEDS, Archive
-from modal_rd.keyword import words
+from experiments.atlas.atlas_index import MAX_TERMS, SEEDS, Archive
+from experiments.search.keyword import words
 
 
 class ImpactArchive(Archive):

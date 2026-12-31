@@ -7,7 +7,7 @@
 #   E. interleaved bench at 512K / 1M x T = 1 / 8 / 16 (old / exact / FAST / wg3), 2 reps
 #   F. ncu of wg3 at 1M (T = 16, T = 1)
 # Compile-check on a login node first (CPU nvcc; see HANDOFF wg_read_v2).
-#   sbatch --export=ALL,WGV2_REPO=<checkout> scripts/fir/wgv2_wg3.sbatch
+#   sbatch --export=ALL,WGV2_REPO=<checkout> bigger_bird/runtime/fir/wgv2_wg3.sbatch
 #SBATCH --account=def-guerzhoy
 #SBATCH --gpus=h100:1
 #SBATCH --cpus-per-task=8
@@ -36,7 +36,7 @@ _w3_ext(torch.device('cuda'))" 2>&1 | grep -E "Compiling entry.*wg3_kernel|regis
 echo "=== A. smoke (1M T = 16 and a PATHS call vs the default build)"
 WG_V2_WG3=0 timeout 180 python - <<'EOF'
 import os, torch
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 from experiments.exp_31_fast_spec.wg_read_v2 import wg_causal_decode, paths_from_parents
 hk, h, d = 8, 32, 128
 quant = TurboQuantizer(d, 4, "cuda", seed=0)

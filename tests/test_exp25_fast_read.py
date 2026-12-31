@@ -13,7 +13,7 @@ import pytest
 import torch
 
 from experiments.exp_25_self_spec.turbo_self_spec import TurboSelfSpec, dense_ref
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 
 CUDA = torch.cuda.is_available() and torch.cuda.get_device_capability() >= (8, 0)
 cuda = pytest.mark.skipif(not CUDA, reason="CUDA sm_80+ required")

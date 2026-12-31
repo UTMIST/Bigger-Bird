@@ -9,8 +9,8 @@
 # on Nemotron-8B-UltraLong-1M, one H100. Per prompt: plain one-token turbo greedy vs landmark-draft self-speculation
 # (gamma 2 / 3 / 4) on the same cache: tokens per verify, ms per token, token match vs plain (divergences diagnosed).
 # Submit from the repo dir:
-#   sbatch --job-name=tss-test --time=1:00:00 --export=ALL,ARM=test scripts/fir/turbo_self_spec.sbatch   # tests + 128K
-#   sbatch --job-name=tss-long --export=ALL,ARM=long scripts/fir/turbo_self_spec.sbatch                 # 512K + 1M
+#   sbatch --job-name=tss-test --time=1:00:00 --export=ALL,ARM=test experiments/exp_25_self_spec/scripts/turbo_self_spec.sbatch   # tests + 128K
+#   sbatch --job-name=tss-long --export=ALL,ARM=long experiments/exp_25_self_spec/scripts/turbo_self_spec.sbatch                 # 512K + 1M
 # Optional overrides: TOKENS="..." GAMMA="..." NPROMPTS=.. MAXNEW=.. WEIGHTS=fp8|bf16 TAG=.. (file name prefix)
 set -eo pipefail
 

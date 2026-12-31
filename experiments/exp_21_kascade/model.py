@@ -1,6 +1,6 @@
 """Exp 21 — Kascade-style anchor-layer route reuse on Bigger Bird v3.
 
-v3 (`modal_rd.attention.RDAttention`) scores every key column at every layer to
+v3 (`bigger_bird.attention.attention.RDAttention`) scores every key column at every layer to
 pick each head's routed columns. Here only the anchor layers score; every other
 layer reuses the routed columns of the nearest anchor at or before it. Everything
 else (sink, window, exact tail, dense cached decode) is v3.
@@ -21,9 +21,9 @@ import numpy as np
 import torch
 
 from experiments.exp_21_kascade.common import OUT
-from modal_rd import attention as rd
+from bigger_bird.attention import attention as rd
 
-EVICT = {"kv_evict": True, "evict_pool": 8, "evict_keep": 16384}    # modal_rd/MEMORY_DEFAULTS.md
+EVICT = {"kv_evict": True, "evict_pool": 8, "evict_keep": 16384}    # experiments/prefill/MEMORY_DEFAULTS.md
 
 
 def owner(j, anchors):

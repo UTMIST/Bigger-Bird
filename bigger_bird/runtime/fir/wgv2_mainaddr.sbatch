@@ -5,7 +5,7 @@
 #      chain + reference; exact build: the same + bit-equality with wg_read (plain / tree / PATHS)
 #   V. real decoder (shared checkout, dev wg_read_v2 swapped in), 1M and 512K: real PATHS reads new == old bit for
 #      bit; graph-timed production tree verify new vs old vs chain 16, and the 32 reads alone
-#   sbatch scripts/fir/wgv2_mainaddr.sbatch     (--export=ALL,SKIP_T=1: part V only)
+#   sbatch bigger_bird/runtime/fir/wgv2_mainaddr.sbatch     (--export=ALL,SKIP_T=1: part V only)
 #SBATCH --account=def-guerzhoy
 #SBATCH --gpus=h100:1
 #SBATCH --cpus-per-task=8

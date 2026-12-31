@@ -1,8 +1,8 @@
 """Modal harness for Bigger Bird long-context R&D on full H100s.
 
-    modal run modal_rd/app.py::download
-    modal run modal_rd/app.py --module modal_rd.eval_niah --args "--arm dense --bytes 512000 --n 6"
-    modal run --detach modal_rd/app.py --module ... --args "..."   # keep running after local exit
+    modal run bigger_bird/runtime/app.py::download
+    modal run bigger_bird/runtime/app.py --module bigger_bird.eval.eval_niah --args "--arm dense --bytes 512000 --n 6"
+    modal run --detach bigger_bird/runtime/app.py --module ... --args "..."   # keep running after local exit
 
 The repo is copied into the image at /root/repo; results and model weights
 live on the persistent `bb-vol` volume (/vol/results, /vol/models).
@@ -15,8 +15,9 @@ from pathlib import Path
 
 import modal
 
-REPO = Path(__file__).resolve().parents[1]
-from modal_rd.model_config import MODEL_ID, MODEL_DIR, MODEL_REVISION, PROMPT_FORMAT
+# Inside a container this file sits at /root/app.py, so its parents do not lead to the repo.
+REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/root/repo")
+from bigger_bird.runtime.model_config import MODEL_ID, MODEL_DIR, MODEL_REVISION, PROMPT_FORMAT
 
 vol = modal.Volume.from_name("bb-vol", create_if_missing=True)
 image = (
@@ -27,8 +28,8 @@ image = (
           "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
           "BB_MODEL": MODEL_ID, "BB_MODEL_REVISION": MODEL_REVISION, "BB_PROMPT_FORMAT": PROMPT_FORMAT})
     .add_local_dir(REPO, "/root/repo", ignore=[
-        ".git", "**/__pycache__", "benchmarks", "viz", "context", "*.html",
-        "report_data.js", "venv", ".venv", "modal_rd/logs", "modal_rd/results", "output"])
+        ".git", "**/__pycache__", "archive/benchmarks", "archive/viz", "context", "*.html",
+        "archive/report_data.js", "venv", ".venv", ".local", "experiments/*/results", "docs"])
 )
 app = modal.App("bigger-bird-rd", image=image)
 

@@ -19,7 +19,7 @@ exactly, so it is the reference for decode-only changes.
 Positions are passed explicitly (eviction shortens the cache), and appended turns are fed one token
 at a time (multi-token appends to a cache are unmasked in v3 / sparse decode).
 
---graph decodes with CUDA graphs (`modal_rd/graph_decode.py`) after the same eager prefill: no Python or
+--graph decodes with CUDA graphs (`bigger_bird/attention/graph_decode.py`) after the same eager prefill: no Python or
 launch overhead per token, so ms/token reflects GPU work. Generation stops within 8 steps of an EOS (cache
 rewound to match), and attention-only time is not measured.
 
@@ -39,9 +39,9 @@ from experiments.exp_21_kascade import model as kascade
 from experiments.exp_21_kascade.common import MODEL, OUT as EXP_OUT, QUANT, load_model, load_tok
 from experiments.exp_21_kascade.model import EVICT
 from experiments.exp_21_kascade.sparse_decode import kv_reads
-from modal_rd.graph_decode import graph_prefill
-from modal_rd.model_config import PROMPT_FORMAT, model_metadata
-from modal_rd.niah import prepare_task
+from bigger_bird.attention.graph_decode import graph_prefill
+from bigger_bird.runtime.model_config import PROMPT_FORMAT, model_metadata
+from bigger_bird.eval.niah import prepare_task
 
 OUT = EXP_OUT / "phase4"
 LONG_ASK = (" First summarize the text above in about 300 words. Then give the answer on its own final line"
@@ -147,7 +147,7 @@ class Session:
 
 
 class GraphSession(Session):
-    """Session whose decode steps replay a CUDA graph (modal_rd.graph_decode); prefill stays eager."""
+    """Session whose decode steps replay a CUDA graph (bigger_bird.attention.graph_decode); prefill stays eager."""
 
     slack = 0                       # cache slots needed after prefill (generated + appended tokens)
     turbo_bits = 0                  # > 0: compressed full cache (--kv-bits)
@@ -194,12 +194,12 @@ class OffloadSession(Session):
 
 
 class TurboSession(Session):
-    """Session with the TurboQuant-style compressed full KV cache (modal_rd/turbo_kv.py); `bits` per coordinate."""
+    """Session with the TurboQuant-style compressed full KV cache (bigger_bird/attention/turbo_kv.py); `bits` per coordinate."""
 
     slack, bits = 0, 4
 
     def prefill(self, ids):
-        from modal_rd.turbo_kv import TurboKVCache
+        from bigger_bird.attention.turbo_kv import TurboKVCache
         # codes staged on the CPU during prefill so they do not add to its activation peak (~1M tokens)
         self.cache = TurboKVCache(self.model, len(ids) + self.slack, self.bits, stage_on_cpu=len(ids) > 262144)
         out = super().prefill(ids)

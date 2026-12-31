@@ -97,7 +97,7 @@ import torch
 src = "/scratch/dwjj/utmist-bigger-bird/benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_5_25_10.pt"
 p = [x for x in torch.load(src) if x["idx"] == 14]
 assert len(p) == 1 and "long_ids" in p[0]
-torch.save(p, "benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_14_1_1.pt")
+torch.save(p, "experiments/exp_21_kascade/results/phase5/prompts_mk1_4848732_14_1_1.pt")
 PY2
     python -m experiments.exp_21_kascade.eval_facts --arm turbo --kv-bits 4 --bytes 4848732 --start 14 --n 1 \
       --long-n 1 --fp8 --read-kernel wg2 --linears splitk --no-tail --prefill-cache "${PFC:-on}" \
@@ -105,8 +105,8 @@ PY2
       --tag smoke14_drafter${TAG}                  # drafter-only: the arm Fir D2 ran
     python - "$TAG" <<'PY2'
 import json, sys
-new = json.load(open(f"benchmarks/exp_21_kascade/phase5/smoke14_drafter{sys.argv[1]}.json"))
-ref = json.load(open("benchmarks/exp_31_fast_spec/gate_stack/diag14/diag14cap_drafter.json"))
+new = json.load(open(f"experiments/exp_21_kascade/results/phase5/smoke14_drafter{sys.argv[1]}.json"))
+ref = json.load(open("experiments/exp_31_fast_spec/results/gate_stack/diag14/diag14cap_drafter.json"))
 def outs(d):
     (f,), (l,) = d["facts"].values(), d["long"].values()
     return ([(x["needle_output"], [y["output"] for y in x["facts"]]) for x in f],
@@ -146,7 +146,7 @@ import torch
 src = "/scratch/dwjj/utmist-bigger-bird/benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_5_25_10.pt"
 p = [x for x in torch.load(src) if x["idx"] == 14]
 assert len(p) == 1 and "long_ids" in p[0]
-torch.save(p, "benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_14_1_1.pt")
+torch.save(p, "experiments/exp_21_kascade/results/phase5/prompts_mk1_4848732_14_1_1.pt")
 PY2
       python -m experiments.exp_21_kascade.eval_facts --arm turbo --kv-bits 4 --bytes 4848732 --start 14 --n 1 \
         --long-n 1 --fp8 --read-kernel wg2 --linears splitk --no-tail --prefill-cache "${PFC:-on}" \
@@ -154,8 +154,8 @@ PY2
         --tag smoke14_drafter${TAG}
       python - "$TAG" <<'PY2'
 import json, sys
-new = json.load(open(f"benchmarks/exp_21_kascade/phase5/smoke14_drafter{sys.argv[1]}.json"))
-ref = json.load(open("benchmarks/exp_31_fast_spec/gate_stack/diag14/diag14cap_drafter.json"))
+new = json.load(open(f"experiments/exp_21_kascade/results/phase5/smoke14_drafter{sys.argv[1]}.json"))
+ref = json.load(open("experiments/exp_31_fast_spec/results/gate_stack/diag14/diag14cap_drafter.json"))
 def outs(d):
     (f,), (l,) = d["facts"].values(), d["long"].values()
     return ([(x["needle_output"], [y["output"] for y in x["facts"]]) for x in f],
@@ -186,7 +186,7 @@ start, n, ln = int(r[1]), int(r[3]), int(r[5])
 sl = torch.load(src)[a:b]
 assert [x["idx"] for x in sl] == list(range(start, start + n)), [x["idx"] for x in sl]
 assert all(("long_ids" in x) == (i < ln) for i, x in enumerate(sl))
-name = f"benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_{start}_{n}_{ln}.pt"
+name = f"experiments/exp_21_kascade/results/phase5/prompts_mk1_4848732_{start}_{n}_{ln}.pt"
 torch.save(sl, name + ".tmp")
 os.replace(name + ".tmp", name)
 print("sliced idx", [x["idx"] for x in sl], flush=True)
@@ -203,7 +203,7 @@ PY2
     PART=$P python - <<'PY'
 import os, torch
 src = "/scratch/dwjj/utmist-bigger-bird/benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_5_25_10.pt"
-d = "benchmarks/exp_21_kascade/phase5"
+d = "experiments/exp_21_kascade/results/phase5"
 os.makedirs(d, exist_ok=True)
 p = torch.load(src)
 part = os.environ["PART"]                  # each half writes only its own slice (the halves run concurrently)
@@ -231,7 +231,7 @@ PY
     python - <<'PY'
 import os, torch
 src = "/scratch/dwjj/utmist-bigger-bird/benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_5_25_10.pt"
-d = "benchmarks/exp_21_kascade/phase5"
+d = "experiments/exp_21_kascade/results/phase5"
 p = [x for x in torch.load(src) if x["idx"] == 14]
 assert len(p) == 1 and "long_ids" in p[0]
 torch.save(p, f"{d}/prompts_mk1_4848732_14_1_1.pt")
@@ -249,7 +249,7 @@ PY
     # after the capacity fix (FastSpecDecoder.capacity_for): long idx 14 must decode identically under plain, the
     # drafter, and the combo self-draft config (before it: 151 / 151 / 172 tokens). (eval_facts forces gamma 0 for
     # fastspec-plain, so a "plain --gamma 12" run would only repeat plain.)
-    test -f benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_14_1_1.pt
+    test -f experiments/exp_21_kascade/results/phase5/prompts_mk1_4848732_14_1_1.pt
     EF="python -m experiments.exp_21_kascade.eval_facts --arm turbo --kv-bits 4 --bytes 4848732 --start 14 --n 1 \
       --long-n 1 --fp8 --read-kernel wg2 --linears splitk --no-tail --prefill-cache read"
     $EF --decoder fastspec-plain --gamma 0 --k-ws 0 --tag diag14cap_plain_g0

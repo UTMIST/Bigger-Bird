@@ -1,9 +1,9 @@
-"""Grade and report a LongMemEval run (modal_rd.longmem_run, BUDGET_RD.md stage H). <dir> holds q/*.json.
+"""Grade and report a LongMemEval run (experiments.search.longmem_run, BUDGET_RD.md stage H). <dir> holds q/*.json.
 
-  python -m modal_rd.longmem_report sheet <dir> [--reads ...]   grading.txt: each question, its answer, and the distinct
+  python -m experiments.search.longmem_report sheet <dir> [--reads ...]   grading.txt: each question, its answer, and the distinct
                                                     responses in random order under random ids (no method names), and
                                                     grading_key.json: which read and style gave each id
-  python -m modal_rd.longmem_report report <dir>    accuracy from <dir>/grades.json {id: 0 or 1}, else the automatic
+  python -m experiments.search.longmem_report report <dir>    accuracy from <dir>/grades.json {id: 0 or 1}, else the automatic
                                                     marks, with tokens read, evidence kept and times
 """
 import argparse
@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean, median
 
-from modal_rd.budget_factorial import sign_p
+from experiments.prefill.budget_factorial import sign_p
 
 # A read and the reads whose question attention chose its text, first to last (their prefills are part of its cost).
 CHAIN = {"z16k": ["fixed"], "z16k_2k": ["fixed", "z16k"], "z16k_2k_512": ["fixed", "z16k", "z16k_2k"],

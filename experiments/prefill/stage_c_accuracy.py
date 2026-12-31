@@ -1,6 +1,6 @@
 """Stage C figure 2: multi-needle answer accuracy vs context length, dense vs Bigger Bird on the same prompts (PNG).
 
-  python -m modal_rd.stage_c_accuracy <results dir> <out.png> [--note "..."]
+  python -m experiments.prefill.stage_c_accuracy <results dir> <out.png> [--note "..."]
 
 Grouped bars per length bucket (1M, 2M, 4M): dense (teacher-forced value check, see stage_c_report.value_correct),
 fixed v3 + eviction and sqrt(n) + eviction (greedy decode, exact). Only prompts that have all three are counted, so
@@ -13,7 +13,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from modal_rd.stage_c_report import bucket, load, value_correct
+from experiments.prefill.stage_c_report import bucket, load, value_correct
 
 TAGS = (["c5_short", "c1_1m_2m", "c3_4m_a", "c3_4m_b", "c4_4m_s2", "c4_4m_s5"]
         + [f"f3_mk_dense_{k}" for k in range(2, 8)] + [f"g1_4m_{k}" for k in range(8, 16)]

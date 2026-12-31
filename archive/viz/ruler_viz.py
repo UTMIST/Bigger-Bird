@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Visualize RULER-style long-context results: accuracy vs depth and context.
 
-Reads ``benchmarks/ruler_<task>_<exp>/eval_*.json``, produces depth retention heatmaps,
-accuracy-vs-depth curves, and ``benchmarks/ruler_comparison.csv``.
+Reads ``archive/benchmarks/ruler_<task>_<exp>/eval_*.json``, produces depth retention heatmaps,
+accuracy-vs-depth curves, and ``archive/benchmarks/ruler_comparison.csv``.
 """
 
 import csv
@@ -199,7 +199,7 @@ def plot_depth_heatmap(rows, out_dir=None, baseline_exp="exp_0_baseline"):
 def main():
     rows = load_ruler_results()
     if not rows:
-        print("No RULER results found. Run python -m eval.ruler.run or eval.ruler.sweep first.")
+        print("No RULER results found. Run python -m bigger_bird.eval.ruler.run or bigger_bird.eval.ruler.sweep first.")
         sys.exit(1)
     print(f"Loaded {len(rows)} RULER result(s).")
     print_depth_table(rows)

@@ -1,6 +1,6 @@
 """Single-layer decode benchmark for the compressed (TurboQuant-style) KV cache kernel; no model.
 
-Per context length: BF16 SDPA over an uncompressed cache vs kernels/turbo_decode.py ("dot" and "fma" variants,
+Per context length: BF16 SDPA over an uncompressed cache vs bigger_bird/kernels/turbo_decode.py ("dot" and "fma" variants,
 plus the auto choice), CUDA-graph GPU time, 32 query heads / 8 KV heads / head dim 128, 4-bit codes.
 --ablate also times ("dot" variant): the evenly spaced codebook, and two wrong-output ablations that skip the
 codebook decode ("no-decode") or the code reads too ("no-codes"), to locate the bottleneck.
@@ -17,8 +17,8 @@ import torch.nn.functional as F
 
 from experiments.exp_21_kascade.bench_decode import graphed
 from experiments.exp_21_kascade.common import OUT
-from kernels import turbo_decode as td
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.kernels import turbo_decode as td
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 
 
 def main(argv=None):

@@ -1,11 +1,11 @@
-"""Launch-config sweep for kernels/bigger_bird_flash.py at v3 prefill shapes (one layer), against dense SDPA.
+"""Launch-config sweep for bigger_bird/kernels/bigger_bird_flash.py at v3 prefill shapes (one layer), against dense SDPA.
 
 v3 at 1M on the B200 spends ~1.25 s per layer in the sparse kernel (~230 TFLOP/s) while dense SDPA runs at
 ~1.3 PFLOP/s, so the B200 speedup is kernel-limited. This times every (block_m, block_n, num_warps, num_stages)
 on random Q/K/V laid out as the HF path lays them out ([n, H, d] storage viewed as [H, n, d]) and as contiguous
 [H, n, d], checks each output against the default config, and prints the attention TFLOP/s.
 
-  BB_GPU=B200 modal run modal_rd/app.py --module modal_rd.kernel_sweep --args "--n 1048576 --tag ks_b200"
+  BB_GPU=B200 modal run bigger_bird/runtime/app.py --module experiments.prefill.kernel_sweep --args "--n 1048576 --tag ks_b200"
 """
 import argparse
 import itertools
@@ -17,7 +17,7 @@ import torch
 import torch.nn.functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
-from kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
 
 RESULTS = Path("/vol/results/budget")
 
