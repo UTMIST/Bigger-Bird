@@ -29,16 +29,16 @@ These protocols are separate comparisons; do not pool their results.
 CPU-only download and preflight:
 
 ```bash
-BB_MODEL=nemotron BB_GPU=none modal run modal_rd/app.py::download
-BB_MODEL=nemotron BB_GPU=none modal run modal_rd/app.py::run_cpu --module modal_rd.model_preflight
-BB_MODEL=r1 BB_GPU=none modal run modal_rd/app.py::run_cpu --module modal_rd.model_preflight
+BB_MODEL=nemotron BB_GPU=none modal run bigger_bird/runtime/app.py::download
+BB_MODEL=nemotron BB_GPU=none modal run bigger_bird/runtime/app.py::run_cpu --module bigger_bird.runtime.model_preflight
+BB_MODEL=r1 BB_GPU=none modal run bigger_bird/runtime/app.py::run_cpu --module bigger_bird.runtime.model_preflight
 ```
 
 Bounded H100 pilot (stops on preflight/parity failure):
 
 ```bash
-BB_MODEL=nemotron BB_GPU='H100!' modal run --detach modal_rd/app.py \
-  --module modal_rd.nemotron_bringup --args '--tag nemotron_chat_pilot_20261028 --n 6'
+BB_MODEL=nemotron BB_GPU='H100!' modal run --detach bigger_bird/runtime/app.py \
+  --module experiments.prefill.nemotron_bringup --args '--tag nemotron_chat_pilot_20261028 --n 6'
 ```
 
 The gate tests full/sparse-union kernel correctness, native-HF versus dense-wrapper last logits
@@ -62,21 +62,21 @@ Retain the six tuning examples and report the other 24 separately if subsequent 
 128K confirmation, including native-HF/dense-wrapper parity on a full ~128K prompt:
 
 ```bash
-BB_MODEL=nemotron BB_GPU='H100!' modal run --detach modal_rd/app.py \
-  --module modal_rd.nemotron_bringup \
+BB_MODEL=nemotron BB_GPU='H100!' modal run --detach bigger_bird/runtime/app.py \
+  --module experiments.prefill.nemotron_bringup \
   --args '--tag nemotron_chat64_confirm30_20261028 --n 30 --check-bytes 512000'
 ```
 
 The first six-prompt pilot passed: dense and v3 both 6/6 exact, mean prefill
 16.724s versus 7.746s (2.159×), peak allocated memory 38.146GB versus 38.148GB.
 This pilot shows no memory saving because eviction is off. Artifacts and independent verification:
-`modal_rd/results/nemotron_bringup_20261028/results-report.md`.
+`experiments/prefill/results/nemotron_bringup_20261028/results-report.md`.
 The initial max10 attempt was truncated mid-answer; it was stopped and excluded. All compared
 max64 outputs finished within 15–18 generated tokens. Confirmation uses the same max64 rule.
 
 ## Eviction and scaling probe
 
-`modal_rd.nemotron_scaling` first reproduces the six pilot prompt manifests with a
+`experiments.prefill.nemotron_scaling` first reproduces the six pilot prompt manifests with a
 shorter dataset prefix (validation has an independent seeded RNG). It checks the
 checkpoint, attention source and kernel source against the completed control.
 It then evaluates the merged memory default: v3 plus `kv_evict=true`,
@@ -84,10 +84,10 @@ It then evaluates the merged memory default: v3 plus `kv_evict=true`,
 Six warmed/timed 128K prompts must all recover the full number before longer probes start.
 
 ```bash
-BB_MODEL=nemotron BB_GPU=none modal run modal_rd/app.py::run_cpu \
-  --module modal_rd.nemotron_scaling --args '--tag nemotron_prefixcheck_20261028 --cpu-only'
-BB_MODEL=nemotron BB_GPU='H100!' modal run --detach modal_rd/app.py \
-  --module modal_rd.nemotron_scaling --args '--tag nemotron_evict_scale_20261028'
+BB_MODEL=nemotron BB_GPU=none modal run bigger_bird/runtime/app.py::run_cpu \
+  --module experiments.prefill.nemotron_scaling --args '--tag nemotron_prefixcheck_20261028 --cpu-only'
+BB_MODEL=nemotron BB_GPU='H100!' modal run --detach bigger_bird/runtime/app.py \
+  --module experiments.prefill.nemotron_scaling --args '--tag nemotron_evict_scale_20261028'
 ```
 
 Longer phases use one warmed then timed prompt each at targets 262144, 524288 and
@@ -109,9 +109,9 @@ Measured probe outcomes (2026-10-28; one H100, pinned Nemotron BF16):
 
 The near-1M prompt fit but returned 64 exclamation marks, identically in warm and timed passes.
 The later 64-bit indexing correction identified and fixed an address-overflow bug; see the latest results above.
-Artifacts and independent verification: `modal_rd/results/nemotron_next_20261028/`.
+Artifacts and independent verification: `experiments/prefill/results/nemotron_next_20261028/`.
 
-`modal_rd.nemotron_prefill_diagnosis` now compares the same prompts at ~128K, ~512K and ~1M
+`experiments.prefill.nemotron_prefill_diagnosis` now compares the same prompts at ~128K, ~512K and ~1M
 with cache disabled, using v3 and the exact dense wrapper. It also checks in-place RoPE against
 HF's formula at large absolute positions. It saves the full last-token logits, top candidates,
 source/prompt hashes and failures. These are single cold forwards for diagnosis, with no

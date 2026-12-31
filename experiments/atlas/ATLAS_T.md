@@ -1,6 +1,6 @@
 # Stage T. Can sparse attention choose what to read next?
 
-[Comparison figure](../output/atlas-t.html) · [Shared-first results](#t2-result-one-shared-article-helps-retrieval) · [Live timings](#live-search-through-answer) · [Reproduce](#reproduction-and-cost)
+[Comparison figure](../../docs/figures/atlas-t.html) · [Shared-first results](#t2-result-one-shared-article-helps-retrieval) · [Live timings](#live-search-through-answer) · [Reproduce](#reproduction-and-cost)
 
 **The index got faster. Sharing one article helped retrieval, but didn't
 establish an answer-quality win.** With the same shared-first reader, changing
@@ -264,10 +264,10 @@ option; the T1/T2 reports keep the two question groups separate.
 From the repository root, without CUDA or cloud access:
 
 ```sh
-D=modal_rd/results/atlas_20261230
-python3 -m modal_rd.atlas_t_report "$D/tdev1.json.gz" "$D/tfresh1.json.gz" "$D/tanchor1.json.gz" \
+D=experiments/atlas/results/atlas_20261230
+python3 -m experiments.atlas.atlas_t_report "$D/tdev1.json.gz" "$D/tfresh1.json.gz" "$D/tanchor1.json.gz" \
   --live "$D/tlive1.json.gz" --anchor-live "$D/tlive2.json.gz"
-python3 -m modal_rd.atlas_t_figure
+python3 -m experiments.atlas.atlas_t_figure
 python3 -m pytest -q tests/test_atlas.py tests/test_atlas_t.py tests/test_keyword.py tests/test_hybrid.py
 ```
 
@@ -281,7 +281,7 @@ export MODAL_PROFILE=utmist-infrastructure MODAL_ENVIRONMENT=bigger-bird
 export BB_MODEL=nemotron4m BB_GPU=B200 BB_MEMORY_MB=32768
 unset BB_SPAWN
 prefix=atlas_t_$(date +%Y%m%d_%H%M%S)
-modal run modal_rd/app.py --module modal_rd.atlas_t_live \
+modal run bigger_bird/runtime/app.py --module experiments.atlas.atlas_t_live \
   --args "--tag ${prefix}_ask --split anchor --question 'Who founded the company that sponsors the CFL game of the week?'"
 ```
 
@@ -290,27 +290,27 @@ commands below recreate the canonical candidate exports; the live jobs use
 only their manifests and question-independent offsets to rebuild the index.
 
 ```sh
-BB_GPU=none modal run --detach modal_rd/app.py::run_cpu --module modal_rd.atlas_t_index \
+BB_GPU=none modal run --detach bigger_bird/runtime/app.py::run_cpu --module experiments.atlas.atlas_t_index \
   --args "--tag ${prefix}_i1 --start 384 --count 512"
-BB_GPU=none modal run --detach modal_rd/app.py::run_cpu --module modal_rd.atlas_t_index \
+BB_GPU=none modal run --detach bigger_bird/runtime/app.py::run_cpu --module experiments.atlas.atlas_t_index \
   --args "--tag ${prefix}_i2 --start 896 --count 512"
-modal run --detach modal_rd/app.py --module modal_rd.atlas_t_probe --args "--tag ${prefix}_probe"
-modal run --detach modal_rd/app.py --module modal_rd.atlas_t_run \
+modal run --detach bigger_bird/runtime/app.py --module experiments.atlas.atlas_t_probe --args "--tag ${prefix}_probe"
+modal run --detach bigger_bird/runtime/app.py --module experiments.atlas.atlas_t_run \
   --args "--tag ${prefix}_dev --split dev --hard-seconds 380"
-modal run --detach modal_rd/app.py --module modal_rd.atlas_t_run \
+modal run --detach bigger_bird/runtime/app.py --module experiments.atlas.atlas_t_run \
   --args "--tag ${prefix}_t1 --index ${prefix}_i1 --split fresh --budget 6 --hard-seconds 980"
-modal run --detach modal_rd/app.py --module modal_rd.atlas_t_run \
+modal run --detach bigger_bird/runtime/app.py --module experiments.atlas.atlas_t_run \
   --args "--tag ${prefix}_t2 --index ${prefix}_i2 --split anchor --budget 6 --hard-seconds 740"
-modal run --detach modal_rd/app.py --module modal_rd.atlas_t_live \
+modal run --detach bigger_bird/runtime/app.py --module experiments.atlas.atlas_t_live \
   --args "--tag ${prefix}_live1 --index ${prefix}_i1 --split fresh --hard-seconds 640"
-modal run --detach modal_rd/app.py --module modal_rd.atlas_t_live \
+modal run --detach bigger_bird/runtime/app.py --module experiments.atlas.atlas_t_live \
   --args "--tag ${prefix}_live2 --index ${prefix}_i2 --split anchor --hard-seconds 590"
 ```
 
 Retrieve `bb-vol:/results/atlas/<tag>/results.json.gz` for each answer
 and timing job. The larger development signal dump stays on the volume at
 `/results/atlas/tprobe1/dev.jsonl.gz`; pass a downloaded copy to
-`python3 -m modal_rd.atlas_t_report --probe <path>` for the initial S2 replay.
+`python3 -m experiments.atlas.atlas_t_report --probe <path>` for the initial S2 replay.
 
 All eight Stage T apps stopped. Full lifetimes were 631 + 351 CPU-only
 seconds and 109 + 165 + 391 + 347 + 327 + 332 B200 seconds. At

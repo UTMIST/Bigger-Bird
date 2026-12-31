@@ -14,7 +14,7 @@ Fir purges old files from scratch automatically, so copy results back soon after
 ```bash
 ssh fir
 cd /scratch/dwjj/utmist-bigger-bird
-sbatch scripts/fir/eagle3_accept.sbatch
+sbatch bigger_bird/runtime/fir/eagle3_accept.sbatch
 ```
 
 ## Check
@@ -29,7 +29,7 @@ sacct -j <jobid> --format=JobID,State,Elapsed,MaxRSS
 ## Fetch results (from the Mac)
 
 ```bash
-rsync -av fir:/scratch/dwjj/results/exp_22/ benchmarks/exp_22_decode_speed/fir/
+rsync -av fir:/scratch/dwjj/results/exp_22/ experiments/exp_22_decode_speed/results/fir/
 scp fir:/scratch/dwjj/logs/eagle3-accept-<jobid>.out .
 ```
 

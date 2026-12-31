@@ -5,7 +5,7 @@ Batch 1 on one H100 (Fir). Model: Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct, g
 The token ids are byte-identical to exp 31's cached `honest_exp33_evalv2.pt`. We generate 256 and 1024 new tokens,
 and many answers stop earlier at EOS.
 
-Files: `benchmarks/exp_34_vllm_baseline/`. Per arm it holds the JSONL with output ids, tpot and acceptance, plus
+Files: `experiments/exp_34_vllm_baseline/results/`. Per arm it holds the JSONL with output ids, tpot and acceptance, plus
 `compare_*.json` and the Fir logs.
 
 ## Setup

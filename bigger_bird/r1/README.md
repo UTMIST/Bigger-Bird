@@ -6,7 +6,7 @@ interactive chat client that streams the model's `思考` reasoning separately
 from its final answer.
 
 This is the **inference / chat** half of the R1 integration. The experiment
-harness (`run_experiment.py`, `exp_*`) currently uses BART-base as the base
+harness (`archive/run_experiment.py`, `exp_*`) currently uses BART-base as the base
 model; the plan is to later rebase the experiments onto R1-Distill-Llama-8B
 with LoRA. The serving code here is written so that swapping the base model is
 a one-line change (see *Swapping models* below).
@@ -14,7 +14,7 @@ a one-line change (see *Swapping models* below).
 ## Layout
 
 ```
-r1/
+bigger_bird/r1/
 ├── serve.sh        # launch the vLLM OpenAI-compatible server
 ├── chat.py         # interactive streaming chat client (renders 思考 dim)
 ├── smoke_test.py   # one-shot test: send a prompt, print the response
@@ -56,7 +56,7 @@ salloc --gres=gpu:nvidia_h100_80gb_hbm3_3g.40gb:1 \
        --account=<your-account> gpubase_bygpu_b1
 
 # 2. On the allocated node, start vLLM (blocks this terminal)
-bash r1/serve.sh
+bash bigger_bird/r1/serve.sh
 ```
 
 Then from **another shell on the same GPU node** (e.g. `ssh` into the node
@@ -65,10 +65,10 @@ shown by `squeue`, or open a second terminal):
 ```bash
 # 3a. Quick smoke test
 source /scratch/$USER/r1-venv/bin/activate
-python r1/smoke_test.py
+python bigger_bird/r1/smoke_test.py
 
 # 3b. Interactive chat
-python r1/chat.py
+python bigger_bird/r1/chat.py
 ```
 
 Inside the chat session: `/reset` clears history, `/system` changes the
@@ -86,14 +86,14 @@ salloc --gres=gpu:nvidia_h100_80gb_hbm3_3g.40gb:4 --cpus-per-task=32 --mem=128G 
 MODEL_ID=neuralmagic/DeepSeek-R1-Distill-Llama-70B-FP8 \
 MODEL_PATH=/scratch/$USER/models/DeepSeek-R1-Distill-Llama-70B-FP8 \
 TENSOR_PARALLEL=4 \
-bash r1/serve.sh
-# then: python r1/chat.py --model r1-distill-llama-70b   (adjust --served-model-name in serve.sh)
+bash bigger_bird/r1/serve.sh
+# then: python bigger_bird/r1/chat.py --model r1-distill-llama-70b   (adjust --served-model-name in serve.sh)
 
 # R1-Distill-Qwen-32B BF16 on 1x 40GB MIG (fits with TP? — check; may need 2x)
 MODEL_ID=deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
 MODEL_PATH=/scratch/$USER/models/DeepSeek-R1-Distill-Qwen-32B \
 TENSOR_PARALLEL=1 \
-bash r1/serve.sh
+bash bigger_bird/r1/serve.sh
 ```
 
 When swapping, also update `--served-model-name` in `serve.sh` and `--model`

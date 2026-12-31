@@ -17,7 +17,7 @@ beat plain means at equal bytes. The two-level hierarchy failed its 32K proxy te
 | File | What |
 |---|---|
 | `landmark.py` | Chunk summaries (mean / bound / low-rank), selection (`select`), attention with the landmark tail (`attend_tail`), metrics, bytes model (`step_bytes`) |
-| `quant.py` | Loads `modal_rd/turbo_kv.TurboQuantizer` without Triton (stubs the kernel import), dequantizes to the rotated space |
+| `quant.py` | Loads `bigger_bird/attention/turbo_kv.TurboQuantizer` without Triton (stubs the kernel import), dequantizes to the rotated space |
 | `capture.py` | Prefills a needle prompt on MPS and records post-RoPE queries + the KV cache through a registered attention function; saves 4-bit codes |
 | `eval_fidelity.py` | Attention-fidelity grid on the captures; `--extra` runs the second pass |
 | `eval_e2e.py` | Greedy answers with sparse decode inside the model (needle + 3 follow-up facts per prompt); a CPU stand-in for `exp_21_kascade/eval_facts.py` |
@@ -27,7 +27,7 @@ beat plain means at equal bytes. The two-level hierarchy failed its 32K proxy te
 | `tests/test_exp24_integration.py` | Integration tests: reference, kernels, graphs, tiny model (CPU + CUDA) |
 | `bytes_model.py` | Bytes per step and projected H100 attention time at 32K / 128K / 1M |
 | `tests/test_exp24_landmark_sparse.py` | 49 unit tests (CPU) |
-| `benchmarks/exp_24_landmark_sparse/` | `fidelity.json` (234 configs), `fidelity_extra.json` (64), `e2e.json` + `e2e_run.log`, `bytes_model.json` |
+| `experiments/exp_24_landmark_sparse/results/` | `fidelity.json` (234 configs), `fidelity_extra.json` (64), `e2e.json` + `e2e_run.log`, `bytes_model.json` |
 
 ## Method
 
@@ -219,13 +219,13 @@ code path and kernel is unchanged.
 
 | Piece | Where |
 |---|---|
-| Config (`LANDMARK` defaults = the 1M recipe: mean, fp8, C=32, budget 8192, rescore 1, tail, sink 64, window 4096; anything else raises) | `modal_rd/turbo_kv.py` `landmark_config` |
+| Config (`LANDMARK` defaults = the 1M recipe: mean, fp8, C=32, budget 8192, rescore 1, tail, sink 64, window 4096; anything else raises) | `bigger_bird/attention/turbo_kv.py` `landmark_config` |
 | fp8 chunk summaries (uint8 e4m3 bits, mean rotated key / value of the dequantized codes) in `TurboLayer.mk / mv`: built after prefill (after `after_prefill` when codes are staged on the CPU), refreshed for the chunk(s) a decode step writes | `TurboLayer.summarize`, kernel `landmark_summarize` |
-| Decode step: `TurboHandle.attend` → `turbo_decode_landmark` (CUDA) or `landmark_decode_ref` (PyTorch reference, any device) | `modal_rd/turbo_kv.py` |
-| Kernels: sink + window partials (`_gather_partial`, ALWAYS), chunk scan with estimates + tail partial (`_scan`), lse aggregation (`_lse_score`), fixed-k two-level exact top-k, chosen-chunk partials (`_gather_partial` over top-k indices), merge + tail minus the chosen chunks' own terms (`_finish`) | `kernels/turbo_decode.py` |
+| Decode step: `TurboHandle.attend` → `turbo_decode_landmark` (CUDA) or `landmark_decode_ref` (PyTorch reference, any device) | `bigger_bird/attention/turbo_kv.py` |
+| Kernels: sink + window partials (`_gather_partial`, ALWAYS), chunk scan with estimates + tail partial (`_scan`), lse aggregation (`_lse_score`), fixed-k two-level exact top-k, chosen-chunk partials (`_gather_partial` over top-k indices), merge + tail minus the chosen chunks' own terms (`_finish`) | `bigger_bird/kernels/turbo_decode.py` |
 | CUDA-graph decoder for eval_facts (`StaticDecoder` + summaries; one summary-refresh kernel per layer per step) | `graph.py` |
 | `--landmark '<json>'` on the turbo arm | `experiments/exp_21_kascade/eval_facts.py` |
-| HF attention hook for TurboHandle outside `modal_rd.attention` (tests) | `turbo_kv.register_attention` |
+| HF attention hook for TurboHandle outside `bigger_bird.attention.attention` (tests) | `turbo_kv.register_attention` |
 
 Differences from the exp 24 study code (`landmark.py`): the window starts at a chunk boundary, floor((n − window) / C)·C,
 so it holds window to window + C − 1 tokens. The sink is rounded up to whole chunks. Every candidate chunk is
@@ -250,7 +250,7 @@ Tests: `tests/test_exp24_integration.py`, 21 CPU + 45 CUDA (the CUDA ones ran on
 
 ### Kernel timing (RTX 3080, one layer of Llama-8B shapes, random 4-bit codes, CUDA-graph replay)
 
-`bench_decode.py` → `benchmarks/exp_24_landmark_sparse/bench_3080.json`. Window 4096, sink 64, C = 32, tail on, "dot"
+`bench_decode.py` → `experiments/exp_24_landmark_sparse/results/bench_3080.json`. Window 4096, sink 64, C = 32, tail on, "dot"
 variant (fma is slower everywhere). Times include the per-step summary refresh (7 µs).
 
 | n | dense `turbo_decode` | landmark budget 4096 | landmark budget 8192 | MB read: dense / lm 8192 | floor: n = window (no scan) | one flat torch.topk instead of two-level |
@@ -278,7 +278,7 @@ H100 still needed: these are 3080 numbers. The 1M target from the bytes model is
 `sanity_3080.py`: eval_facts' turbo arm, 4 multikey prompts of ~30.3K tokens (`--bytes 150000 --start 5 --n 4`),
 needle question then 4 planted follow-up facts. Llama-3.1-Nemotron-8B-UltraLong in NF4 (eval_facts' prompt planting
 needs the Llama-3 chat template; R1-Distill's template fails it), CUDA-graph decode, peak 9.0 GB. JSONs:
-`benchmarks/exp_24_landmark_sparse/sanity3080_150000_*.json`.
+`experiments/exp_24_landmark_sparse/results/sanity3080_150000_*.json`.
 
 | arm | needle | follow-up facts |
 |---|---|---|

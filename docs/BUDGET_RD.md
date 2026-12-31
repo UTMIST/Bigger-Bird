@@ -1,6 +1,6 @@
 # Budget R&D: how small can Bigger Bird's budget be, and does it hold as context grows?
 
-[Team report and next experiments](../docs/RESEARCH_STATUS.md) · [Stage S](ATLAS.md) · [Stage T](ATLAS_T.md) · [Stage U](STAGE_U.md)
+[Team report and next experiments](RESEARCH_STATUS.md) · [Stage S](../experiments/atlas/ATLAS.md) · [Stage T](../experiments/atlas/ATLAS_T.md) · [Stage U](../experiments/dual_memory/STAGE_U.md)
 
 **Reading this log.** The entries preserve decisions at the time of each run.
 Later controls changed several conclusions. Stage F revisits C.4, the correction
@@ -19,7 +19,7 @@ Stage H (LongMemEval, 115K real chat histories; 90 fresh questions): skim + chec
 attention 44/90 (p = 0.00004); embedding search also 64/90; 2026-12-10.
 Stage I (official RULER at 4M, 37 prompts): Bigger Bird alone 32.5, with the loop 84.6; embedding + loop 83.3 at 6 s
 against 130 s; 2026-12-11.
-Code: `modal_rd/budget_probe.py`. Results: `bb-vol:/vol/results/budget/`.
+Code: `experiments/prefill/budget_probe.py`. Results: `bb-vol:/vol/results/budget/`.
 
 ## Why
 
@@ -81,7 +81,7 @@ against dense at 1M (LongCodeQA 50 + RULER), tracking prefill and decode, before
 ## Results (stage A, 2026-12-05, Nemotron UltraLong 8B, H100, depth 0.5)
 
 Raw JSON: `bb-vol:/vol/results/budget/{s1_multikey,s2_outerr,e1_multikey,e2_multikey_256k,e3_v4_multivalue_128k,e3_v4_multikey_256k}.json`.
-Tables: `python -m modal_rd.budget_report <json>`. "Keys/query" = sink + window + routed.
+Tables: `python -m experiments.prefill.budget_report <json>`. "Keys/query" = sink + window + routed.
 
 ### End-to-end, RULER niah_multikey_1 (12 prompts per length; exact = all gold values in the answer)
 
@@ -124,7 +124,7 @@ Per-block routing plus a fixed number of block-mean summary slots (~3.6K entries
 
 ### v4 prototype (`route_mode="chunk"`, 256-query chunks, 64-key blocks, Quest min/max scoring)
 
-Implemented in `modal_rd/attention.py` (uses the kernel's existing per-chunk route path). End to end it is mixed:
+Implemented in `bigger_bird/attention/attention.py` (uses the kernel's existing per-chunk route path). End to end it is mixed:
 at 128K multivalue KL 0.050 vs 0.097 for the shared router at the same 3,136 keys. At 256K multikey (6 prompts,
 same 3,136 keys): with the exact tail, Quest scoring 0.262 (5/6 exact) and mean-key scoring 0.143 (5/6) vs shared
 0.167 (6/6); without the tail, chunk 0.199 (6/6) vs shared 0.397 (6/6). Chunk routing helps most where the tail
@@ -151,7 +151,7 @@ Approximate stage A spend: ~6.5 H100-hours. Decode times in the e2e table are no
 
 ## Stage B: v3 from 128K to ~1M with decode timing (B200, 2026-12-05)
 
-`modal_rd/scale_1m.py`, tag `b1_scale`, RULER `niah_multikey_1`, depth 0.5, one B200 (178 GiB). Arms on the same
+`experiments/prefill/scale_1m.py`, tag `b1_scale`, RULER `niah_multikey_1`, depth 0.5, one B200 (178 GiB). Arms on the same
 prompts: **dense** (exact prefill in 64K-token forwards straight into the full BF16 cache; checked against
 single-pass dense: same 16 greedy tokens, max logit difference 0.125), **v3** (single-pass sparse prefill into the
 full cache), **v3_evict** (the paper's memory config: cache cut to ~33K keys per layer after each layer's prefill).
@@ -186,7 +186,7 @@ Goal: keep quality near dense at a per-query budget that matches SubQ at 4M (~3.
 
 ### A2.1 Block-pyramid summaries (far-field approximation): fails end to end
 
-Design (`kernels/bigger_bird_flash_v5.py`, new file so the v3 kernel and its hash gates are unchanged): for each
+Design (`bigger_bird/kernels/bigger_bird_flash_v5.py`, new file so the v3 kernel and its hash gates are unchanged): for each
 64-query tile the far region [sink, window start) is covered going back from the window edge by at most m + 1
 aligned blocks of 64 tokens, then 128, 256, ... (a multipole-style cover: each block's length is ~1/m of its
 distance, O(m log n) slots, 502 at 1M and 626 at 4M for m = 62). Each block enters the joint softmax as one key with
@@ -227,7 +227,7 @@ token-level oracle 0.133. Choosing whole 64-token blocks caps quality: even the 
 helps, because the far tokens that matter are scattered one per block. The linear tree router matches the full
 scan, so selection can be linear.
 
-v5t router (`modal_rd/routing_v5.py`, `route_mode="tile2"`): per 64-query tile and KV head, (1) best-first descent
+v5t router (`bigger_bird/attention/routing_v5.py`, `route_mode="tile2"`): per 64-query tile and KV head, (1) best-first descent
 of the block pyramid scoring ranges by the tile's estimated attention mass sum_i exp(q_i . mean(K) * scale + ln|r| -
 M_i), keep 2x beam, split, until base blocks; take 4R/64 candidate blocks; (2) keep the R candidate tokens with the
 largest estimated mass sum_i exp(q_i . k_j * scale - M_i). Cost per tile O((m + beam) log n * d + 4R d): O(n log n)
@@ -313,7 +313,7 @@ Goal: the 4M-token headline (SubQ's context length) on one GPU, training-free, w
 against dense on the same GPU. Checkpoint: `nvidia/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct` (revision
 02ae0431, same architecture as the 1M model, max position 4,292,608; `BB_MODEL=nemotron4m`).
 
-### C.1 Kernel: v6 (`kernels/bigger_bird_flash_v6.py`)
+### C.1 Kernel: v6 (`bigger_bird/kernels/bigger_bird_flash_v6.py`)
 
 The stage-B prefill speedup was kernel-limited: on the B200 the original kernel ran the v3 layer at 1M in 1.006 s
 (287 TFLOP/s), no faster than on the H100, while dense SDPA ran at 1,227 TFLOP/s. A 96-config launch sweep
@@ -337,7 +337,7 @@ One v3 layer at 1M on the B200 (sink 64 + window 16,384 + 512 routed; 32 query /
 Sparse vs dense attention per layer at 1M: 18.8x (was 7.3x). Warp-specialized variants fail to compile on this
 Triton build.
 
-### C.2 Lean layer-by-layer prefill (`modal_rd/lean_prefill.py`)
+### C.2 Lean layer-by-layer prefill (`bigger_bird/attention/lean_prefill.py`)
 
 The HF-path prefill needs ~50 KB of activations per token (65.6 GB peak at 1M), so 4M (~210 GB) does not fit on a
 B200. The lean path keeps one BF16 residual stream and one layer's Q/K/V and attention output (~29 KB per token),
@@ -383,7 +383,7 @@ g2_1m, g3_2m_a/b (multikey); f1_single_a/b, f2_single_dense_a/b, f4_single_dense
 | 4M | 16 | 3,630 s | **3/16** | fixed v3 | **9/16** | 123 s (29.6x) | 0.699 | 7.9 (32,909) | 139 |
 | | | | | sqrt(n) | **8/16** | 326 s (11.1x) | 0.427 | 10.5 (107,494) | 148 |
 
-(Token counts: 128K = 130,886 mean, 1M = 989,581, 2M = 2,019,503, 4M = 4,038,617. `python -m modal_rd.stage_c_report
+(Token counts: 128K = 130,886 mean, 1M = 989,581, 2M = 2,019,503, 4M = 4,038,617. `python -m experiments.prefill.stage_c_report
 <results> <tags>` regenerates this table; runs are merged per prompt.)
 
 **niah_single_2** (one needle, essay haystack) at 4M (4,038,931 tokens): fixed v3 **4/4** (124 s prefill, 7.8 ms/token,
@@ -445,7 +445,7 @@ first needle away from the start would separate the two.
 ### C.5 Accuracy vs context length: dense and Bigger Bird on the same prompts
 
 Dense teacher-forced on every multikey prompt at 1M and 2M (8 each) and 4M (16), with both eviction arms on the same
-prompts (tags f3_mk_dense_2..7, g1_4m_8..15, g2_1m, g3_2m_a/b; `python -m modal_rd.stage_c_errors <results> <work>`
+prompts (tags f3_mk_dense_2..7, g1_4m_8..15, g2_1m, g3_2m_a/b; `python -m experiments.prefill.stage_c_errors <results> <work>`
 regenerates the tests and the attribution below; `stage_c_accuracy.py` draws the figure).
 
 | length | prompts | dense | fixed v3 | sqrt(n) | either arm | dense gold-value log p (median) |
@@ -516,7 +516,7 @@ fixed (16K window, 512 routed), routes-sqrt (16K window, 512 x sqrt(n / 128K) ro
 window-sqrt (window 16K x sqrt(n / 128K), 96K at 4M; 512 routed), sqrt(n) (both). Tasks: multikey (4 needles, ask for
 one), multi-query (4 keys asked at once, all 4 values needed), 4-hop variable tracking (VAR_B = VAR_A ... the
 question names only VAR_E, so the needed statements are never mentioned by it), multi-value (4 values for one key).
-`python -m modal_rd.budget_factorial <results>`; tags h1_mk_*, h2_*. Exact count (mean partial credit):
+`python -m experiments.prefill.budget_factorial <results>`; tags h1_mk_*, h2_*. Exact count (mean partial credit):
 
 | task | length | prompts | fixed | routes-sqrt | window-sqrt | sqrt(n) |
 |---|---|---:|---:|---:|---:|---:|
@@ -552,7 +552,7 @@ Stage C.6 spend: ~16 B200-hours (~$100); stage C total ~56 B200-hours (~$350 at 
 
 ### C.7 BABILong (multi-fact reasoning in book text): at the floor beyond 128K, dense included
 
-`modal_rd/babilong.py` builds BABILong-style prompts at any length: bAbI qa1-qa5 facts (RMT-team/babilong 0k,
+`bigger_bird/eval/babilong.py` builds BABILong-style prompts at any length: bAbI qa1-qa5 facts (RMT-team/babilong 0k,
 pinned) inserted in order at random sentence slots of PG19 test books (pinned), question at the end; scored by the
 first answer-vocabulary word in the reply. Run on the second Modal workspace (tags bl_qa*_short / 2m / 4m_*); 12 of 20 jobs
 were cancelled mid-run (over the workspace's 10-GPU concurrency), so counts are partial. Exact answers:
@@ -593,7 +593,7 @@ task instruction (`v3s256_evict`).
 
 ### D.1 BABILong qa1-qa5 at 128K (80 prompts, every arm on the same prompts)
 
-`python -m modal_rd.stage_d_report <results> d1_`; tags d1_qa*_{0,8}. Exact answers per task (16 prompts each):
+`python -m experiments.prefill.stage_d_report <results> d1_`; tags d1_qa*_{0,8}. Exact answers per task (16 prompts each):
 
 | arm | qa1 | qa2 | qa3 | qa4 | qa5 | all | agrees with dense (1st token) | mean / median KL vs dense | prefill |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -616,7 +616,7 @@ prefill), launch-bound (128 tiles per step); D.2 batches 512 tiles per step and 
 
 ### D.2 At 4M: per-tile routes hurt (stopped early)
 
-Stage C prompts (`python -m modal_rd.stage_d_4m <results>`; tags d2_vt_4m_*, d2_mk_4m_*, paired with the stage C files):
+Stage C prompts (`python -m experiments.prefill.stage_d_4m <results>`; tags d2_vt_4m_*, d2_mk_4m_*, paired with the stage C files):
 4-hop variable tracking (~4.01M tokens) with fixed rerun in the same job, and multikey (~4.04M) against the stored
 stage C fixed / sqrt(n) / dense answers on the identical seeded prompts. The rerun fixed arm reproduces stage C's
 answers exactly on the two prompts both ran. Results when stopped (10 of 32 planned prompts):
@@ -661,7 +661,7 @@ al., arXiv 2605.23872) loops the middle 4 layers of released checkpoints K = 2-3
 reports +1 to +2.6 points on knowledge benchmarks (27 of 45 model-benchmark cells up, 6 down); plain repetition
 collapses. Neither tests long context or combines a training-free loop with training-free sparse attention.
 
-Method (`modal_rd/lean_prefill.py` `loop`, `modal_rd/looped_decode.py`; Chen et al.'s block mode): layers 14-17 of 32
+Method (`bigger_bird/attention/lean_prefill.py` `loop`, `experiments/prefill/looped_decode.py`; Chen et al.'s block mode): layers 14-17 of 32
 (block centre at 0.48 depth) form B; x <- x + (B(x) - x) / K, K times, from the block input (their K-stage Runge-Kutta
 with a_ij = b_i = 1/K; beta = 0). Every pass writes its own K/V (dense: full; Bigger Bird: its own routes and evicted
 set), and the decoder runs the same passes per token over those caches, so decode attends as prefill did. Chen et al.
@@ -698,7 +698,7 @@ Per task (dense / fixed, each with and without K = 2): qa1 5, 5 / 5, 5; qa2 4, 3
 ### E.2 Fixed + loop at 4M against dense (multikey, the 16 C.5 prompts)
 
 Only the new arm runs (`launch_stage_e2.sh`, tags e2_mk_4m_*); dense (teacher-forced, C.5) and fixed answers are the
-stage C results on the same seeded prompts (`python -m modal_rd.stage_d_4m <results> v3_evict_loop2`). At 4M the loop's
+stage C results on the same seeded prompts (`python -m experiments.prefill.stage_d_4m <results> v3_evict_loop2`). At 4M the loop's
 block input waits in pinned host memory during each pass (`loop_offload`, bit-identical to the on-GPU copy in the
 B200 check), so peak GPU memory stays at fixed's 139 GB instead of ~172 GB.
 
@@ -727,7 +727,7 @@ of the room (22 of 64 replies; dense 5). Stage D showed the answer token is comp
 comes from how the sparse prefill builds the facts' representations, which depends on the 512 shared routes the
 question picks. A loop that matters must change those routes.
 
-Method (`run_reroute` in `modal_rd/scale_1m.py`; `RDAttention(route_bridge=m)`; arm `v3_evict_reroute`): pass 1 is
+Method (`run_reroute` in `experiments/prefill/scale_1m.py`; `RDAttention(route_bridge=m)`; arm `v3_evict_reroute`): pass 1 is
 fixed (prefill + greedy reply). Pass p > 1 prefills prompt + every earlier reply; in every layer half of the 512 routed
 keys follow the prompt's last 64 queries and half the reply tokens' queries (`interleave_topk`: same budget), and the
 answer is read at the last prompt position, which cannot attend to the reply (causal): the reply changes only which
@@ -739,7 +739,7 @@ appended equals a prompt-only prefill given the same routes (the reply acts only
 the runner end to end. On the B200: pass 1 equals fixed on 80 / 80 prompts (reply and KL), and fixed and dense repeat
 E.1's replies on all 48 shared prompts.
 
-`launch_stage_e3.sh`, tags e3_qa*; `python -m modal_rd.stage_e3_report <results>`. qa2 + qa3, 64 prompts (the 16 per
+`launch_stage_e3.sh`, tags e3_qa*; `python -m experiments.prefill.stage_e3_report <results>`. qa2 + qa3, 64 prompts (the 16 per
 task of D.1 / E.1 plus 16 new):
 
 | arm | exact | vs fixed | 1st token = dense | KL vs dense mean / median | KL below fixed's | fact tokens routed (per head) | replies naming a person | prefill |
@@ -770,7 +770,7 @@ E.3 spend: 5 B200 jobs, 59 GPU-minutes (about $7).
 ### E.4 Routing loop where accuracy could move: shorter BABILong, and 4M variable tracking
 
 `launch_stage_e4.sh` (tags e4_32k_*, e4_64k_*, e4_vt_4m_*). (A) BABILong qa2 + qa3 at 32K and 64K, 64 prompts per
-length, all four arms (`python -m modal_rd.stage_e3_report <results> e4_32k_`), to find a length where dense is above
+length, all four arms (`python -m experiments.prefill.stage_e3_report <results> e4_32k_`), to find a length where dense is above
 chance. (B) The routing loop alone on the 11 seeded 4M variable-tracking prompts with stored fixed answers (C.6 / D.2;
 4-hop chain, "what is the value of VAR_E?"); its pass 1 reproduces the stored fixed reply on 11 / 11.
 
@@ -845,11 +845,11 @@ merge has no cancellation. 7.6 s per layer at 1M on a B200 against 7.4 s for den
 `score_mod` needs 45 s, and on torch 2.13 its dynamic-shape compile fails when the closure captures Python scalars
 (the first F.2 launch). A per-key bias through extra head dimensions is exact but costs 4.5 s per KV head at d = 136
 against 0.9 s at d = 128. Checks: against brute-force FP32 softmax on GPU (max error 0.007, BF16 level) for every row
-mode and protected runs of length 1 (`modal_rd/dilute_kernel_check.py`); factor 1 against SDPA on the 32K warm-up
+mode and protected runs of length 1 (`experiments/prefill/dilute_kernel_check.py`); factor 1 against SDPA on the 32K warm-up
 prompt in every job (KL 1e-4, same argmax); CPU tests in `tests/test_stretch_probe.py`.
 
-Results: `python -m modal_rd.stage_f_report <results> rope1_,rope2_,rope3_`. Figure:
-`python -m modal_rd.stage_f_figure <results> modal_rd/figures/stage_f_dilution.png`. Needles at depth 0, 1/3, 1/2
+Results: `python -m experiments.prefill.stage_f_report <results> rope1_,rope2_,rope3_`. Figure:
+`python -m experiments.prefill.stage_f_figure <results> experiments/prefill/figures/stage_f_dilution.png`. Needles at depth 0, 1/3, 1/2
 (queried), 2/3. Gold-needle attention is the mean over heads and layers 16-31.
 
 | dense, same 8 prompts | right | prefers needle at depth 0 / 1/3 / 1/2 / 2/3 | gold log p (median) | attention on gold needle |
@@ -867,7 +867,7 @@ Results: `python -m modal_rd.stage_f_report <results> rope1_,rope2_,rope3_`. Fig
 
 (Fixed Bigger Bird on the same prompts, F.1: 7/8 as is, 6/8 with distances x4.)
 
-![Stage F](figures/stage_f_dilution.png)
+![Stage F](../experiments/prefill/figures/stage_f_dilution.png)
 
 Findings:
 
@@ -936,7 +936,7 @@ Why it can work: a short read removes most filler from every row, the quantity F
 near-perfect on short prompts; and the selection uses the exact attention of the question rows, which see every key.
 Cost: pass 2 + 3 together take about 0.6-0.7 s at 128K (pass 1: 4.4 s); the same short reads follow a 4M skim.
 Code: `lean_prefill.query_mass / zoom_select`, `scale_1m.run_zoom` (arms `zoom` = G.1 variants, `zoom2` = G.2);
-CPU tests `tests/test_zoom.py` (8). Report: `python -m modal_rd.stage_g_report <results> [g1_bl_|g2_bl_]`.
+CPU tests `tests/test_zoom.py` (8). Report: `python -m experiments.prefill.stage_g_report <results> [g1_bl_|g2_bl_]`.
 
 ### G.1 BABILong qa1-qa5 at 128K (the 80 D.1 prompts; dense and fixed stored from D.1)
 
@@ -1082,7 +1082,7 @@ about 115K tokens per question.
 ### H.1 Pilot: 10 questions, both styles (B200, 2026-12-10)
 
 All 20 question-style pairs finished with no errors in about 13 minutes: $2.08, plus $0.08 for checking every prompt's
-length first. 276 distinct answers graded blind. Raw data: `modal_rd/results/longmemeval_pilot_20261210/`; the arrays
+length first. 276 distinct answers graded blind. Raw data: `experiments/search/results/longmemeval_pilot_20261210/`; the arrays
 (880 MB: token ids, both skims' per-layer question attention, kept positions) are on the volume at
 `/vol/results/lme/lme_pilot10/arrays/`.
 
@@ -1125,7 +1125,7 @@ length first. 276 distinct answers graded blind. Raw data: `modal_rd/results/lon
 
 H.1's loss was in the cuts: at 2K the old loop keeps about two thirds of the needed text. Development on the 10 pilot
 questions only, by how many needed messages each way of choosing keeps (21 messages; no answers generated; tag
-`lme_dev1`, `modal_rd/longmem_dev.py`, about $1):
+`lme_dev1`, `experiments/search/longmem_dev.py`, about $1):
 
 | what chooses the text | kept at 1K | 2K | 4K |
 |---|---:|---:|---:|
@@ -1156,7 +1156,7 @@ questions never count.
 ### H.2 result: 90 fresh questions (B200, 2026-12-10)
 
 Run `lme_h2_90`: all 90 questions, no errors, 32.5 minutes; about $5.30 with the development run (environment total
-$33.89). 711 distinct answers graded blind. Raw data: `modal_rd/results/longmemeval_h2_20261210/`; arrays (2.7 GB) on
+$33.89). 711 distinct answers graded blind. Raw data: `experiments/search/results/longmemeval_h2_20261210/`; arrays (2.7 GB) on
 the volume at `/vol/results/lme/lme_h2_90/arrays/`.
 
 | method | right /90 | vs full attention (+/-, p) | needed text kept | seconds to the full answer |
@@ -1202,11 +1202,11 @@ embedding search 63 / 64.
 ### H.3 Both pick, then check (declared 2026-12-11, before running)
 
 Union of Bigger Bird's top 96 and embedding search's top 96 pieces, each checked, best 2K tokens read to answer
-(`uc2k`, main). Same 90 questions as H.2, reusing its saved rankings (`modal_rd/longmem_union.py`). Compared, paired,
+(`uc2k`, main). Same 90 questions as H.2, reusing its saved rankings (`experiments/search/longmem_union.py`). Compared, paired,
 with `c2k` (64), `ec2k` (68) and full attention (44). Secondary: top 48 of each (`uc2k_48`), and rank fusion without
 the check (`u2k`). These 90 questions have been seen, so this is exploratory, not a fresh test.
 
-**Result (B200, 8.5 min, about $1; `modal_rd/results/longmemeval_h3_20261211/`, `score.py`):** the reused rankings gave
+**Result (B200, 8.5 min, about $1; `experiments/search/results/longmemeval_h3_20261211/`, `score.py`):** the reused rankings gave
 the saved `c2k` and `ec2k` answers on 90/90 questions. 32 new answers graded by the same rubric.
 
 | method | right /90 | needed text kept | s per question |
@@ -1290,7 +1290,7 @@ Target: Canadian AI 2027 (deadline 12 Feb 2027, 12 pages, double-blind, PMLR). Q
 take RULER at 4M past SubQ's reported 92.6? I.1 lost 16.7 points with embedding + loop: cwe 7.7, fwe 2.6, qa_1 2.6,
 qa_2 2.6, multivalue 1.3.
 
-**Development only.** `modal_rd/ruler_next.py` runs on the 50 prompts stage I already used (37 at 4M, 13 at 128K),
+**Development only.** `experiments/search/ruler_next.py` runs on the 50 prompts stage I already used (37 at 4M, 13 at 128K),
 starting from I.1's saved embedding ranking, check scores and selections. Whatever wins here is then fixed and tested on
 fresh prompts (4M indices 3-4 and new seeds), which nothing has seen.
 
@@ -1385,12 +1385,12 @@ prompts), and qa2 + qa3 at 4M (idx 48-73, 52 prompts; no dense). RULER 4M on new
 * P5: `ah` beats `ec2k_s` 3K: the gain is not from reading 1K more.
 
 **Cost (estimate):** development ~$3-5; fresh ~$15-20 (embedding arms ~1-6 s a question, dense ~6 s at 128K). Code:
-`modal_rd/attn_hop.py` reusing `ruler_loop` (Embedder, check), `longmem_run.read(record=...)`, `lean_prefill.zoom_select`,
+`experiments/search/attn_hop.py` reusing `ruler_loop` (Embedder, check), `longmem_run.read(record=...)`, `lean_prefill.zoom_select`,
 `babilong.build`; CPU tests for block picking and the stop rule before any GPU run.
 
 ### K.1-K.2 Development rounds (B200, 2026-12-28; `results/attn_hop_20261228/`, runs k1_*, k2_*; seen prompts)
 
-`modal_rd/attn_hop.py` (+ `hop_pieces.py`, CPU tests in `tests/test_hop_pieces.py`). BABILong qa1-qa5 at 128K, idx 0-15
+`experiments/search/attn_hop.py` (+ `hop_pieces.py`, CPU tests in `tests/test_hop_pieces.py`). BABILong qa1-qa5 at 128K, idx 0-15
 (80 prompts, the D.1 / G.1 set) and RULER 4M (I.1's 37). k1 used the planned signal (last 64 rows, layers 8-23, max over
 32-token blocks); k2 the single last position (the one that predicts the first answer token), mean over 16-token blocks,
 after k1's sweep. Round 1 (`ec2k`) reproduced I.1 exactly on RULER (83.3) and was identical in k1 and k2.
@@ -1437,7 +1437,7 @@ the rest of the prompt unchanged): every token then reads the text knowing the q
 length. For dense attention this is the known query-first prompt (Liu et al. 2023, query-aware contextualization); for a
 fixed-budget sparse model the sink makes it free and reachable from every row, which dense cannot afford at 4M.
 
-**Arms (`modal_rd/qsink.py`, same process, paired):** `fixed` / `qfixed` (Bigger Bird's own one-pass answer without /
+**Arms (`experiments/search/qsink.py`, same process, paired):** `fixed` / `qfixed` (Bigger Bird's own one-pass answer without /
 with the question in the sink); `c2k` / `qc2k` (its question attention, last 64 rows, layers 8-23, ranks 64-token pieces
 -> check top 96 -> read 2K; = stage I's `c2k_s`); `c2k_r1` / `qc2k_r1` (last position only); `c2k_l16` / `c2k_e8`
 (layers 8-15 / 0-7 only: a skim that stops at layer 16 / 8 costs a half / a quarter); `ec2k` (embedding + check, the
@@ -1497,7 +1497,7 @@ own, written in context (each has read its 16K window, the sink and the routed k
 This also separates the two things the in-context score mixes: keys written in context, and a query that has read the
 text (which is what a multi-hop question needs).
 
-**Arms (`modal_rd/kindex.py`, paired), each ranking -> check top 96 -> read 2K:** `ec2k` (embedding), `c2k` / `c2k_r1`
+**Arms (`experiments/search/kindex.py`, paired), each ranking -> check top 96 -> read 2K:** `ec2k` (embedding), `c2k` / `c2k_r1`
 (in-context Bigger Bird, last 64 rows / last position), `k2k_r1` / `k2k_rm` (index from a Bigger Bird skim of the text
 alone; question pass last row / mean of its rows), `kd2k_r1` (index from a dense skim, 128K only).
 
@@ -1536,7 +1536,7 @@ one head): scoring kept keys from a pass over the full prompt equals the in-cont
 Yes/No check only about half reach the 2K read (`c2k_r1`: 0.83 -> 0.54): the check asks each piece alone whether it
 helps, and a bridge fact ("Mary went to the kitchen" for "Where is the football?") does not on its own.
 
-**Method (`modal_rd/zoom_r1.py`).** No check, no extra prompt: the model's last position (layers 8-23) picks what to
+**Method (`experiments/search/zoom_r1.py`).** No check, no extra prompt: the model's last position (layers 8-23) picks what to
 read, as stage G's loop but with K's better signal: 4M/128K skim -> 16K (32-token blocks, one either side) -> the model
 reads them and picks 2K (same) -> 512 (16-token blocks); each read answers (`z16k`, `z2k`, `z512`). Also `r2k` / `r2k_16`
 (the skim's ranking of 64- / 16-token pieces, best 2K read, no check). References `ec2k`, `c2k_r1`, `fixed`.
@@ -1570,7 +1570,7 @@ its 16 best tokens; the best pieces up to 2K tokens are kept in their original o
 the model reads that short prompt densely and answers. No check, no extra prompt.
 
 **Prompts nothing has seen:** BABILong qa1-qa5 idx 48-63 at 128K (80), idx 48-55 at 1M (40), idx 48-51 at 4M (20). The
-1M / 4M prompts are built on the CPU by `modal_rd/bl_build.py` into `/vol/babilong_cache` (`Item.babilong` reads them;
+1M / 4M prompts are built on the CPU by `experiments/prefill/bl_build.py` into `/vol/babilong_cache` (`Item.babilong` reads them;
 a save / load round trip is compared field by field before each build).
 
 **Arms (`zoom_r1.py --dense`, paired):** `r2k` (main), `ec2k` (embedding + check), `fixed` (Bigger Bird alone),
@@ -1616,7 +1616,7 @@ string in a filler book, whose sentences are joined without newlines, so the "qu
 (0.6-17.6M characters). `ec2k`'s check prompts then held millions of tokens, and both jobs sat on one prompt until the
 6-hour function limit (n2_bl1m finished 1 prompt, n2_bl4m none). Not affected: every 128K record (160 checked, questions
 up to 43 characters), L.1's 15 1M prompts, RULER. Fixed 2026-12-29: the question is read after "</context>" (cached
-prompts re-read it from their tail; `modal_rd/bl_qcheck.py` checks all 60 against the bAbI samples), a question over
+prompts re-read it from their tail; `experiments/prefill/bl_qcheck.py` checks all 60 against the bAbI samples), a question over
 500 characters raises, and `zoom_r1.py` ends itself `--hard-minutes` after its start (default max-minutes + 20) even
 inside a prompt.
 
@@ -1642,7 +1642,7 @@ needs a skim of the whole text (33 s at 1M, 130 s at 4M; embedding + check: 3-6 
 partial: top-96 recall 0.2-0.3 for every ranker). Embedding search is cheap and its top 96 miss facts, but a much
 larger cut may keep most of them.
 
-**Method (`modal_rd/ezoom.py`).** Embedding search (bge-base, as `ec2k`) keeps the best 64-token pieces up to 128K
+**Method (`experiments/search/ezoom.py`).** Embedding search (bge-base, as `ec2k`) keeps the best 64-token pieces up to 128K
 tokens, in their original order with the prompt's head and tail; Bigger Bird reads that once (`e128` answers from it);
 its last position (`e_r2k`), 64 last rows (`e_q2k`) or both in turn (`e_u2k`, main) pick 2K as in N.3; the model reads
 the 2K densely and answers. No check, no extra prompt. 128K is not tuned: it is the length N.2 tested the pick at.
@@ -1731,7 +1731,7 @@ because the text's own tokens read too much filler), B = stage O's cut + pick. A
 it is tested first; B's fixes and the GemFilter comparison run only if it holds.
 
 * **Model:** Qwen2.5-7B-Instruct-1M (another family: other training data, tokenizer, width and head count; RoPE base 1e7,
-  no scaling). Dense attention only; Bigger Bird is not involved. Code: `modal_rd/dilute_second.py`.
+  no scaling). Dense attention only; Bigger Bird is not involved. Code: `bigger_bird/attention/dilute_second.py`.
 * **Prompts:** stage F's generator (niah_multikey_1, four needles, depth 0.5, seed 42). Main prompts idx 0-15; the gate
   uses idx 16-19 only.
 * **Length:** the longest of ~1M / 512K / 256K tokens at which plain dense gets 4 of 4 gate prompts. If none, stop: a
@@ -1757,7 +1757,7 @@ model's confidence or by vote is not reliable (best rule differs per set; most r
 What decides is the read: on BABILong 1M + 4M, reads with no fact are right 0 of 189 times, reads with every fact 57%
 (1M, 21 of 37) and 80% (4M, 4 of 5). At 1M-4M the loss is in finding.
 
-**Method (`modal_rd/hopcut.py`).** (1) The cut scores 16-token pieces (stage K: small pieces rank facts better) but keeps
+**Method (`experiments/search/hopcut.py`).** (1) The cut scores 16-token pieces (stage K: small pieces rank facts better) but keeps
 each with one neighbour either side, so sentences stay whole. (2) Hop: the 8 small pieces the skim's last position
 attends to most become the next search's examples (nearest in embedding space). `g`: the skim's best 8K + the 8K nearest
 to the examples, read densely, then 2K by that read's attention. `h`: a second 128K cut, half by the question, half by
@@ -1790,7 +1790,7 @@ fixed, then tested on fresh prompts against `ec2k`, `e_u2k` and `z2k`.
 
 ## Stage R: search twice, then re-read (declared 2026-12-29, before any run; development on seen prompts)
 
-**Method (`modal_rd/hybrid.py`, `modal_rd/keyword.py`).** Two standard searches over the text, keyword (BM25, sentences)
+**Method (`experiments/search/hybrid.py`, `experiments/search/keyword.py`).** Two standard searches over the text, keyword (BM25, sentences)
 and embedding (bge-base, 64-token pieces), then a second keyword search with the 5 heaviest words of what was found.
 Lists are read in turn, one span each, until the budget. The 5 sentences the second search starts from come either from
 the search itself (`prf`, a textbook baseline) or from the model's own attention while it reads the first 4K (`att`).
@@ -1886,11 +1886,11 @@ Cost of stages Q and R today: ~3.0 h of B200, ~$19, $8.5 of it GemFilter at 1M. 
 
 ## Stage S. Following a name to a missing article (2026-12-30)
 
-See [the protocol, results and launch replay](ATLAS.md). On 256 fresh HotpotQA questions over an external archive of 371M tokens, a question-conditioned attention pass found both supporting titles in a two-article final prompt 118 times, versus 99 with the same lexical ranking features alone (paired p = 0.0043). The exact-answer change from 106 to 114 was inconclusive. An eight-article lexical rule got 116 with no attention probe. All jobs stopped at an estimated $2.66 for this round.
+See [the protocol, results and launch replay](../experiments/atlas/ATLAS.md). On 256 fresh HotpotQA questions over an external archive of 371M tokens, a question-conditioned attention pass found both supporting titles in a two-article final prompt 118 times, versus 99 with the same lexical ranking features alone (paired p = 0.0043). The exact-answer change from 106 to 114 was inconclusive. An eight-article lexical rule got 116 with no attention probe. All jobs stopped at an estimated $2.66 for this round.
 
 ## Stage T. Sharing the first article (2026-12-30)
 
-[Protocol, paired results and reproduction](ATLAS_T.md) · [Comparison figure](../output/atlas-t.html).
+[Protocol, paired results and reproduction](../experiments/atlas/ATLAS_T.md) · [Comparison figure](figures/atlas-t.html).
 Isolating articles did not beat the matched word rule on 512 new questions. On the next 512, letting
 each article read the first hit recovered 331 supporting pairs versus 318 with isolation (p = 0.0072),
 but only four more exact answers (228 vs 224, p = 0.50). The full probe got 238. The shared probe kept
@@ -1900,7 +1900,7 @@ All eight jobs stopped; estimated Stage T compute $3.94.
 
 ## Stage U. Search or count at 4M (2026-12-30)
 
-[Protocol, results and reproduction](STAGE_U.md) · [Score and timing chart](../output/stage-u.html).
+[Protocol, results and reproduction](../experiments/dual_memory/STAGE_U.md) · [Score and timing chart](figures/stage-u.html).
 On 104 fresh RULER prompts (eight per task), Stage R scored 83.73. Adding
 a word counter raised it to **93.03** and cut mean time from 9.38 to
 7.80 s. The entire gain came from 16 frequency questions. The planned

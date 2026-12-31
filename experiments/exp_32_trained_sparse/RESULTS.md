@@ -538,7 +538,7 @@ Fixed this round:
 
 ## 14. Linear floor and fused RMSNorm (Fir 11691730, H100; stops fusion work)
 
-Files: `benchmarks/exp_32_trained_sparse/linear_floor.json`, `fused_norm.json`, `fir_floor_11691730.log`.
+Files: `experiments/exp_32_trained_sparse/results/linear_floor.json`, `fused_norm.json`, `fir_floor_11691730.log`.
 
 **Floor fit** (`bench_linear_floor.py`):
 - An empty kernel costs 0.9-1.3 µs.

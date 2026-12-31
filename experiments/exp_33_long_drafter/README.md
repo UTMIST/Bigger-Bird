@@ -5,7 +5,7 @@ draft cost far below exp 31's self-draft step (5.35 ms per draft forward at 1M).
 proposes, and the target's greedy verify (exp 31's row-invariant kernels) decides every emitted token.
 
 Results: [RESULTS](#results). Code: this directory. Tests: `tests/test_exp33_*.py`. Outputs:
-`benchmarks/exp_33_long_drafter/`.
+`experiments/exp_33_long_drafter/results/`.
 
 ## Design
 
@@ -60,7 +60,7 @@ Results: [RESULTS](#results). Code: this directory. Tests: `tests/test_exp33_*.p
 - **Disjointness**:
   - Train and eval use different splits, rows or packages per source (`test_train_eval_pools_disjoint`).
   - Nothing under `eval/` is used: RULER, LongBench-v2, NoLiMa, LRA and IMDB.
-  - The NIAH / facts haystack is excluded. That is RULER's noise and essay fillers, used by `modal_rd/niah.py` and
+  - The NIAH / facts haystack is excluded. That is RULER's noise and essay fillers, used by `bigger_bird/eval/niah.py` and
     `eval_facts.py`, plus the exp 21 facts needle templates. Any document containing one of these strings is dropped
     (`FORBIDDEN`, `test_forbidden_haystack_text_is_dropped`, `test_ruler_fillers_are_in_forbidden_list`).
   - No exp 21 facts seed or template is used. The exp 21 1M facts prompts are never touched.
@@ -102,7 +102,7 @@ Results: [RESULTS](#results). Code: this directory. Tests: `tests/test_exp33_*.p
 
 ## Results
 
-Files: `benchmarks/exp_33_long_drafter/v2/` and `logs/` (Fir job logs).
+Files: `experiments/exp_33_long_drafter/results/v2/` and `logs/` (Fir job logs).
 - Eval v2 log: `evalv2_log.json`.
 - Offline acceptance: `accept_v2.json`, `accept_soft.json`.
 - Microbenches: `bench_zs.json`, `bench_dflash.json`.
@@ -466,7 +466,7 @@ finite memory, so the bug didn't show there.
 
 ### Adaptive-depth trees (Neon's `dyn_tree.py`, reproduced; fused `AdaptiveTree`)
 
-Neon's offline study (`benchmarks/exp_33_long_drafter/DYN_TREE.md`, Fir CPU job 11814082) found that one change wins:
+Neon's offline study (`experiments/exp_33_long_drafter/results/DYN_TREE.md`, Fir CPU job 11814082) found that one change wins:
 adaptive depth. The arm is `beam_k8_maxp0.20_D15_T15`: a width-8 beam that keeps expanding up to depth 15. After each
 level d ≥ 2 it stops if either holds:
 - no next beam beats the 15th-ranked candidate so far. This is exact branch and bound: no descendant could enter

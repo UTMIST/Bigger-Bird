@@ -1,6 +1,6 @@
 # Exp 21 and long-context decode: summary
 
-Nemotron-UltraLong-8B-1M (`BB_MODEL=nemotron`), Modal H100 80 GB, Oct 30–31 2026. Details and raw numbers: `README.md` (this folder), `benchmarks/exp_21_kascade/phase4/` and `phase5/`.
+Nemotron-UltraLong-8B-1M (`BB_MODEL=nemotron`), Modal H100 80 GB, Oct 30–31 2026. Details and raw numbers: `README.md` (this folder), `experiments/exp_21_kascade/results/phase4/` and `phase5/`.
 
 ## Which option to use
 
@@ -38,13 +38,13 @@ All timings on the H100 unless noted. The decode, CUDA-graph, FP8 and residual c
 
 | Change | What it does | Result |
 |---|---|---|
-| CUDA-graph decode (`modal_rd/graph_decode.py`) | Captures one decode step once, replays it per token (no Python or launch overhead) | v3 at 128K: 25.5 → 15.1 ms/token (1.7×); same tokens as HF `generate` |
-| Split-K decode attention (`kernels/bigger_bird_decode.py`) | One query over sink + window + routed keys, read in place; dense mode = flash-decoding | Sparse mode per layer: 0.029 vs 0.181 ms dense at 128K (6×), 0.028 vs 0.695 ms at 512K (24×). Dense mode on par with SDPA (3080) |
-| Fused anchor routing (`kernels/bigger_bird_route.py`) | Scores the 4 query heads of a KV head in one pass, reading each key once | 1.9× faster than PyTorch routing (3080, 128K); exp 21 graphed 11.0 → 10.3 ms/token |
-| Weight-only FP8 (`modal_rd/fp8.py`, `kernels/fp8_gemv.py`) | FP8 weights, FP8 GEMV for decode | Weights 16 → 9.9 GB, −2.6 ms/token; v3 at 128K 15.1 → 12.5 ms/token; needle 30/30 |
-| In-place residual adds (`modal_rd/inplace_residual.py`) | Exact; avoids a copy of the hidden states per layer | ~2 GB less prefill peak at 128K (~16 GB est. at 1M) |
+| CUDA-graph decode (`bigger_bird/attention/graph_decode.py`) | Captures one decode step once, replays it per token (no Python or launch overhead) | v3 at 128K: 25.5 → 15.1 ms/token (1.7×); same tokens as HF `generate` |
+| Split-K decode attention (`bigger_bird/kernels/bigger_bird_decode.py`) | One query over sink + window + routed keys, read in place; dense mode = flash-decoding | Sparse mode per layer: 0.029 vs 0.181 ms dense at 128K (6×), 0.028 vs 0.695 ms at 512K (24×). Dense mode on par with SDPA (3080) |
+| Fused anchor routing (`bigger_bird/kernels/bigger_bird_route.py`) | Scores the 4 query heads of a KV head in one pass, reading each key once | 1.9× faster than PyTorch routing (3080, 128K); exp 21 graphed 11.0 → 10.3 ms/token |
+| Weight-only FP8 (`bigger_bird/runtime/fp8.py`, `bigger_bird/kernels/fp8_gemv.py`) | FP8 weights, FP8 GEMV for decode | Weights 16 → 9.9 GB, −2.6 ms/token; v3 at 128K 15.1 → 12.5 ms/token; needle 30/30 |
+| In-place residual adds (`bigger_bird/runtime/inplace_residual.py`) | Exact; avoids a copy of the hidden states per layer | ~2 GB less prefill peak at 128K (~16 GB est. at 1M) |
 | Graph buffers sized from the kept cache | With eviction, decode buffers hold only the kept tokens | v3 + eviction at 128K: peak 41 → 32.6 GB |
-| Compressed-cache decode (`kernels/turbo_decode.py`) | Fused 4-bit decode: rotate the query once, decode codes in registers, un-rotate the output once | Per layer at 1M: optimal codebook 3.11 → 2.92 ms after tuning; evenly spaced codebook 1.26 → 0.98 ms (decode folded out of the inner loop: the tiles multiply raw codes, offset/step/norms applied per key) vs BF16 SDPA 1.38 ms, with a 4× smaller cache. At 128K: 0.43 / 0.17 vs 0.18 ms |
+| Compressed-cache decode (`bigger_bird/kernels/turbo_decode.py`) | Fused 4-bit decode: rotate the query once, decode codes in registers, un-rotate the output once | Per layer at 1M: optimal codebook 3.11 → 2.92 ms after tuning; evenly spaced codebook 1.26 → 0.98 ms (decode folded out of the inner loop: the tiles multiply raw codes, offset/step/norms applied per key) vs BF16 SDPA 1.38 ms, with a 4× smaller cache. At 128K: 0.43 / 0.17 vs 0.18 ms |
 
 End to end at 128K (graphs + FP8): v3 12.5, v3 + eviction 8.8, exp 21 7.7 ms/token, all with the same answers.
 
@@ -71,7 +71,7 @@ the kernel's structure (4 query heads padded to 16 rows for tensor cores), not t
 
 ## Defaults (Nov 3 2026)
 - Eviction at ~1M keeps 64K routed keys per KV head (`eval_facts.py --keep`, `h100_plan.py` `evict_1m`); ~128K keeps 16K (`MEMORY_DEFAULTS.md`).
-- The compressed cache uses the evenly spaced codebook (`modal_rd/turbo_kv.py`, 1M facts 91 vs 92, same within noise, 3× faster kernel); Lloyd-Max with `uniform=False` / `eval_facts.py --lloyd`.
+- The compressed cache uses the evenly spaced codebook (`bigger_bird/attention/turbo_kv.py`, 1M facts 91 vs 92, same within noise, 3× faster kernel); Lloyd-Max with `uniform=False` / `eval_facts.py --lloyd`.
 
 ## Next steps (parked)
 - Compressed-cache kernel: restructure it so the tensor-core padding is not wasted (e.g. one block over several KV heads, or a non-tensor-core inner product with better reuse). More splits did not help on the 3080; untested on the H100.

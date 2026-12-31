@@ -6,7 +6,7 @@
 
 Does a LoRA adapter trained under the sparse mask beat a dense-trained adapter **when both use that same sparse mask at inference**? Keep the untrained checkpoint as a third control. Run each under dense inference too, to measure any cost of specialization.
 
-Bigger Bird-B changes the routing unit, query source, window and exact-tail behavior. It belongs in the paper as a causal, block-routed variant. The current [v3 router](../modal_rd/attention.py) selects columns using queries at the end of a prompt. A causal mask on the selected keys alone cannot prevent earlier training predictions from learning which columns later queries selected. Keep v3 as a prompt-level inference control. For teacher-forced perplexity, require a prefix-causal route at every position.
+Bigger Bird-B changes the routing unit, query source, window and exact-tail behavior. It belongs in the paper as a causal, block-routed variant. The current [v3 router](../bigger_bird/attention/attention.py) selects columns using queries at the end of a prompt. A causal mask on the selected keys alone cannot prevent earlier training predictions from learning which columns later queries selected. Keep v3 as a prompt-level inference control. For teacher-forced perplexity, require a prefix-causal route at every position.
 
 The [Exp 32 autograd function](../experiments/exp_32_trained_sparse/train_gates.py) differentiates a live suffix against a frozen prefix. Here every selected earlier K/V needs its gradient from later queries, including across GQA groups. Compare those gradients to a small independent PyTorch implementation.
 
@@ -16,7 +16,7 @@ The [Exp 32 autograd function](../experiments/exp_32_trained_sparse/train_gates.
 2. **Mima, suggested split.** Build the fixed-16 FlexAttention mask and attention benchmark against that reference. Keep the schema identical for dense, full-budget and sparse calls. Compare dQ, dK and dV on the same saved routes. Then profile router, mask creation, forward, backward and checkpoint recomputation together.
 3. **Together.** Run the no-training comparison and a short dense versus fixed-16 LoRA trial. Freeze settings before opening held-out test data. Use the same initial adapters, trainable norms, tokens, order and update schedule. Call this LoRA plus trainable norms. Verify frozen weights, nonzero gradients after initialization, loss masking and checkpoint resume.
 
-Hardware and model choice can follow the proposal. The [registry](../modal_rd/model_config.py) pins the UltraLong 1M checkpoint under `BB_MODEL=nemotron`. Record the GPU, PyTorch build, actual attention backend and tokenizer revision with each result.
+Hardware and model choice can follow the proposal. The [registry](../bigger_bird/runtime/model_config.py) pins the UltraLong 1M checkpoint under `BB_MODEL=nemotron`. Record the GPU, PyTorch build, actual attention backend and tokenizer revision with each result.
 
 ## Fix these points before coding the sweep
 

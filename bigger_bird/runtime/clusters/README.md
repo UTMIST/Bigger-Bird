@@ -1,6 +1,6 @@
 # Running the exp 31 jobs on Fir, Rorqual and Nibi
 
-The sbatch files in `scripts/fir/` run unchanged on all three Alliance clusters, as long as each cluster has the same
+The [Exp 31 launchers](../../../experiments/exp_31_fast_spec/scripts/) and [shared Fir jobs](../fir/) run unchanged on all three Alliance clusters, as long as each cluster has the same
 layout under your scratch directory. `<scratch>` below is `/scratch/<user>`. The sbatch files spell that path out,
 so edit it if your user name differs.
 
@@ -32,9 +32,9 @@ so edit it if your user name differs.
 | `<scratch>/utmist-bigger-bird` | working tree; submit from here (the sbatch uses `SLURM_SUBMIT_DIR`) | `rsync -az --exclude .git --exclude __pycache__ ./ <host>:<scratch>/utmist-bigger-bird/` from the Mac |
 | `<scratch>/models/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct` | target model, 30 GB | `hf download nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct --local-dir ...` on the login node: under a minute on Rorqual and Nibi |
 | `<scratch>/results/exp_33/ckpt/final` | exp 33 drafter, 811 MB | stream it from a cluster that has it: `ssh a 'tar -C <dir> -cf - final' \| ssh b 'tar -C <dir> -xf -'` |
-| `benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_5_25_10.pt` (in the repo copy) | 1M facts gate prompts, 137 MB, not in git | stream it the same way and check its md5 |
+| `experiments/exp_21_kascade/results/phase5/prompts_mk1_4848732_5_25_10.pt` (in the repo copy) | 1M facts gate prompts, 137 MB, not in git | stream it the same way and check its md5 |
 | `<scratch>/data/exp33` (`EXP33_DATA`) | exp 33 source documents. The eval split is enough for the bench and facts-dev prompts: pg19 `data/test-*`, arxiv and govreport `document/test-*`, and wikipedia `20231101.en/train-00000-*`, 548 MB in total | stream those files from Fir and check their md5s. **Without them, exp 33's `eval_plan_v2` silently skips every source but code**: Rorqual once built a bench prompt set with 1 of 6 documents per length, and the jobs ran on it. `bench_honest` and `facts_dev` now refuse a set with fewer than 6 documents per length. `HF_HOME` (`<scratch>/hf_cache`) is not needed: the jobs run offline from local paths |
-| `benchmarks/exp_31_fast_spec/prompts/honest_*evalv2.pt` (in the repo copy) | built bench prompt sets, 42 MB each, not in git | copy them from Fir rather than rebuilding, so every cluster times the same prompts (check the md5s) |
+| `experiments/exp_31_fast_spec/results/prompts/honest_*evalv2.pt` (in the repo copy) | built bench prompt sets, 42 MB each, not in git | copy them from Fir rather than rebuilding, so every cluster times the same prompts (check the md5s) |
 | `<scratch>/cache/exp31_prefill` | prefill cache (`BB_PREFILL_CACHE`) | built by the jobs; about 31 GB per 1M prompt, so never copied between clusters |
 | `<scratch>/logs`, `<scratch>/results/exp_31` | job logs, results | `mkdir -p` |
 | `~/.cache/torch_extensions/py312_cu132` | compiled `load_inline` kernels | rebuilt on first use; copying them saves a few minutes of GPU time |

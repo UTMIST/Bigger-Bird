@@ -167,10 +167,10 @@ ms/token, shown as per-prompt mean / token-weighted mean (exp 34's `compare.py` 
 | Item | Location |
 |---|---|
 | Full run log and per-section results | `experiments/exp_31_fast_spec/HANDOFF.md` |
-| Rorqual timing runs and logs | `benchmarks/exp_31_fast_spec/stack/v4_rorqual/`, `benchmarks/exp_31_fast_spec/stack/v5_bestplain_rorqual/` |
-| Facts test runs | `benchmarks/exp_31_fast_spec/gate_stack/` (`v3_capfix` Fir, `v4_rorqual`, `v5_lsfx_rorqual`) |
+| Rorqual timing runs and logs | `experiments/exp_31_fast_spec/results/stack/v4_rorqual/`, `experiments/exp_31_fast_spec/results/stack/v5_bestplain_rorqual/` |
+| Facts test runs | `experiments/exp_31_fast_spec/results/gate_stack/` (`v3_capfix` Fir, `v4_rorqual`, `v5_lsfx_rorqual`) |
 | Drafter | `experiments/exp_33_long_drafter/README.md` |
-| Baselines | `benchmarks/exp_34_vllm_baseline/compare_*.json` |
-| DFlash negative result | `experiments/exp_35_dflash_ft/README.md`, `benchmarks/exp_35_dflash_ft/` |
+| Baselines | `experiments/exp_34_vllm_baseline/results/compare_*.json` |
+| DFlash negative result | `experiments/exp_35_dflash_ft/README.md`, `experiments/exp_35_dflash_ft/results/` |
 | Prior-art map | `experiments/PRIOR_ART.md` |
-| Cluster setup | `scripts/fir/README.md` (Fir), `scripts/clusters/README.md` (Fir / Rorqual / Nibi differences) |
+| Cluster setup | `bigger_bird/runtime/fir/README.md` (Fir), `bigger_bird/runtime/clusters/README.md` (Fir / Rorqual / Nibi differences) |

@@ -61,20 +61,20 @@ Benchmark job 4055569 completed successfully with exit 0. Final check job 405604
 
 ## Files and reproduction
 
-Main code: `kernels/bigger_bird_flash.py`, `kernels/bigger_bird_routing.py`, and `experiments/exp_19_bigger_bird_flash/`. Experiment 19 is registered in the existing generative runner. That legacy runner retains uncached generation and reduced-label scoring; use the new paired runner for the comparisons reported here.
+Main code: `bigger_bird/kernels/bigger_bird_flash.py`, `bigger_bird/kernels/bigger_bird_routing.py`, and `experiments/exp_19_bigger_bird_flash/`. Experiment 19 is registered in the existing generative runner. That legacy runner retains uncached generation and reduced-label scoring; use the new paired runner for the comparisons reported here.
 
 ```bash
 cd /home/thomas7/projects/def-guerzhoy/thomas7/utmist-bigger-bird
-sbatch scripts/run_bigger_bird_smoke.sbatch
+sbatch archive/scripts/run_bigger_bird_smoke.sbatch
 ```
 
 A five-minute numerical/cache check is available separately:
 
 ```bash
-sbatch scripts/run_bigger_bird_checks.sbatch
+sbatch archive/scripts/run_bigger_bird_checks.sbatch
 ```
 
-Remote raw results: `benchmarks/bigger_bird_flash/`. Local copies next to this report: [model smoke](smoke_fused_cached.json), [attention timings](microbench_fused64.json), [tile-32 comparison](microbench_fused32.json), and [earlier cached smoke](smoke_cached.json).
+Remote raw results: `archive/benchmarks/bigger_bird_flash/`. Local copies next to this report: [model smoke](smoke_fused_cached.json), [attention timings](microbench_fused64.json), [tile-32 comparison](microbench_fused32.json), and [earlier cached smoke](smoke_cached.json).
 
 ## Next work suggested by the evidence
 

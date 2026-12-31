@@ -102,16 +102,16 @@ The [results directory](results/atlas_20261230/) contains raw records as lossles
 Run these commands from the repository root to check the saved data without cloud jobs.
 
 ```sh
-D=modal_rd/results/atlas_20261230
-python3 -m modal_rd.atlas_report "$D" --round
-python3 -m modal_rd.atlas_report "$D/s2fresh" --breakdown
-python3 -m modal_rd.atlas_report "$D/s1p"
-python3 -m modal_rd.atlas_report "$D/s2p"
-python3 -m modal_rd.atlas_demo --check
+D=experiments/atlas/results/atlas_20261230
+python3 -m experiments.atlas.atlas_report "$D" --round
+python3 -m experiments.atlas.atlas_report "$D/s2fresh" --breakdown
+python3 -m experiments.atlas.atlas_report "$D/s1p"
+python3 -m experiments.atlas.atlas_report "$D/s2p"
+python3 -m experiments.atlas.atlas_demo --check
 python3 -m pytest -q tests/test_atlas.py
 ```
 
-Open the [standalone replay](atlas_demo.html) offline. To record a fresh video, use `python3 -m modal_rd.atlas_demo --check --record new-replay.mp4` with Playwright, Chrome and ffmpeg available. The recorder refuses to overwrite an existing output.
+Open the [standalone replay](atlas_demo.html) offline. To record a fresh video, use `python3 -m experiments.atlas.atlas_demo --check --record new-replay.mp4` with Playwright, Chrome and ffmpeg available. The recorder refuses to overwrite an existing output.
 
 The following commands reproduce the experiment on the UTMIST workspace, using unique output names and existing model weights. They incur compute costs. The CPU step builds an in-memory index and saves candidate sets for the requested questions on `bb-vol`. A new question needs the index rebuilt or a worker that retains it. The original export attempted 416 rows, of which only the first 320 are needed here. To repeat only the model runs, set `index=wiki_s1` and skip both CPU commands.
 
@@ -121,18 +121,18 @@ export BB_MEMORY_MB=32768
 unset BB_SPAWN
 prefix=atlas_$(date +%Y%m%d_%H%M%S)
 index=${prefix}_index
-BB_GPU=none modal run --detach modal_rd/app.py::run_cpu --module modal_rd.atlas_index \
+BB_GPU=none modal run --detach bigger_bird/runtime/app.py::run_cpu --module experiments.atlas.atlas_index \
   --args "--tag $index --count 320"
-BB_GPU=none modal run --detach modal_rd/app.py::run_cpu --module modal_rd.atlas_scale \
+BB_GPU=none modal run --detach bigger_bird/runtime/app.py::run_cpu --module experiments.atlas.atlas_scale \
   --args "--tag ${prefix}_scale --index $index --count 16"
 export BB_GPU=B200
-modal run --detach modal_rd/app.py --module modal_rd.atlas \
+modal run --detach bigger_bird/runtime/app.py --module experiments.atlas.atlas \
   --args "--index $index --tag ${prefix}_s1p --start 0 --count 64 --hard-seconds 215"
-modal run --detach modal_rd/app.py --module modal_rd.atlas \
+modal run --detach bigger_bird/runtime/app.py --module experiments.atlas.atlas \
   --args "--index $index --tag ${prefix}_s2p --pair --start 0 --count 64 --arms bm2,text2,guided2 --hard-seconds 210"
-modal run --detach modal_rd/app.py --module modal_rd.atlas \
+modal run --detach bigger_bird/runtime/app.py --module experiments.atlas.atlas \
   --args "--index $index --tag ${prefix}_s2fresh --pair --start 64 --count 256 --hard-seconds 540"
-modal run --detach modal_rd/app.py --module modal_rd.atlas_intervention \
+modal run --detach bigger_bird/runtime/app.py --module experiments.atlas.atlas_intervention \
   --args "--index $index --source ${prefix}_s2p --tag ${prefix}_s2edit --start 0 --count 64 --neutral-count 256 --hard-seconds 200"
 ```
 
@@ -151,4 +151,4 @@ The initial seven-way batch shared work. For separate latency measurements, [atl
 | Word matching, 8 | 147.7 | 262.2 | 168.3 |
 | BM25 top 32 | 194.8 | 310.4 | 231.5 |
 
-All 288 selected article lists matched the earlier evaluation. Five decoded strings differed from the batched run, including one for attention. The probe ran on 29 questions. Its median paired preparation overhead vs word matching was 66 ms on those questions. The 19 questions that skipped the probe took a median of 58 ms total after candidate retrieval. Stage S finished ahead of BM25 top 32 in 39/48 cases and eight-article word matching in 28/48. The initial search and expansion on the original CPU worker took a median 640 ms for these questions, measured separately. There is no live end-to-end measurement. [Raw timings](results/atlas_20261230/s2time1/latency.json) · [Chart](../output/atlas-speed.html). Additional compute estimated at $0.24 using the full 108-second app lifetime. App stopped.
+All 288 selected article lists matched the earlier evaluation. Five decoded strings differed from the batched run, including one for attention. The probe ran on 29 questions. Its median paired preparation overhead vs word matching was 66 ms on those questions. The 19 questions that skipped the probe took a median of 58 ms total after candidate retrieval. Stage S finished ahead of BM25 top 32 in 39/48 cases and eight-article word matching in 28/48. The initial search and expansion on the original CPU worker took a median 640 ms for these questions, measured separately. There is no live end-to-end measurement. [Raw timings](results/atlas_20261230/s2time1/latency.json) · [Chart](../../docs/figures/atlas-speed.html). Additional compute estimated at $0.24 using the full 108-second app lifetime. App stopped.

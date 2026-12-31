@@ -717,7 +717,7 @@
 //   kind: hero | section | num | photo | img | timeline | readlist | team | partners | bento | results | pilot | (default: one sentence)
 //   vis:  a visual that stays fixed in the middle while `say` changes at the bottom (see VIS below)
 //   say = the one sentence on screen; sub = optional small line under it.
-const F = "../figures/", A = "assets/";
+const F = "../../experiments/prefill/figures/", A = "assets/";
 const S = [
   {kind: "hero", corner: true},
   {kind: "hero", say: "An LLM that can scale efficiently to longer context windows.", corner: true},
@@ -776,7 +776,7 @@ const S = [
   {vis: "tail256", say: "Exact tail · the final 256 query rows read their full causal past.", sub: "A 16 × 16 group of query rows · earlier-layer K/V states still reflect sparse attention."},
   {vis: "prefixroute", say: "The route uses the prompt's final 64 queries.", sub: "It can change when more tokens arrive, so this is not prefix-invariant streaming attention."},
   {vis: "bound", say: "With fixed budgets, attention-score work is linear in context length.", sub: "At 131,072 tokens: dense ≈8.59B pairs · Bigger Bird ≤2.26B per head/layer; not an accuracy guarantee."},
-  // GPU kernel slides: skeleton only, content TODO. Code: kernels/bigger_bird_flash.py (called from modal_rd/attention.py).
+  // GPU kernel slides: skeleton only, content TODO. Code: bigger_bird/kernels/bigger_bird_flash.py (called from bigger_bird/attention/attention.py).
   {kind: "section", say: '<span class="secnum">PART 6 · TBD</span>The GPU kernel'},
   {vis: "kgrid", step: 0, say: "FlashAttention: Computes exact attention without writing the full matrix to memory.", sub: "for causal attention, each query attends to itself and earlier keys. FlashAttention avoids materializing the full attention matrix, but still has quadratic arithmetic complexity."},
   {vis: "kgrid", step: 1, say: "Bigger Bird attends to nearby and selected distant keys.", sub: "Each query attends to the first 64 tokens, up to 16K recent tokens, and 512 routed positions. The final 256 queries instead use full causal attention."},

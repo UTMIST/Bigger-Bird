@@ -1,6 +1,6 @@
 # Stage U: can a sparse reader handle both lookup and counting at 4M?
 
-[Paired scores and timing](../output/stage-u.html) · [All benchmarks](../output/bigger-bird-benchmarks.html) · [Reproduce](#reproduction-and-spend)
+[Paired scores and timing](../../docs/figures/stage-u.html) · [All benchmarks](../../docs/figures/bigger-bird-benchmarks.html) · [Reproduce](#reproduction-and-spend)
 
 **Keep Stage R with a count tool. Drop the extra loop for this workload.**
 On 104 fresh prompts the planned combination scored 92.07 against 83.73 for
@@ -172,8 +172,8 @@ Run locally from the repository root. The two validation shards, the two
 smoke checks and the earlier QA records are already on disk.
 
 ```sh
-python3 -m modal_rd.stage_u_report --chart output/stage-u.html
-python3 -m modal_rd.benchmark_visual
+python3 -m experiments.dual_memory.stage_u_report --chart docs/figures/stage-u.html
+python3 -m experiments.benchmark_visual
 python3 -m pytest -q tests/test_dual_memory.py
 ```
 
@@ -196,15 +196,15 @@ partial export, pass `--tasks` with only the missing task names.
 
 ```sh
 export MODAL_PROFILE=utmist-infrastructure MODAL_ENVIRONMENT=bigger-bird
-# modal run modal_rd/ruler_data.py --tokens 4194304 --samples 8 --chunk-idx 200
+# modal run bigger_bird/eval/ruler_data.py --tokens 4194304 --samples 8 --chunk-idx 200
 export BB_MODEL=nemotron4m BB_GPU=B200
-modal run modal_rd/app.py --module modal_rd.stage_u_run --args "--tag new_a --start 0 --count 4 --hard-seconds 1400"
-modal run modal_rd/app.py --module modal_rd.stage_u_run --args "--tag new_b --start 4 --count 4 --hard-seconds 1400"
+modal run bigger_bird/runtime/app.py --module experiments.dual_memory.stage_u_run --args "--tag new_a --start 0 --count 4 --hard-seconds 1400"
+modal run bigger_bird/runtime/app.py --module experiments.dual_memory.stage_u_run --args "--tag new_b --start 4 --count 4 --hard-seconds 1400"
 ```
 
 Each tag writes `/vol/results/stage_u/<tag>/results.json.gz`. Keep the
 original validation files intact. To check a rerun, put its two files in a
-separate directory under `modal_rd/results` as `validation_a.json.gz` and
+separate directory under `experiments/prefill/results` as `validation_a.json.gz` and
 `validation_b.json.gz`, copy the frozen `smoke_frame.json.gz` there and
 pass that directory to the report with `--root`.
 

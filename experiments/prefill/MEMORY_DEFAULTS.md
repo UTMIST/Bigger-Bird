@@ -2,7 +2,7 @@
 
 Decision for the merged sparse-prefill memory stack (#17 A → #18 B → #19 C `kv_evict` → #21 D `--kv-int8`),
 plus the exact memory savers added in this PR. All numbers: one **A100-SXM4-40GB**, torch 2.13.0, triton 3.7.1,
-transformers 5.15.1, R1-Distill-Llama-8B BF16, `modal_rd.eval_niah`, `--warm first`, 2026-10-12.
+transformers 5.15.1, R1-Distill-Llama-8B BF16, `bigger_bird.eval.eval_niah`, `--warm first`, 2026-10-12.
 
 ## Decision
 
@@ -23,7 +23,7 @@ transformers 5.15.1, R1-Distill-Llama-8B BF16, `modal_rd.eval_niah`, `--warm fir
 Local (A100/H100, model under `$SCRATCH/models`):
 
 ```bash
-python -m modal_rd.eval_niah --arm vs \
+python -m bigger_bird.eval.eval_niah --arm vs \
   --attn '{"sink":64,"window":16384,"vertical":512,"exact_tail":256,"kv_evict":true,"evict_pool":8,"evict_keep":16384}' \
   --mlp-chunk 8192 --cpu-embed --inplace-residual --bytes 512000 --n 10 --tag default_127k
 ```
@@ -31,7 +31,7 @@ python -m modal_rd.eval_niah --arm vs \
 Modal:
 
 ```bash
-modal run modal_rd/app.py --module modal_rd.eval_niah --args "--arm vs --attn '{\"sink\":64,\"window\":16384,\"vertical\":512,\"exact_tail\":256,\"kv_evict\":true,\"evict_pool\":8,\"evict_keep\":16384}' --mlp-chunk 8192 --cpu-embed --inplace-residual --bytes 512000 --n 10 --tag default_127k"
+modal run bigger_bird/runtime/app.py --module bigger_bird.eval.eval_niah --args "--arm vs --attn '{\"sink\":64,\"window\":16384,\"vertical\":512,\"exact_tail\":256,\"kv_evict\":true,\"evict_pool\":8,\"evict_keep\":16384}' --mlp-chunk 8192 --cpu-embed --inplace-residual --bytes 512000 --n 10 --tag default_127k"
 ```
 
 Memory-first variant (only if the default does not fit): add `--kv-int8`.
@@ -79,7 +79,7 @@ The dense baselines and the multikey_3 / multivalue no-eviction runs were stoppe
 claiming anything about multi-needle accuracy at 127K:
 
 ```bash
-python -m modal_rd.eval_niah --arm dense_rd --mlp-chunk 8192 --cpu-embed --task niah_multiquery --bytes 619000 --n 10 --depths 0.5 --max-new 64 --tag dense_mq_125k
+python -m bigger_bird.eval.eval_niah --arm dense_rd --mlp-chunk 8192 --cpu-embed --task niah_multiquery --bytes 619000 --n 10 --depths 0.5 --max-new 64 --tag dense_mq_125k
 ```
 
 (`dense_rd` now fits at ~125K on 40 GB thanks to the savers below; `niah_multikey_3` needs `--bytes 386000 --max-new 40`
@@ -115,13 +115,13 @@ Profiling the allocator trace at the 65K T1 + INT8 peak showed ~5.7 GB of non-we
 | **peak allocated** | **21.74 GB** | **20.21 GB** |
 | peak reserved (what `nvidia-smi` shows) | 23.87 GB | 21.06 GB |
 
-1. **In-place RoPE** (`modal_rd/attention.py: rope_inplace`): RoPE is applied to Q/K in place, 8192 positions at a
+1. **In-place RoPE** (`bigger_bird/attention/attention.py: rope_inplace`): RoPE is applied to Q/K in place, 8192 positions at a
    time. Position-wise, so bit-identical to HF's `apply_rotary_pos_emb`, without its 3–4 full-size copies of Q.
    Always on in `RDAttention` (both `vs` and `dense_rd`); falls back to the HF op when autograd is recording.
 2. **Chunked RMSNorm** (`--mlp-chunk` now also wraps `input_layernorm`, `post_attention_layernorm` and the final
    norm): LlamaRMSNorm upcasts the whole `[n, 4096]` input to FP32 twice (~1.1 GB each at 65K). Row-wise, so
    bit-identical. `install_chunked_mlp(model, chunk, norms=False)` keeps the old MLP-only behaviour.
-3. **CPU embedding table** (`--cpu-embed`, `modal_rd/cpu_embed.py`): the 1.05 GB `[128256, 4096]` table stays in
+3. **CPU embedding table** (`--cpu-embed`, `bigger_bird/runtime/cpu_embed.py`): the 1.05 GB `[128256, 4096]` table stays in
    pinned CPU memory; prefill copies n rows, decode one. Bit-identical. Lookup uses `F.embedding`: BF16 advanced
    indexing on CPU took 6 ms per decode step, `F.embedding` takes 0.09 ms (GPU table: 0.04 ms). Prefill pays ~0.13 s
    at 65K (~2%).
@@ -139,8 +139,8 @@ Profiling the allocator trace at the 65K T1 + INT8 peak showed ~5.7 GB of non-we
 
 One Trillium H100 80GB, torch 2.14.1, triton 3.6.0, transformers 5.18.0, Slurm job 1488851. Frozen config: the default
 attention config above with eviction, `--mlp-chunk 8192 --cpu-embed`, `--bytes 512000` (127,658 tokens), depth .5, n=3,
-`--warm none`. `modal_rd/mem_ablation.py` rebuilds the earlier code states by patching the current code from outside,
-so every row runs the same source and prompts (`sbatch --partition=debug scripts/mem_ablation_trillium.sbatch`).
+`--warm none`. `experiments/prefill/mem_ablation.py` rebuilds the earlier code states by patching the current code from outside,
+so every row runs the same source and prompts (`sbatch --partition=debug experiments/prefill/mem_ablation_trillium.sbatch`).
 
 | Code state | peak allocated | Δ |
 |---|---:|---:|
@@ -165,13 +165,13 @@ get exact numbers.
 
 ## Further memory improvements
 
-Done since: item 2 (strided kernel output, PR #24) and items 1 + 3 together as `modal_rd/inplace_residual.py`
+Done since: item 2 (strided kernel output, PR #24) and items 1 + 3 together as `bigger_bird/runtime/inplace_residual.py`
 (`--inplace-residual` in eval_niah and exp 20): residual adds go in place into the layer input, so the embedding
 output is the only residual-stream buffer and HF's extra `inputs_embeds` reference costs nothing. Bit-identical
 (tests/test_inplace_residual.py, and on Nemotron-UltraLong NF4 at ~13K tokens for v3, v3 + eviction and exp 21:
 identical logits and tokens). On that model it removes ~2 `[n, 4096]` BF16 tensors from the prefill peak
 (0.21 GB at 12,959 tokens), i.e. ~2 GB at 127K and ~16 GB at ~1M by linear scaling (not yet measured there). Item 4 (FP8 weights) is being
-tried as `modal_rd/fp8.py` (weight-only).
+tried as `bigger_bird/runtime/fp8.py` (weight-only).
 
 Original list:
 

@@ -21,7 +21,7 @@ step, ~2.5-2.9 ms/token with tree speculation; v3 full cache 12.5 → ~7.9-9.1 a
 
 ## 1. Where the time goes (stock graph decode)
 
-`modal_rd/graph_decode.StaticDecoder` (CUDA graph over HF modules). Per-kernel microbenchmark of one layer at
+`bigger_bird/attention/graph_decode.StaticDecoder` (CUDA graph over HF modules). Per-kernel microbenchmark of one layer at
 Llama-8B shapes, each op captured alone in a CUDA graph, min of 5 trials (`bench_kernels.py`, RTX 3080, 760 GB/s spec):
 
 | One layer, BF16, 32,832 cached tokens | stock | fused |
@@ -62,7 +62,7 @@ Triton folds `.to(bf16).to(fp32)` into neighbouring FMAs, which silently dropped
 round with an opaque `cvt.rn.bf16.f32` instead (`_bf`). Layer-0 K/V are now bit-identical to HF. Logit error vs an
 FP32 reference equals the stock path's (~0.1).
 
-FP8 (`modal_rd.fp8` weights, one scale per row): on GPUs without FP8 hardware (A100, RTX 30xx) the old decode
+FP8 (`bigger_bird.runtime.fp8` weights, one scale per row): on GPUs without FP8 hardware (A100, RTX 30xx) the old decode
 was ALU-bound. `(b & 0x7F) << 7 | (b & 0x80) << 8` reinterpreted as FP16 is exactly value / 256 for every finite
 E4M3 code, subnormals included, and the 256 folds into the row scale. On H100 the hardware conversion is used.
 
@@ -143,7 +143,7 @@ Not run: Modal credits need approval.
 
 **Verdict (Dec 17 2026, 1x H100 on Fir, BF16, v3 + eviction, 3 prompts per length, 256 new tokens):** not worth it
 for Bigger Bird's long-context target, so it stays off by default. Tokens per verify step (totals over prompts;
-results and log in `benchmarks/exp_22_decode_speed/fir_h100/`):
+results and log in `experiments/exp_22_decode_speed/results/fir_h100/`):
 
 | Context | TR + PLD | EAGLE-3 | Hybrid | EAGLE-3, drafter KV capped at 2048 | Hybrid, capped |
 |---|---|---|---|---|---|
@@ -176,7 +176,7 @@ states immediately before layers `(2, L // 2, L - 3)` = `(2, 16, 29)` per SafeAI
 - **CUDA graph + prefill tapping**: when `eagle=None` (default), `TreeDecoder` is unchanged. When `eagle` is passed,
   the target verify pass (including the 3-layer hidden-state copies into `tap_h`) stays captured as one CUDA graph,
   and EAGLE-3 + TR + PLD drafting updates the tree tensors between verify replays. Prefill tapping uses forward
-  pre-hooks (`HiddenStateTap`, streaming through `fc` slices so `modal_rd.inplace_residual` cannot alias and 128K
+  pre-hooks (`HiddenStateTap`, streaming through `fc` slices so `bigger_bird.runtime.inplace_residual` cannot alias and 128K
   prefill does not retain all 32 layers); for `kv_evict=True` with `graph_prefill`, wrap prefill in
   `eagle_prefill_tap(model, eagle)`.
 - **Decision depends on long-context GPU measurement (do not assume 5–6 tok/step)**:
@@ -193,7 +193,7 @@ states immediately before layers `(2, L // 2, L - 3)` = `(2, 16, 29)` per SafeAI
 Run the paired 8K / 32K / 128K acceptance check on Modal H100 (not yet run; requires GPU approval):
 
 ```bash
-modal run modal_rd/app.py --module experiments.exp_22_decode_speed.spec_eagle3_eval \
+modal run bigger_bird/runtime/app.py --module experiments.exp_22_decode_speed.spec_eagle3_eval \
     --args "--lengths 8k,32k,128k --include-short --n-docs 3 --max-new 256 --v3 --evict --verify-lossless --out /vol/results/exp_22_decode_speed/eagle3_accept.json"
 ```
 
@@ -229,9 +229,9 @@ modal run modal_rd/app.py --module experiments.exp_22_decode_speed.spec_eagle3_e
 | `spec_hf_eval.py` | Measured tree acceptance with the real model (HF, NF4) |
 | `spec_eagle3_eval.py` | GPU acceptance benchmark: EAGLE-3 vs Token Recycling + prompt lookup vs Hybrid at 8K / 32K / 128K |
 | `e2e_estimate.py` | 32-layer ms/token table |
-| `benchmarks/exp_22_decode_speed/` | All result JSONs |
+| `experiments/exp_22_decode_speed/results/` | All result JSONs |
 
-Use in the existing harness: `modal_rd.graph_decode.set_decoder_class(FusedDecoder)` (or a `TreeDecoder` factory)
+Use in the existing harness: `bigger_bird.attention.graph_decode.set_decoder_class(FusedDecoder)` (or a `TreeDecoder` factory)
 before `graph_prefill` / `graph_generate`. Default behaviour is unchanged.
 
 ```bash

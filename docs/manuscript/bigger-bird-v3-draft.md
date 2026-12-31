@@ -69,4 +69,4 @@ R1 timings used short warmups, and the resolved upstream R1 weight revision was 
 
 ## Sources
 
-[Final benchmark report](../modal_rd/results/final_bigger_bird_20261101/results-report.md) · [Synthetic results](../modal_rd/RESULTS.md) · [All experiments dashboard](../dashboard.html) · [BigBird](https://arxiv.org/abs/2007.14062) · [MInference](https://arxiv.org/abs/2407.02490) · [SnapKV](https://arxiv.org/abs/2404.14469) · [DeepSeek-V3.2 / DSA](https://arxiv.org/abs/2512.02556) · [LSA](https://arxiv.org/abs/2610.42147) · [ZHA](https://arxiv.org/abs/2610.42112)
+[Final benchmark report](../../experiments/prefill/results/final_bigger_bird_20261101/results-report.md) · [Synthetic results](../../experiments/prefill/RESULTS.md) · [All experiments dashboard](../../archive/dashboard.html) · [BigBird](https://arxiv.org/abs/2007.14062) · [MInference](https://arxiv.org/abs/2407.02490) · [SnapKV](https://arxiv.org/abs/2404.14469) · [DeepSeek-V3.2 / DSA](https://arxiv.org/abs/2512.02556) · [LSA](https://arxiv.org/abs/2610.42147) · [ZHA](https://arxiv.org/abs/2610.42112)

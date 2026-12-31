@@ -127,7 +127,7 @@ Cost model, per decode step:
 
 With the measured g(M) (2.2x the one-row time for 4-16 rows), chains beat trees by 2-6%. With g = 1 (a perfect
 M <= 16 kernel), depth-5/6 trees of 24 nodes win: 6.5 tokens/step, 3.08 ms (FP8, 32.8K) and 4.00 ms (FP8, 131K).
-`benchmarks/exp_26_int4_draft/projection.json` has every candidate.
+`experiments/exp_26_int4_draft/results/projection.json` has every candidate.
 
 \*TR16 in this replay updates its table from emitted positions only and gets 1.57 tokens/step. Exp 22's HF
 measurement, which recycles rejected nodes too, got 1.87 (16 nodes) and 2.16 (24 nodes). With 2.16, TR projects to
@@ -145,11 +145,11 @@ Draft cost dominates: a chain of 6 costs ~13.8 ms of drafter forwards against a 
 
 - `quant.py`: INT4 g128 format, RTN, AWQ scales, clip search.
 - `kernel.py`: Triton W4A16, M = 1-2 CUDA-core path and M >= 3 tensor-core path, optional split-K.
-- `bench.py`: kernel GB/s vs exp 22's BF16 / FP8 GEMVs. Output in `benchmarks/exp_26_int4_draft/bench_3080*.json`.
+- `bench.py`: kernel GB/s vs exp 22's BF16 / FP8 GEMVs. Output in `experiments/exp_26_int4_draft/results/bench_3080*.json`.
 - `spec.py`: reference self-speculative decoder (HF models, chain or tree, own / windowed drafter KV) and
   `make_int4_drafter`.
 - `accept.py`: layer-streamed BF16-target vs INT4-drafter ranks on one 10 GB GPU. Output in
-  `benchmarks/exp_26_int4_draft/ranks.json`.
+  `experiments/exp_26_int4_draft/results/ranks.json`.
 - `sim.py`: exact greedy chain and tree replay from ranks.
 - `project.py`: acceptance tables and the H100 cost model.
 - Tests: `tests/test_exp26_int4_kernel.py` (quantizer on CPU, kernel on CUDA: M = 1-64, odd N, K = 384 and 14336,

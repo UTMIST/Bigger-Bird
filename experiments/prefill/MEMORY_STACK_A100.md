@@ -1,7 +1,7 @@
 # Sparse prefill memory stack (#17 → #18 → #19): A100 validation
 
 Tested 2026-10-11 on one **NVIDIA A100-SXM4-40GB**: torch 2.13.0+cu130, triton 3.7.1, transformers 5.15.1
-(the same versions as `modal_rd/app.py`), model `DeepSeek-R1-Distill-Llama-8B` in BF16.
+(the same versions as `bigger_bird/runtime/app.py`), model `DeepSeek-R1-Distill-Llama-8B` in BF16.
 
 | PR | Branch | Change |
 |---|---|---|
@@ -11,7 +11,7 @@ Tested 2026-10-11 on one **NVIDIA A100-SXM4-40GB**: torch 2.13.0+cu130, triton 3
 
 ## Fixes needed to run on GPU (in A, carried up the stack)
 
-1. **Kernel dispatch.** `modal_rd/attention.py` fell back to the reference kernel only on `ImportError`.
+1. **Kernel dispatch.** `bigger_bird/attention/attention.py` fell back to the reference kernel only on `ImportError`.
    On any machine with Triton installed, CPU or FP32 inputs then raised
    `ValueError: Triton Bigger Bird requires CUDA FP16/BF16`.
    It now picks the kernel at call time: Triton for CUDA FP16/BF16, the pure-PyTorch reference otherwise.
@@ -37,9 +37,9 @@ The allocation test (kernel stubbed, n=2048) shows wrapper allocations falling f
 
 ## GPU checkers
 
-- `modal_rd.kernelcheck`: kernel vs explicit masked softmax up to n=131072 and budget 8192.
+- `experiments.prefill.kernelcheck`: kernel vs explicit masked softmax up to n=131072 and budget 8192.
   Max error ≤ 0.0079 at every size (BF16). **PASS**
-- `modal_rd.selfcheck` with the real model: the full-budget kernel matches SDPA (err 0.0039) and the small budget matches the
+- `experiments.prefill.selfcheck` with the real model: the full-budget kernel matches SDPA (err 0.0039) and the small budget matches the
   masked reference (err 0.0090). On a 15,943-token NIAH prompt, native HF, `dense_rd` and `vs` produce identical greedy
   output. **SELFCHECK_PASS**
 - Grouped kernel at Llama-8B shapes (32 q / 8 kv heads, d=128):
