@@ -216,7 +216,7 @@ def chart(rows):
         return (f'<td><span class="measure"><small>{seconds:.2f} s</small><b>{value:.2f}{mark}</b></span><div class="track">'
                 f'<i style="width:{value:.4f}%;background:var(--{color})"></i></div></td>')
 
-    pairs = [("Feedback search (R)", "r", "r_mem"), ("Full probe control", "full", "full_mem"),
+    pairs = [("Search + Re-read (R)", "r", "r_mem"), ("Full probe control", "full", "full_mem"),
              ("Shared blocks", "shared", "shared_mem"), ("Shared + loop", "loop", "combined")]
     arms = "".join(f'<tr><th>{label}</th>{bar(a, "base")}{bar(b, "count")}</tr>' for label, a, b in pairs)
     groups = [("Needles", TASKS[:8]), ("Variable tracking", ("vt",)), ("Common words", ("cwe",)),

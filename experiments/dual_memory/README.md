@@ -1,6 +1,6 @@
 # The 4M-token test (stage U)
 
-**Question:** does search + re-read (Stage R) still work on fresh 4M-token prompts, and do extra steps help?
+**Question:** does Search + Re-read (Stage R) still work on fresh 4M-token prompts, and do extra steps help?
 
 **Answer:** it scores **83.7 out of 100** in about 9 seconds a prompt, with no task-specific tools. None of the extra steps we tried improved the way it finds passages.
 
@@ -8,7 +8,7 @@
 
 | Reader | All 13 tasks | Without the two word-counting tasks | Mean seconds |
 |---|---:|---:|---:|
-| **Search + re-read (Stage R)** | **83.73** | **92.90** | 9.4 |
+| **Search + Re-read (Stage R)** | **83.73** | **92.90** | 9.4 |
 | + sparse attention while picking passages | 83.41 | 91.76 | 9.4 |
 | + extra search rounds as well | 83.09 | 91.76 | 9.8 |
 | Stage R + a word counter | 93.03 | 92.90 | 7.8 |

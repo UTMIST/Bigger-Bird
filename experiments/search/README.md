@@ -1,4 +1,4 @@
-# Search, then re-read (stages H to R)
+# Search + Re-read, our main method (stages H to R)
 
 **Question:** can the model find the right passages in a huge document, read only those, and answer better than when it reads everything?
 
@@ -15,7 +15,7 @@ The model is a frozen Nemotron 8B. The whole document is indexed, but the model 
 
 ## Results
 
-| Test (fresh prompts) | Search + re-read | Embedding search + yes/no check | Full attention |
+| Test (fresh prompts) | Search + Re-read | Embedding search + check | Full attention |
 |---|---:|---:|---:|
 | BABILong 128K, 80 prompts | **40** | 28 | 28 |
 | BABILong 1M, 80 prompts | **38** | 22 | not run |

@@ -11,17 +11,18 @@ from experiments.dual_memory.stage_u_report import add_full_control, load_valida
 HERE = Path(__file__).resolve().parent
 R = HERE / "atlas" / "results"
 out = HERE.parent / "docs/figures" / "bigger-bird-benchmarks.html"
+# One name per method, the same as in docs/RESEARCH_STATUS.md.
 names = dict(
-    prf16k_u2k="Feedback search + reread",
-    att16k_u2k="Attention search + reread",
-    ke16k_u2k="Single search + reread",
+    prf16k_u2k="Search + Re-read (main method)",
+    att16k_u2k="Search + Re-read, attention picks search 2",
+    ke16k_u2k="Search + Re-read, no second search",
     ke2k="Hybrid search only",
-    ec2k="Embeddings + check",
+    ec2k="Embedding search + check",
     dense="Full attention",
-    e128="Embedding cut to 128K",
-    e_r2k="Last token selection",
-    e_q2k="Question selection",
-    e_u2k="Combined selection",
+    e128="Embedding cut + Bigger Bird v3",
+    e_r2k="Embedding cut + Bigger Bird v3 + Re-read, last token",
+    e_q2k="Embedding cut + Bigger Bird v3 + Re-read, question",
+    e_u2k="Embedding cut + Bigger Bird v3 + Re-read",
     gem1k="GemFilter · 1K",
     gem2k="GemFilter · 2K",
     gem2k_f="GemFilter · 2K + question",
@@ -126,34 +127,34 @@ def panels():
         "RULER · Earlier 4M run",
         "37 prompts · 13 equally weighted tasks",
         {
-            "Combined rankings + loop": earlier_score("uc2k_s"),
-            "Bigger Bird + loop": earlier_score("c2k_s"),
-            "Embeddings + loop": earlier_score("ec2k_s"),
-            "Bigger Bird ranking": earlier_score("m2k_s"),
-            "Embedding ranking": earlier_score("e2k_s"),
-            "16K → 2K reread": earlier_score("z16k_2k"),
-            "Bigger Bird + loop · 256": earlier_score("c2k"),
-            "BM25 + loop · 256": earlier_score("kc2k"),
-            "Embeddings + loop · 256": earlier_score("ec2k"),
-            "Bigger Bird alone": earlier_score("fixed"),
+            "Both rankings + check": earlier_score("uc2k_s"),
+            "Bigger Bird v3 + check": earlier_score("c2k_s"),
+            "Embedding search + check": earlier_score("ec2k_s"),
+            "Bigger Bird v3 ranking, no check": earlier_score("m2k_s"),
+            "Embedding search, no check": earlier_score("e2k_s"),
+            "Bigger Bird v3 + Re-read": earlier_score("z16k_2k"),
+            "Bigger Bird v3 + check · 256": earlier_score("c2k"),
+            "BM25 + check · 256": earlier_score("kc2k"),
+            "Embedding search + check · 256": earlier_score("ec2k"),
+            "Bigger Bird v3 alone": earlier_score("fixed"),
         },
-        "Passage size was 64 tokens unless marked 256. This sample uses different question indices from the overview. Bigger Bird + loop took 130 s and embeddings + loop 5.9 s per prompt.",
+        "Passage size was 64 tokens unless marked 256. This sample uses different question indices from the overview. Bigger Bird v3 + check took 130 s and embedding search + check 5.9 s per prompt.",
         "I.1 · ruler_20261211",
     )
     add(
-        "BABILong · Loop depth",
+        "BABILong · Number of re-reads",
         "128K · 160 fresh prompts · exact answers",
         counts(
             160,
             {
                 "Full attention": 58,
-                "Fixed sparse": 41,
-                "Reread · 16K": 64,
-                "3 passes · 16K → 2K": 77,
-                "4 passes · 16K → 2K → 512": 86,
+                "Bigger Bird v3 alone": 41,
+                "Bigger Bird v3 + Re-read · 16K": 64,
+                "Bigger Bird v3 + Re-read · 16K → 2K": 77,
+                "Bigger Bird v3 + Re-read · 16K → 2K → 512": 86,
             },
         ),
-        "The three-pass method was the planned comparison. The fourth pass was exploratory. The oracle given the reference facts scored 93/160.",
+        "The 16K → 2K version was the planned comparison. The 512 version was exploratory. The oracle given the reference facts scored 93/160.",
         "G.2 + G.4",
     )
 
@@ -168,15 +169,15 @@ def panels():
             **counts(
                 90,
                 {
-                    "Fixed sparse": graded("fixed"),
-                    "Bigger Bird + check": graded("c2k"),
-                    "Embeddings alone": graded("e2k"),
+                    "Bigger Bird v3 alone": graded("fixed"),
+                    "Bigger Bird v3 + check": graded("c2k"),
+                    "Embedding search, no check": graded("e2k"),
                     "BM25": graded("r2k"),
                     "BM25 + check": graded("kc2k"),
-                    "Combined + check": graded("uc2k"),
-                    "3-pass reread": graded("z16k_2k"),
-                    "4-pass reread": graded("z16k_2k_512"),
-                    "5-pass reread": graded("z16k_2k_512_128"),
+                    "Both rankings + check": graded("uc2k"),
+                    "Bigger Bird v3 + Re-read": graded("z16k_2k"),
+                    "Bigger Bird v3 + Re-read · 4 passes": graded("z16k_2k_512"),
+                    "Bigger Bird v3 + Re-read · 5 passes": graded("z16k_2k_512_128"),
                 },
             ),
         ),
@@ -212,15 +213,15 @@ def panels():
         counts(
             16,
             {
-                "Dense reference": 3,
-                "Fixed sparse": 9,
-                "Reread · 16K": 16,
-                "3 passes · 16K → 2K": 16,
-                "4 passes · 16K → 2K → 512": 15,
-                "3 passes · original positions": 11,
+                "Full attention": 3,
+                "Bigger Bird v3 alone": 9,
+                "Bigger Bird v3 + Re-read · 16K": 16,
+                "Bigger Bird v3 + Re-read · 16K → 2K": 16,
+                "Bigger Bird v3 + Re-read · 16K → 2K → 512": 15,
+                "Bigger Bird v3 + Re-read · 16K → 2K, original positions": 11,
             },
         ),
-        "Dense used stored teacher-forced results. BM25 also got 12/12 on a smaller subset. This is one task only.",
+        "Full attention used stored teacher-forced results. BM25 also got 12/12 on a smaller subset. This is one task only.",
         "G.3",
     )
     for label, values, unit, caption in [
@@ -242,7 +243,7 @@ def panels():
             caption,
             dict(
                 zip(
-                    ["Dense FlashAttention", "v3 · 4K window", "v3 · 16K window"],
+                    ["Full attention", "Bigger Bird v3 · 4K window", "Bigger Bird v3 · 16K window"],
                     values,
                 )
             ),
@@ -289,20 +290,20 @@ def panels():
     # Keep this separate from the older 37-prompt column and the poster's historical panels.
     validation = add_full_control(load_validation())
     readers = dict(
-        r="Feedback search (R)",
+        r="Search + Re-read",
         full="Full probe control",
         shared="Shared blocks",
         loop="Shared + loop",
-        r_mem="R + counts",
-        full_mem="Full + counts (post hoc)",
-        shared_mem="Shared + counts",
-        combined="Shared + loop + counts",
+        r_mem="Search + Re-read + word counter",
+        full_mem="Full probe + word counter (post hoc)",
+        shared_mem="Shared + word counter",
+        combined="Shared + loop + word counter",
     )
     add(
-        "RULER · 4M with word counts",
+        "RULER · 4M, and a word counter side test",
         "104 paired prompts · 13 equally weighted tasks · score out of 100",
         {label: 100 * mean(task_means(validation, k).values()) for k, label in readers.items()},
-        "All of the gain for R + counts came from 16 word-frequency prompts. The model chose when to use a counter. The full probe control uses all causal pairs within the same retrieved selection as shared blocks.",
+        "The word counter is a side test, not our method. All of its gain came from 16 word-frequency prompts. The model chose when to use a counter. The full probe control uses all causal pairs within the same retrieved selection as shared blocks.",
         "Stage U · validation A + B",
         "",
     )
