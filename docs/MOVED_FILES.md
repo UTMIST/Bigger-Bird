@@ -47,8 +47,10 @@ Old `python -m modal_rd.NAME` commands still work through a small file, `modal_r
 
 Merge `main` into it. Git follows the renames, so your edits to moved files carry over. Then check two things:
 
-- **New files you added in an old folder.** Git may leave them there or ask you about them. Put them in the new folder.
+- **New files you added in an old folder.** Git moves them to its best guess and reports a `file location` conflict. Check the place, move the file if it is wrong, then `git add` it. New files from `modal_rd/` land in `experiments/prefill/`, which may not be the right study.
 - **New imports and paths you wrote.** Update them using the tables above.
+
+You may also see `directory rename split` messages about old code snapshots. You can ignore those.
 
 ## If you have an existing checkout
 
