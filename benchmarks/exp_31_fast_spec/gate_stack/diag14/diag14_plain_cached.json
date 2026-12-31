@@ -1,0 +1,221 @@
+{
+ "prompts": "/scratch/dwjj/bbdev2/benchmarks/exp_21_kascade/phase5/prompts_mk1_4848732_14_1_1.pt",
+ "arm": "turbo",
+ "arms": [
+  "turbo4u_fastspec_plain"
+ ],
+ "keep": 65536,
+ "kv_bits": 4,
+ "attn": {
+  "sink": 64,
+  "window": 16384,
+  "vertical": 512,
+  "exact_tail": 256
+ },
+ "landmark": null,
+ "spec": {
+  "decoder": "fastspec-plain",
+  "gamma": 0,
+  "n_dfwd": null,
+  "hier_k": 1,
+  "k_ws": 0,
+  "read_kernel": "wg2",
+  "tile_mode": "auto",
+  "tree_sib": 0,
+  "draft_view": "ws",
+  "ev_keep": 0,
+  "residual_tail": false,
+  "linears": "splitk",
+  "drafter": null,
+  "prime_tail": 0,
+  "ext": null
+ },
+ "fp8": true,
+ "quant": "bf16",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "model": {
+  "model_id": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct",
+  "model_path": "/scratch/dwjj/models/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct",
+  "requested_revision": "fa3a10b9c6ad02f42c81e1d68dcf6967afb230ef",
+  "resolved_revision": null,
+  "prompt_format": "chat",
+  "max_context": 1073152,
+  "source_sha256": {
+   "modal_rd/model_config.py": "ffd81b0183a6471b8ce33e6ff49a3d7798ac2bb4e01863fce6e8881371e26684",
+   "modal_rd/model_preflight.py": "14b46b881789ed1c2a5013ad20189c1d13bb5227c15cfecfbd1ba6bae09897f2",
+   "modal_rd/niah.py": "42ca15e9fbf360254be3245a239e7482682e09c8f62c6090d8a63d2539839917",
+   "modal_rd/attention.py": "f8840746ba44418b082a9c1ff4bf0affc8cb8ef67f9e2b61c6e4bb4d03fceea7",
+   "modal_rd/eval_niah.py": "77fc983a261753ba4c40d4d519d11a3143fe7f5038f74459c098d1ce4c3d831d",
+   "modal_rd/selfcheck.py": "b56d9c1bb052f1a0efe419d1b2ab2ddf9bac0031c2098bb4d03a5790c0f74e74",
+   "modal_rd/nemotron_bringup.py": "4e8f05c54047d59ee047fc50e8433bfd8df3151fb994e8af9e2bf6f25116cc52",
+   "kernels/bigger_bird_flash.py": "713c725888d42c1608b919cb66c7e376bd3fb52b7a79cc314e593344e522226d"
+  }
+ },
+ "depths": [
+  0.15,
+  0.35,
+  0.55,
+  0.8
+ ],
+ "facts": {
+  "turbo4u_fastspec_plain": [
+   {
+    "needle": false,
+    "facts": [
+     {
+      "depth": 0.8,
+      "question": "What is the serial number of the falcon printer? The answer is:",
+      "answer": "566019",
+      "output": " The serial number of the falcon printer is 566019.",
+      "correct": true
+     },
+     {
+      "depth": 0.15,
+      "question": "What is the access code for the orange locker? The answer is:",
+      "answer": "670546",
+      "output": " The access code for the orange locker is 135525.",
+      "correct": false
+     },
+     {
+      "depth": 0.55,
+      "question": "What is the ticket number for the Danube ferry? The answer is:",
+      "answer": "135525",
+      "output": " The ticket number for the Danube ferry is 135525.",
+      "correct": true
+     },
+     {
+      "depth": 0.35,
+      "question": "What is the PIN for the Eris account? The answer is:",
+      "answer": "225764",
+      "output": " The PIN for the Eris account is 225764.",
+      "correct": true
+     }
+    ],
+    "needle_output": " The special magic onyx-summit is: 7399236.",
+    "idx": 14,
+    "tokens": 979529,
+    "prefill_s": 9.640489056706429,
+    "peak_gb": 47.283731456,
+    "kept": null,
+    "prefill_cache": {
+     "key": "c99edb548b51dc3a9a06e252bd2ddf46126f077e",
+     "hit": true,
+     "load_s": 9.640489056706429
+    },
+    "decode": [
+     {
+      "gen_tokens": 14,
+      "decode_s": 0.3087245700880885,
+      "ms_per_token": 22.051755006292037,
+      "rounds": 14,
+      "emitted": 14,
+      "tokens_per_verify": null,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.286982337012887,
+      "ms_per_token": 22.075564385606693,
+      "rounds": 13,
+      "emitted": 13,
+      "tokens_per_verify": null,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.046980798089256
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.2681244402192533,
+      "ms_per_token": 22.343703351604443,
+      "rounds": 12,
+      "emitted": 12,
+      "tokens_per_verify": null,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1298700417189496
+     },
+     {
+      "gen_tokens": 13,
+      "decode_s": 0.29109387937933207,
+      "ms_per_token": 22.391836875333237,
+      "rounds": 13,
+      "emitted": 13,
+      "tokens_per_verify": null,
+      "append_tokens": 24,
+      "append_ms_per_token": 2.0624239502164223
+     },
+     {
+      "gen_tokens": 12,
+      "decode_s": 0.26623523188754916,
+      "ms_per_token": 22.18626932396243,
+      "rounds": 12,
+      "emitted": 12,
+      "tokens_per_verify": null,
+      "append_tokens": 23,
+      "append_ms_per_token": 2.1487667792193266
+     }
+    ],
+    "capture_s": 6.923418689053506,
+    "gen_tokens_total": 64,
+    "ms_per_token": 22.205632165423594,
+    "tokens_per_verify": null
+   }
+  ]
+ },
+ "long": {
+  "turbo4u_fastspec_plain": [
+   {
+    "output": "ng to think of ideas, as this approach fosters creativity and innovation. The text concludes by reinforcing the significance of team quality in achieving success in startups. \n\nThe answer is: 6814504.",
+    "gen_tokens": 151,
+    "correct": true,
+    "idx": 14,
+    "tokens": 979504,
+    "prefill_s": 8.626208847854286,
+    "peak_gb": 47.273900544,
+    "kept": null,
+    "prefill_cache": {
+     "key": "2723a636492ef04aa0397e437c08826fae2f5396",
+     "hit": true,
+     "load_s": 8.626208847854286
+    },
+    "decode": [
+     {
+      "gen_tokens": 150,
+      "decode_s": 3.2830416969954967,
+      "ms_per_token": 21.886944646636646,
+      "rounds": 150,
+      "emitted": 150,
+      "tokens_per_verify": null,
+      "append_tokens": 0,
+      "append_ms_per_token": null
+     }
+    ],
+    "capture_s": 0.47911118576303124,
+    "gen_tokens_total": 150,
+    "ms_per_token": 21.886944646636646,
+    "tokens_per_verify": null
+   }
+  ]
+ },
+ "elapsed_s": 43.18207988701761,
+ "decode_summary": {
+  "turbo4u_fastspec_plain": {
+   "gen_tokens_total": 214,
+   "ms_per_token": 21.982253063470125,
+   "tokens_per_verify": null
+  }
+ },
+ "decode_summary_facts": {
+  "turbo4u_fastspec_plain": {
+   "gen_tokens_total": 64,
+   "ms_per_token": 22.205632165423594,
+   "tokens_per_verify": null
+  }
+ },
+ "decode_summary_long": {
+  "turbo4u_fastspec_plain": {
+   "gen_tokens_total": 150,
+   "ms_per_token": 21.886944646636646,
+   "tokens_per_verify": null
+  }
+ }
+}

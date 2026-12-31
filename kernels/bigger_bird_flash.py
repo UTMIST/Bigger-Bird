@@ -98,8 +98,11 @@ def _attention(Q, K, V, IDX, MASK, OUT,
 
 def bigger_bird_flash(q, k, v, indices, *, front=64, window=256,
                      token_mask=None, num_heads=32, route_chunk=None, kv_groups=1,
-                     scale=1.0, block_m=64, block_n=64, num_warps=4, num_stages=2):
+                     scale=1.0, block_m=64, block_n=64, num_warps=4, num_stages=2, out=None):
     """Q [BH,T,D], K/V [BH/kv_groups,N,D]; unique route indices [BH,G,K], -1 marks invalid.
+
+`out` (shape of q, any strides) receives the result; it may be q itself: each program loads its Q tile once
+and stores its output to the same tile, so writing in place is exact. It must not partially overlap q.
 
 `kv_groups` > 1 reads grouped-query K/V in place (query head h uses KV head h // kv_groups),
 so callers never materialise a repeat_interleave'd copy of K/V.
@@ -128,7 +131,10 @@ causal *edges*: the routing policy must separately ensure prefix invariance.
     if token_mask is not None:
         if token_mask.shape != (bh // num_heads, n) or token_mask.dtype != torch.bool:
             raise ValueError("token_mask must be boolean [batch,N]")
-    out = torch.empty((t, bh, d), dtype=q.dtype, device=q.device).permute(1, 0, 2)
+    if out is None:
+        out = torch.empty((t, bh, d), dtype=q.dtype, device=q.device).permute(1, 0, 2)
+    elif out.shape != q.shape or out.dtype != q.dtype or out.device != q.device:
+        raise ValueError("out must match q's shape, dtype and device")
     _attention[(triton.cdiv(t, block_m), bh)](
         q, k, v, indices, token_mask if token_mask is not None else q, out,
         *q.stride(), *k.stride(), *v.stride(), *indices.stride(),

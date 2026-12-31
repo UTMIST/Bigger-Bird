@@ -1,0 +1,17 @@
+.draft_int4=None: sibling hits 44
+.draft_int4=all: sibling hits 100
+.
+=============================== warnings summary ===============================
+tests/test_exp31_tree.py::test_kv_move_all_layers
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 174.40s (0:02:54)
+pytest rc=0
+N=131072 (138 MB/layer) T= 1: {'wg': 115.9, 'wg_harv_lse': 123.3, 'wg_gb_s': 1194.2}
+N=131072 (138 MB/layer) T=12: {'wg': 118.3, 'wg_harv_lse': 126.0, 'wg_paths4_harv': 132.7, 'wg_gb_s': 1170.0}
+N=131072 (138 MB/layer) T=16: {'wg': 122.0, 'wg_harv_lse': 130.6, 'wg_paths4_harv': 138.5, 'wg_gb_s': 1134.5}
+N=1048576 (1107 MB/layer) T= 1: {'wg': 736.2, 'wg_harv_lse': 807.0, 'wg_gb_s': 1504.1}
+N=1048576 (1107 MB/layer) T=12: {'wg': 741.6, 'wg_harv_lse': 792.3, 'wg_paths4_harv': 848.5, 'wg_gb_s': 1493.1}
+N=1048576 (1107 MB/layer) T=16: {'wg': 765.4, 'wg_harv_lse': 822.6, 'wg_paths4_harv': 884.2, 'wg_gb_s': 1446.7}
+EXIT 0

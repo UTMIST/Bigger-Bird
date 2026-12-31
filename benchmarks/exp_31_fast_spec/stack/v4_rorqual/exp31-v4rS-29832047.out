@@ -1,0 +1,309 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 1980 MHz, 700.00 W
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[pg190 n=130576] prefill=15.5s index_evict=0.53s plain=7.45 ms/tok over 1024
+  fixed_256                3.49 ms/tok (3.36x stock) tpv=8.73 tokens=256 match=True windows=[8.73]
+  fixed_1024               3.46 ms/tok (3.39x stock) tpv=8.63 tokens=1024 match=True windows=[8.73, 8.62, 8.0, 9.25]
+  plain_1024_oldhost       7.47 ms/tok (1.57x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  fixed_1024_oldhost       3.46 ms/tok (3.38x stock) tpv=8.63 tokens=1024 match=True windows=[8.73, 8.62, 8.0, 9.25]
+  plain_1024_newhost       7.43 ms/tok (1.57x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  ext_k4_D8_T12_l3_256     4.06 ms/tok (2.88x stock) tpv=2.58 tokens=256 match=True windows=[2.58]
+  ext_k4_D8_T12_l3_1024    4.05 ms/tok (2.89x stock) tpv=2.58 tokens=1024 match=True windows=[2.58, 2.62, 2.49, 2.64]
+  ext_k4_D8_T12_l3_1024_oldhost   4.06 ms/tok (2.88x stock) tpv=2.58 tokens=1024 match=True windows=[2.58, 2.62, 2.49, 2.64]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 10.27, 'ext_round_torch': 11.106, 'ext_tree': 1.644, 'ext_verify': 8.327, 'ext_advance': 0.294, 'ext_book_fused': 0.014, 'ext_book_torch': 0.752}
+  ext_k8_D6_T15_l0_256     5.09 ms/tok (2.30x stock) tpv=1.98 tokens=256 match=True windows=[1.98]
+  ext_k8_D6_T15_l0_1024    4.92 ms/tok (2.38x stock) tpv=2.06 tokens=1024 match=True windows=[1.98, 2.04, 2.11, 2.11]
+  ext_k8_D6_T15_l0_1024_oldhost   4.93 ms/tok (2.38x stock) tpv=2.06 tokens=1024 match=True windows=[1.98, 2.04, 2.11, 2.11]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 9.837, 'ext_round_torch': 10.574, 'ext_tree': 1.207, 'ext_verify': 8.315, 'ext_advance': 0.294, 'ext_book_fused': 0.014, 'ext_book_torch': 0.673}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   2.86 ms/tok (4.09x stock) tpv=3.70 tokens=256 match=True windows=[3.7]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   2.89 ms/tok (4.05x stock) tpv=3.63 tokens=1024 match=True windows=[3.7, 3.68, 3.39, 3.79]
+  parts {'plain': 7.399, 'draft': 4.829, 'verify13': 8.628, 'draft_hier4': 4.983, 'update_ws': 0.089, 'round_tree_12_4_4_3': 29.616}
+[arxiv1 n=130526] prefill=12.8s index_evict=0.39s plain=7.43 ms/tok over 334
+  fixed_256                6.15 ms/tok (1.90x stock) tpv=4.87 tokens=256 match=True windows=[4.87]
+  fixed_1024               5.96 ms/tok (1.96x stock) tpv=4.99 tokens=334 match=True windows=[4.87, 5.43]
+  plain_1024_oldhost       7.43 ms/tok (1.57x stock) tpv=0.00 tokens=334 match=True windows=[]
+  fixed_1024_oldhost       5.96 ms/tok (1.96x stock) tpv=4.99 tokens=334 match=True windows=[4.87, 5.43]
+  plain_1024_newhost       7.42 ms/tok (1.58x stock) tpv=0.00 tokens=334 match=True windows=[]
+  ext_k4_D8_T12_l3_256     3.44 ms/tok (3.40x stock) tpv=3.02 tokens=256 match=True windows=[3.02]
+  ext_k4_D8_T12_l3_1024    3.19 ms/tok (3.67x stock) tpv=3.25 tokens=334 match=True windows=[3.02, 4.33]
+  ext_k4_D8_T12_l3_1024_oldhost   3.20 ms/tok (3.66x stock) tpv=3.25 tokens=334 match=True windows=[3.02, 4.33]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 10.805, 'ext_round_torch': 11.653, 'ext_tree': 1.647, 'ext_verify': 8.922, 'ext_advance': 0.294, 'ext_book_fused': 0.015, 'ext_book_torch': 0.761}
+  ext_k8_D6_T15_l0_256     3.27 ms/tok (3.58x stock) tpv=3.06 tokens=256 match=True windows=[3.06]
+  ext_k8_D6_T15_l0_1024    3.10 ms/tok (3.78x stock) tpv=3.22 tokens=334 match=True windows=[3.06, 3.9]
+  ext_k8_D6_T15_l0_1024_oldhost   3.10 ms/tok (3.77x stock) tpv=3.22 tokens=334 match=True windows=[3.06, 3.9]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 10.531, 'ext_round_torch': 11.258, 'ext_tree': 1.208, 'ext_verify': 9.104, 'ext_advance': 0.295, 'ext_book_fused': 0.014, 'ext_book_torch': 0.674}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   3.34 ms/tok (3.51x stock) tpv=3.13 tokens=256 match=True windows=[3.13]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   3.18 ms/tok (3.68x stock) tpv=3.28 tokens=334 match=True windows=[3.13, 3.9]
+  parts {'plain': 7.38, 'draft': 4.817, 'verify13': 8.586, 'draft_hier4': 4.978, 'update_ws': 0.089, 'round_tree_12_4_4_3': 29.908}
+[govreport2 n=130586] prefill=12.9s index_evict=0.39s plain=7.43 ms/tok over 96
+  fixed_256                6.19 ms/tok (1.89x stock) tpv=4.90 tokens=96 match=True windows=[4.9]
+  fixed_1024               6.19 ms/tok (1.89x stock) tpv=4.90 tokens=96 match=True windows=[4.9]
+  plain_1024_oldhost       7.44 ms/tok (1.57x stock) tpv=0.00 tokens=96 match=True windows=[]
+  fixed_1024_oldhost       6.19 ms/tok (1.89x stock) tpv=4.90 tokens=96 match=True windows=[4.9]
+  plain_1024_newhost       7.43 ms/tok (1.57x stock) tpv=0.00 tokens=96 match=True windows=[]
+  ext_k4_D8_T12_l3_256     3.00 ms/tok (3.90x stock) tpv=3.46 tokens=96 match=True windows=[3.46]
+  ext_k4_D8_T12_l3_1024    3.00 ms/tok (3.90x stock) tpv=3.46 tokens=96 match=True windows=[3.46]
+  ext_k4_D8_T12_l3_1024_oldhost   3.01 ms/tok (3.89x stock) tpv=3.46 tokens=96 match=True windows=[3.46]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 10.266, 'ext_round_torch': 11.085, 'ext_tree': 1.646, 'ext_verify': 8.303, 'ext_advance': 0.295, 'ext_book_fused': 0.015, 'ext_book_torch': 0.759}
+  ext_k8_D6_T15_l0_256     2.46 ms/tok (4.75x stock) tpv=4.04 tokens=96 match=True windows=[4.04]
+  ext_k8_D6_T15_l0_1024    2.46 ms/tok (4.75x stock) tpv=4.04 tokens=96 match=True windows=[4.04]
+  ext_k8_D6_T15_l0_1024_oldhost   2.46 ms/tok (4.75x stock) tpv=4.04 tokens=96 match=True windows=[4.04]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 9.818, 'ext_round_torch': 10.559, 'ext_tree': 1.208, 'ext_verify': 8.286, 'ext_advance': 0.297, 'ext_book_fused': 0.015, 'ext_book_torch': 0.675}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   3.02 ms/tok (3.88x stock) tpv=3.46 tokens=96 match=True windows=[3.46]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   3.02 ms/tok (3.88x stock) tpv=3.46 tokens=96 match=True windows=[3.46]
+  parts {'plain': 7.398, 'draft': 4.826, 'verify13': 8.567, 'draft_hier4': 4.984, 'update_ws': 0.089, 'round_tree_12_4_4_3': 29.666}
+[wiki3 n=130519] prefill=12.9s index_evict=0.40s plain=7.43 ms/tok over 419
+  fixed_256                5.47 ms/tok (2.14x stock) tpv=5.45 tokens=256 match=True windows=[5.45]
+  fixed_1024               5.46 ms/tok (2.14x stock) tpv=5.44 tokens=419 match=True windows=[5.45, 5.43]
+  plain_1024_oldhost       7.45 ms/tok (1.57x stock) tpv=0.00 tokens=419 match=True windows=[]
+  fixed_1024_oldhost       5.47 ms/tok (2.14x stock) tpv=5.44 tokens=419 match=True windows=[5.45, 5.43]
+  plain_1024_newhost       7.43 ms/tok (1.57x stock) tpv=0.00 tokens=419 match=True windows=[]
+  ext_k4_D8_T12_l3_256     2.83 ms/tok (4.13x stock) tpv=3.69 tokens=256 match=True windows=[3.69]
+  ext_k4_D8_T12_l3_1024    2.74 ms/tok (4.28x stock) tpv=3.78 tokens=419 match=True windows=[3.69, 3.95]
+  ext_k4_D8_T12_l3_1024_oldhost   2.74 ms/tok (4.27x stock) tpv=3.78 tokens=419 match=True windows=[3.69, 3.95]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 10.658, 'ext_round_torch': 11.474, 'ext_tree': 1.645, 'ext_verify': 8.829, 'ext_advance': 0.294, 'ext_book_fused': 0.015, 'ext_book_torch': 0.762}
+  ext_k8_D6_T15_l0_256     2.60 ms/tok (4.50x stock) tpv=3.85 tokens=256 match=True windows=[3.85]
+  ext_k8_D6_T15_l0_1024    2.53 ms/tok (4.62x stock) tpv=3.92 tokens=419 match=True windows=[3.85, 4.05]
+  ext_k8_D6_T15_l0_1024_oldhost   2.53 ms/tok (4.62x stock) tpv=3.92 tokens=419 match=True windows=[3.85, 4.05]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 10.318, 'ext_round_torch': 11.038, 'ext_tree': 1.207, 'ext_verify': 9.022, 'ext_advance': 0.294, 'ext_book_fused': 0.014, 'ext_book_torch': 0.677}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   2.80 ms/tok (4.17x stock) tpv=3.74 tokens=256 match=True windows=[3.74]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   2.70 ms/tok (4.33x stock) tpv=3.85 tokens=419 match=True windows=[3.74, 4.05]
+  parts {'plain': 7.4, 'draft': 4.826, 'verify13': 8.583, 'draft_hier4': 4.981, 'update_ws': 0.09, 'round_tree_12_4_4_3': 29.975}
+[code4 n=130526] prefill=12.9s index_evict=0.39s plain=7.42 ms/tok over 1024
+  fixed_256                5.12 ms/tok (2.29x stock) tpv=5.96 tokens=256 match=True windows=[5.95]
+  fixed_1024               3.51 ms/tok (3.34x stock) tpv=8.50 tokens=1024 match=True windows=[5.95, 7.67, 11.64, 11.73]
+  plain_1024_oldhost       7.44 ms/tok (1.57x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  fixed_1024_oldhost       3.51 ms/tok (3.33x stock) tpv=8.50 tokens=1024 match=True windows=[5.95, 7.67, 11.64, 11.73]
+  plain_1024_newhost       7.42 ms/tok (1.58x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  ext_k4_D8_T12_l3_256     3.00 ms/tok (3.90x stock) tpv=3.47 tokens=256 match=True windows=[3.47]
+  ext_k4_D8_T12_l3_1024    2.05 ms/tok (5.71x stock) tpv=5.06 tokens=1024 match=True windows=[3.47, 4.03, 7.78, 8.12]
+  ext_k4_D8_T12_l3_1024_oldhost   2.05 ms/tok (5.70x stock) tpv=5.06 tokens=1024 match=True windows=[3.47, 4.03, 7.78, 8.12]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 10.756, 'ext_round_torch': 11.578, 'ext_tree': 1.646, 'ext_verify': 8.774, 'ext_advance': 0.295, 'ext_book_fused': 0.015, 'ext_book_torch': 0.757}
+  ext_k8_D6_T15_l0_256     2.88 ms/tok (4.06x stock) tpv=3.46 tokens=256 match=True windows=[3.46]
+  ext_k8_D6_T15_l0_1024    2.10 ms/tok (5.58x stock) tpv=4.75 tokens=1024 match=True windows=[3.46, 4.02, 6.4, 6.84]
+  ext_k8_D6_T15_l0_1024_oldhost   2.10 ms/tok (5.57x stock) tpv=4.75 tokens=1024 match=True windows=[3.46, 4.02, 6.4, 6.84]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 10.373, 'ext_round_torch': 11.106, 'ext_tree': 1.206, 'ext_verify': 8.754, 'ext_advance': 0.296, 'ext_book_fused': 0.015, 'ext_book_torch': 0.677}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   3.02 ms/tok (3.88x stock) tpv=3.47 tokens=256 match=True windows=[3.47]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   2.04 ms/tok (5.74x stock) tpv=5.11 tokens=1024 match=True windows=[3.47, 3.94, 8.09, 8.53]
+  parts {'plain': 7.405, 'draft': 4.82, 'verify13': 8.572, 'draft_hier4': 4.977, 'update_ws': 0.088, 'round_tree_12_4_4_3': 30.028}
+[pg195 n=130531] prefill=12.9s index_evict=0.39s plain=7.43 ms/tok over 1024
+  fixed_256                5.70 ms/tok (2.05x stock) tpv=5.31 tokens=256 match=True windows=[5.31]
+  fixed_1024               5.48 ms/tok (2.14x stock) tpv=5.43 tokens=1024 match=True windows=[5.31, 5.14, 5.45, 5.89]
+  plain_1024_oldhost       7.45 ms/tok (1.57x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  fixed_1024_oldhost       5.48 ms/tok (2.13x stock) tpv=5.43 tokens=1024 match=True windows=[5.31, 5.14, 5.45, 5.89]
+  plain_1024_newhost       7.43 ms/tok (1.57x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  ext_k4_D8_T12_l3_256     2.76 ms/tok (4.24x stock) tpv=3.77 tokens=256 match=True windows=[3.76]
+  ext_k4_D8_T12_l3_1024    2.64 ms/tok (4.42x stock) tpv=3.92 tokens=1024 match=True windows=[3.76, 3.92, 3.95, 4.05]
+  ext_k4_D8_T12_l3_1024_oldhost   2.65 ms/tok (4.42x stock) tpv=3.92 tokens=1024 match=True windows=[3.76, 3.92, 3.95, 4.05]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 10.69, 'ext_round_torch': 11.538, 'ext_tree': 1.646, 'ext_verify': 9.297, 'ext_advance': 0.294, 'ext_book_fused': 0.014, 'ext_book_torch': 0.76}
+  ext_k8_D6_T15_l0_256     2.60 ms/tok (4.49x stock) tpv=3.82 tokens=256 match=True windows=[3.82]
+  ext_k8_D6_T15_l0_1024    2.52 ms/tok (4.64x stock) tpv=3.94 tokens=1024 match=True windows=[3.82, 3.92, 3.89, 4.14]
+  ext_k8_D6_T15_l0_1024_oldhost   2.53 ms/tok (4.63x stock) tpv=3.94 tokens=1024 match=True windows=[3.82, 3.92, 3.89, 4.14]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 10.328, 'ext_round_torch': 11.04, 'ext_tree': 1.209, 'ext_verify': 9.394, 'ext_advance': 0.295, 'ext_book_fused': 0.014, 'ext_book_torch': 0.674}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   2.73 ms/tok (4.28x stock) tpv=3.82 tokens=256 match=True windows=[3.82]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   2.58 ms/tok (4.54x stock) tpv=4.04 tokens=1024 match=True windows=[3.82, 4.11, 3.95, 4.32]
+  parts {'plain': 7.407, 'draft': 4.829, 'verify13': 8.584, 'draft_hier4': 4.981, 'update_ws': 0.09, 'round_tree_12_4_4_3': 29.945}
+[niahdoc0 n=130854] prefill=12.9s index_evict=0.39s plain=7.42 ms/tok over 184
+  fixed_256                5.15 ms/tok (2.27x stock) tpv=5.84 tokens=184 match=True windows=[5.84]
+  fixed_1024               5.15 ms/tok (2.27x stock) tpv=5.84 tokens=184 match=True windows=[5.84]
+  plain_1024_oldhost       7.44 ms/tok (1.57x stock) tpv=0.00 tokens=184 match=True windows=[]
+  fixed_1024_oldhost       5.16 ms/tok (2.27x stock) tpv=5.84 tokens=184 match=True windows=[5.84]
+  plain_1024_newhost       7.42 ms/tok (1.58x stock) tpv=0.00 tokens=184 match=True windows=[]
+  ext_k4_D8_T12_l3_256     2.57 ms/tok (4.54x stock) tpv=4.02 tokens=184 match=True windows=[4.02]
+  ext_k4_D8_T12_l3_1024    2.57 ms/tok (4.55x stock) tpv=4.02 tokens=184 match=True windows=[4.02]
+  ext_k4_D8_T12_l3_1024_oldhost   2.58 ms/tok (4.54x stock) tpv=4.02 tokens=184 match=True windows=[4.02]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 10.207, 'ext_round_torch': 11.055, 'ext_tree': 1.646, 'ext_verify': 8.265, 'ext_advance': 0.293, 'ext_book_fused': 0.014, 'ext_book_torch': 0.758}
+  ext_k8_D6_T15_l0_256     2.47 ms/tok (4.74x stock) tpv=4.00 tokens=184 match=True windows=[4.0]
+  ext_k8_D6_T15_l0_1024    2.47 ms/tok (4.74x stock) tpv=4.00 tokens=184 match=True windows=[4.0]
+  ext_k8_D6_T15_l0_1024_oldhost   2.47 ms/tok (4.73x stock) tpv=4.00 tokens=184 match=True windows=[4.0]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 9.776, 'ext_round_torch': 10.511, 'ext_tree': 1.207, 'ext_verify': 8.259, 'ext_advance': 0.293, 'ext_book_fused': 0.014, 'ext_book_torch': 0.677}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   2.53 ms/tok (4.62x stock) tpv=4.11 tokens=184 match=True windows=[4.11]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   2.53 ms/tok (4.62x stock) tpv=4.11 tokens=184 match=True windows=[4.11]
+  parts {'plain': 7.399, 'draft': 4.832, 'verify13': 8.566, 'draft_hier4': 4.985, 'update_ws': 0.09, 'round_tree_12_4_4_3': 29.568}
+  oldbest_ev8192_static_256   5.30 ms/tok (2.21x stock) tpv=5.50 tokens=184 match=True windows=[5.5]
+[niahdoc1 n=130774] prefill=12.9s index_evict=0.40s plain=7.43 ms/tok over 146
+  fixed_256                4.67 ms/tok (2.51x stock) tpv=6.35 tokens=146 match=True windows=[6.35]
+  fixed_1024               4.67 ms/tok (2.50x stock) tpv=6.35 tokens=146 match=True windows=[6.35]
+  plain_1024_oldhost       7.45 ms/tok (1.57x stock) tpv=0.00 tokens=146 match=True windows=[]
+  fixed_1024_oldhost       4.67 ms/tok (2.50x stock) tpv=6.35 tokens=146 match=True windows=[6.35]
+  plain_1024_newhost       7.43 ms/tok (1.57x stock) tpv=0.00 tokens=146 match=True windows=[]
+  ext_k4_D8_T12_l3_256     2.32 ms/tok (5.04x stock) tpv=4.42 tokens=146 match=True windows=[4.42]
+  ext_k4_D8_T12_l3_1024    2.32 ms/tok (5.05x stock) tpv=4.42 tokens=146 match=True windows=[4.42]
+  ext_k4_D8_T12_l3_1024_oldhost   2.32 ms/tok (5.04x stock) tpv=4.42 tokens=146 match=True windows=[4.42]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 10.222, 'ext_round_torch': 11.072, 'ext_tree': 1.647, 'ext_verify': 8.256, 'ext_advance': 0.294, 'ext_book_fused': 0.014, 'ext_book_torch': 0.755}
+  ext_k8_D6_T15_l0_256     2.37 ms/tok (4.95x stock) tpv=4.20 tokens=146 match=True windows=[4.2]
+  ext_k8_D6_T15_l0_1024    2.36 ms/tok (4.96x stock) tpv=4.20 tokens=146 match=True windows=[4.2]
+  ext_k8_D6_T15_l0_1024_oldhost   2.36 ms/tok (4.95x stock) tpv=4.20 tokens=146 match=True windows=[4.2]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 9.813, 'ext_round_torch': 10.546, 'ext_tree': 1.207, 'ext_verify': 8.254, 'ext_advance': 0.294, 'ext_book_fused': 0.013, 'ext_book_torch': 0.672}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   2.33 ms/tok (5.02x stock) tpv=4.42 tokens=146 match=True windows=[4.42]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   2.33 ms/tok (5.02x stock) tpv=4.42 tokens=146 match=True windows=[4.42]
+  parts {'plain': 7.387, 'draft': 4.827, 'verify13': 8.571, 'draft_hier4': 4.979, 'update_ws': 0.09, 'round_tree_12_4_4_3': 29.558}
+  oldbest_ev8192_static_256   4.71 ms/tok (2.49x stock) tpv=6.21 tokens=146 match=True windows=[6.21]
+[pg190 n=523742] prefill=39.1s index_evict=1.46s plain=14.28 ms/tok over 579
+  fixed_256                9.12 ms/tok (2.61x stock) tpv=4.34 tokens=256 match=True windows=[4.34]
+  fixed_1024               8.67 ms/tok (2.74x stock) tpv=4.56 tokens=579 match=True windows=[4.34, 4.47, 6.4]
+  plain_1024_oldhost      14.29 ms/tok (1.67x stock) tpv=0.00 tokens=579 match=True windows=[]
+  fixed_1024_oldhost       8.68 ms/tok (2.74x stock) tpv=4.56 tokens=579 match=True windows=[4.34, 4.47, 6.4]
+  plain_1024_newhost      14.28 ms/tok (1.67x stock) tpv=0.00 tokens=579 match=True windows=[]
+  ext_k4_D8_T12_l3_256     5.89 ms/tok (4.04x stock) tpv=3.23 tokens=256 match=True windows=[3.23]
+  ext_k4_D8_T12_l3_1024    5.44 ms/tok (4.38x stock) tpv=3.47 tokens=579 match=True windows=[3.23, 3.61, 4.06]
+  ext_k4_D8_T12_l3_1024_oldhost   5.44 ms/tok (4.37x stock) tpv=3.47 tokens=579 match=True windows=[3.23, 3.61, 4.06]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 18.603, 'ext_round_torch': 19.313, 'ext_tree': 1.66, 'ext_verify': 16.606, 'ext_advance': 0.303, 'ext_book_fused': 0.015, 'ext_book_torch': 0.774}
+  ext_k8_D6_T15_l0_256     5.70 ms/tok (4.17x stock) tpv=3.27 tokens=256 match=True windows=[3.27]
+  ext_k8_D6_T15_l0_1024    5.27 ms/tok (4.51x stock) tpv=3.52 tokens=579 match=True windows=[3.27, 3.78, 3.61]
+  ext_k8_D6_T15_l0_1024_oldhost   5.27 ms/tok (4.51x stock) tpv=3.52 tokens=579 match=True windows=[3.27, 3.78, 3.61]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 18.365, 'ext_round_torch': 19.056, 'ext_tree': 1.212, 'ext_verify': 16.602, 'ext_advance': 0.305, 'ext_book_fused': 0.014, 'ext_book_torch': 0.687}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   5.67 ms/tok (4.20x stock) tpv=3.35 tokens=256 match=True windows=[3.35]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   5.35 ms/tok (4.45x stock) tpv=3.53 tokens=579 match=True windows=[3.35, 3.63, 3.94]
+  parts {'plain': 14.232, 'draft': 4.841, 'verify13': 17.894, 'draft_hier4': 5.001, 'update_ws': 0.145, 'round_tree_12_4_4_3': 39.596}
+[arxiv1 n=523787] prefill=39.1s index_evict=1.46s plain=14.32 ms/tok over 244
+  fixed_256                7.65 ms/tok (3.11x stock) tpv=5.21 tokens=244 match=True windows=[5.21]
+  fixed_1024               7.65 ms/tok (3.11x stock) tpv=5.21 tokens=244 match=True windows=[5.21]
+  plain_1024_oldhost      14.34 ms/tok (1.66x stock) tpv=0.00 tokens=244 match=True windows=[]
+  fixed_1024_oldhost       7.65 ms/tok (3.11x stock) tpv=5.21 tokens=244 match=True windows=[5.21]
+  plain_1024_newhost      14.32 ms/tok (1.66x stock) tpv=0.00 tokens=244 match=True windows=[]
+  ext_k4_D8_T12_l3_256     4.72 ms/tok (5.04x stock) tpv=4.02 tokens=244 match=True windows=[4.02]
+  ext_k4_D8_T12_l3_1024    4.72 ms/tok (5.04x stock) tpv=4.02 tokens=244 match=True windows=[4.02]
+  ext_k4_D8_T12_l3_1024_oldhost   4.73 ms/tok (5.03x stock) tpv=4.02 tokens=244 match=True windows=[4.02]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 18.535, 'ext_round_torch': 19.294, 'ext_tree': 1.676, 'ext_verify': 16.589, 'ext_advance': 0.307, 'ext_book_fused': 0.016, 'ext_book_torch': 0.774}
+  ext_k8_D6_T15_l0_256     4.56 ms/tok (5.22x stock) tpv=4.08 tokens=244 match=True windows=[4.08]
+  ext_k8_D6_T15_l0_1024    4.57 ms/tok (5.21x stock) tpv=4.08 tokens=244 match=True windows=[4.08]
+  ext_k8_D6_T15_l0_1024_oldhost   4.57 ms/tok (5.21x stock) tpv=4.08 tokens=244 match=True windows=[4.08]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 18.167, 'ext_round_torch': 18.668, 'ext_tree': 1.231, 'ext_verify': 16.503, 'ext_advance': 0.304, 'ext_book_fused': 0.015, 'ext_book_torch': 0.692}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   4.65 ms/tok (5.12x stock) tpv=4.08 tokens=244 match=True windows=[4.08]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   4.65 ms/tok (5.12x stock) tpv=4.08 tokens=244 match=True windows=[4.08]
+  parts {'plain': 14.284, 'draft': 4.843, 'verify13': 17.937, 'draft_hier4': 5.009, 'update_ws': 0.15, 'round_tree_12_4_4_3': 39.517}
+[govreport2 n=523738] prefill=38.4s index_evict=1.45s plain=14.25 ms/tok over 1024
+  fixed_256                7.56 ms/tok (3.15x stock) tpv=5.22 tokens=256 match=True windows=[5.22]
+  fixed_1024               5.13 ms/tok (4.64x stock) tpv=7.56 tokens=1024 match=True windows=[5.22, 6.07, 11.32, 12.24]
+  plain_1024_oldhost      14.18 ms/tok (1.68x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  fixed_1024_oldhost       5.13 ms/tok (4.64x stock) tpv=7.56 tokens=1024 match=True windows=[5.22, 6.07, 11.32, 12.24]
+  plain_1024_newhost      14.17 ms/tok (1.68x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  ext_k4_D8_T12_l3_256     6.17 ms/tok (3.86x stock) tpv=3.08 tokens=256 match=True windows=[3.08]
+  ext_k4_D8_T12_l3_1024    3.71 ms/tok (6.42x stock) tpv=5.07 tokens=1024 match=True windows=[3.08, 4.41, 8.09, 8.83]
+  ext_k4_D8_T12_l3_1024_oldhost   3.70 ms/tok (6.43x stock) tpv=5.07 tokens=1024 match=True windows=[3.08, 4.41, 8.09, 8.83]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 18.595, 'ext_round_torch': 19.194, 'ext_tree': 1.653, 'ext_verify': 16.352, 'ext_advance': 0.305, 'ext_book_fused': 0.016, 'ext_book_torch': 0.771}
+  ext_k8_D6_T15_l0_256     5.47 ms/tok (4.35x stock) tpv=3.41 tokens=256 match=True windows=[3.41]
+  ext_k8_D6_T15_l0_1024    3.72 ms/tok (6.40x stock) tpv=4.96 tokens=1024 match=True windows=[3.41, 4.44, 6.92, 7.0]
+  ext_k8_D6_T15_l0_1024_oldhost   3.72 ms/tok (6.39x stock) tpv=4.96 tokens=1024 match=True windows=[3.41, 4.44, 6.92, 7.0]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 18.146, 'ext_round_torch': 18.791, 'ext_tree': 1.213, 'ext_verify': 16.55, 'ext_advance': 0.307, 'ext_book_fused': 0.015, 'ext_book_torch': 0.688}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   5.73 ms/tok (4.15x stock) tpv=3.32 tokens=256 match=True windows=[3.32]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   3.57 ms/tok (6.67x stock) tpv=5.31 tokens=1024 match=True windows=[3.32, 4.65, 7.97, 9.0]
+  parts {'plain': 14.25, 'draft': 4.836, 'verify13': 17.924, 'draft_hier4': 5.0, 'update_ws': 0.142, 'round_tree_12_4_4_3': 39.519}
+[wiki3 n=523742] prefill=39.1s index_evict=1.46s plain=14.27 ms/tok over 1024
+  fixed_256                5.25 ms/tok (4.53x stock) tpv=7.82 tokens=256 match=True windows=[7.82]
+  fixed_1024               3.58 ms/tok (6.65x stock) tpv=11.11 tokens=1024 match=True windows=[7.82, 13.0, 13.0, 13.0]
+  plain_1024_oldhost      14.28 ms/tok (1.67x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  fixed_1024_oldhost       3.58 ms/tok (6.64x stock) tpv=11.11 tokens=1024 match=True windows=[7.82, 13.0, 13.0, 13.0]
+  plain_1024_newhost      14.28 ms/tok (1.67x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  ext_k4_D8_T12_l3_256     3.44 ms/tok (6.93x stock) tpv=5.51 tokens=256 match=True windows=[5.51]
+  ext_k4_D8_T12_l3_1024    2.65 ms/tok (8.99x stock) tpv=7.08 tokens=1024 match=True windows=[5.51, 7.03, 7.88, 8.83]
+  ext_k4_D8_T12_l3_1024_oldhost   2.65 ms/tok (8.99x stock) tpv=7.08 tokens=1024 match=True windows=[5.51, 7.03, 7.88, 8.83]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 18.641, 'ext_round_torch': 19.406, 'ext_tree': 1.66, 'ext_verify': 16.339, 'ext_advance': 0.306, 'ext_book_fused': 0.016, 'ext_book_torch': 0.777}
+  ext_k8_D6_T15_l0_256     3.60 ms/tok (6.61x stock) tpv=5.12 tokens=256 match=True windows=[5.12]
+  ext_k8_D6_T15_l0_1024    2.87 ms/tok (8.29x stock) tpv=6.41 tokens=1024 match=True windows=[5.12, 7.0, 7.0, 7.0]
+  ext_k8_D6_T15_l0_1024_oldhost   2.87 ms/tok (8.29x stock) tpv=6.41 tokens=1024 match=True windows=[5.12, 7.0, 7.0, 7.0]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 18.37, 'ext_round_torch': 18.922, 'ext_tree': 1.23, 'ext_verify': 16.305, 'ext_advance': 0.306, 'ext_book_fused': 0.015, 'ext_book_torch': 0.69}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   3.19 ms/tok (7.45x stock) tpv=5.84 tokens=256 match=True windows=[5.84]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   2.42 ms/tok (9.85x stock) tpv=7.76 tokens=1024 match=True windows=[5.84, 8.67, 8.69, 8.79]
+  parts {'plain': 14.225, 'draft': 4.837, 'verify13': 17.974, 'draft_hier4': 5.002, 'update_ws': 0.142, 'round_tree_12_4_4_3': 39.424}
+[code4 n=523747] prefill=39.1s index_evict=1.46s plain=14.34 ms/tok over 1024
+  fixed_256                8.68 ms/tok (2.74x stock) tpv=4.57 tokens=256 match=True windows=[4.57]
+  fixed_1024               5.76 ms/tok (4.13x stock) tpv=6.93 tokens=1024 match=True windows=[4.57, 6.0, 8.73, 12.85]
+  plain_1024_oldhost      14.35 ms/tok (1.66x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  fixed_1024_oldhost       5.76 ms/tok (4.13x stock) tpv=6.93 tokens=1024 match=True windows=[4.57, 6.0, 8.73, 12.85]
+  plain_1024_newhost      14.33 ms/tok (1.66x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  ext_k4_D8_T12_l3_256     6.49 ms/tok (3.67x stock) tpv=2.91 tokens=256 match=True windows=[2.91]
+  ext_k4_D8_T12_l3_1024    4.65 ms/tok (5.12x stock) tpv=4.05 tokens=1024 match=True windows=[2.91, 3.72, 4.58, 6.41]
+  ext_k4_D8_T12_l3_1024_oldhost   4.65 ms/tok (5.12x stock) tpv=4.05 tokens=1024 match=True windows=[2.91, 3.72, 4.58, 6.41]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 18.852, 'ext_round_torch': 19.598, 'ext_tree': 1.667, 'ext_verify': 16.34, 'ext_advance': 0.302, 'ext_book_fused': 0.014, 'ext_book_torch': 0.773}
+  ext_k8_D6_T15_l0_256     6.08 ms/tok (3.92x stock) tpv=3.06 tokens=256 match=True windows=[3.06]
+  ext_k8_D6_T15_l0_1024    4.86 ms/tok (4.90x stock) tpv=3.80 tokens=1024 match=True windows=[3.06, 3.75, 4.05, 4.74]
+  ext_k8_D6_T15_l0_1024_oldhost   4.86 ms/tok (4.90x stock) tpv=3.80 tokens=1024 match=True windows=[3.06, 3.75, 4.05, 4.74]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 18.572, 'ext_round_torch': 18.992, 'ext_tree': 1.214, 'ext_verify': 16.498, 'ext_advance': 0.302, 'ext_book_fused': 0.014, 'ext_book_torch': 0.696}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   6.21 ms/tok (3.83x stock) tpv=3.05 tokens=256 match=True windows=[3.05]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   4.29 ms/tok (5.55x stock) tpv=4.40 tokens=1024 match=True windows=[3.05, 4.02, 5.1, 7.44]
+  parts {'plain': 14.313, 'draft': 4.84, 'verify13': 17.894, 'draft_hier4': 4.999, 'update_ws': 0.145, 'round_tree_12_4_4_3': 39.606}
+[pg195 n=523795] prefill=39.1s index_evict=1.46s plain=14.32 ms/tok over 1024
+  fixed_256                9.30 ms/tok (2.56x stock) tpv=4.28 tokens=256 match=True windows=[4.28]
+  fixed_1024               7.37 ms/tok (3.23x stock) tpv=5.38 tokens=1024 match=True windows=[4.28, 5.93, 5.93, 5.77]
+  plain_1024_oldhost      14.34 ms/tok (1.66x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  fixed_1024_oldhost       7.38 ms/tok (3.23x stock) tpv=5.38 tokens=1024 match=True windows=[4.28, 5.93, 5.93, 5.77]
+  plain_1024_newhost      14.33 ms/tok (1.66x stock) tpv=0.00 tokens=1024 match=True windows=[]
+  ext_k4_D8_T12_l3_256     9.46 ms/tok (2.52x stock) tpv=2.02 tokens=256 match=True windows=[2.02]
+  ext_k4_D8_T12_l3_1024    8.44 ms/tok (2.82x stock) tpv=2.23 tokens=1024 match=True windows=[2.02, 2.32, 2.25, 2.38]
+  ext_k4_D8_T12_l3_1024_oldhost   8.45 ms/tok (2.82x stock) tpv=2.23 tokens=1024 match=True windows=[2.02, 2.32, 2.25, 2.38]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 18.503, 'ext_round_torch': 19.404, 'ext_tree': 1.654, 'ext_verify': 16.797, 'ext_advance': 0.301, 'ext_book_fused': 0.014, 'ext_book_torch': 0.769}
+  ext_k8_D6_T15_l0_256     9.09 ms/tok (2.62x stock) tpv=2.06 tokens=256 match=True windows=[2.06]
+  ext_k8_D6_T15_l0_1024    8.33 ms/tok (2.86x stock) tpv=2.22 tokens=1024 match=True windows=[2.06, 2.24, 2.23, 2.36]
+  ext_k8_D6_T15_l0_1024_oldhost   8.33 ms/tok (2.86x stock) tpv=2.22 tokens=1024 match=True windows=[2.06, 2.24, 2.23, 2.36]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 18.275, 'ext_round_torch': 18.963, 'ext_tree': 1.228, 'ext_verify': 16.973, 'ext_advance': 0.3, 'ext_book_fused': 0.014, 'ext_book_torch': 0.684}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   7.32 ms/tok (3.25x stock) tpv=2.61 tokens=256 match=True windows=[2.61]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   5.79 ms/tok (4.11x stock) tpv=3.26 tokens=1024 match=True windows=[2.61, 3.63, 3.58, 3.47]
+  parts {'plain': 14.287, 'draft': 4.838, 'verify13': 17.958, 'draft_hier4': 5.004, 'update_ws': 0.146, 'round_tree_12_4_4_3': 39.572}
+[niahdoc0 n=522531] prefill=39.0s index_evict=1.45s plain=14.28 ms/tok over 152
+  fixed_256                7.77 ms/tok (3.06x stock) tpv=5.07 tokens=152 match=True windows=[5.07]
+  fixed_1024               7.77 ms/tok (3.06x stock) tpv=5.07 tokens=152 match=True windows=[5.07]
+  plain_1024_oldhost      14.29 ms/tok (1.67x stock) tpv=0.00 tokens=152 match=True windows=[]
+  fixed_1024_oldhost       7.78 ms/tok (3.06x stock) tpv=5.07 tokens=152 match=True windows=[5.07]
+  plain_1024_newhost      14.27 ms/tok (1.67x stock) tpv=0.00 tokens=152 match=True windows=[]
+  ext_k4_D8_T12_l3_256     5.07 ms/tok (4.69x stock) tpv=3.64 tokens=152 match=True windows=[3.64]
+  ext_k4_D8_T12_l3_1024    5.12 ms/tok (4.65x stock) tpv=3.64 tokens=152 match=True windows=[3.64]
+  ext_k4_D8_T12_l3_1024_oldhost   5.14 ms/tok (4.63x stock) tpv=3.64 tokens=152 match=True windows=[3.64]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 18.115, 'ext_round_torch': 18.709, 'ext_tree': 1.651, 'ext_verify': 16.33, 'ext_advance': 0.302, 'ext_book_fused': 0.014, 'ext_book_torch': 0.764}
+  ext_k8_D6_T15_l0_256     4.72 ms/tok (5.04x stock) tpv=3.83 tokens=152 match=True windows=[3.83]
+  ext_k8_D6_T15_l0_1024    4.79 ms/tok (4.96x stock) tpv=3.83 tokens=152 match=True windows=[3.83]
+  ext_k8_D6_T15_l0_1024_oldhost   4.82 ms/tok (4.94x stock) tpv=3.83 tokens=152 match=True windows=[3.83]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 17.713, 'ext_round_torch': 18.38, 'ext_tree': 1.213, 'ext_verify': 16.346, 'ext_advance': 0.303, 'ext_book_fused': 0.014, 'ext_book_torch': 0.689}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   4.82 ms/tok (4.93x stock) tpv=3.83 tokens=152 match=True windows=[3.83]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   4.92 ms/tok (4.83x stock) tpv=3.83 tokens=152 match=True windows=[3.83]
+  parts {'plain': 14.26, 'draft': 4.836, 'verify13': 17.962, 'draft_hier4': 5.002, 'update_ws': 0.143, 'round_tree_12_4_4_3': 39.32}
+  oldbest_ev16384_static_256   7.67 ms/tok (3.10x stock) tpv=4.19 tokens=152 match=True windows=[4.19]
+[niahdoc1 n=522008] prefill=39.0s index_evict=1.45s plain=14.30 ms/tok over 161
+  fixed_256                7.07 ms/tok (3.37x stock) tpv=5.55 tokens=161 match=True windows=[5.55]
+  fixed_1024               7.07 ms/tok (3.37x stock) tpv=5.55 tokens=161 match=True windows=[5.55]
+  plain_1024_oldhost      14.32 ms/tok (1.66x stock) tpv=0.00 tokens=161 match=True windows=[]
+  fixed_1024_oldhost       7.08 ms/tok (3.36x stock) tpv=5.55 tokens=161 match=True windows=[5.55]
+  plain_1024_newhost      14.31 ms/tok (1.66x stock) tpv=0.00 tokens=161 match=True windows=[]
+  ext_k4_D8_T12_l3_256     4.34 ms/tok (5.49x stock) tpv=4.24 tokens=161 match=True windows=[4.24]
+  ext_k4_D8_T12_l3_1024    4.36 ms/tok (5.46x stock) tpv=4.24 tokens=161 match=True windows=[4.24]
+  ext_k4_D8_T12_l3_1024_oldhost   4.39 ms/tok (5.42x stock) tpv=4.24 tokens=161 match=True windows=[4.24]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 18.049, 'ext_round_torch': 18.726, 'ext_tree': 1.653, 'ext_verify': 16.27, 'ext_advance': 0.303, 'ext_book_fused': 0.015, 'ext_book_torch': 0.768}
+  ext_k8_D6_T15_l0_256     4.55 ms/tok (5.23x stock) tpv=3.95 tokens=161 match=True windows=[3.95]
+  ext_k8_D6_T15_l0_1024    4.63 ms/tok (5.14x stock) tpv=3.95 tokens=161 match=True windows=[3.95]
+  ext_k8_D6_T15_l0_1024_oldhost   4.66 ms/tok (5.11x stock) tpv=3.95 tokens=161 match=True windows=[3.95]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 17.687, 'ext_round_torch': 18.374, 'ext_tree': 1.212, 'ext_verify': 16.279, 'ext_advance': 0.304, 'ext_book_fused': 0.014, 'ext_book_torch': 0.692}
+  ext_k4_D8_T15_lsfx6_5_2_3_256   4.33 ms/tok (5.50x stock) tpv=4.24 tokens=161 match=True windows=[4.24]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024   4.39 ms/tok (5.42x stock) tpv=4.24 tokens=161 match=True windows=[4.24]
+  parts {'plain': 14.271, 'draft': 4.841, 'verify13': 17.987, 'draft_hier4': 4.998, 'update_ws': 0.147, 'round_tree_12_4_4_3': 39.151}
+  oldbest_ev16384_static_256   6.63 ms/tok (3.59x stock) tpv=4.74 tokens=161 match=True windows=[4.74]
+=== HONEST SUMMARY (fixed config; mean over prompts; total = sum time / sum tokens) ===
+131072: 8 prompts, plain 7.43 ms/tok, prefill 13.2s, index_evict 0.41s (stock 11.7 ms)
+  fixed_256    mean   5.24 ms/tok (total   5.19) | 2.23x stock | tpv  5.93 (min 4.87) | match True | per prompt [('pg190', 3.486, 256), ('arxiv1', 6.155, 256), ('govreport2', 6.189, 96), ('wiki3', 5.469, 256), ('code4', 5.119, 256), ('pg195', 5.697, 256), ('niahdoc0', 5.153, 184), ('niahdoc1', 4.669, 146)]
+  fixed_1024   mean   4.98 ms/tok (total   4.53) | 2.35x stock | tpv  6.26 (min 4.90) | match True | per prompt [('pg190', 3.456, 1024), ('arxiv1', 5.959, 334), ('govreport2', 6.186, 96), ('wiki3', 5.463, 419), ('code4', 3.507, 1024), ('pg195', 5.476, 1024), ('niahdoc0', 5.152, 184), ('niahdoc1', 4.671, 146)]
+  fixed_1024_oldhost mean   4.99 ms/tok (total   4.53) | 2.35x stock | tpv  6.26 (min 4.90) | match True | per prompt [('pg190', 3.459, 1024), ('arxiv1', 5.963, 334), ('govreport2', 6.189, 96), ('wiki3', 5.465, 419), ('code4', 3.509, 1024), ('pg195', 5.479, 1024), ('niahdoc0', 5.156, 184), ('niahdoc1', 4.673, 146)]
+  ext_k4_D8_T12_l3_256 mean   3.00 ms/tok (total   3.06) | 3.90x stock | tpv  3.55 (min 2.58) | match True | per prompt [('pg190', 4.055, 256), ('arxiv1', 3.442, 256), ('govreport2', 3.004, 96), ('wiki3', 2.83, 256), ('code4', 3.0, 256), ('pg195', 2.757, 256), ('niahdoc0', 2.574, 184), ('niahdoc1', 2.321, 146)]
+  ext_k4_D8_T12_l3_1024 mean   2.82 ms/tok (total   2.89) | 4.15x stock | tpv  3.81 (min 2.58) | match True | per prompt [('pg190', 4.051, 1024), ('arxiv1', 3.193, 334), ('govreport2', 3.001, 96), ('wiki3', 2.736, 419), ('code4', 2.048, 1024), ('pg195', 2.644, 1024), ('niahdoc0', 2.572, 184), ('niahdoc1', 2.319, 146)]
+  ext_k4_D8_T12_l3_1024_oldhost mean   2.83 ms/tok (total   2.89) | 4.14x stock | tpv  3.81 (min 2.58) | match True | per prompt [('pg190', 4.057, 1024), ('arxiv1', 3.199, 334), ('govreport2', 3.007, 96), ('wiki3', 2.74, 419), ('code4', 2.052, 1024), ('pg195', 2.648, 1024), ('niahdoc0', 2.578, 184), ('niahdoc1', 2.322, 146)]
+  ext_k8_D6_T15_l0_256 mean   2.97 ms/tok (total   3.07) | 3.94x stock | tpv  3.55 (min 1.98) | match True | per prompt [('pg190', 5.088, 256), ('arxiv1', 3.27, 256), ('govreport2', 2.463, 96), ('wiki3', 2.603, 256), ('code4', 2.88, 256), ('pg195', 2.603, 256), ('niahdoc0', 2.469, 184), ('niahdoc1', 2.366, 146)]
+  ext_k8_D6_T15_l0_1024 mean   2.81 ms/tok (total   3.03) | 4.17x stock | tpv  3.77 (min 2.06) | match True | per prompt [('pg190', 4.917, 1024), ('arxiv1', 3.096, 334), ('govreport2', 2.461, 96), ('wiki3', 2.53, 419), ('code4', 2.098, 1024), ('pg195', 2.524, 1024), ('niahdoc0', 2.468, 184), ('niahdoc1', 2.357, 146)]
+  ext_k8_D6_T15_l0_1024_oldhost mean   2.81 ms/tok (total   3.04) | 4.16x stock | tpv  3.77 (min 2.06) | match True | per prompt [('pg190', 4.927, 1024), ('arxiv1', 3.1, 334), ('govreport2', 2.464, 96), ('wiki3', 2.535, 419), ('code4', 2.102, 1024), ('pg195', 2.528, 1024), ('niahdoc0', 2.472, 184), ('niahdoc1', 2.362, 146)]
+  ext_k4_D8_T15_lsfx6_5_2_3_256 mean   2.83 ms/tok (total   2.86) | 4.14x stock | tpv  3.73 (min 3.13) | match True | per prompt [('pg190', 2.857, 256), ('arxiv1', 3.337, 256), ('govreport2', 3.018, 96), ('wiki3', 2.803, 256), ('code4', 3.016, 256), ('pg195', 2.734, 256), ('niahdoc0', 2.532, 184), ('niahdoc1', 2.332, 146)]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   2.66 ms/tok (total   2.58) | 4.40x stock | tpv  3.99 (min 3.28) | match True | per prompt [('pg190', 2.886, 1024), ('arxiv1', 3.178, 334), ('govreport2', 3.017, 96), ('wiki3', 2.7, 419), ('code4', 2.039, 1024), ('pg195', 2.577, 1024), ('niahdoc0', 2.53, 184), ('niahdoc1', 2.332, 146)]
+  niahdoc0 oldbest_ev8192_static_256: 5.29 ms/tok tpv 5.50 match True
+  niahdoc1 oldbest_ev8192_static_256: 4.71 ms/tok tpv 6.21 match True
+524288: 8 prompts, plain 14.29 ms/tok, prefill 39.0s, index_evict 1.46s (stock 23.8 ms)
+  fixed_256    mean   7.80 ms/tok (total   7.84) | 3.05x stock | tpv  5.26 (min 4.28) | match True | per prompt [('pg190', 9.125, 256), ('arxiv1', 7.648, 244), ('govreport2', 7.558, 256), ('wiki3', 5.25, 256), ('code4', 8.681, 256), ('pg195', 9.303, 256), ('niahdoc0', 7.769, 152), ('niahdoc1', 7.073, 161)]
+  fixed_1024   mean   6.62 ms/tok (total   6.04) | 3.59x stock | tpv  6.42 (min 4.56) | match True | per prompt [('pg190', 8.672, 579), ('arxiv1', 7.646, 244), ('govreport2', 5.131, 1024), ('wiki3', 3.581, 1024), ('code4', 5.76, 1024), ('pg195', 7.375, 1024), ('niahdoc0', 7.766, 152), ('niahdoc1', 7.066, 161)]
+  fixed_1024_oldhost mean   6.63 ms/tok (total   6.04) | 3.59x stock | tpv  6.42 (min 4.56) | match True | per prompt [('pg190', 8.678, 579), ('arxiv1', 7.651, 244), ('govreport2', 5.134, 1024), ('wiki3', 3.583, 1024), ('code4', 5.764, 1024), ('pg195', 7.38, 1024), ('niahdoc0', 7.78, 152), ('niahdoc1', 7.076, 161)]
+  ext_k4_D8_T12_l3_256 mean   5.70 ms/tok (total   5.81) | 4.18x stock | tpv  3.58 (min 2.02) | match True | per prompt [('pg190', 5.886, 256), ('arxiv1', 4.722, 244), ('govreport2', 6.169, 256), ('wiki3', 3.436, 256), ('code4', 6.489, 256), ('pg195', 9.461, 256), ('niahdoc0', 5.072, 152), ('niahdoc1', 4.339, 161)]
+  ext_k4_D8_T12_l3_1024 mean   4.88 ms/tok (total   4.91) | 4.87x stock | tpv  4.22 (min 2.23) | match True | per prompt [('pg190', 5.435, 579), ('arxiv1', 4.72, 244), ('govreport2', 3.709, 1024), ('wiki3', 2.646, 1024), ('code4', 4.649, 1024), ('pg195', 8.441, 1024), ('niahdoc0', 5.117, 152), ('niahdoc1', 4.359, 161)]
+  ext_k4_D8_T12_l3_1024_oldhost mean   4.89 ms/tok (total   4.91) | 4.86x stock | tpv  4.22 (min 2.23) | match True | per prompt [('pg190', 5.443, 579), ('arxiv1', 4.731, 244), ('govreport2', 3.703, 1024), ('wiki3', 2.649, 1024), ('code4', 4.649, 1024), ('pg195', 8.447, 1024), ('niahdoc0', 5.14, 152), ('niahdoc1', 4.391, 161)]
+  ext_k8_D6_T15_l0_256 mean   5.47 ms/tok (total   5.57) | 4.35x stock | tpv  3.60 (min 2.06) | match True | per prompt [('pg190', 5.703, 256), ('arxiv1', 4.563, 244), ('govreport2', 5.466, 256), ('wiki3', 3.603, 256), ('code4', 6.078, 256), ('pg195', 9.089, 256), ('niahdoc0', 4.717, 152), ('niahdoc1', 4.553, 161)]
+  ext_k8_D6_T15_l0_1024 mean   4.88 ms/tok (total   4.95) | 4.88x stock | tpv  4.10 (min 2.22) | match True | per prompt [('pg190', 5.273, 579), ('arxiv1', 4.572, 244), ('govreport2', 3.718, 1024), ('wiki3', 2.87, 1024), ('code4', 4.858, 1024), ('pg195', 8.331, 1024), ('niahdoc0', 4.794, 152), ('niahdoc1', 4.634, 161)]
+  ext_k8_D6_T15_l0_1024_oldhost mean   4.89 ms/tok (total   4.95) | 4.87x stock | tpv  4.10 (min 2.22) | match True | per prompt [('pg190', 5.274, 579), ('arxiv1', 4.569, 244), ('govreport2', 3.723, 1024), ('wiki3', 2.871, 1024), ('code4', 4.856, 1024), ('pg195', 8.329, 1024), ('niahdoc0', 4.818, 152), ('niahdoc1', 4.657, 161)]
+  ext_k4_D8_T15_lsfx6_5_2_3_256 mean   5.24 ms/tok (total   5.32) | 4.54x stock | tpv  3.79 (min 2.61) | match True | per prompt [('pg190', 5.671, 256), ('arxiv1', 4.652, 244), ('govreport2', 5.732, 256), ('wiki3', 3.195, 256), ('code4', 6.206, 256), ('pg195', 7.321, 256), ('niahdoc0', 4.823, 152), ('niahdoc1', 4.328, 161)]
+  ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   4.42 ms/tok (total   4.23) | 5.39x stock | tpv  4.55 (min 3.26) | match True | per prompt [('pg190', 5.345, 579), ('arxiv1', 4.645, 244), ('govreport2', 3.568, 1024), ('wiki3', 2.416, 1024), ('code4', 4.286, 1024), ('pg195', 5.787, 1024), ('niahdoc0', 4.923, 152), ('niahdoc1', 4.387, 161)]
+  niahdoc0 oldbest_ev16384_static_256: 7.67 ms/tok tpv 4.19 match True
+  niahdoc1 oldbest_ev16384_static_256: 6.62 ms/tok tpv 4.74 match True

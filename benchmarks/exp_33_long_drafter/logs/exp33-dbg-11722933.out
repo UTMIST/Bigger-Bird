@@ -1,0 +1,14 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+fused_linear M 1 res changed False y ok 0.21928024291992188 y is res storage False
+fused_linear M 8 res changed False y ok nan y is res storage False
+True tree truth 2363 argmax 2363
+  tree [2363, 3446, 19775, 12302, 330, 12302] [0, 0, 0, 1, 1, 2] last changed by tree False
+  tree again [2363, 3446, 19775, 12302, 330, 12302]   chain [2363, 12302, 449]
+True chain truth 2363 argmax 2363
+  chain [2363, 12302, 449]
+  tree [2363, 3446, 19775, 12302, 330, 449] [0, 0, 0, 1, 1, 4] last changed by tree False
+  tree again [2363, 3446, 19775, 12302, 330, 449]   chain [2363, 12302, 449]
+False tree truth 2363 argmax 2363
+  tree [2363, 3446, 12302, 330, 12302, 449] [0, 0, 1, 1, 2, 3] last changed by tree False
+  tree again [2363, 3446, 12302, 330, 12302, 449]   chain [2363, 12302, 449]

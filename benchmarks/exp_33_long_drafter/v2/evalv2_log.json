@@ -1,0 +1,1877 @@
+{
+ "args": {
+  "mode": "eval",
+  "part": 0,
+  "nparts": 2,
+  "seed": 3300,
+  "minutes": 75.0,
+  "max_len": null,
+  "read_kernel": "cuda",
+  "no_niah": true,
+  "eval_plan": "v2",
+  "topk": 32,
+  "extra_taps": "9,23,30",
+  "max_new": 1024,
+  "out": "/scratch/dwjj/results/exp_33/evalv2"
+ },
+ "docs": [
+  {
+   "source": "pg19",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "pg19:eval:86"
+   ],
+   "prefill_s": 1.0,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 839,
+     "gen": [
+      559
+     ],
+     "plain_ms": 5.22,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 5.306,
+       "rounds": 49,
+       "emitted": 260,
+       "n_max": 256,
+       "ms_per_token": 5.598,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 5.176,
+       "rounds": 108,
+       "emitted": 559,
+       "n_max": 559,
+       "ms_per_token": 5.652,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.395,
+       "rounds": 76,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 5.525,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.463,
+       "rounds": 162,
+       "emitted": 561,
+       "n_max": 559,
+       "ms_per_token": 5.394,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 36.9
+  },
+  {
+   "source": "arxiv",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "arxiv:eval:3519"
+   ],
+   "prefill_s": 0.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 736,
+     "gen": [
+      451
+     ],
+     "plain_ms": 5.15,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 5.265,
+       "rounds": 49,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 5.615,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 5.267,
+       "rounds": 86,
+       "emitted": 453,
+       "n_max": 451,
+       "ms_per_token": 5.589,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.569,
+       "rounds": 72,
+       "emitted": 257,
+       "n_max": 256,
+       "ms_per_token": 5.238,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.539,
+       "rounds": 128,
+       "emitted": 453,
+       "n_max": 451,
+       "ms_per_token": 5.287,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 15.3
+  },
+  {
+   "source": "govreport",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "govreport:eval:244"
+   ],
+   "prefill_s": 0.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 632,
+     "gen": [
+      309
+     ],
+     "plain_ms": 5.2,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 10.958,
+       "rounds": 24,
+       "emitted": 263,
+       "n_max": 256,
+       "ms_per_token": 2.747,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 10.759,
+       "rounds": 29,
+       "emitted": 312,
+       "n_max": 309,
+       "ms_per_token": 2.751,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 6.59,
+       "rounds": 39,
+       "emitted": 257,
+       "n_max": 256,
+       "ms_per_token": 2.836,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 6.574,
+       "rounds": 47,
+       "emitted": 309,
+       "n_max": 309,
+       "ms_per_token": 2.83,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 10.1
+  },
+  {
+   "source": "wiki",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "wiki:eval:112980",
+    "wiki:eval:71760",
+    "wiki:eval:57360",
+    "wiki:eval:132080",
+    "wiki:eval:18900",
+    "wiki:eval:153980",
+    "wiki:eval:151520",
+    "wiki:eval:12200",
+    "wiki:eval:37360",
+    "wiki:eval:33160"
+   ],
+   "prefill_s": 0.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 1237,
+     "gen": [
+      957
+     ],
+     "plain_ms": 5.1,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 6.575,
+       "rounds": 40,
+       "emitted": 263,
+       "n_max": 256,
+       "ms_per_token": 4.581,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 6.48,
+       "rounds": 148,
+       "emitted": 959,
+       "n_max": 957,
+       "ms_per_token": 4.538,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 4.016,
+       "rounds": 64,
+       "emitted": 257,
+       "n_max": 256,
+       "ms_per_token": 4.654,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.979,
+       "rounds": 241,
+       "emitted": 959,
+       "n_max": 957,
+       "ms_per_token": 4.69,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 21.3
+  },
+  {
+   "source": "code",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "code:sympy/polys/domains/expressionrawdomain.py",
+    "code:sympy/integrals/tests/test_integrals.py"
+   ],
+   "prefill_s": 0.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 659,
+     "gen": [
+      330
+     ],
+     "plain_ms": 5.18,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 5.844,
+       "rounds": 45,
+       "emitted": 263,
+       "n_max": 256,
+       "ms_per_token": 5.134,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 5.825,
+       "rounds": 57,
+       "emitted": 332,
+       "n_max": 330,
+       "ms_per_token": 5.044,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.686,
+       "rounds": 70,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 5.073,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.587,
+       "rounds": 92,
+       "emitted": 330,
+       "n_max": 330,
+       "ms_per_token": 5.173,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 13.1
+  },
+  {
+   "source": "pg19",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "pg19:eval:55"
+   ],
+   "prefill_s": 0.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 753,
+     "gen": [
+      477
+     ],
+     "plain_ms": 5.15,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 4.691,
+       "rounds": 55,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 6.298,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.79,
+       "rounds": 100,
+       "emitted": 479,
+       "n_max": 477,
+       "ms_per_token": 6.131,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.084,
+       "rounds": 83,
+       "emitted": 256,
+       "n_max": 256,
+       "ms_per_token": 6.011,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.208,
+       "rounds": 149,
+       "emitted": 478,
+       "n_max": 477,
+       "ms_per_token": 5.792,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 16.6
+  },
+  {
+   "source": "pg19",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "pg19:eval:44"
+   ],
+   "prefill_s": 1.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 860,
+     "gen": [
+      575
+     ],
+     "plain_ms": 5.68,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 4.655,
+       "rounds": 55,
+       "emitted": 256,
+       "n_max": 256,
+       "ms_per_token": 6.662,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.974,
+       "rounds": 117,
+       "emitted": 582,
+       "n_max": 575,
+       "ms_per_token": 6.311,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.5,
+       "rounds": 74,
+       "emitted": 259,
+       "n_max": 256,
+       "ms_per_token": 5.724,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.482,
+       "rounds": 166,
+       "emitted": 578,
+       "n_max": 575,
+       "ms_per_token": 5.719,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 20.0
+  },
+  {
+   "source": "arxiv",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "arxiv:eval:2467",
+    "arxiv:eval:3823",
+    "arxiv:eval:3971",
+    "arxiv:eval:1524",
+    "arxiv:eval:4474"
+   ],
+   "prefill_s": 1.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 529,
+     "gen": [
+      210
+     ],
+     "plain_ms": 5.94,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.907,
+       "rounds": 43,
+       "emitted": 211,
+       "n_max": 210,
+       "ms_per_token": 6.382,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.517,
+       "rounds": 60,
+       "emitted": 211,
+       "n_max": 210,
+       "ms_per_token": 5.682,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 12.3
+  },
+  {
+   "source": "govreport",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "govreport:eval:127",
+    "govreport:eval:962",
+    "govreport:eval:637",
+    "govreport:eval:25"
+   ],
+   "prefill_s": 1.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 719,
+     "gen": [
+      439
+     ],
+     "plain_ms": 5.73,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 5.0,
+       "rounds": 52,
+       "emitted": 260,
+       "n_max": 256,
+       "ms_per_token": 6.336,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 5.102,
+       "rounds": 88,
+       "emitted": 449,
+       "n_max": 439,
+       "ms_per_token": 6.252,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.534,
+       "rounds": 73,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 5.678,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.411,
+       "rounds": 129,
+       "emitted": 440,
+       "n_max": 439,
+       "ms_per_token": 5.852,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 17.5
+  },
+  {
+   "source": "wiki",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "wiki:eval:91220",
+    "wiki:eval:18500",
+    "wiki:eval:58080",
+    "wiki:eval:125420",
+    "wiki:eval:123740",
+    "wiki:eval:154440",
+    "wiki:eval:141600",
+    "wiki:eval:111320",
+    "wiki:eval:91860",
+    "wiki:eval:155500",
+    "wiki:eval:2480",
+    "wiki:eval:91080",
+    "wiki:eval:147800",
+    "wiki:eval:138420",
+    "wiki:eval:126460",
+    "wiki:eval:50240",
+    "wiki:eval:33540",
+    "wiki:eval:121000",
+    "wiki:eval:94260",
+    "wiki:eval:117860"
+   ],
+   "prefill_s": 1.4,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 525,
+     "gen": [
+      199
+     ],
+     "plain_ms": 5.86,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.556,
+       "rounds": 36,
+       "emitted": 200,
+       "n_max": 199,
+       "ms_per_token": 5.619,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.344,
+       "rounds": 61,
+       "emitted": 204,
+       "n_max": 199,
+       "ms_per_token": 6.078,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 9.6
+  },
+  {
+   "source": "code",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "code:sympy/core/kind.py",
+    "code:sympy/series/series_class.py",
+    "code:networkx/algorithms/link_analysis/hits_alg.py",
+    "code:sympy/vector/coordsysrect.py",
+    "code:sympy/utilities/lambdify.py",
+    "code:networkx/algorithms/community/tests/test_utils.py",
+    "code:networkx/generators/tests/test_trees.py",
+    "code:networkx/generators/atlas.py"
+   ],
+   "prefill_s": 1.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 558,
+     "gen": [
+      279
+     ],
+     "plain_ms": 5.78,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 6.0,
+       "rounds": 43,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 5.211,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 5.979,
+       "rounds": 47,
+       "emitted": 281,
+       "n_max": 279,
+       "ms_per_token": 5.226,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.794,
+       "rounds": 68,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 5.26,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.811,
+       "rounds": 74,
+       "emitted": 282,
+       "n_max": 279,
+       "ms_per_token": 5.252,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 13.7
+  },
+  {
+   "source": "pg19",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "pg19:eval:14"
+   ],
+   "prefill_s": 1.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 761,
+     "gen": [
+      481
+     ],
+     "plain_ms": 5.73,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 4.596,
+       "rounds": 57,
+       "emitted": 262,
+       "n_max": 256,
+       "ms_per_token": 6.946,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.369,
+       "rounds": 111,
+       "emitted": 485,
+       "n_max": 481,
+       "ms_per_token": 7.199,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.108,
+       "rounds": 83,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 6.46,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.051,
+       "rounds": 158,
+       "emitted": 482,
+       "n_max": 481,
+       "ms_per_token": 6.543,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 19.4
+  },
+  {
+   "source": "pg19",
+   "L": 131072,
+   "doc_tokens": 130472,
+   "names": [
+    "pg19:eval:9",
+    "pg19:eval:28",
+    "pg19:eval:25",
+    "pg19:eval:70",
+    "pg19:eval:96"
+   ],
+   "prefill_s": 12.7,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 1354,
+     "gen": [
+      1024
+     ],
+     "plain_ms": 7.05,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 9.357,
+       "rounds": 28,
+       "emitted": 262,
+       "n_max": 256,
+       "ms_per_token": 3.833,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 8.982,
+       "rounds": 114,
+       "emitted": 1024,
+       "n_max": 1024,
+       "ms_per_token": 3.901,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 5.447,
+       "rounds": 47,
+       "emitted": 256,
+       "n_max": 256,
+       "ms_per_token": 4.132,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 5.198,
+       "rounds": 197,
+       "emitted": 1024,
+       "n_max": 1024,
+       "ms_per_token": 4.33,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 35.7
+  },
+  {
+   "source": "arxiv",
+   "L": 131072,
+   "doc_tokens": 130472,
+   "names": [
+    "arxiv:eval:1618",
+    "arxiv:eval:6389",
+    "arxiv:eval:5241",
+    "arxiv:eval:158",
+    "arxiv:eval:2741",
+    "arxiv:eval:539",
+    "arxiv:eval:5060",
+    "arxiv:eval:4146",
+    "arxiv:eval:4018",
+    "arxiv:eval:5813",
+    "arxiv:eval:4587",
+    "arxiv:eval:912",
+    "arxiv:eval:3357",
+    "arxiv:eval:5509",
+    "arxiv:eval:3390",
+    "arxiv:eval:3173"
+   ],
+   "prefill_s": 12.7,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 642,
+     "gen": [
+      362
+     ],
+     "plain_ms": 7.15,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 4.491,
+       "rounds": 57,
+       "emitted": 256,
+       "n_max": 256,
+       "ms_per_token": 7.801,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.608,
+       "rounds": 79,
+       "emitted": 364,
+       "n_max": 362,
+       "ms_per_token": 7.648,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.241,
+       "rounds": 79,
+       "emitted": 256,
+       "n_max": 256,
+       "ms_per_token": 6.945,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.241,
+       "rounds": 112,
+       "emitted": 363,
+       "n_max": 362,
+       "ms_per_token": 6.962,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 29.6
+  },
+  {
+   "source": "govreport",
+   "L": 131072,
+   "doc_tokens": 130472,
+   "names": [
+    "govreport:eval:674",
+    "govreport:eval:813",
+    "govreport:eval:916",
+    "govreport:eval:216",
+    "govreport:eval:965",
+    "govreport:eval:556",
+    "govreport:eval:658",
+    "govreport:eval:557",
+    "govreport:eval:93",
+    "govreport:eval:177",
+    "govreport:eval:264",
+    "govreport:eval:627",
+    "govreport:eval:225",
+    "govreport:eval:456",
+    "govreport:eval:694"
+   ],
+   "prefill_s": 12.6,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 499,
+     "gen": [
+      159
+     ],
+     "plain_ms": 7.34,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.128,
+       "rounds": 39,
+       "emitted": 161,
+       "n_max": 159,
+       "ms_per_token": 8.555,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.058,
+       "rounds": 52,
+       "emitted": 159,
+       "n_max": 159,
+       "ms_per_token": 7.324,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 21.3
+  },
+  {
+   "source": "wiki",
+   "L": 131072,
+   "doc_tokens": 130472,
+   "names": [
+    "wiki:eval:53980",
+    "wiki:eval:87140",
+    "wiki:eval:97700",
+    "wiki:eval:147980",
+    "wiki:eval:25500",
+    "wiki:eval:140940",
+    "wiki:eval:131700",
+    "wiki:eval:45680",
+    "wiki:eval:125680",
+    "wiki:eval:115180",
+    "wiki:eval:64400",
+    "wiki:eval:63680",
+    "wiki:eval:81940",
+    "wiki:eval:34520",
+    "wiki:eval:92660",
+    "wiki:eval:23780",
+    "wiki:eval:150580",
+    "wiki:eval:143740",
+    "wiki:eval:130620",
+    "wiki:eval:132540"
+   ],
+   "prefill_s": 12.6,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 616,
+     "gen": [
+      343
+     ],
+     "plain_ms": 7.13,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 5.347,
+       "rounds": 49,
+       "emitted": 262,
+       "n_max": 256,
+       "ms_per_token": 6.663,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 5.548,
+       "rounds": 62,
+       "emitted": 344,
+       "n_max": 343,
+       "ms_per_token": 6.288,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.427,
+       "rounds": 75,
+       "emitted": 257,
+       "n_max": 256,
+       "ms_per_token": 6.543,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.495,
+       "rounds": 99,
+       "emitted": 346,
+       "n_max": 343,
+       "ms_per_token": 6.447,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 28.6
+  },
+  {
+   "source": "code",
+   "L": 131072,
+   "doc_tokens": 130472,
+   "names": [
+    "code:sympy/physics/biomechanics/tests/test_mixin.py",
+    "code:networkx/algorithms/isomorphism/tests/test_vf2pp_helpers.py",
+    "code:sympy/core/power.py",
+    "code:sympy/printing/glsl.py",
+    "code:sympy/polys/tests/test_polytools.py",
+    "code:sympy/vector/integrals.py",
+    "code:sympy/stats/frv_types.py",
+    "code:sympy/polys/agca/tests/test_homomorphisms.py",
+    "code:sympy/physics/continuum_mechanics/tests/test_truss.py",
+    "code:networkx/algorithms/assortativity/correlation.py",
+    "code:sympy/physics/biomechanics/tests/test_activation.py",
+    "code:sympy/tensor/array/tests/test_mutable_ndim_array.py",
+    "code:sympy/solvers/ode/__init__.py",
+    "code:sympy/printing/pretty/pretty.py"
+   ],
+   "prefill_s": 12.6,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 1304,
+     "gen": [
+      1024
+     ],
+     "plain_ms": 7.05,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 5.953,
+       "rounds": 43,
+       "emitted": 256,
+       "n_max": 256,
+       "ms_per_token": 5.854,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 9.318,
+       "rounds": 110,
+       "emitted": 1025,
+       "n_max": 1024,
+       "ms_per_token": 3.743,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.779,
+       "rounds": 68,
+       "emitted": 257,
+       "n_max": 256,
+       "ms_per_token": 5.945,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 6.131,
+       "rounds": 168,
+       "emitted": 1030,
+       "n_max": 1024,
+       "ms_per_token": 3.672,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 35.9
+  },
+  {
+   "source": "pg19",
+   "L": 131072,
+   "doc_tokens": 130472,
+   "names": [
+    "pg19:eval:97",
+    "pg19:eval:85",
+    "pg19:eval:92"
+   ],
+   "prefill_s": 12.7,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 1309,
+     "gen": [
+      1024
+     ],
+     "plain_ms": 7.02,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 4.3,
+       "rounds": 60,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 8.149,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.995,
+       "rounds": 205,
+       "emitted": 1024,
+       "n_max": 1024,
+       "ms_per_token": 6.963,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 2.909,
+       "rounds": 88,
+       "emitted": 256,
+       "n_max": 256,
+       "ms_per_token": 7.682,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.413,
+       "rounds": 300,
+       "emitted": 1024,
+       "n_max": 1024,
+       "ms_per_token": 6.547,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 43.2
+  },
+  {
+   "source": "pg19",
+   "L": 524288,
+   "doc_tokens": 523688,
+   "names": [
+    "pg19:eval:1",
+    "pg19:eval:69",
+    "pg19:eval:38",
+    "pg19:eval:93",
+    "pg19:eval:72",
+    "pg19:eval:26"
+   ],
+   "prefill_s": 44.6,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 813,
+     "gen": [
+      533
+     ],
+     "plain_ms": 12.01,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 4.079,
+       "rounds": 63,
+       "emitted": 257,
+       "n_max": 256,
+       "ms_per_token": 12.092,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.0,
+       "rounds": 134,
+       "emitted": 536,
+       "n_max": 533,
+       "ms_per_token": 12.365,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.083,
+       "rounds": 84,
+       "emitted": 259,
+       "n_max": 256,
+       "ms_per_token": 10.531,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 2.897,
+       "rounds": 184,
+       "emitted": 533,
+       "n_max": 533,
+       "ms_per_token": 11.08,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 76.9
+  },
+  {
+   "source": "arxiv",
+   "L": 524288,
+   "doc_tokens": 523688,
+   "names": [
+    "arxiv:eval:482",
+    "arxiv:eval:1724",
+    "arxiv:eval:5488",
+    "arxiv:eval:1203",
+    "arxiv:eval:710",
+    "arxiv:eval:2260",
+    "arxiv:eval:4171",
+    "arxiv:eval:2584",
+    "arxiv:eval:5932",
+    "arxiv:eval:3112",
+    "arxiv:eval:490",
+    "arxiv:eval:1607",
+    "arxiv:eval:2668",
+    "arxiv:eval:3415",
+    "arxiv:eval:5479",
+    "arxiv:eval:1830",
+    "arxiv:eval:4448",
+    "arxiv:eval:743",
+    "arxiv:eval:438",
+    "arxiv:eval:402"
+   ],
+   "prefill_s": 44.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 516,
+     "gen": [
+      191
+     ],
+     "plain_ms": 12.08,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.267,
+       "rounds": 45,
+       "emitted": 192,
+       "n_max": 191,
+       "ms_per_token": 11.51,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 2.954,
+       "rounds": 65,
+       "emitted": 192,
+       "n_max": 191,
+       "ms_per_token": 10.834,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 58.4
+  },
+  {
+   "source": "govreport",
+   "L": 524288,
+   "doc_tokens": 523688,
+   "names": [
+    "govreport:eval:914",
+    "govreport:eval:97",
+    "govreport:eval:934",
+    "govreport:eval:804",
+    "govreport:eval:826",
+    "govreport:eval:685",
+    "govreport:eval:931",
+    "govreport:eval:584",
+    "govreport:eval:514",
+    "govreport:eval:117",
+    "govreport:eval:232",
+    "govreport:eval:82",
+    "govreport:eval:932",
+    "govreport:eval:454",
+    "govreport:eval:302",
+    "govreport:eval:250",
+    "govreport:eval:750",
+    "govreport:eval:676",
+    "govreport:eval:695",
+    "govreport:eval:773"
+   ],
+   "prefill_s": 44.7,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 872,
+     "gen": [
+      596
+     ],
+     "plain_ms": 12.2,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 5.019,
+       "rounds": 52,
+       "emitted": 261,
+       "n_max": 256,
+       "ms_per_token": 9.982,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.746,
+       "rounds": 126,
+       "emitted": 598,
+       "n_max": 596,
+       "ms_per_token": 10.402,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 3.382,
+       "rounds": 76,
+       "emitted": 257,
+       "n_max": 256,
+       "ms_per_token": 9.531,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.335,
+       "rounds": 179,
+       "emitted": 597,
+       "n_max": 596,
+       "ms_per_token": 9.641,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 76.9
+  },
+  {
+   "source": "wiki",
+   "L": 524288,
+   "doc_tokens": 523688,
+   "names": [
+    "wiki:eval:150660",
+    "wiki:eval:128920",
+    "wiki:eval:151340",
+    "wiki:eval:142340",
+    "wiki:eval:25840",
+    "wiki:eval:58360",
+    "wiki:eval:90300",
+    "wiki:eval:135620",
+    "wiki:eval:138440",
+    "wiki:eval:40940",
+    "wiki:eval:110440",
+    "wiki:eval:84580",
+    "wiki:eval:137100",
+    "wiki:eval:76720",
+    "wiki:eval:50460",
+    "wiki:eval:112340",
+    "wiki:eval:79240",
+    "wiki:eval:47400",
+    "wiki:eval:4900",
+    "wiki:eval:30700"
+   ],
+   "prefill_s": 44.8,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 1304,
+     "gen": [
+      1024
+     ],
+     "plain_ms": 11.95,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 7.167,
+       "rounds": 36,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 6.902,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 10.26,
+       "rounds": 100,
+       "emitted": 1026,
+       "n_max": 1024,
+       "ms_per_token": 4.794,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 4.778,
+       "rounds": 54,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 6.755,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 6.84,
+       "rounds": 150,
+       "emitted": 1026,
+       "n_max": 1024,
+       "ms_per_token": 4.691,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 78.8
+  },
+  {
+   "source": "code",
+   "L": 524288,
+   "doc_tokens": 523688,
+   "names": [
+    "code:sympy/codegen/tests/test_matrix_nodes.py",
+    "code:networkx/generators/directed.py",
+    "code:sympy/polys/ring_series.py",
+    "code:sympy/physics/mechanics/tests/test_actuator.py",
+    "code:sympy/polys/matrices/tests/test_xxm.py",
+    "code:networkx/generators/intersection.py",
+    "code:sympy/geometry/tests/test_line.py",
+    "code:sympy/physics/quantum/hilbert.py",
+    "code:sympy/printing/tests/test_theanocode.py",
+    "code:sympy/sets/handlers/intersection.py",
+    "code:networkx/generators/ego.py",
+    "code:sympy/utilities/memoization.py",
+    "code:sympy/tensor/array/expressions/tests/test_convert_array_to_matrix.py",
+    "code:sympy/polys/tests/test_distributedmodules.py",
+    "code:networkx/algorithms/assortativity/tests/test_connectivity.py",
+    "code:sympy/integrals/quadrature.py",
+    "code:sympy/polys/tests/test_specialpolys.py",
+    "code:sympy/parsing/autolev/test-examples/ruletest5.py",
+    "code:sympy/plotting/textplot.py",
+    "code:sympy/strategies/tree.py"
+   ],
+   "prefill_s": 44.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 1309,
+     "gen": [
+      1024
+     ],
+     "plain_ms": 11.83,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 3.909,
+       "rounds": 66,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 12.582,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 5.875,
+       "rounds": 176,
+       "emitted": 1034,
+       "n_max": 1024,
+       "ms_per_token": 8.388,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 2.695,
+       "rounds": 95,
+       "emitted": 256,
+       "n_max": 256,
+       "ms_per_token": 11.794,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 4.158,
+       "rounds": 247,
+       "emitted": 1027,
+       "n_max": 1024,
+       "ms_per_token": 7.666,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 87.5
+  },
+  {
+   "source": "pg19",
+   "L": 524288,
+   "doc_tokens": 523688,
+   "names": [
+    "pg19:eval:53",
+    "pg19:eval:75",
+    "pg19:eval:84",
+    "pg19:eval:2",
+    "pg19:eval:54",
+    "pg19:eval:67",
+    "pg19:eval:81",
+    "pg19:eval:41",
+    "pg19:eval:66",
+    "pg19:eval:19",
+    "pg19:eval:35"
+   ],
+   "prefill_s": 44.7,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 618,
+     "gen": [
+      285
+     ],
+     "plain_ms": 12.0,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 3.969,
+       "rounds": 65,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 12.396,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.014,
+       "rounds": 71,
+       "emitted": 285,
+       "n_max": 285,
+       "ms_per_token": 12.162,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 2.932,
+       "rounds": 88,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 10.937,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 2.938,
+       "rounds": 97,
+       "emitted": 285,
+       "n_max": 285,
+       "ms_per_token": 10.829,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 69.1
+  },
+  {
+   "source": "pg19",
+   "L": 1048576,
+   "doc_tokens": 1047976,
+   "names": [
+    "pg19:eval:49",
+    "pg19:eval:48",
+    "pg19:eval:62",
+    "pg19:eval:82",
+    "pg19:eval:18",
+    "pg19:eval:43",
+    "pg19:eval:56",
+    "pg19:eval:73",
+    "pg19:eval:37"
+   ],
+   "prefill_s": 90.1,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 551,
+     "gen": [
+      205
+     ],
+     "plain_ms": 18.9,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.447,
+       "rounds": 47,
+       "emitted": 209,
+       "n_max": 205,
+       "ms_per_token": 15.544,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 2.971,
+       "rounds": 69,
+       "emitted": 205,
+       "n_max": 205,
+       "ms_per_token": 15.073,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 110.5
+  },
+  {
+   "source": "arxiv",
+   "L": 1048576,
+   "doc_tokens": 1047976,
+   "names": [
+    "arxiv:eval:1114",
+    "arxiv:eval:4671",
+    "arxiv:eval:3754",
+    "arxiv:eval:5217",
+    "arxiv:eval:5981",
+    "arxiv:eval:5437",
+    "arxiv:eval:6359",
+    "arxiv:eval:5502",
+    "arxiv:eval:566",
+    "arxiv:eval:4884",
+    "arxiv:eval:381",
+    "arxiv:eval:340",
+    "arxiv:eval:1110",
+    "arxiv:eval:5066",
+    "arxiv:eval:879",
+    "arxiv:eval:2326",
+    "arxiv:eval:3027",
+    "arxiv:eval:3522",
+    "arxiv:eval:5858",
+    "arxiv:eval:2208"
+   ],
+   "prefill_s": 91.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 848,
+     "gen": [
+      573
+     ],
+     "plain_ms": 18.7,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 4.127,
+       "rounds": 63,
+       "emitted": 260,
+       "n_max": 256,
+       "ms_per_token": 16.537,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.348,
+       "rounds": 132,
+       "emitted": 574,
+       "n_max": 573,
+       "ms_per_token": 15.48,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 2.977,
+       "rounds": 87,
+       "emitted": 259,
+       "n_max": 256,
+       "ms_per_token": 15.041,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.032,
+       "rounds": 189,
+       "emitted": 573,
+       "n_max": 573,
+       "ms_per_token": 14.597,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 138.1
+  },
+  {
+   "source": "govreport",
+   "L": 1048576,
+   "doc_tokens": 1047976,
+   "names": [
+    "govreport:eval:88",
+    "govreport:eval:357",
+    "govreport:eval:168",
+    "govreport:eval:881",
+    "govreport:eval:516",
+    "govreport:eval:289",
+    "govreport:eval:206",
+    "govreport:eval:473",
+    "govreport:eval:700",
+    "govreport:eval:293",
+    "govreport:eval:437",
+    "govreport:eval:529",
+    "govreport:eval:728",
+    "govreport:eval:482",
+    "govreport:eval:227",
+    "govreport:eval:75",
+    "govreport:eval:720",
+    "govreport:eval:515",
+    "govreport:eval:322",
+    "govreport:eval:823"
+   ],
+   "prefill_s": 90.7,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 628,
+     "gen": [
+      348
+     ],
+     "plain_ms": 18.87,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 3.648,
+       "rounds": 71,
+       "emitted": 259,
+       "n_max": 256,
+       "ms_per_token": 18.801,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.081,
+       "rounds": 86,
+       "emitted": 351,
+       "n_max": 348,
+       "ms_per_token": 16.754,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 2.66,
+       "rounds": 97,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 16.97,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 2.877,
+       "rounds": 122,
+       "emitted": 351,
+       "n_max": 348,
+       "ms_per_token": 15.68,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 130.9
+  },
+  {
+   "source": "wiki",
+   "L": 1048576,
+   "doc_tokens": 1047976,
+   "names": [
+    "wiki:eval:58240",
+    "wiki:eval:138540",
+    "wiki:eval:100180",
+    "wiki:eval:20020",
+    "wiki:eval:83820",
+    "wiki:eval:10120",
+    "wiki:eval:83200",
+    "wiki:eval:37740",
+    "wiki:eval:69840",
+    "wiki:eval:69000",
+    "wiki:eval:17000",
+    "wiki:eval:88140",
+    "wiki:eval:99040",
+    "wiki:eval:53780",
+    "wiki:eval:149520",
+    "wiki:eval:135640",
+    "wiki:eval:22740",
+    "wiki:eval:18180",
+    "wiki:eval:16380",
+    "wiki:eval:30600"
+   ],
+   "prefill_s": 91.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 1309,
+     "gen": [
+      1024
+     ],
+     "plain_ms": 18.59,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 4.267,
+       "rounds": 60,
+       "emitted": 256,
+       "n_max": 256,
+       "ms_per_token": 15.749,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 8.159,
+       "rounds": 126,
+       "emitted": 1028,
+       "n_max": 1024,
+       "ms_per_token": 8.271,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 2.911,
+       "rounds": 90,
+       "emitted": 262,
+       "n_max": 256,
+       "ms_per_token": 15.556,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 5.309,
+       "rounds": 194,
+       "emitted": 1030,
+       "n_max": 1024,
+       "ms_per_token": 8.383,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 147.6
+  },
+  {
+   "source": "code",
+   "L": 1048576,
+   "doc_tokens": 1047976,
+   "names": [
+    "code:sympy/combinatorics/polyhedron.py",
+    "code:networkx/algorithms/centrality/tests/test_load_centrality.py",
+    "code:sympy/logic/tests/test_dimacs.py",
+    "code:networkx/algorithms/centrality/tests/test_degree_centrality.py",
+    "code:sympy/multipledispatch/tests/test_core.py",
+    "code:sympy/polys/orderings.py",
+    "code:sympy/plotting/pygletplot/plot_camera.py",
+    "code:sympy/matrices/expressions/tests/test_transpose.py",
+    "code:sympy/physics/biomechanics/_mixin.py",
+    "code:sympy/printing/tests/test_latex.py",
+    "code:sympy/stats/sampling/sample_pymc.py",
+    "code:networkx/algorithms/tests/test_reciprocity.py",
+    "code:sympy/core/singleton.py",
+    "code:sympy/parsing/tests/test_mathematica.py",
+    "code:sympy/simplify/epathtools.py",
+    "code:sympy/vector/tests/test_integrals.py",
+    "code:networkx/readwrite/tests/test_gml.py",
+    "code:sympy/plotting/tests/test_series.py",
+    "code:sympy/ntheory/elliptic_curve.py",
+    "code:sympy/tensor/array/expressions/conv_array_to_indexed.py"
+   ],
+   "prefill_s": 90.0,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 1346,
+     "gen": [
+      1024
+     ],
+     "plain_ms": 18.6,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 5.911,
+       "rounds": 45,
+       "emitted": 266,
+       "n_max": 256,
+       "ms_per_token": 11.918,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 9.486,
+       "rounds": 109,
+       "emitted": 1034,
+       "n_max": 1024,
+       "ms_per_token": 7.219,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 4.143,
+       "rounds": 63,
+       "emitted": 261,
+       "n_max": 256,
+       "ms_per_token": 11.018,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 6.472,
+       "rounds": 159,
+       "emitted": 1029,
+       "n_max": 1024,
+       "ms_per_token": 6.952,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 140.0
+  },
+  {
+   "source": "pg19",
+   "L": 1048576,
+   "doc_tokens": 1047976,
+   "names": [
+    "pg19:eval:59",
+    "pg19:eval:27",
+    "pg19:eval:6",
+    "pg19:eval:20",
+    "pg19:eval:39",
+    "pg19:eval:40",
+    "pg19:eval:50",
+    "pg19:eval:60",
+    "pg19:eval:91",
+    "pg19:eval:57",
+    "pg19:eval:58",
+    "pg19:eval:0",
+    "pg19:eval:63",
+    "pg19:eval:33",
+    "pg19:eval:87",
+    "pg19:eval:42",
+    "pg19:eval:36",
+    "pg19:eval:23"
+   ],
+   "prefill_s": 90.0,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 823,
+     "gen": [
+      543
+     ],
+     "plain_ms": 18.71,
+     "ref": {
+      "hier_g11_d4_n256": {
+       "tpv": 4.407,
+       "rounds": 59,
+       "emitted": 260,
+       "n_max": 256,
+       "ms_per_token": 15.626,
+       "match": true
+      },
+      "hier_g11_d4": {
+       "tpv": 4.341,
+       "rounds": 126,
+       "emitted": 547,
+       "n_max": 543,
+       "ms_per_token": 15.732,
+       "match": true
+      },
+      "hier_g7_d2_n256": {
+       "tpv": 2.867,
+       "rounds": 90,
+       "emitted": 258,
+       "n_max": 256,
+       "ms_per_token": 15.746,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 2.888,
+       "rounds": 188,
+       "emitted": 543,
+       "n_max": 543,
+       "ms_per_token": 17.028,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 136.4
+  }
+ ],
+ "licenses": {
+  "torch": "",
+  "transformers": "",
+  "datasets": "License :: OSI Approved :: Apache Software License",
+  "huggingface_hub": "License :: OSI Approved :: Apache Software License",
+  "accelerate": "License :: OSI Approved :: Apache Software License",
+  "aiohttp": "Apache-2.0 AND MIT",
+  "jinja2": "License :: OSI Approved :: BSD License",
+  "numpy": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+  "networkx": "BSD-3-Clause",
+  "sympy": "License :: OSI Approved :: BSD License"
+ },
+ "n_traj": 30,
+ "n_rows": 25469,
+ "n_gen": 16572,
+ "minutes": 28.3
+}

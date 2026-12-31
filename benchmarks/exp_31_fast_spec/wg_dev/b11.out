@@ -1,0 +1,9 @@
+.draft_int4=all: sibling hits 100
+....
+=============================== warnings summary ===============================
+tests/test_exp31_tree.py::test_kv_move_all_layers
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 2 deselected, 1 warning in 207.29s (0:03:27)
+EXIT 0

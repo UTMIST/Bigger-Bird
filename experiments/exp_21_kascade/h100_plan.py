@@ -15,12 +15,13 @@ and KV-head pooling (`decodeonly`); anchors and head maps come from the Phase 0 
             v3 first and last, v3+evict, exp 21 (window 4096 / 1024 + 1024), all with --graph
   graph_evict  as graph, arms v3, v3+evict, exp 21 (1024 + 1024), v3; static buffers sized from the kept
             cache, so peak memory is comparable across arms (exp 21 + eviction is not supported: see model.py)
-  evict_1m  v3 + eviction at ~979K tokens (Thomas's calibrated niah_multikey_1 size), CPU embeddings, no warm-up:
+  evict_1m  v3 + eviction at ~979K tokens (Thomas's calibrated niah_multikey_1 size), CPU embeddings, no warm-up,
+            keeping 65536 routed keys per KV head (--evict-keep N for another budget):
             followup_fact (needle first, fact second), the control with the fact first, and long answers
   fp8       FP8 weights + activations (modal_rd/fp8.py): BF16 vs FP8 linear-layer timing and last-logit agreement
             on a 16K prompt, then (FP8) Thomas's 30 single-needle prompts with v3 and the graph stage arms
-  turbo_1m  v3 with no eviction over a TurboQuant-style compressed full cache (modal_rd/turbo_kv.py, --kv-bits)
-            on the evict_1m prompts and tests; evict_1m --evict-keep N tests a larger eviction budget
+  turbo_1m  v3 with no eviction over a TurboQuant-style compressed full cache (modal_rd/turbo_kv.py, --kv-bits,
+            evenly spaced codebook) on the evict_1m prompts and tests
   offload_1m  exp 21 (decode window 1024 + routed 1024) with the CPU-offloaded KV cache (offload_cache.py) on the
             evict_1m prompts and tests, for a full-cache vs eviction comparison at ~1M; needs BB_MEMORY_MB~200000
   followup_fact  second question about a differently worded fact at 25% depth (n=10): v3, v3+evict,
@@ -103,7 +104,7 @@ def main():
     p.add_argument("--map-tag", default="ul_p0_16k_tail0_pool")
     p.add_argument("--anchors", default="dp5", help="anchor spec for the main exp 21 arm")
     p.add_argument("--decode", default="dw1024:dv1024", help="offload_1m: exp 21 decode flags, e.g. dw1024:dv8192:sp8")
-    p.add_argument("--evict-keep", type=int, default=0, help="evict_1m: routed keys kept per KV head (default 16384)")
+    p.add_argument("--evict-keep", type=int, default=0, help="evict_1m: routed keys kept per KV head (default 65536)")
     p.add_argument("--kv-bits", type=int, default=4, help="turbo_1m: bits per value of the compressed full cache")
     p.add_argument("--fp8", action="store_true", help="FP8 weights (modal_rd/fp8.py) for every stage")
     p.add_argument("--tests", default="followup_fact,followup_fact_first,long", help="1M stages: which tests to run")
@@ -170,7 +171,8 @@ def main():
             import modal_rd.hard_1m_pilot  # noqa: F401  (installs the fast byte decoder for ~4.8 MB prompts)
             from modal_rd.cpu_embed import install_cpu_embedding
             install_cpu_embedding(loaded[1])
-            attn_1m = {**ATTN, **({"evict_keep": a.evict_keep} if a.evict_keep else {})}
+            keep_1m = a.evict_keep or 65536            # 1M follow-up facts: 85 of 100 vs 62 for the 128K default (16384)
+            attn_1m = {**ATTN, **({"evict_keep": keep_1m} if stage == "evict_1m" else {})}
             big = ["--attn", json.dumps(attn_1m), "--bytes", a.smoke_bytes if a.smoke else "4848732", "--warm", "0"]
             k = 1 if a.smoke else 5
             if stage == "turbo_1m":
@@ -181,9 +183,9 @@ def main():
                 if tag not in a.tests.split(","):
                     continue
                 if stage == "evict_1m":
-                    arm, variant = ["--sets", "v3+evict"], f"_keep{a.evict_keep}" if a.evict_keep else ""
+                    arm, variant = ["--sets", "v3+evict"], f"_keep{keep_1m}"
                 elif stage == "turbo_1m":
-                    arm, variant = ["--sets", "v3", "--kv-bits", str(a.kv_bits)], f"_{a.kv_bits}bit"
+                    arm, variant = ["--sets", "v3", "--kv-bits", str(a.kv_bits)], f"_{a.kv_bits}bitu"   # evenly spaced codebook
                 else:
                     arm = ["--sets", f"{exp21}:{a.decode}", "--map-tag", a.map_tag, "--cpu-cache"]
                     variant = "" if a.decode == "dw1024:dv1024" else "_" + a.decode.replace(":", "_")

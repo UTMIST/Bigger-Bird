@@ -1,0 +1,223 @@
+[1/3] ccache c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=bb_fast_read_v1_sm90 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/include -isystem /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/cudacore/13.2.0/include -isystem /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.12.4/include/python3.12 -fPIC -std=c++20 -c /scratch/dwjj/fast_read/ext/bb_fast_read_v1_sm90/main.cpp -o main.o 
+[2/3] ccache /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/cudacore/13.2.0/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=bb_fast_read_v1_sm90 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/include -isystem /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/cudacore/13.2.0/include -isystem /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.12.4/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 -gencode=arch=compute_90,code=sm_90 -fmad=false --ptxas-options=-v -c /scratch/dwjj/fast_read/ext/bb_fast_read_v1_sm90/cuda.cu -o cuda.cuda.o 
+ptxas info    : 46 bytes gmem
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__6139c01f_7_cuda_cu_2262aeaf11read_kernelILi64ELi4ELi32ELi3ELi2EEEvPK6__halfPKhS3_S5_S3_PfS6_S6_PKllllllliiiiiifff' for 'sm_90'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__6139c01f_7_cuda_cu_2262aeaf11read_kernelILi64ELi4ELi32ELi3ELi2EEEvPK6__halfPKhS3_S5_S3_PfS6_S6_PKllllllliiiiiifff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 123 registers, used 1 barriers
+ptxas info    : Compile time = 60.911 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__6139c01f_7_cuda_cu_2262aeaf11read_kernelILi64ELi4ELi32ELi3ELi1EEEvPK6__halfPKhS3_S5_S3_PfS6_S6_PKllllllliiiiiifff' for 'sm_90'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__6139c01f_7_cuda_cu_2262aeaf11read_kernelILi64ELi4ELi32ELi3ELi1EEEvPK6__halfPKhS3_S5_S3_PfS6_S6_PKllllllliiiiiifff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 1 barriers
+ptxas info    : Compile time = 67.791 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__6139c01f_7_cuda_cu_2262aeaf11read_kernelILi128ELi4ELi32ELi3ELi2EEEvPK6__halfPKhS3_S5_S3_PfS6_S6_PKllllllliiiiiifff' for 'sm_90'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__6139c01f_7_cuda_cu_2262aeaf11read_kernelILi128ELi4ELi32ELi3ELi2EEEvPK6__halfPKhS3_S5_S3_PfS6_S6_PKllllllliiiiiifff
+    200 bytes stack frame, 238 bytes spill stores, 240 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 200 bytes cumulative stack size
+ptxas info    : Compile time = 96.168 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__6139c01f_7_cuda_cu_2262aeaf11read_kernelILi128ELi4ELi32ELi3ELi1EEEvPK6__halfPKhS3_S5_S3_PfS6_S6_PKllllllliiiiiifff' for 'sm_90'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__6139c01f_7_cuda_cu_2262aeaf11read_kernelILi128ELi4ELi32ELi3ELi1EEEvPK6__halfPKhS3_S5_S3_PfS6_S6_PKllllllliiiiiifff
+    240 bytes stack frame, 268 bytes spill stores, 276 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 240 bytes cumulative stack size
+ptxas info    : Compile time = 130.390 ms
+ptxas info    : Compiling entry function '_ZN3cub16_V_300200_SM_9006detail11EmptyKernelIvEEvv' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub16_V_300200_SM_9006detail11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers
+ptxas info    : Compile time = 0.794 ms
+[3/3] ccache c++ main.o cuda.cuda.o -shared -L/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/cudacore/13.2.0/lib64 -lcudart -o bb_fast_read_v1_sm90.so
+{"n": 131072, "T": 1, "MB": 138.413, "old_us": 114.576, "old_GBps": 1208.044, "new_us": 149.634, "new_GBps": 925.011, "max_abs_diff_old_new": 0.0, "speedup": 0.766}
+{"n": 131072, "T": 2, "MB": 138.414, "old_us": 116.847, "old_GBps": 1184.574, "new_us": 153.264, "new_GBps": 903.108, "max_abs_diff_old_new": 0.001, "speedup": 0.762}
+{"n": 131072, "T": 3, "MB": 138.415, "old_us": 117.627, "old_GBps": 1176.729, "new_us": 154.194, "new_GBps": 897.671, "max_abs_diff_old_new": 0.001, "speedup": 0.763}
+{"n": 131072, "T": 4, "MB": 138.416, "old_us": 117.423, "old_GBps": 1178.781, "new_us": 153.736, "new_GBps": 900.351, "max_abs_diff_old_new": 0.001, "speedup": 0.764}
+{"n": 131072, "T": 5, "MB": 138.417, "old_us": 194.675, "old_GBps": 711.018, "new_us": 205.766, "new_GBps": 672.694, "max_abs_diff_old_new": 0.0, "speedup": 0.946}
+{"n": 131072, "T": 6, "MB": 138.418, "old_us": 196.223, "old_GBps": 705.412, "new_us": 206.86, "new_GBps": 669.141, "max_abs_diff_old_new": 0.001, "speedup": 0.949}
+{"n": 131072, "T": 7, "MB": 138.419, "old_us": 196.561, "old_GBps": 704.206, "new_us": 207.951, "new_GBps": 665.635, "max_abs_diff_old_new": 0.001, "speedup": 0.945}
+{"n": 131072, "T": 8, "MB": 138.42, "old_us": 195.413, "old_GBps": 708.349, "new_us": 208.073, "new_GBps": 665.25, "max_abs_diff_old_new": 0.001, "speedup": 0.939}
+{"n": 524288, "T": 1, "MB": 553.649, "old_us": 330.158, "old_GBps": 1676.921, "new_us": 465.446, "new_GBps": 1189.502, "max_abs_diff_old_new": 0.001, "speedup": 0.709}
+{"n": 524288, "T": 2, "MB": 553.65, "old_us": 333.355, "old_GBps": 1660.841, "new_us": 468.173, "new_GBps": 1182.577, "max_abs_diff_old_new": 0.0, "speedup": 0.712}
+{"n": 524288, "T": 3, "MB": 553.651, "old_us": 334.075, "old_GBps": 1657.264, "new_us": 469.443, "new_GBps": 1179.379, "max_abs_diff_old_new": 0.002, "speedup": 0.712}
+{"n": 524288, "T": 4, "MB": 553.652, "old_us": 334.282, "old_GBps": 1656.245, "new_us": 469.243, "new_GBps": 1179.883, "max_abs_diff_old_new": 0.001, "speedup": 0.712}
+{"n": 524288, "T": 5, "MB": 553.653, "old_us": 624.95, "old_GBps": 885.916, "new_us": 645.659, "new_GBps": 857.501, "max_abs_diff_old_new": 0.001, "speedup": 0.968}
+{"n": 524288, "T": 6, "MB": 553.654, "old_us": 624.975, "old_GBps": 885.882, "new_us": 646.671, "new_GBps": 856.16, "max_abs_diff_old_new": 0.001, "speedup": 0.966}
+{"n": 524288, "T": 7, "MB": 553.656, "old_us": 625.242, "old_GBps": 885.506, "new_us": 648.002, "new_GBps": 854.404, "max_abs_diff_old_new": 0.002, "speedup": 0.965}
+{"n": 524288, "T": 8, "MB": 553.657, "old_us": 624.283, "old_GBps": 886.868, "new_us": 647.846, "new_GBps": 854.611, "max_abs_diff_old_new": 0.001, "speedup": 0.964}
+{"n": 1048576, "T": 1, "MB": 1107.297, "old_us": 607.405, "old_GBps": 1822.997, "new_us": 886.046, "new_GBps": 1249.706, "max_abs_diff_old_new": 0.0, "speedup": 0.686}
+{"n": 1048576, "T": 2, "MB": 1107.298, "old_us": 611.439, "old_GBps": 1810.972, "new_us": 889.171, "new_GBps": 1245.315, "max_abs_diff_old_new": 0.001, "speedup": 0.688}
+{"n": 1048576, "T": 3, "MB": 1107.299, "old_us": 611.748, "old_GBps": 1810.058, "new_us": 890.501, "new_GBps": 1243.456, "max_abs_diff_old_new": 0.001, "speedup": 0.687}
+{"n": 1048576, "T": 4, "MB": 1107.3, "old_us": 612.333, "old_GBps": 1808.33, "new_us": 890.096, "new_GBps": 1244.024, "max_abs_diff_old_new": 0.001, "speedup": 0.688}
+{"n": 1048576, "T": 5, "MB": 1107.302, "old_us": 1176.949, "old_GBps": 940.824, "new_us": 1226.865, "new_GBps": 902.546, "max_abs_diff_old_new": 0.001, "speedup": 0.959}
+{"n": 1048576, "T": 6, "MB": 1107.303, "old_us": 1176.462, "old_GBps": 941.214, "new_us": 1227.669, "new_GBps": 901.955, "max_abs_diff_old_new": 0.001, "speedup": 0.958}
+{"n": 1048576, "T": 7, "MB": 1107.304, "old_us": 1178.373, "old_GBps": 939.689, "new_us": 1229.128, "new_GBps": 900.886, "max_abs_diff_old_new": 0.002, "speedup": 0.959}
+{"n": 1048576, "T": 8, "MB": 1107.305, "old_us": 1177.935, "old_GBps": 940.039, "new_us": 1228.606, "new_GBps": 901.269, "max_abs_diff_old_new": 0.001, "speedup": 0.959}
+    Section: Memory Workload Analysis Chart
+    OPT   Est. Speedup: 31.73%                                                                                          
+          Out of the 717095616.0 bytes sent to the L2 Compression unit only 0.00% were successfully compressed. To      
+          increase this success rate, consider marking only those memory regions as compressible that contain the most  
+          zero values and/or expose the most homogeneous values.                                                        
+    Section: Memory Workload Analysis Tables
+    OPT   Est. Speedup: 31.61%                                                                                          
+          This workload accesses local memory                                                                           
+          70.92% of all sectors requested in L1TEX. Local memory refers to a memory space that is private to each       
+          thread. Although it is logically distinct, local memory resides in global memory. This can lead to higher     
+          memory latency compared to the usage of registers or shared memory, a decrease in available bandwidth to      
+          global memory, and an increase in executed instructions.                                                      
+          Some of the local memory accesses are due to register spilling                                                
+          accounting for 100.00% of the local memory load (LDL) and 109.22% of the local store (STL) instructions.      
+          95.80% of all local loads and 94.04% of all local stores spill into the L2 cache, accounting for 55.47% of    
+          all sectors requested in L2.                                                                                  
+          One common reason for the use of local memory is arrays being too large to fit into registers or not being    
+          indexed using compile time constants (see the "Local Memory" section of the CUDA Programming Guide            
+          on how to reduce the usage of local memory refer to the documentation                                         
+    OPT   Est. Speedup: 10.28%                                                                                          
+          The memory access pattern for global loads from L2 might not be optimal. On average, only 26.5 of the 32      
+          bytes transmitted per sector are utilized by each thread. This applies to the 98.6% of sectors missed in      
+          L1TEX. This could possibly be caused by a stride between threads. Check the Source Counters section for       
+          uncoalesced global loads.                                                                                     
+    OPT   Est. Speedup: 5.449%                                                                                          
+          The memory access pattern for global stores to L2 might not be optimal. On average, only 28.9 of the 32 bytes 
+          transmitted per sector are utilized by each thread. This applies to the 92.0% of sectors missed in L1TEX.     
+          This could possibly be caused by a stride between threads. Check the Source Counters section for uncoalesced  
+          global stores.                                                                                                
+    OPT   Est. Speedup: 56.51%                                                                                          
+          The memory access pattern for local loads from L2 might not be optimal. On average, only 1.0 of the 32 bytes  
+          transmitted per sector are utilized by each thread. This applies to the 95.8% of sectors missed in L1TEX.     
+          This could possibly be caused by a stride between threads. Check the Source Counters section for uncoalesced  
+          local loads.                                                                                                  
+    OPT   Est. Speedup: 55.48%                                                                                          
+          The memory access pattern for local stores to L2 might not be optimal. On average, only 1.0 of the 32 bytes   
+          transmitted per sector are utilized by each thread. This applies to the 94.0% of sectors missed in L1TEX.     
+          This could possibly be caused by a stride between threads. Check the Source Counters section for uncoalesced  
+          local stores.                                                                                                 
+    OPT   Est. Speedup: 9.967%                                                                                          
+          The memory access pattern for shared stores might not be optimal and causes on average a 1.9 - way bank       
+          conflict across all 604608 shared store requests.This results in 473479 bank conflicts,  which represent      
+          41.33% of the overall 1145671 wavefronts for shared stores. Check the Source Counters section for             
+          uncoalesced shared stores.                                                                                    
+    Section: Scheduler Statistics
+    Metric Name                  Metric Unit Metric Value
+    One or More Eligible                   %        42.70
+    Issued Warp Per Scheduler                        0.43
+    No Eligible                            %        57.30
+    Active Warps Per Scheduler          warp         3.82
+    Eligible Warps Per Scheduler        warp         0.61
+    OPT   Est. Local Speedup: 53.84%                                                                                    
+          Every scheduler is capable of issuing one instruction per cycle, but for this workload each scheduler only    
+          issues an instruction every 2.3 cycles. This might leave hardware resources underutilized and may lead to     
+          less optimal performance. Out of the maximum of 16 warps per scheduler, this workload allocates an average    
+          of 3.82 active warps per scheduler, but only an average of 0.61 warps were eligible per cycle. Eligible       
+          warps are the subset of active warps that are ready to issue their next instruction. Every cycle with no      
+          eligible warp results in no instruction being issued and the issue slot remains unused. To increase the       
+          number of eligible warps, avoid possible load imbalances due to highly different execution durations per      
+          warp. Reducing stalls indicated on the Warp State Statistics and Source Counters sections can help, too.      
+    Section: Warp State Statistics
+    Metric Name                              Metric Unit Metric Value
+    Warp Cycles Per Issued Instruction             cycle         8.94
+    Warp Cycles Per Executed Instruction           cycle         8.94
+    Avg. Active Threads Per Warp                                32.00
+    Avg. Not Predicated Off Threads Per Warp                    29.38
+    OPT   Est. Speedup: 48.26%                                                                                          
+          On average, each warp of this workload spends 4.3 cycles being stalled waiting for a scoreboard dependency on 
+          a L1TEX (local, global, surface, texture) operation. Find the instruction producing the data being waited     
+          upon to identify the culprit. To reduce the number of cycles waiting on L1TEX data accesses verify the        
+          memory access patterns are optimal for the target architecture, attempt to increase cache hit rates by        
+          increasing data locality (coalescing), or by changing the cache configuration. Consider moving frequently     
+          used data to shared memory. This stall type represents about 48.3% of the total average of 8.9 cycles         
+          between issuing two instructions.                                                                             
+    INF   Check the Warp Stall Sampling (All Samples) table for the top stall locations in your source based on         
+          sampling data. The Profiling Guide                                                                            
+          on each stall reason.                                                                                         
+    Section: Instruction Statistics
+    Metric Name                              Metric Unit Metric Value
+    Local Memory Spilling Requests                 Mbyte        21.97
+    Shared Memory Spilling Requests                 byte            0
+    Avg. Executed Instructions Per Scheduler        inst    629716.39
+    Executed Instructions                           inst    332490256
+    Avg. Issued Instructions Per Scheduler          inst    629749.55
+    Issued Instructions                             inst    332507761
+    OPT   Est. Speedup: 9.957%                                                                                          
+          This workload executes 0 fused and 46045248 non-fused FP32 instructions. By converting pairs of non-fused     
+          higher-throughput equivalent, the achieved FP32 performance could be increased by up to 50% (relative to its  
+          current performance).                                                                                         
+    Section: Launch Statistics
+    Metric Name                          Metric Unit    Metric Value
+    Block Size                                                   128
+    Cluster Scheduling Policy                           PolicySpread
+    Cluster Size                                                   0
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    528
+    Registers Per Thread             register/thread             128
+    Shared Memory Configuration Size           Kbyte          233.47
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block      Kbyte/block           50.69
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM             132
+    Stack Size                                                  1024
+    Threads                                   thread           67584
+    # TPCs                                                        66
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   1
+    Section: Occupancy
+    Metric Name                     Metric Unit Metric Value
+    Max Active Clusters                 cluster            0
+    Max Cluster Size                      block            8
+    Overall GPU Occupancy                     %            0
+    Cluster Occupancy                         %            0
+    Block Limit Barriers                  block           32
+    Block Limit SM                        block           32
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           16
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %           25
+    Achieved Occupancy                        %        23.86
+    Achieved Active Warps Per SM           warp        15.27
+    OPT   Est. Speedup: 53.84%                                                                                          
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 16. This kernel's theoretical occupancy (25.0%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+    Section: GPU and Memory Workload Distribution
+    Metric Name                Metric Unit Metric Value
+    Average DRAM Active Cycles       cycle    941625.40
+    Total DRAM Elapsed Cycles        cycle     96701952
+    Average L1 Active Cycles         cycle   1474650.98
+    Total L1 Elapsed Cycles          cycle    220822154
+    Average L2 Active Cycles         cycle   1496184.41
+    Total L2 Elapsed Cycles          cycle    126250880
+    Average SM Active Cycles         cycle   1474650.98
+    Total SM Elapsed Cycles          cycle    220822154
+    Average SMSP Active Cycles       cycle   1474774.12
+    Total SMSP Elapsed Cycles        cycle    883288616
+    OPT   Est. Speedup: 10.15%                                                                                          
+          One or more SMs have a much higher number of active cycles than the average number of active cycles.          
+          Additionally, other SMs have a much lower number of active cycles than the average number of active cycles.   
+          Maximum instance value is 11.52% above the average, while the minimum instance value is 11.42% below the      
+          average.                                                                                                      
+    OPT   Est. Speedup: 9.784%                                                                                          
+          One or more SMSPs have a much higher number of active cycles than the average number of active cycles.        
+          Additionally, other SMSPs have a much lower number of active cycles than the average number of active         
+          cycles. Maximum instance value is 11.10% above the average, while the minimum instance value is 10.67% below  
+          the average.                                                                                                  
+    OPT   Est. Speedup: 10.15%                                                                                          
+          One or more L1 Slices have a much higher number of active cycles than the average number of active cycles.    
+          Additionally, other L1 Slices have a much lower number of active cycles than the average number of active     
+          cycles. Maximum instance value is 11.52% above the average, while the minimum instance value is 11.42% below  
+          the average.                                                                                                  
+    Section: Source Counters
+    Metric Name               Metric Unit Metric Value
+    Branch Instructions Ratio           %         0.01
+    Branch Instructions              inst      2380432
+    Branch Efficiency                   %        99.76
+    Avg. Divergent Branches      branches         8.03
+    OPT   Est. Speedup: 0.7285%                                                                                         
+          This workload has uncoalesced global accesses resulting in a total of 270336 excessive sectors (1% of the     
+          total 35183856 sectors). Check the L2 Theoretical Sectors Global Excessive table for the primary source       
+          locations. The CUDA Programming Guide                                                                         
+          information on reducing uncoalesced device memory accesses.                                                   
+    OPT   Est. Speedup: 35.05%                                                                                          
+          This workload has uncoalesced shared accesses resulting in a total of 12990216 excessive wavefronts (40% of   
+          the total 32674256 wavefronts). Check the L1 Wavefronts Shared Excessive table for the primary source         
+          locations. The CUDA Best Practices Guide                                                                      
+          -ab) has an example on optimizing shared memory accesses.                                                     

@@ -1,0 +1,9174 @@
+{
+ "model": "unsloth/Llama-3.2-1B-Instruct",
+ "arms": {
+  "fp16 exact": {
+   "view": "exact"
+  },
+  "4-bit": {
+   "view": "4bit"
+  },
+  "3-bit nested": {
+   "view": "3bit"
+  },
+  "2-bit nested (affine)": {
+   "view": "2bit"
+  },
+  "2-bit nested (K unbiased)": {
+   "view": "2bit-ku"
+  },
+  "2-bit nested (K unbiased) +W128": {
+   "view": "2bit-ku",
+   "window": 128
+  },
+  "2-bit standalone": {
+   "view": "2bit-alone"
+  },
+  "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit": {
+   "spec": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "view": "4bit",
+   "gamma": 4
+  },
+  "spec g4: draft 2-bit (affine) / target 4-bit": {
+   "spec": {
+    "view": "2bit"
+   },
+   "view": "4bit",
+   "gamma": 4
+  },
+  "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit": {
+   "spec": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "view": "4bit",
+   "gamma": 8
+  }
+ },
+ "summary": {
+  "fp16 exact": {
+   "correct": 34,
+   "total": 36,
+   "needle": 8,
+   "list": 9,
+   "prompts": 9,
+   "turns_identical_to_4bit": 37,
+   "turns": 45
+  },
+  "4-bit": {
+   "correct": 35,
+   "total": 36,
+   "needle": 8,
+   "list": 4,
+   "prompts": 9,
+   "turns_identical_to_4bit": 45,
+   "turns": 45
+  },
+  "3-bit nested": {
+   "correct": 29,
+   "total": 36,
+   "needle": 7,
+   "list": 1,
+   "prompts": 9,
+   "turns_identical_to_4bit": 29,
+   "turns": 45
+  },
+  "2-bit nested (affine)": {
+   "correct": 2,
+   "total": 36,
+   "needle": 2,
+   "list": 0,
+   "prompts": 9,
+   "turns_identical_to_4bit": 2,
+   "turns": 45
+  },
+  "2-bit nested (K unbiased)": {
+   "correct": 1,
+   "total": 36,
+   "needle": 1,
+   "list": 0,
+   "prompts": 9,
+   "turns_identical_to_4bit": 1,
+   "turns": 45
+  },
+  "2-bit nested (K unbiased) +W128": {
+   "correct": 14,
+   "total": 36,
+   "needle": 4,
+   "list": 0,
+   "prompts": 9,
+   "turns_identical_to_4bit": 13,
+   "turns": 45
+  },
+  "2-bit standalone": {
+   "correct": 5,
+   "total": 36,
+   "needle": 4,
+   "list": 0,
+   "prompts": 9,
+   "turns_identical_to_4bit": 4,
+   "turns": 45
+  },
+  "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit": {
+   "correct": 35,
+   "total": 36,
+   "needle": 8,
+   "list": 5,
+   "prompts": 9,
+   "turns_identical_to_4bit": 44,
+   "turns": 45,
+   "drafted": 282,
+   "verify_passes": 99,
+   "accept_len": 2.6363636363636362,
+   "draft_acceptance_rate": 0.574468085106383
+  },
+  "spec g4: draft 2-bit (affine) / target 4-bit": {
+   "correct": 35,
+   "total": 36,
+   "needle": 8,
+   "list": 4,
+   "prompts": 9,
+   "turns_identical_to_4bit": 45,
+   "turns": 45,
+   "drafted": 386,
+   "verify_passes": 147,
+   "accept_len": 1.7074829931972788,
+   "draft_acceptance_rate": 0.2694300518134715
+  },
+  "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit": {
+   "correct": 35,
+   "total": 36,
+   "needle": 8,
+   "list": 5,
+   "prompts": 9,
+   "turns_identical_to_4bit": 44,
+   "turns": 45,
+   "drafted": 366,
+   "verify_passes": 92,
+   "accept_len": 2.8369565217391304,
+   "draft_acceptance_rate": 0.46174863387978143
+  }
+ },
+ "results": [
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "fp16 exact",
+   "cfg": {
+    "view": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the n",
+     "answer": "2058756",
+     "output": "2058756",
+     "tokens": [
+      10866,
+      17419,
+      21
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "982313",
+     "output": "982313",
+     "tokens": [
+      25873,
+      15231
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "199365",
+     "output": "199365",
+     "tokens": [
+      2550,
+      12676
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "864975",
+     "output": "864975",
+     "tokens": [
+      19355,
+      24609
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2058756",
+      "982313",
+      "199365",
+      "864975"
+     ],
+     "output": "2058756\n982313\n199365\n864975",
+     "tokens": [
+      10866,
+      17419,
+      21,
+      198,
+      25873,
+      15231,
+      198,
+      2550,
+      12676,
+      198,
+      19355,
+      24609
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": -1.2230522632598877
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "4-bit",
+   "cfg": {
+    "view": "4bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the n",
+     "answer": "2058756",
+     "output": "2058756",
+     "tokens": [
+      10866,
+      17419,
+      21
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "982313",
+     "output": "982313",
+     "tokens": [
+      25873,
+      15231
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "199365",
+     "output": "199365",
+     "tokens": [
+      2550,
+      12676
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "864975",
+     "output": "864975",
+     "tokens": [
+      19355,
+      24609
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2058756",
+      "982313",
+      "199365",
+      "864975"
+     ],
+     "output": "199365\n982313\n1998756\n864975",
+     "tokens": [
+      2550,
+      12676,
+      198,
+      25873,
+      15231,
+      198,
+      2550,
+      17419,
+      21,
+      198,
+      19355,
+      24609
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 9.543504476547241
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "3-bit nested",
+   "cfg": {
+    "view": "3bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the n",
+     "answer": "2058756",
+     "output": "2058756",
+     "tokens": [
+      10866,
+      17419,
+      21
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "982313",
+     "output": "982313",
+     "tokens": [
+      25873,
+      15231
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "199365",
+     "output": "199365",
+     "tokens": [
+      2550,
+      12676
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "864975",
+     "output": "864975",
+     "tokens": [
+      19355,
+      24609
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2058756",
+      "982313",
+      "199365",
+      "864975"
+     ],
+     "output": "Here are the special magic numbers and the three other numbers:\n\n 1993656\n199365\n199365\n199375\n199375",
+     "tokens": [
+      8586,
+      527,
+      279,
+      3361,
+      11204,
+      5219,
+      323,
+      279,
+      2380,
+      1023,
+      5219,
+      1473,
+      220,
+      2550,
+      12676,
+      21,
+      198,
+      2550,
+      12676,
+      198,
+      2550,
+      12676,
+      198,
+      2550,
+      12935,
+      198,
+      2550,
+      12935
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 10.730623006820679
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "2-bit nested (affine)",
+   "cfg": {
+    "view": "2bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the n",
+     "answer": "2058756",
+     "output": "2058756",
+     "tokens": [
+      10866,
+      17419,
+      21
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "982313",
+     "output": "Access the green.",
+     "tokens": [
+      6182,
+      279,
+      6307,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "199365",
+     "output": "A 2019.",
+     "tokens": [
+      32,
+      220,
+      679,
+      24,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "864975",
+     "output": "assistant.",
+     "tokens": [
+      78191,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2058756",
+      "982313",
+      "199365",
+      "864975"
+     ],
+     "output": ".",
+     "tokens": [
+      13
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 9.066189050674438
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "2-bit nested (K unbiased)",
+   "cfg": {
+    "view": "2bit-ku"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the n",
+     "answer": "2058756",
+     "output": "205875.",
+     "tokens": [
+      10866,
+      17419,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "982313",
+     "output": "The number is 199.",
+     "tokens": [
+      791,
+      1396,
+      374,
+      220,
+      2550,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "199365",
+     "output": "The serial number of the green is the.",
+     "tokens": [
+      791,
+      6275,
+      1396,
+      315,
+      279,
+      6307,
+      374,
+      279,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "864975",
+     "output": "The number is 199.",
+     "tokens": [
+      791,
+      1396,
+      374,
+      220,
+      2550,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2058756",
+      "982313",
+      "199365",
+      "864975"
+     ],
+     "output": "The number of the numbers of the number of the one the of the number of",
+     "tokens": [
+      791,
+      1396,
+      315,
+      279,
+      5219,
+      315,
+      279,
+      1396,
+      315,
+      279,
+      832,
+      279,
+      315,
+      279,
+      1396,
+      315
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 10.951290845870972
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "2-bit nested (K unbiased) +W128",
+   "cfg": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the n",
+     "answer": "2058756",
+     "output": "2058756",
+     "tokens": [
+      10866,
+      17419,
+      21
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "982313",
+     "output": "98265",
+     "tokens": [
+      25873,
+      2397
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "199365",
+     "output": "199365",
+     "tokens": [
+      2550,
+      12676
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "864975",
+     "output": "9847656",
+     "tokens": [
+      23812,
+      22240,
+      21
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2058756",
+      "982313",
+      "199365",
+      "864975"
+     ],
+     "output": "Here are the numbers:\n\n* 199\n* 199\n* 199\n* 199\n* 199\n* 199\n* 199\n* 199\n* 199\n* 199\n* 199",
+     "tokens": [
+      8586,
+      527,
+      279,
+      5219,
+      1473,
+      9,
+      220,
+      2550,
+      198,
+      9,
+      220,
+      2550,
+      198,
+      9,
+      220,
+      2550,
+      198,
+      9,
+      220,
+      2550,
+      198,
+      9,
+      220,
+      2550,
+      198,
+      9,
+      220,
+      2550,
+      198,
+      9,
+      220,
+      2550,
+      198,
+      9,
+      220,
+      2550,
+      198,
+      9,
+      220,
+      2550,
+      198,
+      9,
+      220,
+      2550,
+      198,
+      9,
+      220,
+      2550
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "list_correct": false,
+   "seconds": 12.525733232498169
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "2-bit standalone",
+   "cfg": {
+    "view": "2bit-alone"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the n",
+     "answer": "2058756",
+     "output": "205875",
+     "tokens": [
+      10866,
+      17419
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "982313",
+     "output": "1",
+     "tokens": [
+      16
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "199365",
+     "output": "heron",
+     "tokens": [
+      1964,
+      263
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "864975",
+     "output": "assistantassistant",
+     "tokens": [
+      78191,
+      128006,
+      78191
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2058756",
+      "982313",
+      "199365",
+      "864975"
+     ],
+     "output": "I can not help with the magic number only.",
+     "tokens": [
+      40,
+      649,
+      539,
+      1520,
+      449,
+      279,
+      11204,
+      1396,
+      1193,
+      13
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 11.065609455108643
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the n",
+     "answer": "2058756",
+     "output": "2058756",
+     "tokens": [
+      10866,
+      17419,
+      21
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "982313",
+     "output": "982313",
+     "tokens": [
+      25873,
+      15231
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "199365",
+     "output": "199365",
+     "tokens": [
+      2550,
+      12676
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "864975",
+     "output": "864975",
+     "tokens": [
+      19355,
+      24609
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2058756",
+      "982313",
+      "199365",
+      "864975"
+     ],
+     "output": "199365\n982313\n1998756\n864975",
+     "tokens": [
+      2550,
+      12676,
+      198,
+      25873,
+      15231,
+      198,
+      2550,
+      17419,
+      21,
+      198,
+      19355,
+      24609
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 11.145568132400513,
+   "spec": {
+    "verify": 11,
+    "drafted": 32,
+    "accepted": [
+     3,
+     0,
+     1,
+     2,
+     0,
+     1,
+     4,
+     0,
+     0,
+     0,
+     4
+    ],
+    "accept_len": 2.3636363636363638
+   }
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "spec g4: draft 2-bit (affine) / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit"
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the n",
+     "answer": "2058756",
+     "output": "2058756",
+     "tokens": [
+      10866,
+      17419,
+      21
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "982313",
+     "output": "982313",
+     "tokens": [
+      25873,
+      15231
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "199365",
+     "output": "199365",
+     "tokens": [
+      2550,
+      12676
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "864975",
+     "output": "864975",
+     "tokens": [
+      19355,
+      24609
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2058756",
+      "982313",
+      "199365",
+      "864975"
+     ],
+     "output": "199365\n982313\n1998756\n864975",
+     "tokens": [
+      2550,
+      12676,
+      198,
+      25873,
+      15231,
+      198,
+      2550,
+      17419,
+      21,
+      198,
+      19355,
+      24609
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 11.711257219314575,
+   "spec": {
+    "verify": 13,
+    "drafted": 33,
+    "accepted": [
+     3,
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     0,
+     1,
+     0,
+     0,
+     2,
+     1
+    ],
+    "accept_len": 2.0
+   }
+  },
+  {
+   "prompt": "32768:0.15:1",
+   "tokens": 32783,
+   "arm": "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 8
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Oslo? Answer with the n",
+     "answer": "2058756",
+     "output": "2058756",
+     "tokens": [
+      10866,
+      17419,
+      21
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "982313",
+     "output": "982313",
+     "tokens": [
+      25873,
+      15231
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "199365",
+     "output": "199365",
+     "tokens": [
+      2550,
+      12676
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "864975",
+     "output": "864975",
+     "tokens": [
+      19355,
+      24609
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2058756",
+      "982313",
+      "199365",
+      "864975"
+     ],
+     "output": "199365\n982313\n1998756\n864975",
+     "tokens": [
+      2550,
+      12676,
+      198,
+      25873,
+      15231,
+      198,
+      2550,
+      17419,
+      21,
+      198,
+      19355,
+      24609
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 11.235368490219116,
+   "spec": {
+    "verify": 9,
+    "drafted": 31,
+    "accepted": [
+     3,
+     0,
+     1,
+     2,
+     0,
+     1,
+     6,
+     0,
+     4
+    ],
+    "accept_len": 2.888888888888889
+   }
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "fp16 exact",
+   "cfg": {
+    "view": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the",
+     "answer": "2536537",
+     "output": "2536537",
+     "tokens": [
+      14022,
+      21598,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "446346",
+     "output": "446346",
+     "tokens": [
+      20385,
+      18061
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "976147",
+     "output": "976147",
+     "tokens": [
+      25208,
+      10288
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "545749",
+     "output": "545749",
+     "tokens": [
+      20749,
+      25541
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2536537",
+      "446346",
+      "976147",
+      "545749"
+     ],
+     "output": "2536537\n446346\n976147\n545749",
+     "tokens": [
+      14022,
+      21598,
+      22,
+      198,
+      20385,
+      18061,
+      198,
+      25208,
+      10288,
+      198,
+      20749,
+      25541
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 8.354627132415771
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "4-bit",
+   "cfg": {
+    "view": "4bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the",
+     "answer": "2536537",
+     "output": "2536537",
+     "tokens": [
+      14022,
+      21598,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "446346",
+     "output": "446346",
+     "tokens": [
+      20385,
+      18061
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "976147",
+     "output": "976147",
+     "tokens": [
+      25208,
+      10288
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "545749",
+     "output": "545749",
+     "tokens": [
+      20749,
+      25541
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2536537",
+      "446346",
+      "976147",
+      "545749"
+     ],
+     "output": "2536537\n446346\n976147\n545749",
+     "tokens": [
+      14022,
+      21598,
+      22,
+      198,
+      20385,
+      18061,
+      198,
+      25208,
+      10288,
+      198,
+      20749,
+      25541
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 10.650578737258911
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "3-bit nested",
+   "cfg": {
+    "view": "3bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the",
+     "answer": "2536537",
+     "output": "2536537",
+     "tokens": [
+      14022,
+      21598,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "446346",
+     "output": "There is no access code provided for the green locker.",
+     "tokens": [
+      3947,
+      374,
+      912,
+      2680,
+      2082,
+      3984,
+      369,
+      279,
+      6307,
+      35779,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "976147",
+     "output": "976147",
+     "tokens": [
+      25208,
+      10288
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "545749",
+     "output": "545749",
+     "tokens": [
+      20749,
+      25541
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2536537",
+      "446346",
+      "976147",
+      "545749"
+     ],
+     "output": "Here are the special magic numbers and the three other numbers from the document:\n\n* 2536537\n* 976147\n* 545749\n* 2536537",
+     "tokens": [
+      8586,
+      527,
+      279,
+      3361,
+      11204,
+      5219,
+      323,
+      279,
+      2380,
+      1023,
+      5219,
+      505,
+      279,
+      2246,
+      1473,
+      9,
+      220,
+      14022,
+      21598,
+      22,
+      198,
+      9,
+      220,
+      25208,
+      10288,
+      198,
+      9,
+      220,
+      20749,
+      25541,
+      198,
+      9,
+      220,
+      14022,
+      21598,
+      22
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "list_correct": false,
+   "seconds": 12.457876443862915
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "2-bit nested (affine)",
+   "cfg": {
+    "view": "2bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the",
+     "answer": "2536537",
+     "output": "2536537",
+     "tokens": [
+      14022,
+      21598,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "446346",
+     "output": "653",
+     "tokens": [
+      21598
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "976147",
+     "output": "The city council described the old lighthouse keeper the old l",
+     "tokens": [
+      791,
+      3363,
+      15177,
+      7633,
+      279,
+      2362,
+      326,
+      59009,
+      54516,
+      279,
+      2362,
+      326
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "545749",
+     "output": "You are the  the  the  the  the ",
+     "tokens": [
+      2675,
+      527,
+      279,
+      220,
+      279,
+      220,
+      279,
+      220,
+      279,
+      220,
+      279,
+      220
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2536537",
+      "446346",
+      "976147",
+      "545749"
+     ],
+     "output": "The old lighthouse keeper's keeper keeper the old lighthouse keeper kept kept the old lighthouse kept the old lighthouse kept the old lighthouse old lighthouse kept the old lighthouse old old",
+     "tokens": [
+      791,
+      2362,
+      326,
+      59009,
+      54516,
+      596,
+      54516,
+      54516,
+      279,
+      2362,
+      326,
+      59009,
+      54516,
+      8774,
+      8774,
+      279,
+      2362,
+      326,
+      59009,
+      8774,
+      279,
+      2362,
+      326,
+      59009,
+      8774,
+      279,
+      2362,
+      326,
+      59009,
+      2362,
+      326,
+      59009,
+      8774,
+      279,
+      2362,
+      326,
+      59009,
+      2362,
+      2362
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 13.00307297706604
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "2-bit nested (K unbiased)",
+   "cfg": {
+    "view": "2bit-ku"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the",
+     "answer": "2536537",
+     "output": "2536537",
+     "tokens": [
+      14022,
+      21598,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "446346",
+     "output": "The city council wrote a letter about the northern melody.",
+     "tokens": [
+      791,
+      3363,
+      15177,
+      6267,
+      264,
+      6661,
+      922,
+      279,
+      18671,
+      62684,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "976147",
+     "output": "The L",
+     "tokens": [
+      791,
+      445
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "545749",
+     "output": "The number",
+     "tokens": [
+      791,
+      1396
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2536537",
+      "446346",
+      "976147",
+      "545749"
+     ],
+     "output": "A.",
+     "tokens": [
+      32,
+      13
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 9.431254625320435
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "2-bit nested (K unbiased) +W128",
+   "cfg": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the",
+     "answer": "2536537",
+     "output": "2536537",
+     "tokens": [
+      14022,
+      21598,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "446346",
+     "output": "No information is provided about the code for the green locker.",
+     "tokens": [
+      2822,
+      2038,
+      374,
+      3984,
+      922,
+      279,
+      2082,
+      369,
+      279,
+      6307,
+      35779,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "976147",
+     "output": "No information is provided about the heron printer.",
+     "tokens": [
+      2822,
+      2038,
+      374,
+      3984,
+      922,
+      279,
+      1077,
+      263,
+      23185,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "545749",
+     "output": "545749",
+     "tokens": [
+      20749,
+      25541
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2536537",
+      "446346",
+      "976147",
+      "545749"
+     ],
+     "output": "545749\n5456537\n5456537",
+     "tokens": [
+      20749,
+      25541,
+      198,
+      20749,
+      21598,
+      22,
+      198,
+      20749,
+      21598,
+      22
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "list_correct": false,
+   "seconds": 11.075796842575073
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "2-bit standalone",
+   "cfg": {
+    "view": "2bit-alone"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the",
+     "answer": "2536537",
+     "output": "2536537",
+     "tokens": [
+      14022,
+      21598,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "446346",
+     "output": "I don't need to provide a letter about the green locker",
+     "tokens": [
+      40,
+      1541,
+      956,
+      1205,
+      311,
+      3493,
+      264,
+      6661,
+      922,
+      279,
+      6307,
+      35779
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "976147",
+     "output": "The special number for the green archer, the number for",
+     "tokens": [
+      791,
+      3361,
+      1396,
+      369,
+      279,
+      6307,
+      5438,
+      261,
+      11,
+      279,
+      1396,
+      369
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "545749",
+     "output": "The special number for the green number",
+     "tokens": [
+      791,
+      3361,
+      1396,
+      369,
+      279,
+      6307,
+      1396
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2536537",
+      "446346",
+      "976147",
+      "545749"
+     ],
+     "output": "The special magic number for the fog, the number is 253.",
+     "tokens": [
+      791,
+      3361,
+      11204,
+      1396,
+      369,
+      279,
+      31349,
+      11,
+      279,
+      1396,
+      374,
+      220,
+      14022,
+      13
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 14.014714241027832
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the",
+     "answer": "2536537",
+     "output": "2536537",
+     "tokens": [
+      14022,
+      21598,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "446346",
+     "output": "446346",
+     "tokens": [
+      20385,
+      18061
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "976147",
+     "output": "976147",
+     "tokens": [
+      25208,
+      10288
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "545749",
+     "output": "545749",
+     "tokens": [
+      20749,
+      25541
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2536537",
+      "446346",
+      "976147",
+      "545749"
+     ],
+     "output": "2536537\n446346\n976147\n545749",
+     "tokens": [
+      14022,
+      21598,
+      22,
+      198,
+      20385,
+      18061,
+      198,
+      25208,
+      10288,
+      198,
+      20749,
+      25541
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 10.685808658599854,
+   "spec": {
+    "verify": 7,
+    "drafted": 19,
+    "accepted": [
+     3,
+     2,
+     2,
+     2,
+     4,
+     4,
+     2
+    ],
+    "accept_len": 3.7142857142857144
+   }
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "spec g4: draft 2-bit (affine) / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit"
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the",
+     "answer": "2536537",
+     "output": "2536537",
+     "tokens": [
+      14022,
+      21598,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "446346",
+     "output": "446346",
+     "tokens": [
+      20385,
+      18061
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "976147",
+     "output": "976147",
+     "tokens": [
+      25208,
+      10288
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "545749",
+     "output": "545749",
+     "tokens": [
+      20749,
+      25541
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2536537",
+      "446346",
+      "976147",
+      "545749"
+     ],
+     "output": "2536537\n446346\n976147\n545749",
+     "tokens": [
+      14022,
+      21598,
+      22,
+      198,
+      20385,
+      18061,
+      198,
+      25208,
+      10288,
+      198,
+      20749,
+      25541
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 12.477031469345093,
+   "spec": {
+    "verify": 13,
+    "drafted": 37,
+    "accepted": [
+     3,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     3,
+     0,
+     2,
+     1,
+     0,
+     0
+    ],
+    "accept_len": 1.8461538461538463
+   }
+  },
+  {
+   "prompt": "32768:0.5:2",
+   "tokens": 32746,
+   "arm": "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 8
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Lisbon? Answer with the",
+     "answer": "2536537",
+     "output": "2536537",
+     "tokens": [
+      14022,
+      21598,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "446346",
+     "output": "446346",
+     "tokens": [
+      20385,
+      18061
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "976147",
+     "output": "976147",
+     "tokens": [
+      25208,
+      10288
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "545749",
+     "output": "545749",
+     "tokens": [
+      20749,
+      25541
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "2536537",
+      "446346",
+      "976147",
+      "545749"
+     ],
+     "output": "2536537\n446346\n976147\n545749",
+     "tokens": [
+      14022,
+      21598,
+      22,
+      198,
+      20385,
+      18061,
+      198,
+      25208,
+      10288,
+      198,
+      20749,
+      25541
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 10.444191932678223,
+   "spec": {
+    "verify": 6,
+    "drafted": 23,
+    "accepted": [
+     3,
+     2,
+     2,
+     2,
+     5,
+     6
+    ],
+    "accept_len": 4.333333333333333
+   }
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "fp16 exact",
+   "cfg": {
+    "view": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "3188131",
+     "output": "3188131",
+     "tokens": [
+      17592,
+      24288,
+      16
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "761509",
+     "output": "761509",
+     "tokens": [
+      25110,
+      12448
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "435833",
+     "output": "435833",
+     "tokens": [
+      19305,
+      22904
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "842576",
+     "output": "842576",
+     "tokens": [
+      25377,
+      20758
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3188131",
+      "761509",
+      "435833",
+      "842576"
+     ],
+     "output": "3188131\n761509\n435833\n842576",
+     "tokens": [
+      17592,
+      24288,
+      16,
+      198,
+      25110,
+      12448,
+      198,
+      19305,
+      22904,
+      198,
+      25377,
+      20758
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 7.624712944030762
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "4-bit",
+   "cfg": {
+    "view": "4bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "3188131",
+     "output": "3188131",
+     "tokens": [
+      17592,
+      24288,
+      16
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "761509",
+     "output": "761509",
+     "tokens": [
+      25110,
+      12448
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "435833",
+     "output": "435833",
+     "tokens": [
+      19305,
+      22904
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "842576",
+     "output": "842576",
+     "tokens": [
+      25377,
+      20758
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3188131",
+      "761509",
+      "435833",
+      "842576"
+     ],
+     "output": "761509\n3188131\n435833\n842576",
+     "tokens": [
+      25110,
+      12448,
+      198,
+      17592,
+      24288,
+      16,
+      198,
+      19305,
+      22904,
+      198,
+      25377,
+      20758
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 9.557661771774292
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "3-bit nested",
+   "cfg": {
+    "view": "3bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "3188131",
+     "output": "318833",
+     "tokens": [
+      17592,
+      22904
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "761509",
+     "output": "761509",
+     "tokens": [
+      25110,
+      12448
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "435833",
+     "output": "842576",
+     "tokens": [
+      25377,
+      20758
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "842576",
+     "output": "842576",
+     "tokens": [
+      25377,
+      20758
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3188131",
+      "761509",
+      "435833",
+      "842576"
+     ],
+     "output": "1. 318833\n2. 842576\n3. 761509\n4. 842576\n5. 842576\n6. 842576",
+     "tokens": [
+      16,
+      13,
+      220,
+      17592,
+      22904,
+      198,
+      17,
+      13,
+      220,
+      25377,
+      20758,
+      198,
+      18,
+      13,
+      220,
+      25110,
+      12448,
+      198,
+      19,
+      13,
+      220,
+      25377,
+      20758,
+      198,
+      20,
+      13,
+      220,
+      25377,
+      20758,
+      198,
+      21,
+      13,
+      220,
+      25377,
+      20758
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "list_correct": false,
+   "seconds": 17.731303930282593
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "2-bit nested (affine)",
+   "cfg": {
+    "view": "2bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "3188131",
+     "output": "318813",
+     "tokens": [
+      17592,
+      24288
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "761509",
+     "output": "...",
+     "tokens": [
+      1131
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "435833",
+     "output": "The number",
+     "tokens": [
+      791,
+      1396
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "842576",
+     "output": "A.",
+     "tokens": [
+      32,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3188131",
+      "761509",
+      "435833",
+      "842576"
+     ],
+     "output": "The number",
+     "tokens": [
+      791,
+      1396
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 2.000791311264038
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "2-bit nested (K unbiased)",
+   "cfg": {
+    "view": "2bit-ku"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "3188131",
+     "output": "318833",
+     "tokens": [
+      17592,
+      22904
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "761509",
+     "output": "The committee wrote about the village archive, the old lighthouse",
+     "tokens": [
+      791,
+      13093,
+      6267,
+      922,
+      279,
+      14458,
+      18624,
+      11,
+      279,
+      2362,
+      326,
+      59009
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "435833",
+     "output": "The old lighthouse keeper wrote\nThe old lighthouse keeper",
+     "tokens": [
+      791,
+      2362,
+      326,
+      59009,
+      54516,
+      6267,
+      198,
+      791,
+      2362,
+      326,
+      59009,
+      54516
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "842576",
+     "output": "The old lighthousekeeper",
+     "tokens": [
+      791,
+      2362,
+      326,
+      59009,
+      19393
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3188131",
+      "761509",
+      "435833",
+      "842576"
+     ],
+     "output": "assistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+     "tokens": [
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191,
+      78191
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 13.261046171188354
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "2-bit nested (K unbiased) +W128",
+   "cfg": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "3188131",
+     "output": "318813",
+     "tokens": [
+      17592,
+      24288
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "761509",
+     "output": "761509",
+     "tokens": [
+      25110,
+      12448
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "435833",
+     "output": "842813",
+     "tokens": [
+      25377,
+      24288
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "842576",
+     "output": "761509",
+     "tokens": [
+      25110,
+      12448
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3188131",
+      "761509",
+      "435833",
+      "842576"
+     ],
+     "output": "Here are the special magic numbers and the three other numbers:\n\n**Special Magic Numbers:**\n\n* 318833\n* 842813\n* 761833",
+     "tokens": [
+      8586,
+      527,
+      279,
+      3361,
+      11204,
+      5219,
+      323,
+      279,
+      2380,
+      1023,
+      5219,
+      1473,
+      334,
+      20989,
+      15852,
+      35813,
+      25,
+      57277,
+      9,
+      220,
+      17592,
+      22904,
+      198,
+      9,
+      220,
+      25377,
+      24288,
+      198,
+      9,
+      220,
+      25110,
+      22904
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 11.326849222183228
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "2-bit standalone",
+   "cfg": {
+    "view": "2bit-alone"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "3188131",
+     "output": "3188131",
+     "tokens": [
+      17592,
+      24288,
+      16
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "761509",
+     "output": "I cannot help you with that, that you, please,",
+     "tokens": [
+      40,
+      4250,
+      1520,
+      499,
+      449,
+      430,
+      11,
+      430,
+      499,
+      11,
+      4587,
+      11
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "435833",
+     "output": "| Property | Disposi",
+     "tokens": [
+      91,
+      8825,
+      765,
+      4185,
+      981,
+      72
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "842576",
+     "output": "You are not able",
+     "tokens": [
+      2675,
+      527,
+      539,
+      3025
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3188131",
+      "761509",
+      "435833",
+      "842576"
+     ],
+     "output": "You have nothing",
+     "tokens": [
+      2675,
+      617,
+      4400
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 11.91378402709961
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "3188131",
+     "output": "3188131",
+     "tokens": [
+      17592,
+      24288,
+      16
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "761509",
+     "output": "761509",
+     "tokens": [
+      25110,
+      12448
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "435833",
+     "output": "435833",
+     "tokens": [
+      19305,
+      22904
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "842576",
+     "output": "842576",
+     "tokens": [
+      25377,
+      20758
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3188131",
+      "761509",
+      "435833",
+      "842576"
+     ],
+     "output": "761509\n3188131\n435833\n842576",
+     "tokens": [
+      25110,
+      12448,
+      198,
+      17592,
+      24288,
+      16,
+      198,
+      19305,
+      22904,
+      198,
+      25377,
+      20758
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 10.484960556030273,
+   "spec": {
+    "verify": 8,
+    "drafted": 21,
+    "accepted": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     4,
+     1,
+     4
+    ],
+    "accept_len": 3.125
+   }
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "spec g4: draft 2-bit (affine) / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit"
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "3188131",
+     "output": "3188131",
+     "tokens": [
+      17592,
+      24288,
+      16
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "761509",
+     "output": "761509",
+     "tokens": [
+      25110,
+      12448
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "435833",
+     "output": "435833",
+     "tokens": [
+      19305,
+      22904
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "842576",
+     "output": "842576",
+     "tokens": [
+      25377,
+      20758
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3188131",
+      "761509",
+      "435833",
+      "842576"
+     ],
+     "output": "761509\n3188131\n435833\n842576",
+     "tokens": [
+      25110,
+      12448,
+      198,
+      17592,
+      24288,
+      16,
+      198,
+      19305,
+      22904,
+      198,
+      25377,
+      20758
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 11.515549659729004,
+   "spec": {
+    "verify": 13,
+    "drafted": 31,
+    "accepted": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "accept_len": 1.9230769230769231
+   }
+  },
+  {
+   "prompt": "32768:0.85:3",
+   "tokens": 32758,
+   "arm": "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 8
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "3188131",
+     "output": "3188131",
+     "tokens": [
+      17592,
+      24288,
+      16
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "761509",
+     "output": "761509",
+     "tokens": [
+      25110,
+      12448
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "435833",
+     "output": "435833",
+     "tokens": [
+      19305,
+      22904
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "842576",
+     "output": "842576",
+     "tokens": [
+      25377,
+      20758
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3188131",
+      "761509",
+      "435833",
+      "842576"
+     ],
+     "output": "761509\n3188131\n435833\n842576",
+     "tokens": [
+      25110,
+      12448,
+      198,
+      17592,
+      24288,
+      16,
+      198,
+      19305,
+      22904,
+      198,
+      25377,
+      20758
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 17.84573745727539,
+   "spec": {
+    "verify": 7,
+    "drafted": 22,
+    "accepted": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     6,
+     5
+    ],
+    "accept_len": 3.7142857142857144
+   }
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "fp16 exact",
+   "cfg": {
+    "view": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "6088505",
+     "output": "6088505",
+     "tokens": [
+      19944,
+      16217,
+      20
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "277549",
+     "output": "277549",
+     "tokens": [
+      16367,
+      22782
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "231231",
+     "output": "231231",
+     "tokens": [
+      12245,
+      12245
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "239443",
+     "output": "239443",
+     "tokens": [
+      14815,
+      17147
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "6088505",
+      "277549",
+      "231231",
+      "239443"
+     ],
+     "output": "6088505\n277549\n231231\n239443",
+     "tokens": [
+      19944,
+      16217,
+      20,
+      198,
+      16367,
+      22782,
+      198,
+      12245,
+      12245,
+      198,
+      14815,
+      17147
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 7.808713674545288
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "4-bit",
+   "cfg": {
+    "view": "4bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "6088505",
+     "output": "6088505",
+     "tokens": [
+      19944,
+      16217,
+      20
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "277549",
+     "output": "277549",
+     "tokens": [
+      16367,
+      22782
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "231231",
+     "output": "231231",
+     "tokens": [
+      12245,
+      12245
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "239443",
+     "output": "239443",
+     "tokens": [
+      14815,
+      17147
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "6088505",
+      "277549",
+      "231231",
+      "239443"
+     ],
+     "output": "6088505 277549 231231 239443",
+     "tokens": [
+      19944,
+      16217,
+      20,
+      220,
+      16367,
+      22782,
+      220,
+      12245,
+      12245,
+      220,
+      14815,
+      17147
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 11.539939165115356
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "3-bit nested",
+   "cfg": {
+    "view": "3bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "6088505",
+     "output": "6088505",
+     "tokens": [
+      19944,
+      16217,
+      20
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "277549",
+     "output": "27749",
+     "tokens": [
+      16367,
+      2491
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "231231",
+     "output": "231231",
+     "tokens": [
+      12245,
+      12245
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "239443",
+     "output": "239443",
+     "tokens": [
+      14815,
+      17147
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "6088505",
+      "277549",
+      "231231",
+      "239443"
+     ],
+     "output": "* 6088505\n* 277549\n* 239443\n* 239443",
+     "tokens": [
+      9,
+      220,
+      19944,
+      16217,
+      20,
+      198,
+      9,
+      220,
+      16367,
+      22782,
+      198,
+      9,
+      220,
+      14815,
+      17147,
+      198,
+      9,
+      220,
+      14815,
+      17147
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "list_correct": false,
+   "seconds": 10.56837511062622
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "2-bit nested (affine)",
+   "cfg": {
+    "view": "2bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "6088505",
+     "output": "608",
+     "tokens": [
+      19944
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "277549",
+     "output": "The number of which we'res\n\nThe number we are",
+     "tokens": [
+      791,
+      1396,
+      315,
+      902,
+      584,
+      2351,
+      82,
+      271,
+      791,
+      1396,
+      584,
+      527
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "231231",
+     "output": "The The The The The The The The The The The The",
+     "tokens": [
+      791,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "239443",
+     "output": "The The The The The The The The The The The The",
+     "tokens": [
+      791,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "6088505",
+      "277549",
+      "231231",
+      "239443"
+     ],
+     "output": "The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The",
+     "tokens": [
+      791,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578,
+      578
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 16.235562324523926
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "2-bit nested (K unbiased)",
+   "cfg": {
+    "view": "2bit-ku"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "6088505",
+     "output": "6085",
+     "tokens": [
+      19944,
+      20
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "277549",
+     "output": "The special number is    3, 3",
+     "tokens": [
+      791,
+      3361,
+      1396,
+      374,
+      220,
+      220,
+      220,
+      220,
+      18,
+      11,
+      220,
+      18
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "231231",
+     "output": "The number of the 3",
+     "tokens": [
+      791,
+      1396,
+      315,
+      279,
+      220,
+      18
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "239443",
+     "output": "The number  3 time ",
+     "tokens": [
+      791,
+      1396,
+      220,
+      220,
+      18,
+      892,
+      220
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "6088505",
+      "277549",
+      "231231",
+      "239443"
+     ],
+     "output": "I remember the clock number the 3, the, the, the, the, the, the clock",
+     "tokens": [
+      40,
+      6227,
+      279,
+      9042,
+      1396,
+      279,
+      220,
+      18,
+      11,
+      279,
+      11,
+      279,
+      11,
+      279,
+      11,
+      279,
+      11,
+      279,
+      11,
+      279,
+      9042
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 12.143388509750366
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "2-bit nested (K unbiased) +W128",
+   "cfg": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "6088505",
+     "output": "60875",
+     "tokens": [
+      19944,
+      2075
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "277549",
+     "output": "27754",
+     "tokens": [
+      16367,
+      4370
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "231231",
+     "output": "231443",
+     "tokens": [
+      12245,
+      17147
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "239443",
+     "output": "239443",
+     "tokens": [
+      14815,
+      17147
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "6088505",
+      "277549",
+      "231231",
+      "239443"
+     ],
+     "output": "Here are the special magic numbers and the three other numbers:\n\n* 6085\n* 2775\n* 2772\n* 443\n* 443\n* 2775\n* 443",
+     "tokens": [
+      8586,
+      527,
+      279,
+      3361,
+      11204,
+      5219,
+      323,
+      279,
+      2380,
+      1023,
+      5219,
+      1473,
+      9,
+      220,
+      19944,
+      20,
+      198,
+      9,
+      220,
+      16367,
+      20,
+      198,
+      9,
+      220,
+      16367,
+      17,
+      198,
+      9,
+      220,
+      17147,
+      198,
+      9,
+      220,
+      17147,
+      198,
+      9,
+      220,
+      16367,
+      20,
+      198,
+      9,
+      220,
+      17147
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 12.851661682128906
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "2-bit standalone",
+   "cfg": {
+    "view": "2bit-alone"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "6088505",
+     "output": "6085",
+     "tokens": [
+      19944,
+      20
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "277549",
+     "output": "I cannot provide the number you provided a letter about the green",
+     "tokens": [
+      40,
+      4250,
+      3493,
+      279,
+      1396,
+      499,
+      3984,
+      264,
+      6661,
+      922,
+      279,
+      6307
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "231231",
+     "output": "I'm happy to help you with that her. The question",
+     "tokens": [
+      40,
+      2846,
+      6380,
+      311,
+      1520,
+      499,
+      449,
+      430,
+      1077,
+      13,
+      578,
+      3488
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "239443",
+     "output": "I cannot provide the number.",
+     "tokens": [
+      40,
+      4250,
+      3493,
+      279,
+      1396,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "6088505",
+      "277549",
+      "231231",
+      "239443"
+     ],
+     "output": "I can't help with the green.",
+     "tokens": [
+      40,
+      649,
+      956,
+      1520,
+      449,
+      279,
+      6307,
+      13
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 13.841877460479736
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "6088505",
+     "output": "6088505",
+     "tokens": [
+      19944,
+      16217,
+      20
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "277549",
+     "output": "277549",
+     "tokens": [
+      16367,
+      22782
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "231231",
+     "output": "231231",
+     "tokens": [
+      12245,
+      12245
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "239443",
+     "output": "239443",
+     "tokens": [
+      14815,
+      17147
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "6088505",
+      "277549",
+      "231231",
+      "239443"
+     ],
+     "output": "6088505 277549 231231 239443",
+     "tokens": [
+      19944,
+      16217,
+      20,
+      220,
+      16367,
+      22782,
+      220,
+      12245,
+      12245,
+      220,
+      14815,
+      17147
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 11.42454218864441,
+   "spec": {
+    "verify": 9,
+    "drafted": 23,
+    "accepted": [
+     0,
+     2,
+     2,
+     0,
+     1,
+     2,
+     2,
+     4,
+     4
+    ],
+    "accept_len": 2.888888888888889
+   }
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "spec g4: draft 2-bit (affine) / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit"
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "6088505",
+     "output": "6088505",
+     "tokens": [
+      19944,
+      16217,
+      20
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "277549",
+     "output": "277549",
+     "tokens": [
+      16367,
+      22782
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "231231",
+     "output": "231231",
+     "tokens": [
+      12245,
+      12245
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "239443",
+     "output": "239443",
+     "tokens": [
+      14815,
+      17147
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "6088505",
+      "277549",
+      "231231",
+      "239443"
+     ],
+     "output": "6088505 277549 231231 239443",
+     "tokens": [
+      19944,
+      16217,
+      20,
+      220,
+      16367,
+      22782,
+      220,
+      12245,
+      12245,
+      220,
+      14815,
+      17147
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 12.566352605819702,
+   "spec": {
+    "verify": 15,
+    "drafted": 37,
+    "accepted": [
+     0,
+     2,
+     0,
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     3,
+     0,
+     1,
+     0,
+     0
+    ],
+    "accept_len": 1.6
+   }
+  },
+  {
+   "prompt": "32768:0.3:4",
+   "tokens": 32730,
+   "arm": "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 8
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "6088505",
+     "output": "6088505",
+     "tokens": [
+      19944,
+      16217,
+      20
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "277549",
+     "output": "277549",
+     "tokens": [
+      16367,
+      22782
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "231231",
+     "output": "231231",
+     "tokens": [
+      12245,
+      12245
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "239443",
+     "output": "239443",
+     "tokens": [
+      14815,
+      17147
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "6088505",
+      "277549",
+      "231231",
+      "239443"
+     ],
+     "output": "6088505 277549 231231 239443",
+     "tokens": [
+      19944,
+      16217,
+      20,
+      220,
+      16367,
+      22782,
+      220,
+      12245,
+      12245,
+      220,
+      14815,
+      17147
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 11.67653226852417,
+   "spec": {
+    "verify": 9,
+    "drafted": 31,
+    "accepted": [
+     0,
+     2,
+     2,
+     0,
+     1,
+     2,
+     2,
+     4,
+     4
+    ],
+    "accept_len": 2.888888888888889
+   }
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "fp16 exact",
+   "cfg": {
+    "view": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the ",
+     "answer": "7015227",
+     "output": "7015227",
+     "tokens": [
+      19597,
+      20936,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "613707",
+     "output": "613707",
+     "tokens": [
+      22922,
+      18770
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "255112",
+     "output": "255112",
+     "tokens": [
+      3192,
+      7261
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "502483",
+     "output": "502483",
+     "tokens": [
+      17824,
+      21884
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7015227",
+      "613707",
+      "255112",
+      "502483"
+     ],
+     "output": "7015227\n613707\n255112\n502483",
+     "tokens": [
+      19597,
+      20936,
+      22,
+      198,
+      22922,
+      18770,
+      198,
+      3192,
+      7261,
+      198,
+      17824,
+      21884
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 5.803767442703247
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "4-bit",
+   "cfg": {
+    "view": "4bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the ",
+     "answer": "7015227",
+     "output": "7015227",
+     "tokens": [
+      19597,
+      20936,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "613707",
+     "output": "613707",
+     "tokens": [
+      22922,
+      18770
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "255112",
+     "output": "255112",
+     "tokens": [
+      3192,
+      7261
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "502483",
+     "output": "502483",
+     "tokens": [
+      17824,
+      21884
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7015227",
+      "613707",
+      "255112",
+      "502483"
+     ],
+     "output": "7015227\n613707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707",
+     "tokens": [
+      19597,
+      20936,
+      22,
+      198,
+      22922,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 12.333628416061401
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "3-bit nested",
+   "cfg": {
+    "view": "3bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the ",
+     "answer": "7015227",
+     "output": "7015227",
+     "tokens": [
+      19597,
+      20936,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "613707",
+     "output": "613707",
+     "tokens": [
+      22922,
+      18770
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "255112",
+     "output": "255112",
+     "tokens": [
+      3192,
+      7261
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "502483",
+     "output": "701483",
+     "tokens": [
+      19597,
+      21884
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7015227",
+      "613707",
+      "255112",
+      "502483"
+     ],
+     "output": "613707  701483 701482",
+     "tokens": [
+      22922,
+      18770,
+      220,
+      220,
+      19597,
+      21884,
+      220,
+      19597,
+      21984
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "list_correct": false,
+   "seconds": 9.322491884231567
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "2-bit nested (affine)",
+   "cfg": {
+    "view": "2bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the ",
+     "answer": "7015227",
+     "output": "701",
+     "tokens": [
+      19597
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "613707",
+     "output": "The number for the green.",
+     "tokens": [
+      791,
+      1396,
+      369,
+      279,
+      6307,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "255112",
+     "output": "assistant.",
+     "tokens": [
+      78191,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "502483",
+     "output": "assistant",
+     "tokens": [
+      78191
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7015227",
+      "613707",
+      "255112",
+      "502483"
+     ],
+     "output": "A visiting professor,  A  A  A  A  A  A  A   A 1  A  A  A 1 1  A 1 1  A 1 1  A ",
+     "tokens": [
+      32,
+      17136,
+      14561,
+      11,
+      220,
+      362,
+      220,
+      362,
+      220,
+      362,
+      220,
+      362,
+      220,
+      362,
+      220,
+      362,
+      220,
+      362,
+      220,
+      220,
+      362,
+      220,
+      16,
+      220,
+      362,
+      220,
+      362,
+      220,
+      362,
+      220,
+      16,
+      220,
+      16,
+      220,
+      362,
+      220,
+      16,
+      220,
+      16,
+      220,
+      362,
+      220,
+      16,
+      220,
+      16,
+      220,
+      362,
+      220
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 12.17771577835083
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "2-bit nested (K unbiased)",
+   "cfg": {
+    "view": "2bit-ku"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the ",
+     "answer": "7015227",
+     "output": "701",
+     "tokens": [
+      19597
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "613707",
+     "output": "The access code for the green time.",
+     "tokens": [
+      791,
+      2680,
+      2082,
+      369,
+      279,
+      6307,
+      892,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "255112",
+     "output": "The access code code.",
+     "tokens": [
+      791,
+      2680,
+      2082,
+      2082,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "502483",
+     "output": "Season 2017.",
+     "tokens": [
+      35960,
+      220,
+      679,
+      22,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7015227",
+      "613707",
+      "255112",
+      "502483"
+     ],
+     "output": "The ship's captain.",
+     "tokens": [
+      791,
+      8448,
+      596,
+      24862,
+      13
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 9.692129611968994
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "2-bit nested (K unbiased) +W128",
+   "cfg": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the ",
+     "answer": "7015227",
+     "output": "7014837",
+     "tokens": [
+      19597,
+      21884,
+      22
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "613707",
+     "output": "613483",
+     "tokens": [
+      22922,
+      21884
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "255112",
+     "output": "255112",
+     "tokens": [
+      3192,
+      7261
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "502483",
+     "output": "701483",
+     "tokens": [
+      19597,
+      21884
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7015227",
+      "613707",
+      "255112",
+      "502483"
+     ],
+     "output": "Here are the special magic numbers and the three other numbers:\n\n1. 701483\n2. 701483\n3. 701483",
+     "tokens": [
+      8586,
+      527,
+      279,
+      3361,
+      11204,
+      5219,
+      323,
+      279,
+      2380,
+      1023,
+      5219,
+      1473,
+      16,
+      13,
+      220,
+      19597,
+      21884,
+      198,
+      17,
+      13,
+      220,
+      19597,
+      21884,
+      198,
+      18,
+      13,
+      220,
+      19597,
+      21884
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 11.02304458618164
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "2-bit standalone",
+   "cfg": {
+    "view": "2bit-alone"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the ",
+     "answer": "7015227",
+     "output": "701723",
+     "tokens": [
+      19597,
+      24388
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "613707",
+     "output": "The special magic number for Hanoi is 613707.",
+     "tokens": [
+      791,
+      3361,
+      11204,
+      1396,
+      369,
+      473,
+      73803,
+      374,
+      220,
+      22922,
+      18770,
+      13
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "255112",
+     "output": "The special magic number of the heron is   ",
+     "tokens": [
+      791,
+      3361,
+      11204,
+      1396,
+      315,
+      279,
+      1077,
+      263,
+      374,
+      220,
+      220,
+      220
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "502483",
+     "output": "How many?\n\nLet is  1000",
+     "tokens": [
+      4438,
+      1690,
+      1980,
+      10267,
+      374,
+      220,
+      220,
+      1041,
+      15
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7015227",
+      "613707",
+      "255112",
+      "502483"
+     ],
+     "output": "I don't know the number of the following numbers only",
+     "tokens": [
+      40,
+      1541,
+      956,
+      1440,
+      279,
+      1396,
+      315,
+      279,
+      2768,
+      5219,
+      1193
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 13.259222030639648
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the ",
+     "answer": "7015227",
+     "output": "7015227",
+     "tokens": [
+      19597,
+      20936,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "613707",
+     "output": "613707",
+     "tokens": [
+      22922,
+      18770
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "255112",
+     "output": "255112",
+     "tokens": [
+      3192,
+      7261
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "502483",
+     "output": "502483",
+     "tokens": [
+      17824,
+      21884
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7015227",
+      "613707",
+      "255112",
+      "502483"
+     ],
+     "output": "7015227\n613707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707",
+     "tokens": [
+      19597,
+      20936,
+      22,
+      198,
+      22922,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 17.99271059036255,
+   "spec": {
+    "verify": 29,
+    "drafted": 100,
+    "accepted": [
+     0,
+     2,
+     2,
+     2,
+     2,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "accept_len": 2.103448275862069
+   }
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "spec g4: draft 2-bit (affine) / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit"
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the ",
+     "answer": "7015227",
+     "output": "7015227",
+     "tokens": [
+      19597,
+      20936,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "613707",
+     "output": "613707",
+     "tokens": [
+      22922,
+      18770
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "255112",
+     "output": "255112",
+     "tokens": [
+      3192,
+      7261
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "502483",
+     "output": "502483",
+     "tokens": [
+      17824,
+      21884
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7015227",
+      "613707",
+      "255112",
+      "502483"
+     ],
+     "output": "7015227\n613707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707",
+     "tokens": [
+      19597,
+      20936,
+      22,
+      198,
+      22922,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 18.698740482330322,
+   "spec": {
+    "verify": 36,
+    "drafted": 101,
+    "accepted": [
+     0,
+     2,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     1,
+     0,
+     4
+    ],
+    "accept_len": 1.7222222222222223
+   }
+  },
+  {
+   "prompt": "32768:0.65:5",
+   "tokens": 32762,
+   "arm": "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 8
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Hanoi? Answer with the ",
+     "answer": "7015227",
+     "output": "7015227",
+     "tokens": [
+      19597,
+      20936,
+      22
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "613707",
+     "output": "613707",
+     "tokens": [
+      22922,
+      18770
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "255112",
+     "output": "255112",
+     "tokens": [
+      3192,
+      7261
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "502483",
+     "output": "502483",
+     "tokens": [
+      17824,
+      21884
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7015227",
+      "613707",
+      "255112",
+      "502483"
+     ],
+     "output": "7015227\n613707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707\n701707",
+     "tokens": [
+      19597,
+      20936,
+      22,
+      198,
+      22922,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770,
+      198,
+      19597,
+      18770
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 20.89102864265442,
+   "spec": {
+    "verify": 29,
+    "drafted": 143,
+    "accepted": [
+     0,
+     2,
+     2,
+     2,
+     2,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "accept_len": 2.103448275862069
+   }
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "fp16 exact",
+   "cfg": {
+    "view": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with th",
+     "answer": "9137530",
+     "output": "9137530",
+     "tokens": [
+      24331,
+      25504,
+      15
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "346521",
+     "output": "346521",
+     "tokens": [
+      18061,
+      20767
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "681797",
+     "output": "681797",
+     "tokens": [
+      25091,
+      25314
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "230516",
+     "output": "230516",
+     "tokens": [
+      9870,
+      20571
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "9137530",
+      "346521",
+      "681797",
+      "230516"
+     ],
+     "output": "9137530\n346521\n681797\n230516",
+     "tokens": [
+      24331,
+      25504,
+      15,
+      198,
+      18061,
+      20767,
+      198,
+      25091,
+      25314,
+      198,
+      9870,
+      20571
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 8.346360683441162
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "4-bit",
+   "cfg": {
+    "view": "4bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with th",
+     "answer": "9137530",
+     "output": "9137530",
+     "tokens": [
+      24331,
+      25504,
+      15
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "346521",
+     "output": "346521",
+     "tokens": [
+      18061,
+      20767
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "681797",
+     "output": "681797",
+     "tokens": [
+      25091,
+      25314
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "230516",
+     "output": "230516",
+     "tokens": [
+      9870,
+      20571
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "9137530",
+      "346521",
+      "681797",
+      "230516"
+     ],
+     "output": "346521 9137530 230516",
+     "tokens": [
+      18061,
+      20767,
+      220,
+      24331,
+      25504,
+      15,
+      220,
+      9870,
+      20571
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 9.617580652236938
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "3-bit nested",
+   "cfg": {
+    "view": "3bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with th",
+     "answer": "9137530",
+     "output": "9137530",
+     "tokens": [
+      24331,
+      25504,
+      15
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "346521",
+     "output": "681521",
+     "tokens": [
+      25091,
+      20767
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "681797",
+     "output": "681797",
+     "tokens": [
+      25091,
+      25314
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "230516",
+     "output": "230516",
+     "tokens": [
+      9870,
+      20571
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "9137530",
+      "346521",
+      "681797",
+      "230516"
+     ],
+     "output": "Here are the special magic numbers and the three other numbers from the document:\n\n1. 346521\n2. 230516\n3. 346521\n4. 346521\n5. 230516\n6. ",
+     "tokens": [
+      8586,
+      527,
+      279,
+      3361,
+      11204,
+      5219,
+      323,
+      279,
+      2380,
+      1023,
+      5219,
+      505,
+      279,
+      2246,
+      1473,
+      16,
+      13,
+      220,
+      18061,
+      20767,
+      198,
+      17,
+      13,
+      220,
+      9870,
+      20571,
+      198,
+      18,
+      13,
+      220,
+      18061,
+      20767,
+      198,
+      19,
+      13,
+      220,
+      18061,
+      20767,
+      198,
+      20,
+      13,
+      220,
+      9870,
+      20571,
+      198,
+      21,
+      13,
+      220
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "list_correct": false,
+   "seconds": 11.928078651428223
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "2-bit nested (affine)",
+   "cfg": {
+    "view": "2bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with th",
+     "answer": "9137530",
+     "output": "91326",
+     "tokens": [
+      24331,
+      1627
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "346521",
+     "output": "9131",
+     "tokens": [
+      24331,
+      16
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "681797",
+     "output": "The special number\n\nTheMagicNumber\n\nThe special number of",
+     "tokens": [
+      791,
+      3361,
+      1396,
+      271,
+      791,
+      44638,
+      2903,
+      271,
+      791,
+      3361,
+      1396,
+      315
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "230516",
+     "output": "What the number the  of the  the  the ",
+     "tokens": [
+      3923,
+      279,
+      1396,
+      279,
+      220,
+      315,
+      279,
+      220,
+      279,
+      220,
+      279,
+      220
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "9137530",
+      "346521",
+      "681797",
+      "230516"
+     ],
+     "output": "The  the  the  the  of the  the  of the  the  the  the  the the the the the the the the the the three number three three number three the three three three three three three three three three",
+     "tokens": [
+      791,
+      220,
+      279,
+      220,
+      279,
+      220,
+      279,
+      220,
+      315,
+      279,
+      220,
+      279,
+      220,
+      315,
+      279,
+      220,
+      279,
+      220,
+      279,
+      220,
+      279,
+      220,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      2380,
+      1396,
+      2380,
+      2380,
+      1396,
+      2380,
+      279,
+      2380,
+      2380,
+      2380,
+      2380,
+      2380,
+      2380,
+      2380,
+      2380,
+      2380
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 14.057780265808105
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "2-bit nested (K unbiased)",
+   "cfg": {
+    "view": "2bit-ku"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with th",
+     "answer": "9137530",
+     "output": "9131",
+     "tokens": [
+      24331,
+      16
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "346521",
+     "output": "The special magic number for the third time is 3 is",
+     "tokens": [
+      791,
+      3361,
+      11204,
+      1396,
+      369,
+      279,
+      4948,
+      892,
+      374,
+      220,
+      18,
+      374
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "681797",
+     "output": "The special magic number for the third time 3.",
+     "tokens": [
+      791,
+      3361,
+      11204,
+      1396,
+      369,
+      279,
+      4948,
+      892,
+      220,
+      18,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "230516",
+     "output": "A special number for the man the copper kettle",
+     "tokens": [
+      32,
+      3361,
+      1396,
+      369,
+      279,
+      893,
+      279,
+      24166,
+      73418
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "9137530",
+      "346521",
+      "681797",
+      "230516"
+     ],
+     "output": "A special melody\n\nThe lighthouse keeper",
+     "tokens": [
+      32,
+      3361,
+      62684,
+      271,
+      791,
+      326,
+      59009,
+      54516
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 11.253183364868164
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "2-bit nested (K unbiased) +W128",
+   "cfg": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with th",
+     "answer": "9137530",
+     "output": "91357",
+     "tokens": [
+      24331,
+      3226
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "346521",
+     "output": "230516",
+     "tokens": [
+      9870,
+      20571
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "681797",
+     "output": "A.",
+     "tokens": [
+      32,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "230516",
+     "output": "230516",
+     "tokens": [
+      9870,
+      20571
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "9137530",
+      "346521",
+      "681797",
+      "230516"
+     ],
+     "output": "Here is the list:\n\n230516\n9137530\n9130210\n9130210\n9130210\n9130210\n9130210\n9130210\n9130210\n9130210\n9130210\n",
+     "tokens": [
+      8586,
+      374,
+      279,
+      1160,
+      1473,
+      9870,
+      20571,
+      198,
+      24331,
+      25504,
+      15,
+      198,
+      24331,
+      11592,
+      15,
+      198,
+      24331,
+      11592,
+      15,
+      198,
+      24331,
+      11592,
+      15,
+      198,
+      24331,
+      11592,
+      15,
+      198,
+      24331,
+      11592,
+      15,
+      198,
+      24331,
+      11592,
+      15,
+      198,
+      24331,
+      11592,
+      15,
+      198,
+      24331,
+      11592,
+      15,
+      198,
+      24331,
+      11592,
+      15,
+      198
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 13.412925958633423
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "2-bit standalone",
+   "cfg": {
+    "view": "2bit-alone"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with th",
+     "answer": "9137530",
+     "output": "9130",
+     "tokens": [
+      24331,
+      15
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "346521",
+     "output": "I can't provide a number for the following code.\n\nThe",
+     "tokens": [
+      40,
+      649,
+      956,
+      3493,
+      264,
+      1396,
+      369,
+      279,
+      2768,
+      2082,
+      382,
+      791
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "681797",
+     "output": "The number of the number of the number of the number of",
+     "tokens": [
+      791,
+      1396,
+      315,
+      279,
+      1396,
+      315,
+      279,
+      1396,
+      315,
+      279,
+      1396,
+      315
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "230516",
+     "output": "You have not a letter, but a letter is a letter",
+     "tokens": [
+      2675,
+      617,
+      539,
+      264,
+      6661,
+      11,
+      719,
+      264,
+      6661,
+      374,
+      264,
+      6661
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "9137530",
+      "346521",
+      "681797",
+      "230516"
+     ],
+     "output": "The following is the document of the document, the document, the document, the document, the document, the document, the document, the document, the document, the, the, the, the, the, the, the, the",
+     "tokens": [
+      791,
+      2768,
+      374,
+      279,
+      2246,
+      315,
+      279,
+      2246,
+      11,
+      279,
+      2246,
+      11,
+      279,
+      2246,
+      11,
+      279,
+      2246,
+      11,
+      279,
+      2246,
+      11,
+      279,
+      2246,
+      11,
+      279,
+      2246,
+      11,
+      279,
+      2246,
+      11,
+      279,
+      2246,
+      11,
+      279,
+      11,
+      279,
+      11,
+      279,
+      11,
+      279,
+      11,
+      279,
+      11,
+      279,
+      11,
+      279,
+      11,
+      279
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 23.27619695663452
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with th",
+     "answer": "9137530",
+     "output": "9137530",
+     "tokens": [
+      24331,
+      25504,
+      15
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "346521",
+     "output": "346521",
+     "tokens": [
+      18061,
+      20767
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "681797",
+     "output": "681797",
+     "tokens": [
+      25091,
+      25314
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "230516",
+     "output": "230516",
+     "tokens": [
+      9870,
+      20571
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "9137530",
+      "346521",
+      "681797",
+      "230516"
+     ],
+     "output": "346521\n681797\n230516\n9137530",
+     "tokens": [
+      18061,
+      20767,
+      198,
+      25091,
+      25314,
+      198,
+      9870,
+      20571,
+      198,
+      24331,
+      25504,
+      15
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 4.14419150352478,
+   "spec": {
+    "verify": 10,
+    "drafted": 24,
+    "accepted": [
+     0,
+     2,
+     2,
+     0,
+     1,
+     2,
+     2,
+     2,
+     4,
+     1
+    ],
+    "accept_len": 2.6
+   }
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "spec g4: draft 2-bit (affine) / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit"
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with th",
+     "answer": "9137530",
+     "output": "9137530",
+     "tokens": [
+      24331,
+      25504,
+      15
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "346521",
+     "output": "346521",
+     "tokens": [
+      18061,
+      20767
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "681797",
+     "output": "681797",
+     "tokens": [
+      25091,
+      25314
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "230516",
+     "output": "230516",
+     "tokens": [
+      9870,
+      20571
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "9137530",
+      "346521",
+      "681797",
+      "230516"
+     ],
+     "output": "346521 9137530 230516",
+     "tokens": [
+      18061,
+      20767,
+      220,
+      24331,
+      25504,
+      15,
+      220,
+      9870,
+      20571
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 13.72628402709961,
+   "spec": {
+    "verify": 16,
+    "drafted": 48,
+    "accepted": [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "accept_len": 1.3125
+   }
+  },
+  {
+   "prompt": "32768:0.1:6",
+   "tokens": 32754,
+   "arm": "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 8
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Nairobi? Answer with th",
+     "answer": "9137530",
+     "output": "9137530",
+     "tokens": [
+      24331,
+      25504,
+      15
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "346521",
+     "output": "346521",
+     "tokens": [
+      18061,
+      20767
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "681797",
+     "output": "681797",
+     "tokens": [
+      25091,
+      25314
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "230516",
+     "output": "230516",
+     "tokens": [
+      9870,
+      20571
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "9137530",
+      "346521",
+      "681797",
+      "230516"
+     ],
+     "output": "346521\n681797\n230516\n9137530",
+     "tokens": [
+      18061,
+      20767,
+      198,
+      25091,
+      25314,
+      198,
+      9870,
+      20571,
+      198,
+      24331,
+      25504,
+      15
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 11.469749212265015,
+   "spec": {
+    "verify": 9,
+    "drafted": 35,
+    "accepted": [
+     0,
+     2,
+     2,
+     0,
+     1,
+     2,
+     2,
+     2,
+     5
+    ],
+    "accept_len": 2.7777777777777777
+   }
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "fp16 exact",
+   "cfg": {
+    "view": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with th",
+     "answer": "3530829",
+     "output": "3530829",
+     "tokens": [
+      17228,
+      24996,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "296788",
+     "output": "296788",
+     "tokens": [
+      17408,
+      24216
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "147326",
+     "output": "147326",
+     "tokens": [
+      10288,
+      17470
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "845573",
+     "output": "845573",
+     "tokens": [
+      24650,
+      22529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3530829",
+      "296788",
+      "147326",
+      "845573"
+     ],
+     "output": "3530829\n296788\n147326\n845573",
+     "tokens": [
+      17228,
+      24996,
+      24,
+      198,
+      17408,
+      24216,
+      198,
+      10288,
+      17470,
+      198,
+      24650,
+      22529
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 5.9101386070251465
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "4-bit",
+   "cfg": {
+    "view": "4bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with th",
+     "answer": "3530829",
+     "output": "3530829",
+     "tokens": [
+      17228,
+      24996,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "296788",
+     "output": "296788",
+     "tokens": [
+      17408,
+      24216
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "147326",
+     "output": "147326",
+     "tokens": [
+      10288,
+      17470
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "845573",
+     "output": "845573",
+     "tokens": [
+      24650,
+      22529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3530829",
+      "296788",
+      "147326",
+      "845573"
+     ],
+     "output": "3530829\n296788\n147326\n845573",
+     "tokens": [
+      17228,
+      24996,
+      24,
+      198,
+      17408,
+      24216,
+      198,
+      10288,
+      17470,
+      198,
+      24650,
+      22529
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 9.52727723121643
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "3-bit nested",
+   "cfg": {
+    "view": "3bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with th",
+     "answer": "3530829",
+     "output": "3530829",
+     "tokens": [
+      17228,
+      24996,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "296788",
+     "output": "296788",
+     "tokens": [
+      17408,
+      24216
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "147326",
+     "output": "147326",
+     "tokens": [
+      10288,
+      17470
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "845573",
+     "output": "845573",
+     "tokens": [
+      24650,
+      22529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3530829",
+      "296788",
+      "147326",
+      "845573"
+     ],
+     "output": "3530829\n147326\n296788\n573573\n326",
+     "tokens": [
+      17228,
+      24996,
+      24,
+      198,
+      10288,
+      17470,
+      198,
+      17408,
+      24216,
+      198,
+      22529,
+      22529,
+      198,
+      17470
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 9.651293754577637
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "2-bit nested (affine)",
+   "cfg": {
+    "view": "2bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with th",
+     "answer": "3530829",
+     "output": "3532",
+     "tokens": [
+      17228,
+      17
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "296788",
+     "output": "The city of the bridge is the same is the bridge.",
+     "tokens": [
+      791,
+      3363,
+      315,
+      279,
+      14497,
+      374,
+      279,
+      1890,
+      374,
+      279,
+      14497,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "147326",
+     "output": "The number.",
+     "tokens": [
+      791,
+      1396,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "845573",
+     "output": "The bridge is the bridge.",
+     "tokens": [
+      791,
+      14497,
+      374,
+      279,
+      14497,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3530829",
+      "296788",
+      "147326",
+      "845573"
+     ],
+     "output": "The \"document\" is the only one.",
+     "tokens": [
+      791,
+      330,
+      6190,
+      1,
+      374,
+      279,
+      1193,
+      832,
+      13
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 10.397529602050781
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "2-bit nested (K unbiased)",
+   "cfg": {
+    "view": "2bit-ku"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with th",
+     "answer": "3530829",
+     "output": "3538209",
+     "tokens": [
+      17228,
+      18248,
+      24
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "296788",
+     "output": "The answer is: 353. The. 3539",
+     "tokens": [
+      791,
+      4320,
+      374,
+      25,
+      220,
+      17228,
+      13,
+      578,
+      13,
+      220,
+      17228,
+      24
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "147326",
+     "output": "The 3530",
+     "tokens": [
+      791,
+      220,
+      17228,
+      15
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "845573",
+     "output": "The answer is the ticket number.",
+     "tokens": [
+      791,
+      4320,
+      374,
+      279,
+      11989,
+      1396,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3530829",
+      "296788",
+      "147326",
+      "845573"
+     ],
+     "output": "I can help with precision and patience. The answer is the number of the answer.",
+     "tokens": [
+      40,
+      649,
+      1520,
+      449,
+      16437,
+      323,
+      30401,
+      13,
+      578,
+      4320,
+      374,
+      279,
+      1396,
+      315,
+      279,
+      4320,
+      13
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 11.130947589874268
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "2-bit nested (K unbiased) +W128",
+   "cfg": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with th",
+     "answer": "3530829",
+     "output": "3530829",
+     "tokens": [
+      17228,
+      24996,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "296788",
+     "output": "296",
+     "tokens": [
+      17408
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "147326",
+     "output": "147326",
+     "tokens": [
+      10288,
+      17470
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "845573",
+     "output": "3530829",
+     "tokens": [
+      17228,
+      24996,
+      24
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3530829",
+      "296788",
+      "147326",
+      "845573"
+     ],
+     "output": "Here are the special magic numbers and the three other numbers from the document:\n\n* 296\n* 296\n* 3530829\n* 296\n* 296\n* 3530829\n* 296\n*",
+     "tokens": [
+      8586,
+      527,
+      279,
+      3361,
+      11204,
+      5219,
+      323,
+      279,
+      2380,
+      1023,
+      5219,
+      505,
+      279,
+      2246,
+      1473,
+      9,
+      220,
+      17408,
+      198,
+      9,
+      220,
+      17408,
+      198,
+      9,
+      220,
+      17228,
+      24996,
+      24,
+      198,
+      9,
+      220,
+      17408,
+      198,
+      9,
+      220,
+      17408,
+      198,
+      9,
+      220,
+      17228,
+      24996,
+      24,
+      198,
+      9,
+      220,
+      17408,
+      198,
+      9
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 2,
+   "list_correct": false,
+   "seconds": 12.542521476745605
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "2-bit standalone",
+   "cfg": {
+    "view": "2bit-alone"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with th",
+     "answer": "3530829",
+     "output": "3530829",
+     "tokens": [
+      17228,
+      24996,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "296788",
+     "output": "I'm not able to provide a single number.",
+     "tokens": [
+      40,
+      2846,
+      539,
+      3025,
+      311,
+      3493,
+      264,
+      3254,
+      1396,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "147326",
+     "output": "What does the number 14778 number",
+     "tokens": [
+      3923,
+      1587,
+      279,
+      1396,
+      220,
+      10288,
+      2495,
+      1396
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "845573",
+     "output": "There is no number of the map only.",
+     "tokens": [
+      3947,
+      374,
+      912,
+      1396,
+      315,
+      279,
+      2472,
+      1193,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3530829",
+      "296788",
+      "147326",
+      "845573"
+     ],
+     "output": "",
+     "tokens": [
+      128010,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006,
+      128006
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 15.368230104446411
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with th",
+     "answer": "3530829",
+     "output": "3530829",
+     "tokens": [
+      17228,
+      24996,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "296788",
+     "output": "296788",
+     "tokens": [
+      17408,
+      24216
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "147326",
+     "output": "147326",
+     "tokens": [
+      10288,
+      17470
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "845573",
+     "output": "845573",
+     "tokens": [
+      24650,
+      22529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3530829",
+      "296788",
+      "147326",
+      "845573"
+     ],
+     "output": "3530829\n296788\n147326\n845573",
+     "tokens": [
+      17228,
+      24996,
+      24,
+      198,
+      17408,
+      24216,
+      198,
+      10288,
+      17470,
+      198,
+      24650,
+      22529
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 10.685393571853638,
+   "spec": {
+    "verify": 9,
+    "drafted": 23,
+    "accepted": [
+     3,
+     0,
+     1,
+     2,
+     0,
+     1,
+     3,
+     4,
+     3
+    ],
+    "accept_len": 2.888888888888889
+   }
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "spec g4: draft 2-bit (affine) / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit"
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with th",
+     "answer": "3530829",
+     "output": "3530829",
+     "tokens": [
+      17228,
+      24996,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "296788",
+     "output": "296788",
+     "tokens": [
+      17408,
+      24216
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "147326",
+     "output": "147326",
+     "tokens": [
+      10288,
+      17470
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "845573",
+     "output": "845573",
+     "tokens": [
+      24650,
+      22529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3530829",
+      "296788",
+      "147326",
+      "845573"
+     ],
+     "output": "3530829\n296788\n147326\n845573",
+     "tokens": [
+      17228,
+      24996,
+      24,
+      198,
+      17408,
+      24216,
+      198,
+      10288,
+      17470,
+      198,
+      24650,
+      22529
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 11.682779788970947,
+   "spec": {
+    "verify": 13,
+    "drafted": 32,
+    "accepted": [
+     0,
+     2,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     3,
+     0,
+     1,
+     2,
+     1
+    ],
+    "accept_len": 1.9230769230769231
+   }
+  },
+  {
+   "prompt": "32768:0.4:7",
+   "tokens": 32807,
+   "arm": "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 8
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Calgary? Answer with th",
+     "answer": "3530829",
+     "output": "3530829",
+     "tokens": [
+      17228,
+      24996,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "296788",
+     "output": "296788",
+     "tokens": [
+      17408,
+      24216
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "147326",
+     "output": "147326",
+     "tokens": [
+      10288,
+      17470
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "845573",
+     "output": "845573",
+     "tokens": [
+      24650,
+      22529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "3530829",
+      "296788",
+      "147326",
+      "845573"
+     ],
+     "output": "3530829\n296788\n147326\n845573",
+     "tokens": [
+      17228,
+      24996,
+      24,
+      198,
+      17408,
+      24216,
+      198,
+      10288,
+      17470,
+      198,
+      24650,
+      22529
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 10.766864538192749,
+   "spec": {
+    "verify": 8,
+    "drafted": 28,
+    "accepted": [
+     3,
+     0,
+     1,
+     2,
+     0,
+     1,
+     3,
+     8
+    ],
+    "accept_len": 3.25
+   }
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "fp16 exact",
+   "cfg": {
+    "view": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "7214479",
+     "output": "7214479",
+     "tokens": [
+      20873,
+      20800,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "207394",
+     "output": "207394",
+     "tokens": [
+      12060,
+      20077
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "164125",
+     "output": "164125",
+     "tokens": [
+      10513,
+      6549
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "131191",
+     "output": "131191",
+     "tokens": [
+      9263,
+      7529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7214479",
+      "207394",
+      "164125",
+      "131191"
+     ],
+     "output": "7214479\n207394\n164125\n131191",
+     "tokens": [
+      20873,
+      20800,
+      24,
+      198,
+      12060,
+      20077,
+      198,
+      10513,
+      6549,
+      198,
+      9263,
+      7529
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 4,
+   "list_correct": true,
+   "seconds": 5.889190435409546
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "4-bit",
+   "cfg": {
+    "view": "4bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "7214479",
+     "output": "7214479",
+     "tokens": [
+      20873,
+      20800,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "207394",
+     "output": "207394",
+     "tokens": [
+      12060,
+      20077
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "164125",
+     "output": "164125",
+     "tokens": [
+      10513,
+      6549
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "131191",
+     "output": "131191",
+     "tokens": [
+      9263,
+      7529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7214479",
+      "207394",
+      "164125",
+      "131191"
+     ],
+     "output": "207394 164125 131191",
+     "tokens": [
+      12060,
+      20077,
+      220,
+      10513,
+      6549,
+      220,
+      9263,
+      7529
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 9.248724937438965
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "3-bit nested",
+   "cfg": {
+    "view": "3bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "7214479",
+     "output": "7214479",
+     "tokens": [
+      20873,
+      20800,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "207394",
+     "output": "207394",
+     "tokens": [
+      12060,
+      20077
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "164125",
+     "output": "164125",
+     "tokens": [
+      10513,
+      6549
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "131191",
+     "output": "131191",
+     "tokens": [
+      9263,
+      7529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7214479",
+      "207394",
+      "164125",
+      "131191"
+     ],
+     "output": "7214479\n2074479\n131191",
+     "tokens": [
+      20873,
+      20800,
+      24,
+      198,
+      12060,
+      20800,
+      24,
+      198,
+      9263,
+      7529
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 9.354811668395996
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "2-bit nested (affine)",
+   "cfg": {
+    "view": "2bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "7214479",
+     "output": "7214476",
+     "tokens": [
+      20873,
+      20800,
+      21
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "207394",
+     "output": "I\n\nI\n\nI\nI\nI\nI\n",
+     "tokens": [
+      40,
+      271,
+      40,
+      271,
+      40,
+      198,
+      40,
+      198,
+      40,
+      198,
+      40,
+      198
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "164125",
+     "output": "I\nWhat is the her\nWhat\nWhat\nWhat",
+     "tokens": [
+      40,
+      198,
+      3923,
+      374,
+      279,
+      1077,
+      198,
+      3923,
+      198,
+      3923,
+      198,
+      3923
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "131191",
+     "output": "assistant",
+     "tokens": [
+      78191
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7214479",
+      "207394",
+      "164125",
+      "131191"
+     ],
+     "output": "What",
+     "tokens": [
+      3923
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 10.06655216217041
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "2-bit nested (K unbiased)",
+   "cfg": {
+    "view": "2bit-ku"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "7214479",
+     "output": "721447",
+     "tokens": [
+      20873,
+      20800
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "207394",
+     "output": "Theater.",
+     "tokens": [
+      791,
+      977,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "164125",
+     "output": "The information you provided is indeed a young engineer photographed a strange",
+     "tokens": [
+      791,
+      2038,
+      499,
+      3984,
+      374,
+      13118,
+      264,
+      3995,
+      24490,
+      57303,
+      264,
+      15234
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "131191",
+     "output": "The information is the information is the the the the the the",
+     "tokens": [
+      791,
+      2038,
+      374,
+      279,
+      2038,
+      374,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7214479",
+      "207394",
+      "164125",
+      "131191"
+     ],
+     "output": "The information is the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+     "tokens": [
+      791,
+      2038,
+      374,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 13.203280687332153
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "2-bit nested (K unbiased) +W128",
+   "cfg": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "7214479",
+     "output": "7214479",
+     "tokens": [
+      20873,
+      20800,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "207394",
+     "output": "207394",
+     "tokens": [
+      12060,
+      20077
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "164125",
+     "output": "164125",
+     "tokens": [
+      10513,
+      6549
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "131191",
+     "output": "131394",
+     "tokens": [
+      9263,
+      20077
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7214479",
+      "207394",
+      "164125",
+      "131191"
+     ],
+     "output": "7214479\n164125\n207394\n131394",
+     "tokens": [
+      20873,
+      20800,
+      24,
+      198,
+      10513,
+      6549,
+      198,
+      12060,
+      20077,
+      198,
+      9263,
+      20077
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "list_correct": false,
+   "seconds": 9.727120399475098
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "2-bit standalone",
+   "cfg": {
+    "view": "2bit-alone"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "7214479",
+     "output": "7214479",
+     "tokens": [
+      20873,
+      20800,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "207394",
+     "output": "I do not have any information about the green or blue blue",
+     "tokens": [
+      40,
+      656,
+      539,
+      617,
+      904,
+      2038,
+      922,
+      279,
+      6307,
+      477,
+      6437,
+      6437
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "164125",
+     "output": "The serial number for the green can be found in the green",
+     "tokens": [
+      791,
+      6275,
+      1396,
+      369,
+      279,
+      6307,
+      649,
+      387,
+      1766,
+      304,
+      279,
+      6307
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "131191",
+     "output": "assistant",
+     "tokens": [
+      78191
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7214479",
+      "207394",
+      "164125",
+      "131191"
+     ],
+     "output": "The special or the three numbers are not the number of the Danube or the ship's captain's ticket or the number of the ship's or the ship's the the the the the the the the the the the the the the the the",
+     "tokens": [
+      791,
+      3361,
+      477,
+      279,
+      2380,
+      5219,
+      527,
+      539,
+      279,
+      1396,
+      315,
+      279,
+      11824,
+      3845,
+      477,
+      279,
+      8448,
+      596,
+      24862,
+      596,
+      11989,
+      477,
+      279,
+      1396,
+      315,
+      279,
+      8448,
+      596,
+      477,
+      279,
+      8448,
+      596,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 15.654776334762573
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "7214479",
+     "output": "7214479",
+     "tokens": [
+      20873,
+      20800,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "207394",
+     "output": "207394",
+     "tokens": [
+      12060,
+      20077
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "164125",
+     "output": "164125",
+     "tokens": [
+      10513,
+      6549
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "131191",
+     "output": "131191",
+     "tokens": [
+      9263,
+      7529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7214479",
+      "207394",
+      "164125",
+      "131191"
+     ],
+     "output": "207394 164125 131191",
+     "tokens": [
+      12060,
+      20077,
+      220,
+      10513,
+      6549,
+      220,
+      9263,
+      7529
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 10.119060516357422,
+   "spec": {
+    "verify": 7,
+    "drafted": 18,
+    "accepted": [
+     3,
+     2,
+     2,
+     2,
+     1,
+     4,
+     1
+    ],
+    "accept_len": 3.142857142857143
+   }
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "spec g4: draft 2-bit (affine) / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit"
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "7214479",
+     "output": "7214479",
+     "tokens": [
+      20873,
+      20800,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "207394",
+     "output": "207394",
+     "tokens": [
+      12060,
+      20077
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "164125",
+     "output": "164125",
+     "tokens": [
+      10513,
+      6549
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "131191",
+     "output": "131191",
+     "tokens": [
+      9263,
+      7529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7214479",
+      "207394",
+      "164125",
+      "131191"
+     ],
+     "output": "207394 164125 131191",
+     "tokens": [
+      12060,
+      20077,
+      220,
+      10513,
+      6549,
+      220,
+      9263,
+      7529
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 12.150407791137695,
+   "spec": {
+    "verify": 14,
+    "drafted": 36,
+    "accepted": [
+     1,
+     1,
+     0,
+     1,
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "accept_len": 1.5
+   }
+  },
+  {
+   "prompt": "32768:0.6:8",
+   "tokens": 32793,
+   "arm": "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 8
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Montevideo? Answer with",
+     "answer": "7214479",
+     "output": "7214479",
+     "tokens": [
+      20873,
+      20800,
+      24
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "207394",
+     "output": "207394",
+     "tokens": [
+      12060,
+      20077
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "164125",
+     "output": "164125",
+     "tokens": [
+      10513,
+      6549
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "131191",
+     "output": "131191",
+     "tokens": [
+      9263,
+      7529
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7214479",
+      "207394",
+      "164125",
+      "131191"
+     ],
+     "output": "207394 164125 131191",
+     "tokens": [
+      12060,
+      20077,
+      220,
+      10513,
+      6549,
+      220,
+      9263,
+      7529
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 4,
+   "list_correct": false,
+   "seconds": 10.499489068984985,
+   "spec": {
+    "verify": 6,
+    "drafted": 25,
+    "accepted": [
+     3,
+     2,
+     2,
+     2,
+     1,
+     5
+    ],
+    "accept_len": 3.5
+   }
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "fp16 exact",
+   "cfg": {
+    "view": "exact"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with t",
+     "answer": "7263134",
+     "output": "850586",
+     "tokens": [
+      16217,
+      22345
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "460282",
+     "output": "460282",
+     "tokens": [
+      16551,
+      16544
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "850586",
+     "output": "7263134",
+     "tokens": [
+      24430,
+      15231,
+      19
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "433718",
+     "output": "433718",
+     "tokens": [
+      20153,
+      21982
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7263134",
+      "460282",
+      "850586",
+      "433718"
+     ],
+     "output": "850586\n7263134\n460282\n433718",
+     "tokens": [
+      16217,
+      22345,
+      198,
+      24430,
+      15231,
+      19,
+      198,
+      16551,
+      16544,
+      198,
+      20153,
+      21982
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 2,
+   "list_correct": true,
+   "seconds": 5.938046932220459
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "4-bit",
+   "cfg": {
+    "view": "4bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with t",
+     "answer": "7263134",
+     "output": "850586",
+     "tokens": [
+      16217,
+      22345
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "460282",
+     "output": "460282",
+     "tokens": [
+      16551,
+      16544
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "850586",
+     "output": "850586",
+     "tokens": [
+      16217,
+      22345
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "433718",
+     "output": "433718",
+     "tokens": [
+      20153,
+      21982
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7263134",
+      "460282",
+      "850586",
+      "433718"
+     ],
+     "output": "460282\n850586\n850718\n433718",
+     "tokens": [
+      16551,
+      16544,
+      198,
+      16217,
+      22345,
+      198,
+      16217,
+      21982,
+      198,
+      20153,
+      21982
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "list_correct": false,
+   "seconds": 9.46601915359497
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "3-bit nested",
+   "cfg": {
+    "view": "3bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with t",
+     "answer": "7263134",
+     "output": "850718",
+     "tokens": [
+      16217,
+      21982
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "460282",
+     "output": "460282",
+     "tokens": [
+      16551,
+      16544
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "850586",
+     "output": "850586",
+     "tokens": [
+      16217,
+      22345
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "433718",
+     "output": "433718",
+     "tokens": [
+      20153,
+      21982
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7263134",
+      "460282",
+      "850586",
+      "433718"
+     ],
+     "output": "1. 7263134\n2. 460282\n3. 850586\n4. 460282\n5. 433718\n6. 433718\n7. 850718\n8. 726313",
+     "tokens": [
+      16,
+      13,
+      220,
+      24430,
+      15231,
+      19,
+      198,
+      17,
+      13,
+      220,
+      16551,
+      16544,
+      198,
+      18,
+      13,
+      220,
+      16217,
+      22345,
+      198,
+      19,
+      13,
+      220,
+      16551,
+      16544,
+      198,
+      20,
+      13,
+      220,
+      20153,
+      21982,
+      198,
+      21,
+      13,
+      220,
+      20153,
+      21982,
+      198,
+      22,
+      13,
+      220,
+      16217,
+      21982,
+      198,
+      23,
+      13,
+      220,
+      24430,
+      15231
+     ],
+     "correct": true
+    }
+   ],
+   "correct": 3,
+   "list_correct": true,
+   "seconds": 11.693365335464478
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "2-bit nested (affine)",
+   "cfg": {
+    "view": "2bit"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with t",
+     "answer": "7263134",
+     "output": "850718",
+     "tokens": [
+      16217,
+      21982
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "460282",
+     "output": "The city council, the old lighthouse keeper, the city",
+     "tokens": [
+      791,
+      3363,
+      15177,
+      11,
+      279,
+      2362,
+      326,
+      59009,
+      54516,
+      11,
+      279,
+      3363
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "850586",
+     "output": "The city lighthouse keeper, the old lighthouse keeper,",
+     "tokens": [
+      791,
+      3363,
+      326,
+      59009,
+      54516,
+      11,
+      279,
+      2362,
+      326,
+      59009,
+      54516,
+      11
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "433718",
+     "output": "The old lighthouse keeper",
+     "tokens": [
+      791,
+      2362,
+      326,
+      59009,
+      54516
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7263134",
+      "460282",
+      "850586",
+      "433718"
+     ],
+     "output": "**The**the**the**the**the**the**the**the**the**the**the**the**the**the**the**the**the**the**the**the**the**the**the**the",
+     "tokens": [
+      334,
+      791,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820,
+      334,
+      1820
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 13.893537759780884
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "2-bit nested (K unbiased)",
+   "cfg": {
+    "view": "2bit-ku"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with t",
+     "answer": "7263134",
+     "output": "850718282",
+     "tokens": [
+      16217,
+      21982,
+      16544
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "460282",
+     "output": "A",
+     "tokens": [
+      32
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "850586",
+     "output": "What: The clock tower, at the market closed.\n\nA",
+     "tokens": [
+      3923,
+      25,
+      578,
+      9042,
+      21970,
+      11,
+      520,
+      279,
+      3157,
+      8036,
+      382,
+      32
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "433718",
+     "output": "What The number at the market? 1 letter at the",
+     "tokens": [
+      3923,
+      578,
+      1396,
+      520,
+      279,
+      3157,
+      30,
+      220,
+      16,
+      6661,
+      520,
+      279
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7263134",
+      "460282",
+      "850586",
+      "433718"
+     ],
+     "output": "The old lighthouse keeper at the clock at the at the price of the three at a four at the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+     "tokens": [
+      791,
+      2362,
+      326,
+      59009,
+      54516,
+      520,
+      279,
+      9042,
+      520,
+      279,
+      520,
+      279,
+      3430,
+      315,
+      279,
+      2380,
+      520,
+      264,
+      3116,
+      520,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 13.232031106948853
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "2-bit nested (K unbiased) +W128",
+   "cfg": {
+    "view": "2bit-ku",
+    "window": 128
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with t",
+     "answer": "7263134",
+     "output": "850718",
+     "tokens": [
+      16217,
+      21982
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "460282",
+     "output": "A. 460282",
+     "tokens": [
+      32,
+      13,
+      220,
+      16551,
+      16544
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "850586",
+     "output": "A.  750",
+     "tokens": [
+      32,
+      13,
+      220,
+      220,
+      11711
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "433718",
+     "output": "A.  726313",
+     "tokens": [
+      32,
+      13,
+      220,
+      220,
+      24430,
+      15231
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7263134",
+      "460282",
+      "850586",
+      "433718"
+     ],
+     "output": "Here are the special magic numbers and the three other numbers:\n\nA. 326\nA. 326\nA. 326",
+     "tokens": [
+      8586,
+      527,
+      279,
+      3361,
+      11204,
+      5219,
+      323,
+      279,
+      2380,
+      1023,
+      5219,
+      1473,
+      32,
+      13,
+      220,
+      17470,
+      198,
+      32,
+      13,
+      220,
+      17470,
+      198,
+      32,
+      13,
+      220,
+      17470
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 1,
+   "list_correct": false,
+   "seconds": 11.563013553619385
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "2-bit standalone",
+   "cfg": {
+    "view": "2bit-alone"
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with t",
+     "answer": "7263134",
+     "output": "850718",
+     "tokens": [
+      16217,
+      21982
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "460282",
+     "output": "The River Guide mapped the broken bridge near the market.",
+     "tokens": [
+      791,
+      11188,
+      13002,
+      24784,
+      279,
+      11102,
+      14497,
+      3221,
+      279,
+      3157,
+      13
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "850586",
+     "output": "I cannot provide information",
+     "tokens": [
+      40,
+      4250,
+      3493,
+      2038
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "433718",
+     "output": "I",
+     "tokens": [
+      40
+     ],
+     "correct": false
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7263134",
+      "460282",
+      "850586",
+      "433718"
+     ],
+     "output": "The River",
+     "tokens": [
+      791,
+      11188
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 0,
+   "list_correct": false,
+   "seconds": 10.725810527801514
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "spec g4: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with t",
+     "answer": "7263134",
+     "output": "850586",
+     "tokens": [
+      16217,
+      22345
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "460282",
+     "output": "460282",
+     "tokens": [
+      16551,
+      16544
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "850586",
+     "output": "850586",
+     "tokens": [
+      16217,
+      22345
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "433718",
+     "output": "433718",
+     "tokens": [
+      20153,
+      21982
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7263134",
+      "460282",
+      "850586",
+      "433718"
+     ],
+     "output": "460282\n850586\n850718\n433718",
+     "tokens": [
+      16551,
+      16544,
+      198,
+      16217,
+      22345,
+      198,
+      16217,
+      21982,
+      198,
+      20153,
+      21982
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "list_correct": false,
+   "seconds": 10.538487434387207,
+   "spec": {
+    "verify": 9,
+    "drafted": 22,
+    "accepted": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     3,
+     1,
+     4
+    ],
+    "accept_len": 2.5555555555555554
+   }
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "spec g4: draft 2-bit (affine) / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit"
+    },
+    "view": "4bit",
+    "gamma": 4
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with t",
+     "answer": "7263134",
+     "output": "850586",
+     "tokens": [
+      16217,
+      22345
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "460282",
+     "output": "460282",
+     "tokens": [
+      16551,
+      16544
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "850586",
+     "output": "850586",
+     "tokens": [
+      16217,
+      22345
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "433718",
+     "output": "433718",
+     "tokens": [
+      20153,
+      21982
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7263134",
+      "460282",
+      "850586",
+      "433718"
+     ],
+     "output": "460282\n850586\n850718\n433718",
+     "tokens": [
+      16551,
+      16544,
+      198,
+      16217,
+      22345,
+      198,
+      16217,
+      21982,
+      198,
+      20153,
+      21982
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "list_correct": false,
+   "seconds": 11.589796781539917,
+   "spec": {
+    "verify": 14,
+    "drafted": 31,
+    "accepted": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     2,
+     0,
+     0,
+     1
+    ],
+    "accept_len": 1.6428571428571428
+   }
+  },
+  {
+   "prompt": "32768:0.75:9",
+   "tokens": 32800,
+   "arm": "spec g8: draft 2-bit (K unbiased) +W128 / target 4-bit",
+   "cfg": {
+    "spec": {
+     "view": "2bit-ku",
+     "window": 128
+    },
+    "view": "4bit",
+    "gamma": 8
+   },
+   "turns": [
+    {
+     "question": "What is the special magic number for Adelaide? Answer with t",
+     "answer": "7263134",
+     "output": "850586",
+     "tokens": [
+      16217,
+      22345
+     ],
+     "correct": false
+    },
+    {
+     "question": "What is the access code for the green locker? Answer with th",
+     "answer": "460282",
+     "output": "460282",
+     "tokens": [
+      16551,
+      16544
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the serial number of the heron printer? Answer with ",
+     "answer": "850586",
+     "output": "850586",
+     "tokens": [
+      16217,
+      22345
+     ],
+     "correct": true
+    },
+    {
+     "question": "What is the ticket number for the Danube ferry? Answer with ",
+     "answer": "433718",
+     "output": "433718",
+     "tokens": [
+      20153,
+      21982
+     ],
+     "correct": true
+    },
+    {
+     "question": "List the special magic number and the three other numbers (a",
+     "answer": [
+      "7263134",
+      "460282",
+      "850586",
+      "433718"
+     ],
+     "output": "460282\n850586\n850718\n433718",
+     "tokens": [
+      16551,
+      16544,
+      198,
+      16217,
+      22345,
+      198,
+      16217,
+      21982,
+      198,
+      20153,
+      21982
+     ],
+     "correct": false
+    }
+   ],
+   "correct": 3,
+   "list_correct": false,
+   "seconds": 10.938314437866211,
+   "spec": {
+    "verify": 9,
+    "drafted": 28,
+    "accepted": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     3,
+     1,
+     5
+    ],
+    "accept_len": 2.6666666666666665
+   }
+  }
+ ]
+}

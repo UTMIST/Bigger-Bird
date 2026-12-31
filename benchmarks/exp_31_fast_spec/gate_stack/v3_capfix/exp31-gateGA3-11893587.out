@@ -1,0 +1,70 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 1980 MHz, 700.00 W
+sliced idx GA [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+........                                                                 [100%]
+=============================== warnings summary ===============================
+tests/test_exp31_ext_hook.py::test_external_tree_rounds_match_plain_cuda[0-True-ext0]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 76 deselected, 1 warning in 143.79s (0:02:23)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+127 passed, 1 warning in 58.70s
+[prefill_cache] migrated legacy entry 944b6560ad9de7f5b54ef1d289cab6408ba4ec55 -> 4119b49679a09cf96c675c0f6ef6312603442f5a
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=5 needle=True facts=4/4 prefill=11s peak=48.8GB
+   decode 6.33 ms/tok over 64 tokens, 4.33 tok/verify
+[prefill_cache] migrated legacy entry d2f493978410d59c69c74fecb16b1f89a617fa35 -> 98590001547e179ad219c76492828f2e0be3f2cb
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=6 needle=True facts=2/4 prefill=9s peak=48.8GB
+   decode 6.99 ms/tok over 64 tokens, 4.06 tok/verify
+[prefill_cache] migrated legacy entry 942c7db412042d7fb18345ef17796b47a8870db2 -> 2cbe6dcae87ed5a32870b635fa37190c8ce147be
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=7 needle=False facts=4/4 prefill=9s peak=48.8GB
+   decode 6.16 ms/tok over 63 tokens, 4.50 tok/verify
+[prefill_cache] migrated legacy entry 841ae10c3b0e2bdaf1b6ba39532e23767d1bf200 -> 5759949ab08cce70c5fce67fdd327159a5269b2a
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=8 needle=False facts=4/4 prefill=9s peak=48.8GB
+   decode 5.73 ms/tok over 62 tokens, 4.85 tok/verify
+[prefill_cache] migrated legacy entry 1427c666b6f89edcebf375e2fba9fa721c703f4b -> b78d6b707c550c19bdcfffdc13b3952224891517
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=9 needle=True facts=3/4 prefill=11s peak=48.8GB
+   decode 6.71 ms/tok over 63 tokens, 4.33 tok/verify
+[prefill_cache] migrated legacy entry ff0f101d9fe1fd629981b619e1bde5f5fcd88a96 -> e6a7f0c17dda37968a43617af228444ee5ec21fd
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=10 needle=True facts=3/4 prefill=11s peak=48.8GB
+   decode 7.18 ms/tok over 62 tokens, 4.00 tok/verify
+[prefill_cache] migrated legacy entry 95236b8e11aeec649b222ce0c9a44cf23286309e -> cd05644d097c571962e2d44d8ef196f68c6f2bf7
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=11 needle=True facts=4/4 prefill=11s peak=48.8GB
+   decode 6.16 ms/tok over 63 tokens, 4.64 tok/verify
+[prefill_cache] migrated legacy entry 81a38ed582ad71d0127f8a35091a10d1e21533ee -> 20dc4291a22639134f94ed4bf7891a38c7ca6f56
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=12 needle=True facts=4/4 prefill=11s peak=48.8GB
+   decode 6.71 ms/tok over 66 tokens, 4.12 tok/verify
+[prefill_cache] migrated legacy entry 6b5df7ab95ba14a3a8fbb84e884df1ce4679cbf5 -> 7fbf49158ca4bd32114ac587b79250a57307cc6d
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=13 needle=False facts=4/4 prefill=11s peak=48.8GB
+   decode 6.25 ms/tok over 62 tokens, 4.50 tok/verify
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=14 needle=False facts=3/4 prefill=11s peak=48.8GB
+   decode 6.48 ms/tok over 64 tokens, 4.40 tok/verify
+[prefill_cache] migrated legacy entry eed8dc947cae70328c8af7f1d5c53d2b79074fa1 -> d78c9c9c83f289241d2d73e94c2dcd47a722ddea
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=5 correct=True gen=160
+   decode 8.80 ms/tok over 159 tokens, 3.18 tok/verify
+[prefill_cache] migrated legacy entry 8fa016bef9052c84f151b4031e1d2a2cad4b01b5 -> 1ea947d338707d13303749902f7bdc57f7dee3d4
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=6 correct=False gen=144
+   decode 7.26 ms/tok over 143 tokens, 3.86 tok/verify
+[prefill_cache] migrated legacy entry 97f033e1b99d2e21d5fb6da2bfe5572471c223d1 -> 2293c81793c0d89cb70d04e309b69e4e6b103c9e
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=7 correct=False gen=114
+   decode 9.23 ms/tok over 113 tokens, 3.05 tok/verify
+[prefill_cache] migrated legacy entry d600e4005ac76e340b2c6ac42bad7d7b2d646bc2 -> 384b0a3b00e8d03c3ac07be942bccbec2865aabf
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=8 correct=False gen=144
+   decode 9.25 ms/tok over 143 tokens, 3.04 tok/verify
+[prefill_cache] migrated legacy entry 5dd098a5fbe64d0484f96e97c533e659c3a5749f -> 37994e04b855637573cb370fd14f4d2f8ea7d956
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=9 correct=False gen=15
+   decode 7.93 ms/tok over 14 tokens, 3.50 tok/verify
+[prefill_cache] migrated legacy entry 4f02521f1827f12fac405f8746f0216712d10158 -> 8390fe983d8fe0028a0c9c6c44b68dd7bad4c11b
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=10 correct=False gen=152
+   decode 7.79 ms/tok over 151 tokens, 3.60 tok/verify
+[prefill_cache] migrated legacy entry 837d159eb4c8ad25b233ab1bd2462cedec1bbee4 -> 0fde387a6243dc2a8034df607654bdf3da154593
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=11 correct=False gen=184
+   decode 9.38 ms/tok over 183 tokens, 3.00 tok/verify
+[prefill_cache] migrated legacy entry 50b6aecf17969ddcd23cd58f7f2498d1fe00ad3a -> 072b959f3fec1a166ed9da3b39e9ff3a1dbb0b2e
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=12 correct=True gen=143
+   decode 9.47 ms/tok over 142 tokens, 2.96 tok/verify
+[prefill_cache] migrated legacy entry ca45196be2d53b367b03b001bd8eac4e9b009852 -> d213d15fb4466bad9d5819d85c4aa0b96a55f27b
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=13 correct=False gen=193
+   decode 8.96 ms/tok over 192 tokens, 3.15 tok/verify
+long turbo4u_fastspec_ext_k4_D8_T12_l3 idx=14 correct=True gen=172
+   decode 8.98 ms/tok over 171 tokens, 3.11 tok/verify
+== turbo4u_fastspec_ext_k4_D8_T12_l3: decode 8.07 ms/tok over 2044 tokens, 3.48 tok/verify [facts: 6.47 ms/tok, long: 8.79 ms/tok]
+== turbo4u_fastspec_ext_k4_D8_T12_l3: needle 6/10  facts 35/40  long 3/10

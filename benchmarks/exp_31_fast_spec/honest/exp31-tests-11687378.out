@@ -1,0 +1,35 @@
+........................................................................ [ 83%]
+.F............                                                           [100%]
+=================================== FAILURES ===================================
+_______________ test_verify_tree_taps_are_the_layer_inputs_cuda ________________
+
+    @h100
+    def test_verify_tree_taps_are_the_layer_inputs_cuda():
+        """A chain 'tree' verify equals the plain multi-row verify, and its taps are the hidden states entering the
+        tapped layers (layer 0's input is the embedding)."""
+        dec, first, p2, p1 = _tiny_wg_decoder(0)
+        toks = torch.tensor([first, 5, 7, 9], device="cuda")
+        parents = torch.tensor([-1, 0, 1, 2], device="cuda")
+        saved = dec._save()
+        pred_chain = dec._forward(toks, is_draft=False)
+>       dec._restore(saved)
+
+tests/test_exp31_ext_hook.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <experiments.exp_31_fast_spec.fast_spec.FastSpecDecoder object at 0x146dc5db74a0>
+saved = (tensor([1500], device='cuda:0'), tensor([1500], device='cuda:0'), tensor([0], device='cuda:0'), tensor([[157]], device='cuda:0'), tensor([ 50,  96, 157], device='cuda:0'), tensor([0], device='cuda:0'), ...)
+
+    def _restore(self, saved):
+        for x, y in zip(self._state(), saved):
+>           x.copy_(y)
+E           RuntimeError: Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.
+
+experiments/exp_31_fast_spec/fast_spec.py:1158: RuntimeError
+=============================== warnings summary ===============================
+tests/test_exp31_ext_hook.py::test_kv_move_seq_applies_moves_in_order
+  /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 failed, 85 passed, 1 warning in 318.44s (0:05:18)

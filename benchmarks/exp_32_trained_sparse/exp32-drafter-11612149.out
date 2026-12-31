@@ -1,0 +1,68 @@
+Fri Dec 18 15:14:27 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:0C:00.0 Off |                    0 |
+| N/A   23C    P0             69W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+........................                                                 [100%]
+24 passed in 210.99s (0:03:30)
+[H100 micro N=131072 nd=0/8] T1=158.2us T4=163.4us T8=163.2us T16=168.8us
+[H100 micro N=131072 nd=1/8] T1=163.7us T4=174.0us T8=173.4us T16=178.7us
+[H100 micro N=131072 nd=2/8] T1=183.1us T4=174.3us T8=175.9us T16=203.1us
+[H100 micro N=131072 nd=4/8] T1=186.5us T4=191.8us T8=207.5us T16=220.5us
+[H100 micro N=131072 nd=8/8] T1=209.2us T4=214.8us T8=240.1us T16=256.6us
+[H100 micro N=524288 nd=0/8] T1=153.1us T4=164.4us T8=163.3us T16=167.7us
+[H100 micro N=524288 nd=1/8] T1=289.5us T4=250.3us T8=276.4us T16=301.9us
+[H100 micro N=524288 nd=2/8] T1=295.7us T4=300.8us T8=326.8us T16=345.8us
+[H100 micro N=524288 nd=4/8] T1=385.8us T4=393.6us T8=440.3us T16=475.5us
+[H100 micro N=524288 nd=8/8] T1=598.0us T4=605.7us T8=688.5us T16=747.7us
+[H100 micro N=1048576 nd=0/8] T1=154.6us T4=163.7us T8=163.4us T16=168.5us
+[H100 micro N=1048576 nd=1/8] T1=371.8us T4=345.8us T8=375.4us T16=395.9us
+[H100 micro N=1048576 nd=2/8] T1=428.3us T4=432.5us T8=478.6us T16=513.9us
+[H100 micro N=1048576 nd=4/8] T1=640.9us T4=648.7us T8=734.0us T16=801.4us
+[H100 micro N=1048576 nd=8/8] T1=1108.2us T4=1118.1us T8=1269.1us T16=1391.3us
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:12<59:37, 12.34s/it]Loading weights:   1%|          | 2/291 [00:12<25:57,  5.39s/it]Loading weights:  11%|█         | 31/291 [00:16<01:25,  3.05it/s]Loading weights:  11%|█▏        | 33/291 [00:16<01:19,  3.23it/s]Loading weights:  14%|█▎        | 40/291 [00:17<01:03,  3.94it/s]Loading weights:  14%|█▍        | 41/291 [00:19<01:30,  2.75it/s]Loading weights:  14%|█▍        | 42/291 [00:20<01:34,  2.62it/s]Loading weights:  17%|█▋        | 49/291 [00:21<01:07,  3.61it/s]Loading weights:  18%|█▊        | 51/291 [00:21<01:10,  3.38it/s]Loading weights:  20%|█▉        | 58/291 [00:23<00:54,  4.25it/s]Loading weights:  20%|██        | 59/291 [00:23<00:54,  4.28it/s]Loading weights:  22%|██▏       | 64/291 [00:23<00:35,  6.38it/s]Loading weights:  23%|██▎       | 67/291 [00:25<01:00,  3.68it/s]Loading weights:  26%|██▌       | 76/291 [00:28<01:06,  3.21it/s]Loading weights:  29%|██▉       | 85/291 [00:29<00:44,  4.58it/s]Loading weights:  30%|██▉       | 86/291 [00:29<00:44,  4.64it/s]Loading weights:  31%|███▏      | 91/291 [00:29<00:33,  5.93it/s]Loading weights:  32%|███▏      | 94/291 [00:35<01:48,  1.82it/s]Loading weights:  35%|███▍      | 101/291 [00:36<01:04,  2.94it/s]Loading weights:  35%|███▌      | 103/291 [00:38<01:28,  2.13it/s]Loading weights:  38%|███▊      | 112/291 [00:40<01:04,  2.77it/s]Loading weights:  42%|████▏     | 121/291 [00:42<00:50,  3.35it/s]Loading weights:  42%|████▏     | 123/291 [00:42<00:45,  3.65it/s]Loading weights:  45%|████▍     | 130/291 [00:48<01:14,  2.16it/s]Loading weights:  48%|████▊     | 139/291 [00:48<00:46,  3.26it/s]Loading weights:  48%|████▊     | 141/291 [00:51<01:05,  2.31it/s]Loading weights:  51%|█████     | 148/291 [00:53<00:49,  2.89it/s]Loading weights:  53%|█████▎    | 154/291 [00:53<00:37,  3.67it/s]Loading weights:  54%|█████▍    | 157/291 [00:55<00:47,  2.84it/s]Loading weights:  56%|█████▌    | 163/291 [00:56<00:34,  3.73it/s]Loading weights:  57%|█████▋    | 166/291 [00:57<00:37,  3.34it/s]Loading weights:  57%|█████▋    | 167/291 [00:57<00:35,  3.50it/s]Loading weights:  58%|█████▊    | 168/291 [00:58<00:33,  3.65it/s]Loading weights:  59%|█████▉    | 172/291 [00:58<00:22,  5.26it/s]Loading weights:  60%|██████    | 175/291 [01:00<00:44,  2.60it/s]Loading weights:  63%|██████▎   | 184/291 [01:06<00:56,  1.90it/s]Loading weights:  66%|██████▋   | 193/291 [01:07<00:31,  3.14it/s]Loading weights:  67%|██████▋   | 194/291 [01:09<00:41,  2.36it/s]Loading weights:  67%|██████▋   | 195/291 [01:09<00:40,  2.40it/s]Loading weights:  69%|██████▉   | 202/291 [01:10<00:26,  3.40it/s]Loading weights:  70%|███████   | 204/291 [01:11<00:30,  2.84it/s]Loading weights:  73%|███████▎  | 211/291 [01:13<00:22,  3.54it/s]Loading weights:  73%|███████▎  | 213/291 [01:13<00:22,  3.46it/s]Loading weights:  76%|███████▌  | 220/291 [01:15<00:16,  4.18it/s]Loading weights:  76%|███████▌  | 221/291 [01:15<00:17,  4.00it/s]Loading weights:  78%|███████▊  | 226/291 [01:15<00:11,  5.77it/s]Loading weights:  79%|███████▊  | 229/291 [01:19<00:25,  2.47it/s]Loading weights:  82%|████████▏ | 238/291 [01:23<00:24,  2.15it/s]Loading weights:  82%|████████▏ | 239/291 [01:23<00:22,  2.28it/s]Loading weights:  84%|████████▍ | 245/291 [01:24<00:13,  3.46it/s]Loading weights:  85%|████████▍ | 247/291 [01:27<00:21,  2.08it/s]Loading weights:  86%|████████▌ | 249/291 [01:27<00:16,  2.48it/s]Loading weights:  87%|████████▋ | 253/291 [01:27<00:11,  3.34it/s]Loading weights:  88%|████████▊ | 256/291 [01:29<00:13,  2.69it/s]Loading weights:  89%|████████▊ | 258/291 [01:29<00:11,  2.97it/s]Loading weights:  91%|█████████ | 265/291 [01:32<00:08,  3.15it/s]Loading weights:  92%|█████████▏| 267/291 [01:32<00:06,  3.60it/s]Loading weights:  94%|█████████▍| 274/291 [01:34<00:04,  3.62it/s]Loading weights:  97%|█████████▋| 283/291 [01:36<00:02,  3.70it/s]Loading weights:  98%|█████████▊| 285/291 [01:36<00:01,  4.08it/s]Loading weights: 100%|██████████| 291/291 [01:36<00:00,  3.01it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[gen 64/320] seqs=61 gen_toks=7571 (68.9s)
+[gen 128/320] seqs=125 gen_toks=15183 (122.5s)
+[gen 192/320] seqs=188 gen_toks=23621 (178.0s)
+[gen 256/320] seqs=252 gen_toks=31033 (231.9s)
+[gen 320/320] seqs=314 gen_toks=37995 (285.5s)
+[extract 64/314] records=64 (6.3s)
+[extract 128/314] records=128 (11.2s)
+[extract 192/314] records=192 (15.7s)
+[extract 256/314] records=256 (20.4s)
+[extract 314/314] records=314 (24.5s)
+Split: 283 train, 31 val records (gen=286.0s, ext=24.6s)
+CompactEagleDrafter: 38.29M trainable params
+[draft ep  1/14] kl=5.8900 tr_top1=0.301 val_top1=[0.443, 0.431, 0.433, 0.437, 0.437] chain5_tpv=1.98 tree16_tpv=2.31 (9.2s)
+[draft ep  2/14] kl=2.1797 tr_top1=0.587 val_top1=[0.512, 0.506, 0.507, 0.505, 0.507] chain5_tpv=2.28 tree16_tpv=2.64 (12.1s)
+[draft ep  3/14] kl=1.4784 tr_top1=0.669 val_top1=[0.555, 0.532, 0.533, 0.533, 0.535] chain5_tpv=2.41 tree16_tpv=2.81 (15.1s)
+[draft ep  4/14] kl=1.1925 tr_top1=0.706 val_top1=[0.584, 0.582, 0.579, 0.579, 0.58] chain5_tpv=2.59 tree16_tpv=3.12 (18.0s)
+[draft ep  5/14] kl=0.9179 tr_top1=0.751 val_top1=[0.637, 0.628, 0.627, 0.623, 0.622] chain5_tpv=2.86 tree16_tpv=3.36 (21.0s)
+[draft ep  6/14] kl=0.7434 tr_top1=0.783 val_top1=[0.66, 0.64, 0.641, 0.641, 0.64] chain5_tpv=2.99 tree16_tpv=3.51 (24.0s)
+[draft ep  7/14] kl=0.5788 tr_top1=0.817 val_top1=[0.674, 0.666, 0.665, 0.667, 0.664] chain5_tpv=3.13 tree16_tpv=3.76 (27.0s)
+[draft ep  8/14] kl=0.4348 tr_top1=0.852 val_top1=[0.692, 0.674, 0.666, 0.669, 0.668] chain5_tpv=3.21 tree16_tpv=3.80 (30.0s)
+[draft ep  9/14] kl=0.3425 tr_top1=0.878 val_top1=[0.712, 0.695, 0.695, 0.698, 0.693] chain5_tpv=3.40 tree16_tpv=3.97 (33.0s)
+[draft ep 10/14] kl=0.2650 tr_top1=0.897 val_top1=[0.72, 0.7, 0.702, 0.703, 0.701] chain5_tpv=3.46 tree16_tpv=4.04 (36.0s)
+[draft ep 11/14] kl=0.2099 tr_top1=0.914 val_top1=[0.724, 0.71, 0.71, 0.708, 0.707] chain5_tpv=3.55 tree16_tpv=4.14 (39.0s)
+[draft ep 12/14] kl=0.1676 tr_top1=0.929 val_top1=[0.74, 0.72, 0.717, 0.714, 0.714] chain5_tpv=3.65 tree16_tpv=4.14 (41.9s)
+[draft ep 13/14] kl=0.1374 tr_top1=0.942 val_top1=[0.737, 0.723, 0.722, 0.722, 0.717] chain5_tpv=3.67 tree16_tpv=4.17 (45.0s)
+[draft ep 14/14] kl=0.1209 tr_top1=0.951 val_top1=[0.74, 0.725, 0.725, 0.723, 0.722] chain5_tpv=3.71 tree16_tpv=4.19 (48.0s)
+Saved FP8 drafter checkpoint to /scratch/dwjj/results/exp_32/drafter_nemotron_fp8.pt (38.62 MB)

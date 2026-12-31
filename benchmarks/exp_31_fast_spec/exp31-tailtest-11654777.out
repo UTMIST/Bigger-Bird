@@ -1,0 +1,16 @@
+F
+=================================== FAILURES ===================================
+_______________ test_ws_tail_refresh_fused_matches_unfused[128] ________________
+tests/test_exp31_draft.py:114: in test_ws_tail_refresh_fused_matches_unfused
+    assert (lt[ok] - lt_ref[ok]).abs().max().item() < 1e-3
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: max(): Expected reduction dim to be specified for input.numel() == 0. Specify the reduction dim with the 'dim' argument.
+=============================== warnings summary ===============================
+tests/test_exp31_draft.py::test_ws_tail_refresh_fused_matches_unfused[128]
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_exp31_draft.py::test_ws_tail_refresh_fused_matches_unfused[128]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 9 deselected, 1 warning in 9.84s

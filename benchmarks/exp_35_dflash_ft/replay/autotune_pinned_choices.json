@@ -1,0 +1,34 @@
+{
+ "part0": [
+  {
+   "_fused_gate_up_silu_kernel": {
+    "(14336, 4096, True, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.uint8', 'torch.float32', 'torch.bfloat16')": "BN: 32, BK: 128, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None, ir_override: None"
+   },
+   "_fused_lin_kernel": {
+    "(6144, 4096, True, False, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16')": "BN: 32, BK: 256, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None, ir_override: None",
+    "(4096, 4096, True, True, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16')": "BN: 32, BK: 256, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None, ir_override: None",
+    "(4096, 14336, True, True, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16')": "BN: 32, BK: 256, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None, ir_override: None",
+    "(129024, 4096, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16')": "BN: 64, BK: 256, num_warps: 8, num_ctas: 1, num_stages: 4, maxnreg: None, ir_override: None"
+   }
+  }
+ ],
+ "part1": [
+  {
+   "kernels.fp8_gemv._gemv": {
+    "(4096, 4096, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.bfloat16')": "BN: 4, BK: 1024, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None, ir_override: None",
+    "(1024, 4096, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.bfloat16')": "BN: 4, BK: 1024, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None, ir_override: None",
+    "(14336, 4096, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.bfloat16')": "BN: 8, BK: 1024, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None, ir_override: None",
+    "(4096, 14336, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.bfloat16')": "BN: 4, BK: 1024, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None, ir_override: None"
+   },
+   "experiments.exp_31_fast_spec.fused_rows._fused_gate_up_silu_kernel": {
+    "(14336, 4096, True, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.uint8', 'torch.float32', 'torch.bfloat16')": "BN: 32, BK: 128, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None, ir_override: None"
+   },
+   "experiments.exp_31_fast_spec.fused_rows._fused_lin_kernel": {
+    "(6144, 4096, True, False, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16')": "BN: 64, BK: 256, num_warps: 8, num_ctas: 1, num_stages: 4, maxnreg: None, ir_override: None",
+    "(4096, 4096, True, True, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16')": "BN: 32, BK: 256, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None, ir_override: None",
+    "(4096, 14336, True, True, 'torch.bfloat16', 'torch.uint8', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16')": "BN: 32, BK: 256, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None, ir_override: None",
+    "(129024, 4096, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16')": "BN: 64, BK: 256, num_warps: 8, num_ctas: 1, num_stages: 4, maxnreg: None, ir_override: None"
+   }
+  }
+ ]
+}

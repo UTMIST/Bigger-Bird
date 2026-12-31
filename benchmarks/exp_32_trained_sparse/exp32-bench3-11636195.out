@@ -1,0 +1,41 @@
+name, memory.used [MiB]
+NVIDIA H100 80GB HBM3, 0 MiB
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:19<1:35:41, 19.80s/it]Loading weights:  14%|█▎        | 40/291 [00:22<01:43,  2.44it/s] Loading weights:  14%|█▍        | 42/291 [00:23<01:44,  2.38it/s]Loading weights:  17%|█▋        | 49/291 [00:25<01:31,  2.63it/s]Loading weights:  17%|█▋        | 50/291 [00:25<01:29,  2.71it/s]Loading weights:  18%|█▊        | 51/291 [00:25<01:25,  2.81it/s]Loading weights:  20%|█▉        | 58/291 [00:27<01:14,  3.15it/s]Loading weights:  22%|██▏       | 65/291 [00:27<00:49,  4.56it/s]Loading weights:  23%|██▎       | 67/291 [00:29<01:07,  3.30it/s]Loading weights:  25%|██▌       | 74/291 [00:29<00:41,  5.22it/s]Loading weights:  26%|██▋       | 77/291 [00:33<01:23,  2.56it/s]Loading weights:  29%|██▉       | 85/291 [00:33<00:48,  4.23it/s]Loading weights:  30%|███       | 88/291 [00:33<00:43,  4.64it/s]Loading weights:  31%|███       | 90/291 [00:34<00:46,  4.30it/s]Loading weights:  32%|███▏      | 92/291 [00:34<00:44,  4.42it/s]Loading weights:  32%|███▏      | 94/291 [00:39<02:05,  1.57it/s]Loading weights:  33%|███▎      | 95/291 [00:39<01:55,  1.69it/s]Loading weights:  35%|███▌      | 103/291 [00:41<01:15,  2.50it/s]Loading weights:  37%|███▋      | 109/291 [00:42<00:57,  3.15it/s]Loading weights:  38%|███▊      | 112/291 [00:43<00:57,  3.10it/s]Loading weights:  39%|███▉      | 114/291 [00:44<00:55,  3.18it/s]Loading weights:  42%|████▏     | 121/291 [00:45<00:44,  3.83it/s]Loading weights:  42%|████▏     | 123/291 [00:46<00:43,  3.87it/s]Loading weights:  45%|████▍     | 130/291 [01:00<02:45,  1.03s/it]Loading weights:  45%|████▌     | 132/291 [01:05<03:21,  1.27s/it]Loading weights:  48%|████▊     | 139/291 [01:05<01:51,  1.36it/s]Loading weights:  48%|████▊     | 141/291 [01:08<02:08,  1.17it/s]Loading weights:  51%|█████     | 148/291 [01:10<01:21,  1.75it/s]Loading weights:  51%|█████     | 149/291 [01:10<01:18,  1.82it/s]Loading weights:  53%|█████▎    | 154/291 [01:10<00:51,  2.67it/s]Loading weights:  54%|█████▍    | 157/291 [01:12<00:58,  2.31it/s]Loading weights:  56%|█████▌    | 163/291 [01:12<00:34,  3.68it/s]Loading weights:  57%|█████▋    | 166/291 [01:14<00:42,  2.91it/s]Loading weights:  58%|█████▊    | 168/291 [01:14<00:36,  3.38it/s]Loading weights:  60%|██████    | 175/291 [01:16<00:34,  3.37it/s]Loading weights:  62%|██████▏   | 181/291 [01:17<00:22,  4.83it/s]Loading weights:  63%|██████▎   | 184/291 [01:21<00:51,  2.07it/s]Loading weights:  64%|██████▎   | 185/291 [01:22<00:49,  2.15it/s]Loading weights:  66%|██████▋   | 193/291 [01:22<00:27,  3.62it/s]Loading weights:  67%|██████▋   | 194/291 [01:25<00:44,  2.20it/s]Loading weights:  69%|██████▉   | 202/291 [01:26<00:28,  3.13it/s]Loading weights:  71%|███████▏  | 208/291 [01:27<00:22,  3.69it/s]Loading weights:  73%|███████▎  | 211/291 [01:28<00:21,  3.73it/s]Loading weights:  73%|███████▎  | 212/291 [01:29<00:23,  3.41it/s]Loading weights:  76%|███████▌  | 220/291 [01:30<00:17,  3.99it/s]Loading weights:  78%|███████▊  | 226/291 [01:30<00:11,  5.85it/s]Loading weights:  78%|███████▊  | 228/291 [01:31<00:10,  6.19it/s]Loading weights:  79%|███████▉  | 230/291 [01:34<00:27,  2.24it/s]Loading weights:  82%|████████▏ | 238/291 [01:37<00:20,  2.61it/s]Loading weights:  82%|████████▏ | 239/291 [01:37<00:18,  2.76it/s]Loading weights:  84%|████████▍ | 244/291 [01:38<00:16,  2.92it/s]Loading weights:  85%|████████▍ | 247/291 [01:40<00:16,  2.63it/s]Loading weights:  85%|████████▌ | 248/291 [01:40<00:16,  2.64it/s]Loading weights:  87%|████████▋ | 252/291 [01:41<00:10,  3.70it/s]Loading weights:  87%|████████▋ | 253/291 [01:41<00:11,  3.20it/s]Loading weights:  88%|████████▊ | 256/291 [01:42<00:11,  3.00it/s]Loading weights:  88%|████████▊ | 257/291 [01:43<00:11,  3.08it/s]Loading weights:  89%|████████▊ | 258/291 [01:43<00:10,  3.27it/s]Loading weights:  91%|█████████ | 265/291 [01:45<00:06,  3.75it/s]Loading weights:  91%|█████████▏| 266/291 [01:45<00:06,  3.95it/s]Loading weights:  94%|█████████▍| 274/291 [01:47<00:04,  4.15it/s]Loading weights:  95%|█████████▍| 275/291 [01:47<00:04,  3.65it/s]Loading weights:  95%|█████████▍| 276/291 [01:47<00:03,  3.80it/s]Loading weights:  97%|█████████▋| 283/291 [01:50<00:02,  3.28it/s]Loading weights:  98%|█████████▊| 285/291 [01:50<00:01,  3.68it/s]Loading weights: 100%|██████████| 291/291 [01:50<00:00,  2.63it/s]
+
+=== N=136682 (target 131072) ===
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  [prefix] LOSSLESS dense_direct         6.926 ms/tok (  5.9x) tpv=1.00 match=True
+  [prefix] LOSSLESS lossless_chain3      3.436 ms/tok ( 11.8x) tpv=2.32 match=True
+  [prefix] LOSSY    duo_direct@0.15625         5.948 ms/tok (  6.8x) tpv=1.00 match=True
+  [prefix] LOSSY    duo_chain3@0.15625         3.673 ms/tok ( 11.1x) tpv=1.86 match=True
+  [prefix] LOSSY    duo_chain5@0.15625         3.774 ms/tok ( 10.8x) tpv=2.05 match=True
+  [prefix] LOSSY    duo_direct@0.25            6.280 ms/tok (  6.5x) tpv=1.00 match=True
+  [prefix] LOSSY    duo_chain3@0.25            3.634 ms/tok ( 11.2x) tpv=1.98 match=True
+  [prefix] LOSSY    duo_chain5@0.25            3.762 ms/tok ( 10.8x) tpv=2.19 match=True
+  parts (ms, one graph replay, p=0.15625): {'duo_direct': 5.832, 'dense_direct': 6.894, "('duo_chain', 5)": 7.588, 'duo_tree16': 9.256, 'lossless_tree16': 15.061}
+
+=== N=547480 (target 524288) ===
+  [prefix] LOSSLESS dense_direct        12.188 ms/tok (  3.3x) tpv=1.00 match=True
+  [prefix] LOSSLESS lossless_chain3      7.052 ms/tok (  5.8x) tpv=1.88 match=True
+  [prefix] LOSSY    duo_direct@0.15625         7.036 ms/tok (  5.8x) tpv=1.00 match=True
+  [prefix] LOSSY    duo_chain3@0.15625         4.644 ms/tok (  8.7x) tpv=1.66 match=True
+  [prefix] LOSSY    duo_chain5@0.15625         5.303 ms/tok (  7.7x) tpv=1.73 match=True
+  [prefix] LOSSY    duo_direct@0.25            7.820 ms/tok (  5.2x) tpv=1.00 match=True
+  [prefix] LOSSY    duo_chain3@0.25            5.163 ms/tok (  7.9x) tpv=1.67 match=True
+  [prefix] LOSSY    duo_chain5@0.25            6.173 ms/tok (  6.6x) tpv=1.74 match=True
+  parts (ms, one graph replay, p=0.15625): {'duo_direct': 6.688, 'dense_direct': 12.11, "('duo_chain', 5)": 9.127, 'duo_tree16': 12.349, 'lossless_tree16': 33.121}
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1095217 > 1073152). Running this sequence through the model will result in indexing errors
+
+=== N=1095217 (target 1048576) ===
+  [prefix] LOSSLESS dense_direct        18.829 ms/tok (  2.2x) tpv=1.00 match=True
+  [prefix] LOSSLESS lossless_chain3     12.494 ms/tok (  3.2x) tpv=1.61 match=True
+  [prefix] LOSSY    duo_direct@0.15625         7.998 ms/tok (  5.1x) tpv=1.00 match=True
+  [prefix] LOSSY    duo_chain3@0.15625         5.389 ms/tok (  7.5x) tpv=1.65 match=True
+  [prefix] LOSSY    duo_chain5@0.15625         6.528 ms/tok (  6.2x) tpv=1.70 match=True
+  [prefix] LOSSY    duo_direct@0.25            9.609 ms/tok (  4.2x) tpv=1.00 match=True
+  [prefix] LOSSY    duo_chain3@0.25            6.255 ms/tok (  6.5x) tpv=1.68 match=True
+  [prefix] LOSSY    duo_chain5@0.25            7.773 ms/tok (  5.2x) tpv=1.77 match=True
+  parts (ms, one graph replay, p=0.15625): {'duo_direct': 7.928, 'dense_direct': 18.802, "('duo_chain', 5)": 11.17, 'duo_tree16': 16.341, 'lossless_tree16': 55.844}
+Saved /scratch/dwjj/results/exp_32/bench_prefix_v3_split.json

@@ -1,0 +1,21 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 1980 MHz, 700.00 W
+sliced idx [15, 16, 17, 18, 19, 20, 21, 22]
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=15 needle=True facts=3/4 prefill=73s peak=55.1GB
+   decode 6.99 ms/tok over 65 tokens, 4.06 tok/verify
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=16 needle=False facts=4/4 prefill=73s peak=55.0GB
+   decode 7.16 ms/tok over 64 tokens, 4.12 tok/verify
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=17 needle=True facts=4/4 prefill=73s peak=55.1GB
+   decode 6.78 ms/tok over 64 tokens, 4.33 tok/verify
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=18 needle=True facts=4/4 prefill=73s peak=55.1GB
+   decode 7.25 ms/tok over 63 tokens, 3.94 tok/verify
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=19 needle=True facts=4/4 prefill=73s peak=55.1GB
+   decode 6.73 ms/tok over 67 tokens, 4.25 tok/verify
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=20 needle=True facts=3/4 prefill=72s peak=55.1GB
+   decode 6.52 ms/tok over 65 tokens, 4.47 tok/verify
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=21 needle=True facts=4/4 prefill=68s peak=55.1GB
+   decode 6.25 ms/tok over 63 tokens, 4.50 tok/verify
+facts turbo4u_fastspec_ext_k4_D8_T12_l3 idx=22 needle=True facts=3/4 prefill=73s peak=55.1GB
+   decode 6.68 ms/tok over 68 tokens, 4.38 tok/verify
+== turbo4u_fastspec_ext_k4_D8_T12_l3: decode 6.79 ms/tok over 519 tokens, 4.25 tok/verify [facts: 6.79 ms/tok, long: 0.00 ms/tok]
+== turbo4u_fastspec_ext_k4_D8_T12_l3: needle 7/8  facts 29/32  long 0/0

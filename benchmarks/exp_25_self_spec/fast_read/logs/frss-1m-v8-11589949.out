@@ -1,0 +1,32 @@
+Fri Dec 18 13:27:06 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:06:00.0 Off |                    0 |
+| N/A   23C    P0             69W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.13.0 5.16.1 3.9.0 NVIDIA H100 80GB HBM3
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+[1048576 #0] 1044471 tokens, prefill 95s (vs), plain (exp 23 kernel) 148 tok 20.36 ms/tok, plain-vs-verify logit noise max 0.000; plain via turbo_decode 40.60 ms/tok (same tokens: False); graph ms per part {'plain': 39.70195617675781, 'draft': 9.486732482910156, 'plain_tree': 19.77918243408203, 'verify3': 20.438046264648438, 'verify4': 20.500848388671876, 'verify5': 31.305804443359374}
+   g=2: 2.50 tok/verify, 16.18 ms/tok (1.26x vs best plain, 2.51x vs turbo_decode), match=True, key codes != plain 0.0e+00 (layer 0 0.0e+00, last 0.0e+00)
+   g=3: 3.25 tok/verify, 16.08 ms/tok (1.27x vs best plain, 2.53x vs turbo_decode), match=True, key codes != plain 0.0e+00 (layer 0 0.0e+00, last 0.0e+00)
+   g=4: 3.98 tok/verify, 18.90 ms/tok (1.08x vs best plain, 2.15x vs turbo_decode), match=True, key codes != plain 0.0e+00 (layer 0 0.0e+00, last 0.0e+00)
+[1048576 #1] 1045112 tokens, prefill 89s (vs), plain (exp 23 kernel) 172 tok 20.50 ms/tok, plain-vs-verify logit noise max 0.000; plain via turbo_decode 41.08 ms/tok (same tokens: False); graph ms per part {'plain': 39.77560729980469, 'draft': 9.544931030273437, 'plain_tree': 20.02812805175781, 'verify3': 20.635948181152344, 'verify4': 20.70575714111328, 'verify5': 31.777914428710936}
+   g=2: 2.83 tok/verify, 14.93 ms/tok (1.37x vs best plain, 2.75x vs turbo_decode), match=True, key codes != plain 0.0e+00 (layer 0 0.0e+00, last 0.0e+00)
+   g=3: 3.54 tok/verify, 15.06 ms/tok (1.36x vs best plain, 2.73x vs turbo_decode), match=True, key codes != plain 0.0e+00 (layer 0 0.0e+00, last 0.0e+00)
+   g=4: 4.27 tok/verify, 17.99 ms/tok (1.14x vs best plain, 2.28x vs turbo_decode), match=True, key codes != plain 0.0e+00 (layer 0 0.0e+00, last 0.0e+00)
+wrote /scratch/dwjj/results/exp_25_fast_read/turbo_selfspec_v8_cuda_1048576_fp8.json

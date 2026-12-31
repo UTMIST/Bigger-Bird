@@ -1,0 +1,65 @@
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:16<1:18:49, 16.31s/it]Loading weights:  14%|█▎        | 40/291 [00:18<01:25,  2.95it/s] Loading weights:  14%|█▍        | 42/291 [00:19<01:31,  2.71it/s]Loading weights:  17%|█▋        | 49/291 [00:21<01:21,  2.97it/s]Loading weights:  17%|█▋        | 50/291 [00:21<01:21,  2.95it/s]Loading weights:  18%|█▊        | 51/291 [00:22<01:20,  2.99it/s]Loading weights:  20%|█▉        | 58/291 [00:23<01:02,  3.74it/s]Loading weights:  20%|██        | 59/291 [00:23<01:01,  3.76it/s]Loading weights:  21%|██        | 60/291 [00:24<01:05,  3.52it/s]Loading weights:  22%|██▏       | 64/291 [00:24<00:52,  4.30it/s]Loading weights:  23%|██▎       | 67/291 [00:25<00:57,  3.88it/s]Loading weights:  23%|██▎       | 68/291 [00:26<01:04,  3.47it/s]Loading weights:  25%|██▌       | 73/291 [00:26<00:38,  5.69it/s]Loading weights:  26%|██▌       | 76/291 [00:29<01:37,  2.21it/s]Loading weights:  29%|██▉       | 85/291 [00:30<00:55,  3.72it/s]Loading weights:  31%|███       | 90/291 [00:31<00:39,  5.14it/s]Loading weights:  32%|███▏      | 92/291 [00:31<00:41,  4.77it/s]Loading weights:  32%|███▏      | 94/291 [00:35<01:48,  1.81it/s]Loading weights:  33%|███▎      | 95/291 [00:36<01:41,  1.94it/s]Loading weights:  33%|███▎      | 96/291 [00:36<01:31,  2.13it/s]Loading weights:  35%|███▌      | 103/291 [00:38<01:14,  2.52it/s]Loading weights:  36%|███▌      | 105/291 [00:38<01:02,  2.97it/s]Loading weights:  37%|███▋      | 109/291 [00:39<00:46,  3.88it/s]Loading weights:  38%|███▊      | 112/291 [00:40<00:52,  3.40it/s]Loading weights:  39%|███▉      | 113/291 [00:40<00:49,  3.60it/s]Loading weights:  39%|███▉      | 114/291 [00:41<00:54,  3.24it/s]Loading weights:  41%|████      | 118/291 [00:41<00:38,  4.53it/s]Loading weights:  42%|████▏     | 121/291 [00:42<00:36,  4.62it/s]Loading weights:  42%|████▏     | 122/291 [00:42<00:40,  4.13it/s]Loading weights:  42%|████▏     | 123/291 [00:42<00:39,  4.21it/s]Loading weights:  45%|████▍     | 130/291 [00:49<01:49,  1.48it/s]Loading weights:  48%|████▊     | 139/291 [00:50<00:54,  2.81it/s]Loading weights:  48%|████▊     | 141/291 [00:52<01:11,  2.11it/s]Loading weights:  51%|█████     | 148/291 [00:53<00:46,  3.10it/s]Loading weights:  53%|█████▎    | 154/291 [00:53<00:33,  4.09it/s]Loading weights:  54%|█████▍    | 157/291 [00:55<00:39,  3.41it/s]Loading weights:  54%|█████▍    | 158/291 [00:55<00:37,  3.55it/s]Loading weights:  55%|█████▍    | 159/291 [00:55<00:37,  3.54it/s]Loading weights:  57%|█████▋    | 166/291 [00:57<00:32,  3.80it/s]Loading weights:  59%|█████▉    | 173/291 [00:57<00:18,  6.29it/s]Loading weights:  60%|██████    | 175/291 [00:59<00:35,  3.25it/s]Loading weights:  62%|██████▏   | 181/291 [01:00<00:21,  5.12it/s]Loading weights:  63%|██████▎   | 184/291 [01:05<00:59,  1.81it/s]Loading weights:  66%|██████▋   | 193/291 [01:06<00:32,  3.05it/s]Loading weights:  67%|██████▋   | 195/291 [01:08<00:43,  2.20it/s]Loading weights:  69%|██████▉   | 202/291 [01:11<00:38,  2.30it/s]Loading weights:  70%|██████▉   | 203/291 [01:11<00:36,  2.44it/s]Loading weights:  70%|███████   | 204/291 [01:12<00:36,  2.37it/s]Loading weights:  71%|███████▏  | 208/291 [01:12<00:26,  3.15it/s]Loading weights:  73%|███████▎  | 211/291 [01:15<00:34,  2.34it/s]Loading weights:  73%|███████▎  | 212/291 [01:15<00:34,  2.28it/s]Loading weights:  76%|███████▌  | 220/291 [01:18<00:26,  2.65it/s]Loading weights:  76%|███████▌  | 221/291 [01:18<00:24,  2.82it/s]Loading weights:  78%|███████▊  | 226/291 [01:18<00:16,  4.06it/s]Loading weights:  79%|███████▊  | 229/291 [01:21<00:27,  2.27it/s]Loading weights:  82%|████████▏ | 238/291 [01:27<00:29,  1.80it/s]Loading weights:  82%|████████▏ | 239/291 [01:27<00:27,  1.90it/s]Loading weights:  84%|████████▍ | 244/291 [01:28<00:17,  2.68it/s]Loading weights:  84%|████████▍ | 245/291 [01:29<00:18,  2.54it/s]Loading weights:  85%|████████▍ | 247/291 [01:31<00:23,  1.83it/s]Loading weights:  87%|████████▋ | 252/291 [01:31<00:13,  2.81it/s]Loading weights:  87%|████████▋ | 253/291 [01:32<00:13,  2.86it/s]Loading weights:  88%|████████▊ | 256/291 [01:33<00:13,  2.52it/s]Loading weights:  88%|████████▊ | 257/291 [01:33<00:13,  2.57it/s]Loading weights:  89%|████████▊ | 258/291 [01:34<00:11,  2.90it/s]Loading weights:  90%|█████████ | 262/291 [01:34<00:06,  4.42it/s]Loading weights:  91%|█████████ | 265/291 [01:35<00:07,  3.46it/s]Loading weights:  92%|█████████▏| 267/291 [01:35<00:06,  3.88it/s]Loading weights:  94%|█████████▍| 274/291 [01:37<00:03,  4.36it/s]Loading weights:  95%|█████████▍| 276/291 [01:37<00:03,  4.79it/s]Loading weights:  96%|█████████▌| 280/291 [01:37<00:01,  6.13it/s]Loading weights:  97%|█████████▋| 283/291 [01:40<00:02,  2.68it/s]Loading weights:  98%|█████████▊| 285/291 [01:40<00:01,  3.25it/s]Loading weights: 100%|██████████| 291/291 [01:40<00:00,  2.88it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[code4 n=1048072] prefill=90.9s index_evict=2.83s plain=27.97 ms/tok over 1024
+  fixed_256                7.46 ms/tok (5.44x stock) tpv=7.05 tokens=256 match=True windows=[7.05]
+  fixed_1024               4.76 ms/tok (8.53x stock) tpv=10.67 tokens=1024 match=True windows=[7.05, 13.0, 13.0, 13.0]
+  parts {'plain': 27.822, 'draft': 4.974, 'verify13': 28.345, 'draft_hier4': 5.222, 'round_tree_12_4_4_3': 50.216}
+  dump ev8k_gen: top1==truth 0.981 target_ok True
+  dump ev8k_gen@1: top1==truth 0.979 target_ok True
+  dump ev8k_gen@16: top1==truth 0.976 target_ok True
+  dump ev8k_static: top1==truth 0.979 target_ok True
+  dump ev64k_gen: top1==truth 0.992 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.989 target_ok True
+  dump ev0_dyn64: top1==truth 0.991 target_ok True
+  dump ws16_tail: top1==truth 0.979 target_ok True
+
+[pg195 n=1048030] prefill=88.9s index_evict=2.84s plain=27.71 ms/tok over 432
+  fixed_256               11.29 ms/tok (3.60x stock) tpv=4.43 tokens=256 match=True windows=[4.43]
+  fixed_1024              10.95 ms/tok (3.71x stock) tpv=4.58 tokens=432 match=True windows=[4.43, 4.81]
+  parts {'plain': 27.561, 'draft': 4.974, 'verify13': 28.132, 'draft_hier4': 5.207, 'round_tree_12_4_4_3': 49.892}
+  dump ev8k_gen: top1==truth 0.894 target_ok True
+  dump ev8k_gen@1: top1==truth 0.900 target_ok True
+  dump ev8k_gen@16: top1==truth 0.894 target_ok True
+  dump ev8k_static: top1==truth 0.887 target_ok True
+  dump ev64k_gen: top1==truth 0.938 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.924 target_ok True
+  dump ev0_dyn64: top1==truth 0.933 target_ok True
+  dump ws16_tail: top1==truth 0.898 target_ok True
+
+[niahdoc0 n=1044471] prefill=88.8s index_evict=2.81s plain=28.45 ms/tok over 134
+  fixed_256                9.48 ms/tok (4.28x stock) tpv=5.48 tokens=134 match=True windows=[5.48]
+  fixed_1024               9.48 ms/tok (4.28x stock) tpv=5.48 tokens=134 match=True windows=[5.48]
+  parts {'plain': 28.327, 'draft': 4.981, 'verify13': 28.8, 'draft_hier4': 5.216, 'round_tree_12_4_4_3': 50.594}
+  dump ev8k_gen: top1==truth 0.933 target_ok True
+  dump ev8k_gen@1: top1==truth 0.918 target_ok True
+  dump ev8k_gen@16: top1==truth 0.910 target_ok True
+  dump ev8k_static: top1==truth 0.925 target_ok True
+  dump ev64k_gen: top1==truth 0.933 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.925 target_ok True
+  dump ev0_dyn64: top1==truth 0.903 target_ok True
+  dump ws16_tail: top1==truth 0.851 target_ok True
+  oldbest_ev8192_static_256   9.47 ms/tok (4.29x stock) tpv=5.48 tokens=134 match=True windows=[5.48]
+
+[niahdoc1 n=1045112] prefill=87.9s index_evict=2.83s plain=27.81 ms/tok over 231
+  fixed_256                9.12 ms/tok (4.45x stock) tpv=5.59 tokens=231 match=True windows=[5.6]
+  fixed_1024               9.11 ms/tok (4.46x stock) tpv=5.59 tokens=231 match=True windows=[5.6]
+  parts {'plain': 27.692, 'draft': 4.977, 'verify13': 28.169, 'draft_hier4': 5.215, 'round_tree_12_4_4_3': 49.989}
+  dump ev8k_gen: top1==truth 0.913 target_ok True
+  dump ev8k_gen@1: top1==truth 0.926 target_ok True
+  dump ev8k_gen@16: top1==truth 0.913 target_ok True
+  dump ev8k_static: top1==truth 0.913 target_ok True
+  dump ev64k_gen: top1==truth 0.961 target_ok True
+  dump ev8k_gen_dyn16: top1==truth 0.913 target_ok True
+  dump ev0_dyn64: top1==truth 0.918 target_ok True
+  dump ws16_tail: top1==truth 0.835 target_ok True
+  oldbest_ev8192_static_256   8.90 ms/tok (4.56x stock) tpv=5.66 tokens=231 match=True windows=[5.66]
+
+=== HONEST SUMMARY (fixed config; mean over prompts; total = sum time / sum tokens) ===
+1048576: 4 prompts, plain 27.98 ms/tok, prefill 89.1s, index_evict 2.83s (stock 40.6 ms)
+  fixed_256    mean   9.34 ms/tok (total   9.32) | 4.35x stock | tpv  5.64 (min 4.43) | match True | per prompt [('code4', 7.458, 256), ('pg195', 11.292, 256), ('niahdoc0', 9.481, 134), ('niahdoc1', 9.116, 231)]
+  fixed_1024   mean   8.58 ms/tok (total   7.13) | 4.73x stock | tpv  6.58 (min 4.58) | match True | per prompt [('code4', 4.76, 1024), ('pg195', 10.955, 432), ('niahdoc0', 9.478, 134), ('niahdoc1', 9.114, 231)]
+  niahdoc0 oldbest_ev8192_static_256: 9.47 ms/tok tpv 5.48 match True
+  niahdoc1 oldbest_ev8192_static_256: 8.90 ms/tok tpv 5.66 match True

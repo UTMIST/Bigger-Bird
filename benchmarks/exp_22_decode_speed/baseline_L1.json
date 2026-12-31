@@ -1,0 +1,397 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "bandwidth_gbs": 579.1957572981934,
+ "rows": [
+  {
+   "layers": 1,
+   "n": 32832,
+   "impl": "static",
+   "eager_ms": 3.6329471588134767,
+   "graph_ms": 2.8932540893554686,
+   "bytes_per_layer": 570703872,
+   "bytes_fixed": 1050673152,
+   "profile": {
+    "kernels": 79,
+    "gpu_us": 3593.996999999998,
+    "top": [
+     {
+      "name": "void gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, ",
+      "calls": 1,
+      "us": 2565.224000000001
+     },
+     {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+      "calls": 2,
+      "us": 357.1279999999997
+     },
+     {
+      "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv",
+      "calls": 3,
+      "us": 196.7519999999995
+     },
+     {
+      "name": "_partial",
+      "calls": 1,
+      "us": 194.67200000000048
+     },
+     {
+      "name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8",
+      "calls": 2,
+      "us": 111.49099999999999
+     },
+     {
+      "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::Arg",
+      "calls": 1,
+      "us": 34.391999999999825
+     },
+     {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::Tenso",
+      "calls": 4,
+      "us": 10.205000000000382
+     },
+     {
+      "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<flo",
+      "calls": 3,
+      "us": 9.660999999999603
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+      "calls": 5,
+      "us": 9.62899999999945
+     },
+     {
+      "name": "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::func_wrappe",
+      "calls": 2,
+      "us": 9.372999999999593
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:",
+      "calls": 4,
+      "us": 8.861999999998261
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at",
+      "calls": 6,
+      "us": 7.295999999999822
+     },
+     {
+      "name": "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::func_wrappe",
+      "calls": 1,
+      "us": 7.005999999999403
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespa",
+      "calls": 2,
+      "us": 6.206999999999425
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::BFloat16,",
+      "calls": 4,
+      "us": 6.110999999998967
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat1",
+      "calls": 4,
+      "us": 5.1840000000001965
+     },
+     {
+      "name": "void at::native::index_elementwise_kernel<128, 4, at::native::index_copy_kernel_impl<at::n",
+      "calls": 2,
+      "us": 5.183999999999287
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:",
+      "calls": 2,
+      "us": 4.447000000001026
+     },
+     {
+      "name": "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_",
+      "calls": 2,
+      "us": 4.381999999999607
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::rsqrt_kernel_cuda(at::Tensor",
+      "calls": 3,
+      "us": 4.000000000000455
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>,",
+      "calls": 3,
+      "us": 3.7750000000010004
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<float>",
+      "calls": 3,
+      "us": 3.7429999999994834
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::pow_t",
+      "calls": 3,
+      "us": 3.741999999998825
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigne",
+      "calls": 1,
+      "us": 3.1669999999999163
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, ",
+      "calls": 2,
+      "us": 2.3679999999994834
+     },
+     {
+      "name": "Memcpy DtoD (Device -> Device)",
+      "calls": 2,
+      "us": 2.36600000000044
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::sin_kernel_cuda(at::TensorIt",
+      "calls": 1,
+      "us": 2.175000000000182
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::silu_",
+      "calls": 1,
+      "us": 2.144000000000233
+     },
+     {
+      "name": "void at::native::index_elementwise_kernel<128, 4, at::native::index_copy_kernel_impl<at::n",
+      "calls": 1,
+      "us": 2.048000000000684
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::cos_kernel_cuda(at::TensorIt",
+      "calls": 1,
+      "us": 2.048000000000229
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonym",
+      "calls": 1,
+      "us": 1.9839999999999236
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+      "calls": 1,
+      "us": 1.8240000000005239
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+      "calls": 1,
+      "us": 1.8239999999996144
+     },
+     {
+      "name": "_bmm_outer_product_kernel",
+      "calls": 1,
+      "us": 1.375
+     },
+     {
+      "name": "exp2_kernel_vectorized4_kernel",
+      "calls": 1,
+      "us": 1.2160000000003492
+     },
+     {
+      "name": "Memset (Device)",
+      "calls": 2,
+      "us": 0.9920000000010987
+     }
+    ]
+   }
+  },
+  {
+   "layers": 1,
+   "n": 131072,
+   "impl": "static",
+   "eager_ms": 4.491507339477539,
+   "graph_ms": 3.8215017700195313,
+   "bytes_per_layer": 973094912,
+   "bytes_fixed": 1050673152,
+   "profile": {
+    "kernels": 79,
+    "gpu_us": 4081.046000000004,
+    "top": [
+     {
+      "name": "void gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, ",
+      "calls": 1,
+      "us": 1476.7479999999996
+     },
+     {
+      "name": "_partial",
+      "calls": 1,
+      "us": 1460.1439999999998
+     },
+     {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+      "calls": 2,
+      "us": 354.7019999999993
+     },
+     {
+      "name": "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::func_wrappe",
+      "calls": 2,
+      "us": 318.77499999999964
+     },
+     {
+      "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv",
+      "calls": 3,
+      "us": 198.54600000000028
+     },
+     {
+      "name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8",
+      "calls": 2,
+      "us": 110.56700000000001
+     },
+     {
+      "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::Arg",
+      "calls": 1,
+      "us": 33.624000000000706
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+      "calls": 5,
+      "us": 10.269999999999982
+     },
+     {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::Tenso",
+      "calls": 4,
+      "us": 10.077000000000226
+     },
+     {
+      "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<flo",
+      "calls": 3,
+      "us": 9.69400000000087
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:",
+      "calls": 4,
+      "us": 8.894000000000688
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at",
+      "calls": 6,
+      "us": 7.358000000000175
+     },
+     {
+      "name": "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::func_wrappe",
+      "calls": 1,
+      "us": 6.815000000000509
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespa",
+      "calls": 2,
+      "us": 6.335000000000036
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::BFloat16,",
+      "calls": 4,
+      "us": 5.886999999999716
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat1",
+      "calls": 4,
+      "us": 5.246999999999389
+     },
+     {
+      "name": "void at::native::index_elementwise_kernel<128, 4, at::native::index_copy_kernel_impl<at::n",
+      "calls": 2,
+      "us": 5.182000000000244
+     },
+     {
+      "name": "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_",
+      "calls": 2,
+      "us": 4.479000000000724
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:",
+      "calls": 2,
+      "us": 4.446999999999662
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::rsqrt_kernel_cuda(at::Tensor",
+      "calls": 3,
+      "us": 4.160000000000309
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>,",
+      "calls": 3,
+      "us": 3.87099999999964
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::pow_t",
+      "calls": 3,
+      "us": 3.7750000000010004
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<float>",
+      "calls": 3,
+      "us": 3.7440000000010514
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::sin_kernel_cuda(at::TensorIt",
+      "calls": 1,
+      "us": 3.0709999999999127
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::cos_kernel_cuda(at::TensorIt",
+      "calls": 1,
+      "us": 3.006999999999607
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigne",
+      "calls": 1,
+      "us": 2.5920000000000982
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, ",
+      "calls": 2,
+      "us": 2.367999999999938
+     },
+     {
+      "name": "Memcpy DtoD (Device -> Device)",
+      "calls": 2,
+      "us": 2.3359999999997854
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::silu_",
+      "calls": 1,
+      "us": 2.3350000000000364
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+      "calls": 1,
+      "us": 2.238999999999578
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+      "calls": 1,
+      "us": 2.0799999999999272
+     },
+     {
+      "name": "void at::native::index_elementwise_kernel<128, 4, at::native::index_copy_kernel_impl<at::n",
+      "calls": 1,
+      "us": 2.0469999999995707
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonym",
+      "calls": 1,
+      "us": 1.9830000000001746
+     },
+     {
+      "name": "_bmm_outer_product_kernel",
+      "calls": 1,
+      "us": 1.3760000000002037
+     },
+     {
+      "name": "exp2_kernel_vectorized4_kernel",
+      "calls": 1,
+      "us": 1.2470000000002983
+     },
+     {
+      "name": "Memset (Device)",
+      "calls": 2,
+      "us": 1.0240000000012515
+     }
+    ]
+   }
+  }
+ ],
+ "fits": {}
+}

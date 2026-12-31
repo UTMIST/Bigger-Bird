@@ -1,0 +1,124 @@
+Fri Dec 18 11:44:07 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:4C:00.0 Off |                    0 |
+| N/A   24C    P0             68W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.13.0 5.16.1 3.9.0 NVIDIA H100 80GB HBM3
+d41d8cd98f00b204e9800998ecf8427e  experiments/exp_25_self_spec/__init__.py
+eebdfa82b603260c25de81f1dce6000d  experiments/exp_25_self_spec/bench_turbo_self_spec.py
+87ac5b1b95ffffdb65d0cdbaaf40a813  experiments/exp_25_self_spec/causal_kernel.py
+387939bb345b16d51f6d0210f2adc60d  experiments/exp_25_self_spec/cost_model.py
+48d62b8689ed9c625f192447922c7d20  experiments/exp_25_self_spec/draft_attn.py
+251898421266c0d8c47f38603a1cb03c  experiments/exp_25_self_spec/eval_accept.py
+194eeac91a5214fbb654bfb14f404188  experiments/exp_25_self_spec/fp8_rows.py
+176c93ebcff7d5bc7fad5be010d77959  experiments/exp_25_self_spec/self_spec.py
+28018af13217ccb937f838fd418ce102  experiments/exp_25_self_spec/turbo_self_spec.py
+3854c657641bd435e71e3d28feed9806  experiments/exp_21_kascade/eval_facts.py
+6abf7f9a85fc646a24abadb4df2b1397  kernels/turbo_decode.py
+................                                                         [100%]
+=============================== warnings summary ===============================
+tests/test_exp25_extend_chat.py::test_extend_equals_plain_steps_stub[100-triton]
+  /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 1 warning in 168.96s (0:02:48)
+.................................................                        [100%]
+=============================== warnings summary ===============================
+tests/test_exp25_turbo_self_spec.py::test_rollback_equals_append_only[random-100-triton]
+  /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+49 passed, 1 warning in 317.01s (0:05:17)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:11<56:54, 11.77s/it]Loading weights:   1%|          | 2/291 [00:12<26:15,  5.45s/it]Loading weights:  11%|█         | 31/291 [00:14<01:11,  3.64it/s]Loading weights:  11%|█         | 32/291 [00:14<01:11,  3.63it/s]Loading weights:  11%|█▏        | 33/291 [00:15<01:15,  3.41it/s]Loading weights:  14%|█▎        | 40/291 [00:16<01:05,  3.82it/s]Loading weights:  14%|█▍        | 41/291 [00:17<01:06,  3.76it/s]Loading weights:  14%|█▍        | 42/291 [00:17<01:03,  3.94it/s]Loading weights:  15%|█▌        | 45/291 [00:17<00:50,  4.90it/s]Loading weights:  17%|█▋        | 49/291 [00:19<01:04,  3.74it/s]Loading weights:  17%|█▋        | 50/291 [00:19<01:05,  3.70it/s]Loading weights:  18%|█▊        | 51/291 [00:19<01:08,  3.50it/s]Loading weights:  20%|█▉        | 58/291 [00:21<00:56,  4.10it/s]Loading weights:  21%|██        | 60/291 [00:21<00:47,  4.82it/s]Loading weights:  23%|██▎       | 67/291 [00:23<00:49,  4.50it/s]Loading weights:  24%|██▎       | 69/291 [00:23<00:45,  4.87it/s]Loading weights:  26%|██▌       | 76/291 [00:25<00:57,  3.71it/s]Loading weights:  29%|██▉       | 85/291 [00:26<00:40,  5.08it/s]Loading weights:  31%|███▏      | 91/291 [00:27<00:31,  6.31it/s]Loading weights:  32%|███▏      | 94/291 [00:36<02:12,  1.48it/s]Loading weights:  33%|███▎      | 96/291 [00:36<01:58,  1.65it/s]Loading weights:  35%|███▍      | 101/291 [00:36<01:17,  2.44it/s]Loading weights:  35%|███▌      | 103/291 [00:38<01:33,  2.00it/s]Loading weights:  36%|███▌      | 104/291 [00:39<01:35,  1.95it/s]Loading weights:  38%|███▊      | 112/291 [00:41<01:06,  2.69it/s]Loading weights:  42%|████▏     | 121/291 [00:43<00:49,  3.44it/s]Loading weights:  44%|████▍     | 128/291 [00:43<00:33,  4.90it/s]Loading weights:  45%|████▍     | 130/291 [00:49<01:28,  1.83it/s]Loading weights:  48%|████▊     | 139/291 [00:49<00:49,  3.07it/s]Loading weights:  48%|████▊     | 141/291 [00:53<01:15,  1.98it/s]Loading weights:  51%|█████     | 148/291 [00:54<00:51,  2.77it/s]Loading weights:  51%|█████     | 149/291 [00:54<00:52,  2.72it/s]Loading weights:  54%|█████▍    | 157/291 [00:56<00:38,  3.46it/s]Loading weights:  54%|█████▍    | 158/291 [00:56<00:37,  3.53it/s]Loading weights:  57%|█████▋    | 166/291 [00:58<00:31,  3.97it/s]Loading weights:  59%|█████▉    | 173/291 [00:58<00:19,  5.98it/s]Loading weights:  60%|██████    | 175/291 [01:00<00:29,  3.93it/s]Loading weights:  63%|██████▎   | 184/291 [01:05<00:46,  2.32it/s]Loading weights:  66%|██████▋   | 193/291 [01:06<00:27,  3.51it/s]Loading weights:  67%|██████▋   | 195/291 [01:08<00:36,  2.61it/s]Loading weights:  69%|██████▉   | 202/291 [01:10<00:31,  2.84it/s]Loading weights:  70%|███████   | 204/291 [01:11<00:27,  3.18it/s]Loading weights:  73%|███████▎  | 211/291 [01:12<00:23,  3.42it/s]Loading weights:  73%|███████▎  | 212/291 [01:12<00:22,  3.58it/s]Loading weights:  75%|███████▍  | 218/291 [01:13<00:13,  5.22it/s]Loading weights:  76%|███████▌  | 220/291 [01:14<00:19,  3.63it/s]Loading weights:  78%|███████▊  | 226/291 [01:14<00:11,  5.60it/s]Loading weights:  79%|███████▊  | 229/291 [01:18<00:24,  2.54it/s]Loading weights:  82%|████████▏ | 238/291 [01:21<00:20,  2.57it/s]Loading weights:  82%|████████▏ | 239/291 [01:21<00:19,  2.71it/s]Loading weights:  84%|████████▍ | 244/291 [01:22<00:14,  3.31it/s]Loading weights:  85%|████████▍ | 247/291 [01:24<00:17,  2.57it/s]Loading weights:  86%|████████▌ | 249/291 [01:25<00:14,  2.91it/s]Loading weights:  87%|████████▋ | 253/291 [01:26<00:12,  2.97it/s]Loading weights:  88%|████████▊ | 256/291 [01:26<00:10,  3.36it/s]Loading weights:  88%|████████▊ | 257/291 [01:27<00:09,  3.62it/s]Loading weights:  90%|████████▉ | 261/291 [01:27<00:05,  5.39it/s]Loading weights:  90%|█████████ | 263/291 [01:27<00:05,  5.38it/s]Loading weights:  91%|█████████ | 265/291 [01:28<00:07,  3.60it/s]Loading weights:  91%|█████████▏| 266/291 [01:29<00:07,  3.39it/s]Loading weights:  93%|█████████▎| 271/291 [01:29<00:03,  6.44it/s]Loading weights:  94%|█████████▍| 274/291 [01:30<00:04,  3.88it/s]Loading weights:  95%|█████████▍| 276/291 [01:30<00:03,  4.57it/s]Loading weights:  96%|█████████▌| 278/291 [01:31<00:02,  4.82it/s]Loading weights:  97%|█████████▋| 283/291 [01:33<00:02,  2.85it/s]Loading weights: 100%|██████████| 291/291 [01:33<00:00,  3.10it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+facts turbo4u_selfspec_g2 idx=5 needle=True facts=4/4 prefill=89s peak=53.8GB
+   decode 27.63 ms/tok over 64 tokens, 2.88 tok/verify
+facts turbo4u_selfspec_g2 idx=6 needle=True facts=2/4 prefill=83s peak=53.9GB
+   decode 25.01 ms/tok over 64 tokens, 2.94 tok/verify
+facts turbo4u_selfspec_g2 idx=7 needle=False facts=4/4 prefill=83s peak=54.0GB
+   decode 34.34 ms/tok over 63 tokens, 2.97 tok/verify
+facts turbo4u_selfspec_g2 idx=8 needle=False facts=4/4 prefill=83s peak=54.0GB
+   decode 20.20 ms/tok over 62 tokens, 2.86 tok/verify
+facts turbo4u_selfspec_g2 idx=9 needle=True facts=4/4 prefill=85s peak=54.1GB
+   decode 22.66 ms/tok over 63 tokens, 2.88 tok/verify
+facts turbo4u_selfspec_g2 idx=10 needle=True facts=4/4 prefill=84s peak=54.1GB
+   decode 22.92 ms/tok over 62 tokens, 2.88 tok/verify
+facts turbo4u_selfspec_g2 idx=11 needle=True facts=4/4 prefill=82s peak=54.2GB
+   decode 25.34 ms/tok over 63 tokens, 2.81 tok/verify
+facts turbo4u_selfspec_g2 idx=12 needle=True facts=4/4 prefill=66s peak=54.3GB
+   decode 24.17 ms/tok over 66 tokens, 3.00 tok/verify
+facts turbo4u_selfspec_g2 idx=13 needle=False facts=4/4 prefill=84s peak=54.4GB
+   decode 23.04 ms/tok over 62 tokens, 2.94 tok/verify
+facts turbo4u_selfspec_g2 idx=14 needle=False facts=3/4 prefill=84s peak=54.4GB
+   decode 26.23 ms/tok over 68 tokens, 2.83 tok/verify
+facts turbo4u_selfspec_g2 idx=15 needle=True facts=3/4 prefill=69s peak=54.4GB
+   decode 24.59 ms/tok over 65 tokens, 2.97 tok/verify
+facts turbo4u_selfspec_g2 idx=16 needle=False facts=4/4 prefill=70s peak=54.5GB
+   decode 22.14 ms/tok over 64 tokens, 2.94 tok/verify
+facts turbo4u_selfspec_g2 idx=17 needle=True facts=4/4 prefill=84s peak=54.6GB
+   decode 22.32 ms/tok over 64 tokens, 3.00 tok/verify
+facts turbo4u_selfspec_g2 idx=18 needle=True facts=4/4 prefill=69s peak=54.7GB
+   decode 22.52 ms/tok over 63 tokens, 2.97 tok/verify
+facts turbo4u_selfspec_g2 idx=19 needle=True facts=4/4 prefill=84s peak=54.8GB
+   decode 23.99 ms/tok over 67 tokens, 2.89 tok/verify
+facts turbo4u_selfspec_g2 idx=20 needle=True facts=3/4 prefill=84s peak=54.8GB
+   decode 21.99 ms/tok over 65 tokens, 2.81 tok/verify
+facts turbo4u_selfspec_g2 idx=21 needle=True facts=3/4 prefill=68s peak=54.8GB
+   decode 27.67 ms/tok over 64 tokens, 2.55 tok/verify
+facts turbo4u_selfspec_g2 idx=22 needle=True facts=3/4 prefill=84s peak=54.9GB
+   decode 23.59 ms/tok over 68 tokens, 2.97 tok/verify
+facts turbo4u_selfspec_g2 idx=23 needle=True facts=4/4 prefill=68s peak=54.8GB
+   decode 25.29 ms/tok over 63 tokens, 2.78 tok/verify
+facts turbo4u_selfspec_g2 idx=24 needle=False facts=3/4 prefill=85s peak=54.9GB
+   decode 27.83 ms/tok over 64 tokens, 2.90 tok/verify
+facts turbo4u_selfspec_g2 idx=25 needle=True facts=4/4 prefill=70s peak=54.8GB
+   decode 22.55 ms/tok over 63 tokens, 2.94 tok/verify
+facts turbo4u_selfspec_g2 idx=26 needle=True facts=4/4 prefill=84s peak=54.9GB
+   decode 25.16 ms/tok over 64 tokens, 2.86 tok/verify
+facts turbo4u_selfspec_g2 idx=27 needle=True facts=4/4 prefill=68s peak=54.8GB
+   decode 22.90 ms/tok over 62 tokens, 3.00 tok/verify
+facts turbo4u_selfspec_g2 idx=28 needle=True facts=3/4 prefill=84s peak=54.9GB
+   decode 25.10 ms/tok over 64 tokens, 2.94 tok/verify
+facts turbo4u_selfspec_g2 idx=29 needle=True facts=4/4 prefill=80s peak=54.8GB
+   decode 24.20 ms/tok over 66 tokens, 2.92 tok/verify
+long turbo4u_selfspec_g2 idx=5 correct=True gen=199
+   decode 16.97 ms/tok over 198 tokens, 2.71 tok/verify
+long turbo4u_selfspec_g2 idx=6 correct=False gen=145
+   decode 17.21 ms/tok over 144 tokens, 2.68 tok/verify
+long turbo4u_selfspec_g2 idx=7 correct=False gen=193
+   decode 18.52 ms/tok over 192 tokens, 2.51 tok/verify
+long turbo4u_selfspec_g2 idx=8 correct=False gen=158
+   decode 16.98 ms/tok over 157 tokens, 2.77 tok/verify
+long turbo4u_selfspec_g2 idx=9 correct=False gen=15
+   decode 25.47 ms/tok over 14 tokens, 2.75 tok/verify
+long turbo4u_selfspec_g2 idx=10 correct=False gen=241
+   decode 16.97 ms/tok over 240 tokens, 2.61 tok/verify
+long turbo4u_selfspec_g2 idx=11 correct=False gen=127
+   decode 18.26 ms/tok over 126 tokens, 2.62 tok/verify
+long turbo4u_selfspec_g2 idx=12 correct=True gen=168
+   decode 16.94 ms/tok over 167 tokens, 2.69 tok/verify
+long turbo4u_selfspec_g2 idx=13 correct=False gen=178
+   decode 17.11 ms/tok over 177 tokens, 2.68 tok/verify
+long turbo4u_selfspec_g2 idx=14 correct=True gen=181
+   decode 16.71 ms/tok over 180 tokens, 2.72 tok/verify
+== turbo4u_selfspec_g2: decode 20.95 ms/tok over 3198 tokens, 2.80 tok/verify
+== turbo4u_selfspec_g2: needle 19/25  facts 91/100  long 3/10

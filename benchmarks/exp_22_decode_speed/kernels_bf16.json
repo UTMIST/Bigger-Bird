@@ -1,0 +1,199 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "peak_gbs": 649.3333688072105,
+ "fp8": false,
+ "rows": [
+  {
+   "n": 32832,
+   "impl": "stock",
+   "op": "qkv_rope (norm+qkv+rope+cache write)",
+   "us": 131.87040090560913,
+   "bytes": 50331648,
+   "gbs": 381.6750965671716
+  },
+  {
+   "n": 32832,
+   "impl": "stock",
+   "op": "attention (partial+merge)",
+   "us": 220.26240825653076,
+   "bytes": 134479872,
+   "gbs": 610.5439101681695
+  },
+  {
+   "n": 32832,
+   "impl": "stock",
+   "op": "o_proj + residual",
+   "us": 56.42240047454834,
+   "bytes": 33554432,
+   "gbs": 594.7005394627993
+  },
+  {
+   "n": 32832,
+   "impl": "stock",
+   "op": "MLP (norm + gate/up/down + residual)",
+   "us": 548.5568046569824,
+   "bytes": 352321536,
+   "gbs": 642.269921745497
+  },
+  {
+   "n": 32832,
+   "impl": "stock",
+   "op": "head: norm + lm_head + argmax",
+   "us": 1564.4672393798828,
+   "bytes": 1050673152,
+   "gbs": 671.5852691274389
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "qkv_rope (norm+qkv+rope+cache write)",
+   "us": 75.6223976612091,
+   "bytes": 50331648,
+   "gbs": 665.5653557228836
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "attention (partial+merge)",
+   "us": 197.2223997116089,
+   "bytes": 134479872,
+   "gbs": 681.8691598755771
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "o_proj + residual",
+   "us": 50.12480020523071,
+   "bytes": 33554432,
+   "gbs": 669.4177704971374
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "norm + gate/up + silu*mul",
+   "us": 334.335994720459,
+   "bytes": 234881024,
+   "gbs": 702.5298732683148
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "down + residual",
+   "us": 168.7551975250244,
+   "bytes": 117440512,
+   "gbs": 695.9223403035332
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "head: norm + lm_head + argmax",
+   "us": 1567.9344177246094,
+   "bytes": 1050673152,
+   "gbs": 670.1001904944084
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "finish (argmax, state, embed)",
+   "us": 3.328000009059906,
+   "bytes": 0,
+   "gbs": 0
+  },
+  {
+   "n": 131072,
+   "impl": "stock",
+   "op": "qkv_rope (norm+qkv+rope+cache write)",
+   "us": 131.9424033164978,
+   "bytes": 50331648,
+   "gbs": 381.46681229738243
+  },
+  {
+   "n": 131072,
+   "impl": "stock",
+   "op": "attention (partial+merge)",
+   "us": 783.6527824401855,
+   "bytes": 536870912,
+   "gbs": 685.0877378732183
+  },
+  {
+   "n": 131072,
+   "impl": "stock",
+   "op": "o_proj + residual",
+   "us": 56.4736008644104,
+   "bytes": 33554432,
+   "gbs": 594.1613689653348
+  },
+  {
+   "n": 131072,
+   "impl": "stock",
+   "op": "MLP (norm + gate/up/down + residual)",
+   "us": 544.4416046142578,
+   "bytes": 352321536,
+   "gbs": 647.1245639826208
+  },
+  {
+   "n": 131072,
+   "impl": "stock",
+   "op": "head: norm + lm_head + argmax",
+   "us": 1579.520034790039,
+   "bytes": 1050673152,
+   "gbs": 665.1850744898356
+  },
+  {
+   "n": 131072,
+   "impl": "fused",
+   "op": "qkv_rope (norm+qkv+rope+cache write)",
+   "us": 76.49279832839966,
+   "bytes": 50331648,
+   "gbs": 657.9919822506122
+  },
+  {
+   "n": 131072,
+   "impl": "fused",
+   "op": "attention (partial+merge)",
+   "us": 758.9375972747803,
+   "bytes": 536870912,
+   "gbs": 707.3979651657988
+  },
+  {
+   "n": 131072,
+   "impl": "fused",
+   "op": "o_proj + residual",
+   "us": 50.6879985332489,
+   "bytes": 33554432,
+   "gbs": 661.9798171354092
+  },
+  {
+   "n": 131072,
+   "impl": "fused",
+   "op": "norm + gate/up + silu*mul",
+   "us": 334.169602394104,
+   "bytes": 234881024,
+   "gbs": 702.8796824044825
+  },
+  {
+   "n": 131072,
+   "impl": "fused",
+   "op": "down + residual",
+   "us": 167.6800012588501,
+   "bytes": 117440512,
+   "gbs": 700.3847275663204
+  },
+  {
+   "n": 131072,
+   "impl": "fused",
+   "op": "head: norm + lm_head + argmax",
+   "us": 1569.1264152526855,
+   "bytes": 1050673152,
+   "gbs": 669.5911443379812
+  },
+  {
+   "n": 131072,
+   "impl": "fused",
+   "op": "finish (argmax, state, embed)",
+   "us": 3.2255999743938446,
+   "bytes": 0,
+   "gbs": 0
+  }
+ ]
+}

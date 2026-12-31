@@ -1,0 +1,137 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "draft": [
+  {
+   "fp8": true,
+   "fused": false,
+   "window": 1024,
+   "k": 8,
+   "D": 6,
+   "T": 15,
+   "round_ms": 2.5834,
+   "advance_ms": 0.3541,
+   "kind": "tree"
+  },
+  {
+   "fp8": true,
+   "fused": false,
+   "window": 1024,
+   "k": 8,
+   "D": 8,
+   "T": 15,
+   "round_ms": 3.4535,
+   "advance_ms": 0.3544,
+   "kind": "tree"
+  },
+  {
+   "fp8": true,
+   "fused": false,
+   "window": 1024,
+   "k": 4,
+   "D": 8,
+   "T": 15,
+   "round_ms": 3.3569,
+   "advance_ms": 0.3552,
+   "kind": "tree"
+  },
+  {
+   "fp8": true,
+   "fused": false,
+   "window": 1024,
+   "k": 4,
+   "D": 6,
+   "T": 15,
+   "round_ms": 2.5338,
+   "advance_ms": 0.3545,
+   "kind": "tree"
+  },
+  {
+   "fp8": true,
+   "fused": false,
+   "window": 1024,
+   "k": 0,
+   "D": 3,
+   "T": 3,
+   "round_ms": 1.0403,
+   "advance_ms": 0.3559,
+   "kind": "chain"
+  },
+  {
+   "fp8": true,
+   "fused": false,
+   "window": 1024,
+   "k": 0,
+   "D": 7,
+   "T": 7,
+   "round_ms": 2.2896,
+   "advance_ms": 0.3552,
+   "kind": "chain"
+  },
+  {
+   "fp8": true,
+   "fused": true,
+   "window": 1024,
+   "k": 8,
+   "D": 6,
+   "T": 15,
+   "round_ms": 1.3177,
+   "advance_ms": 0.1999,
+   "kind": "tree"
+  },
+  {
+   "fp8": true,
+   "fused": true,
+   "window": 1024,
+   "k": 8,
+   "D": 8,
+   "T": 15,
+   "round_ms": 1.7685,
+   "advance_ms": 0.199,
+   "kind": "tree"
+  },
+  {
+   "fp8": true,
+   "fused": true,
+   "window": 1024,
+   "k": 4,
+   "D": 8,
+   "T": 15,
+   "round_ms": 1.7317,
+   "advance_ms": 0.1997,
+   "kind": "tree"
+  },
+  {
+   "fp8": true,
+   "fused": true,
+   "window": 1024,
+   "k": 4,
+   "D": 6,
+   "T": 15,
+   "round_ms": 1.3263,
+   "advance_ms": 0.2002,
+   "kind": "tree"
+  },
+  {
+   "fp8": true,
+   "fused": true,
+   "window": 1024,
+   "k": 0,
+   "D": 3,
+   "T": 3,
+   "round_ms": 0.6698,
+   "advance_ms": 0.1939,
+   "kind": "chain"
+  },
+  {
+   "fp8": true,
+   "fused": true,
+   "window": 1024,
+   "k": 0,
+   "D": 7,
+   "T": 7,
+   "round_ms": 1.4903,
+   "advance_ms": 0.1995,
+   "kind": "chain"
+  }
+ ]
+}

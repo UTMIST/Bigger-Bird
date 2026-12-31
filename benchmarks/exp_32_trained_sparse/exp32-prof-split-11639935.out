@@ -1,0 +1,67 @@
+name, memory.used [MiB]
+NVIDIA H100 80GB HBM3, 0 MiB
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:12<1:00:52, 12.59s/it]Loading weights:   1%|          | 2/291 [00:13<26:22,  5.47s/it]  Loading weights:  11%|█         | 31/291 [00:14<01:09,  3.72it/s]Loading weights:  14%|█▎        | 40/291 [00:15<00:55,  4.53it/s]Loading weights:  16%|█▌        | 46/291 [00:16<00:46,  5.30it/s]Loading weights:  16%|█▋        | 48/291 [00:16<00:47,  5.11it/s]Loading weights:  17%|█▋        | 49/291 [00:17<00:52,  4.63it/s]Loading weights:  19%|█▉        | 55/291 [00:18<00:45,  5.14it/s]Loading weights:  20%|█▉        | 58/291 [00:18<00:47,  4.94it/s]Loading weights:  21%|██        | 60/291 [00:19<00:43,  5.31it/s]Loading weights:  23%|██▎       | 67/291 [00:20<00:47,  4.68it/s]Loading weights:  24%|██▎       | 69/291 [00:21<00:50,  4.43it/s]Loading weights:  26%|██▌       | 76/291 [00:21<00:34,  6.19it/s]Loading weights:  27%|██▋       | 78/291 [00:22<00:37,  5.71it/s]Loading weights:  29%|██▉       | 85/291 [00:23<00:32,  6.37it/s]Loading weights:  30%|██▉       | 86/291 [00:23<00:32,  6.25it/s]Loading weights:  32%|███▏      | 94/291 [00:24<00:29,  6.59it/s]Loading weights:  33%|███▎      | 95/291 [00:24<00:31,  6.15it/s]Loading weights:  33%|███▎      | 96/291 [00:25<00:33,  5.85it/s]Loading weights:  35%|███▌      | 103/291 [00:26<00:29,  6.42it/s]Loading weights:  36%|███▌      | 105/291 [00:26<00:29,  6.27it/s]Loading weights:  38%|███▊      | 110/291 [00:26<00:23,  7.60it/s]Loading weights:  38%|███▊      | 112/291 [00:27<00:29,  6.13it/s]Loading weights:  39%|███▉      | 113/291 [00:27<00:28,  6.29it/s]Loading weights:  41%|████      | 118/291 [00:28<00:22,  7.75it/s]Loading weights:  42%|████▏     | 121/291 [00:29<00:32,  5.27it/s]Loading weights:  42%|████▏     | 122/291 [00:29<00:33,  4.97it/s]Loading weights:  45%|████▍     | 130/291 [00:30<00:30,  5.33it/s]Loading weights:  45%|████▌     | 131/291 [00:31<00:34,  4.61it/s]Loading weights:  48%|████▊     | 139/291 [00:32<00:25,  6.01it/s]Loading weights:  51%|█████     | 148/291 [00:33<00:24,  5.90it/s]Loading weights:  52%|█████▏    | 150/291 [00:34<00:23,  5.97it/s]Loading weights:  54%|█████▍    | 157/291 [00:35<00:22,  5.91it/s]Loading weights:  54%|█████▍    | 158/291 [00:35<00:25,  5.27it/s]Loading weights:  57%|█████▋    | 166/291 [00:36<00:19,  6.32it/s]Loading weights:  57%|█████▋    | 167/291 [00:37<00:20,  6.01it/s]Loading weights:  60%|██████    | 175/291 [00:38<00:18,  6.26it/s]Loading weights:  60%|██████    | 176/291 [00:38<00:19,  5.84it/s]Loading weights:  63%|██████▎   | 184/291 [00:39<00:17,  6.25it/s]Loading weights:  64%|██████▎   | 185/291 [00:40<00:17,  5.93it/s]Loading weights:  66%|██████▋   | 193/291 [00:41<00:14,  6.55it/s]Loading weights:  67%|██████▋   | 194/291 [00:41<00:18,  5.30it/s]Loading weights:  69%|██████▉   | 202/291 [00:42<00:13,  6.46it/s]Loading weights:  70%|██████▉   | 203/291 [00:43<00:16,  5.27it/s]Loading weights:  70%|███████   | 204/291 [00:43<00:18,  4.65it/s]Loading weights:  73%|███████▎  | 211/291 [00:44<00:11,  7.16it/s]Loading weights:  73%|███████▎  | 212/291 [00:44<00:10,  7.23it/s]Loading weights:  73%|███████▎  | 213/291 [00:44<00:13,  5.92it/s]Loading weights:  76%|███████▌  | 220/291 [00:45<00:11,  6.23it/s]Loading weights:  78%|███████▊  | 228/291 [00:46<00:06,  9.23it/s]Loading weights:  79%|███████▉  | 230/291 [00:47<00:11,  5.52it/s]Loading weights:  82%|████████▏ | 238/291 [00:48<00:08,  6.44it/s]Loading weights:  84%|████████▍ | 244/291 [00:50<00:09,  5.10it/s]Loading weights:  85%|████████▍ | 247/291 [00:50<00:08,  4.97it/s]Loading weights:  85%|████████▌ | 248/291 [00:50<00:08,  5.11it/s]Loading weights:  86%|████████▌ | 249/291 [00:51<00:10,  4.19it/s]Loading weights:  87%|████████▋ | 252/291 [00:51<00:06,  5.60it/s]Loading weights:  87%|████████▋ | 254/291 [00:51<00:06,  6.00it/s]Loading weights:  88%|████████▊ | 256/291 [00:53<00:09,  3.74it/s]Loading weights:  89%|████████▊ | 258/291 [00:53<00:07,  4.30it/s]Loading weights:  90%|█████████ | 262/291 [00:54<00:06,  4.71it/s]Loading weights:  91%|█████████ | 265/291 [00:55<00:07,  3.56it/s]Loading weights:  91%|█████████▏| 266/291 [00:55<00:07,  3.20it/s]Loading weights:  93%|█████████▎| 271/291 [00:56<00:03,  5.66it/s]Loading weights:  94%|█████████▍| 274/291 [00:57<00:04,  3.98it/s]Loading weights:  95%|█████████▍| 275/291 [00:57<00:04,  3.56it/s]Loading weights:  97%|█████████▋| 283/291 [00:59<00:02,  4.00it/s]Loading weights:  98%|█████████▊| 285/291 [00:59<00:01,  4.41it/s]Loading weights: 100%|██████████| 291/291 [00:59<00:00,  4.86it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+USDT:2026-12-18 17:34:16 938874:938874 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-18 17:34:17 938874:938874 SyncActivityProfilerHandler.cpp:59] profiler_stop
+N=8765 duo_direct: graph 5.248 ms, kernels 5.265 ms (449 launches) {'other': 2.766, 'gemm': 1.593, 'attention': 0.525, 'kv_write': 0.208, 'norm_rope': 0.173}
+      2.2785 ms x97   _fused_lin_kernel
+      1.5933 ms x32   _fused_gate_up_silu_kernel
+      0.3811 ms x32   void (anonymous namespace)::stream_coop_kernel<128, 3, false, false>(__half const*, unsigned char const*, __half const*,
+      0.2076 ms x32   _quant_write_kernel
+      0.1621 ms x20   void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal
+      0.1440 ms x32   void (anonymous namespace)::stream_merge_out_kernel<128, c10::BFloat16>(float const*, float const*, float const*, float 
+      0.1226 ms x65   _rms
+      0.0944 ms x20   void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,
+      0.0942 ms x32   void (anonymous namespace)::rot_q_kernel<128, c10::BFloat16>(c10::BFloat16 const*, long, float const*, __half*, int, int
+      0.0545 ms x20   void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int
+      0.0474 ms x32   _rope_inplace_kernel
+      0.0377 ms x1    void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l
+USDT:2026-12-18 17:34:17 938874:938874 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-18 17:34:17 938874:938874 SyncActivityProfilerHandler.cpp:59] profiler_stop
+N=8765 dense_direct: graph 4.911 ms, kernels 5.006 ms (369 launches) {'other': 3.005, 'gemm': 1.619, 'kv_write': 0.207, 'norm_rope': 0.174}
+      2.3045 ms x97   _fused_lin_kernel
+      1.6187 ms x32   _fused_gate_up_silu_kernel
+      0.4104 ms x32   void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal
+      0.2074 ms x32   _quant_write_kernel
+      0.1474 ms x32   void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,
+      0.1238 ms x65   _rms
+      0.0874 ms x32   void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int
+      0.0471 ms x32   _rope_inplace_kernel
+      0.0379 ms x1    void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l
+      0.0039 ms x3    void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int,
+      0.0028 ms x2    void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(int, at::n
+      0.0023 ms x2    void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_inte
+USDT:2026-12-18 17:34:32 938874:938874 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-18 17:34:32 938874:938874 SyncActivityProfilerHandler.cpp:59] profiler_stop
+N=136764 duo_direct: graph 5.817 ms, kernels 6.226 ms (449 launches) {'other': 3.541, 'gemm': 1.72, 'attention': 0.565, 'kv_write': 0.218, 'norm_rope': 0.182}
+      2.4231 ms x97   _fused_lin_kernel
+      1.7195 ms x32   _fused_gate_up_silu_kernel
+      0.6499 ms x20   void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal
+      0.4114 ms x32   void (anonymous namespace)::stream_coop_kernel<128, 3, false, false>(__half const*, unsigned char const*, __half const*,
+      0.2277 ms x20   void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,
+      0.2182 ms x32   _quant_write_kernel
+      0.1539 ms x32   void (anonymous namespace)::stream_merge_out_kernel<128, c10::BFloat16>(float const*, float const*, float const*, float 
+      0.1276 ms x65   _rms
+      0.0987 ms x32   void (anonymous namespace)::rot_q_kernel<128, c10::BFloat16>(c10::BFloat16 const*, long, float const*, __half*, int, int
+      0.0563 ms x20   void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int
+      0.0488 ms x32   _rope_inplace_kernel
+      0.0396 ms x1    void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l
+USDT:2026-12-18 17:34:32 938874:938874 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-18 17:34:33 938874:938874 SyncActivityProfilerHandler.cpp:59] profiler_stop
+N=136764 dense_direct: graph 6.872 ms, kernels 6.934 ms (369 launches) {'other': 4.934, 'gemm': 1.613, 'kv_write': 0.211, 'norm_rope': 0.175}
+      2.3017 ms x97   _fused_lin_kernel
+      2.2609 ms x32   void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal
+      1.6132 ms x32   _fused_gate_up_silu_kernel
+      0.2287 ms x32   void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,
+      0.2113 ms x32   _quant_write_kernel
+      0.1235 ms x65   _rms
+      0.0877 ms x32   void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int
+      0.0468 ms x32   _rope_inplace_kernel
+      0.0376 ms x1    void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l
+      0.0038 ms x3    void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int,
+      0.0028 ms x2    void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(int, at::n
+      0.0025 ms x1    void at::native::vectorized_elementwise_kernel<4, at::native::cos_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::op
+Saved /scratch/dwjj/results/exp_32/prof_floor.json

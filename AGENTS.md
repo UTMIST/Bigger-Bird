@@ -242,11 +242,50 @@ cat benchmarks/dashboard_build.log
   layers / remapped heads read the wrong tokens (H100, 128K: 0/6). Any layer-sharing idea needs every layer's
   cache to hold the same tokens at the same slots (e.g. one kept set chosen once for all layers).
 - Do not write logs inside the repo tree while `modal run` builds (mount changes abort the build); `modal_rd/logs` is excluded from the image.
+- Default kernel (Dec 13 2026): `kernel_impl="v8"` (`kernels/bigger_bird_flash_v8.py`): FlashAttention-3 runs the window
+  band (causal, window_size=(W-1,0), query chunks of 256K so 4M fits), a Triton kernel runs sink + routed keys (v7's
+  compacted loop) and merges both softmaxes exactly into Q's buffer. Equal to v7 to BF16 rounding (max 0.0039).
+  H100 attention per layer vs v7: 128K 1.74x, 1M 1.65x (fixed) / 1.51x (sqrt), 4M 1.62x / 1.70x. Prefill vs v7:
+  ~127K 6.59 -> 5.66 s (1.16x), 1M UltraLong 51.3 -> 44.2 s fixed (1.16x), 83.5 -> 65.6 s sqrt(n) (1.27x), same text.
+  FA3 = prebuilt kernels-hub build `kernels-community/flash-attn3` (torch stable ABI, CUDA 13), imported straight from
+  the HF cache (the hub's loader package `kernels` is shadowed by this repo's `kernels/`); without Hopper + FA3, v8
+  runs v7 with a warning. Earlier default:
+  `kernel_impl="v7"` (`kernels/bigger_bird_flash_v7.py`: v6 + routed K/V compacted per head,
+  routed tiles past each query tile's window skipped; bit-identical to v6), block_m 64, no TMA. H100 (Trillium):
+  ~127K end to end 8.20 -> 6.61 s prefill (1.24x over v3, same tokens); 1M UltraLong-4M lean prefill + eviction, 2 prompts:
+  fixed v3 61.9 -> 51.3 s (1.21x), sqrt(n) 115.5 -> 82.6 s (1.40x), same generated text, peak 43 / 47 GB.
+  bm128 + TMA is slower than bm64 on the H100 (it was the B200 choice). Trillium 1M run:
+  `sbatch --partition=compute scripts/scale_1m_trillium.sbatch` (model at `$SCRATCH/models/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct`).
+- Prefill profile + fused kernels + FP8 prefill (Dec 19 2026, Trillium H100, ~127K tokens, default memory config).
+  `modal_rd/prefill_profile.py` (`scripts/prefill_profile_trillium.sbatch`): v8 prefill 5.73 s = GEMMs 2.42 s (~730
+  TFLOP/s) + sparse attention 1.59 s (FA3 band 1.45) + norms/RoPE/SiLU/other elementwise 1.26 s + routing/eviction 0.18 s
+  + CPU embedding 0.17 s; dense_rd 16.65 s. MLP chunk 8192 costs only 0.15 s vs unchunked (24.1 vs 32.6 GB).
+  `--fused` (`kernels/fused_ops.py`, `modal_rd/fused.py`: Triton RMSNorm, in-place RoPE, SiLU*up; HF's BF16 rounding,
+  rounding done on the bits since a `.to(bf16).to(fp32)` round trip gets folded away): elementwise 1.26 -> 0.28 s,
+  prefill 5.74 -> 4.90 s (1.17x), NIAH 5/5 exact, 4/5 identical tokens (RMSNorm sum order). `--fp8 w8a8`
+  (`modal_rd/fp8.py`: per-token FP8 activations x per-row FP8 weights, `torch._scaled_mm`): + 4.08 s (1.41x over v8),
+  peak 24.1 -> 17.2 GB; `w8a8_fast` (fast accumulation) 3.89 s. Accuracy vs BF16 (`modal_rd/fp8_accuracy.py`, paired,
+  218 items): w8a8 61.0 -> 62.4% (lcqa128k +2.2, lcqa64k 0, niah +3.3, multikey 0; 9 gains / 6 losses), w8a8_fast
+  59.6% (multikey -5.0, lcqa128k -2.2): use w8a8 without fast accumulation. Profiler caveat: a reference cycle keeps
+  ~9 GB (about one full-length K per layer) alive after a ~127K forward until Python's GC runs; the profiler now calls
+  `gc.collect()` after each forward. eval_niah / exp 20 do not, so back-to-back prompts can carry it.
 - Best all-sparse config (Oct 2026): `{"sink":64,"window":16384,"vertical":512,"exact_tail":256}` — 30/30 @~127K (depth .5 and .1)
   vs dense 28/30, 1.9x faster prefill. Exact tail and a small routed budget (256-512) are essential; larger budgets hurt.
 - Default memory config (Oct 2026, `modal_rd/MEMORY_DEFAULTS.md`): that attention config plus
   `"kv_evict":true,"evict_pool":8,"evict_keep":16384` and `--mlp-chunk 8192 --cpu-embed --inplace-residual`; `--kv-int8` only if it doesn't fit.
   ~127K on a 40 GB A100: 20/20 single NIAH, peak 26.3 GB (38.1 GB without eviction).
+
+### Decode speed (exp 22, Dec 2026, local RTX 3080 only)
+- Stock graph decode (`modal_rd/graph_decode.StaticDecoder`) launches ~53 kernels per layer. Fused Triton step
+  (`experiments/exp_22_decode_speed/`, 6 kernels/layer, every kernel at 92-95% of bandwidth on the 3080): 32-layer
+  ms/token 36.1 → 31.5 (BF16, eviction cache), 29.7 → 22.4 (FP8). Lossless tree speculation (Token Recycling + prompt
+  lookup, one CUDA graph): 21.1 ms/token BF16 (1.71x vs stock), 1.87-2.45 tokens/step measured with the real model.
+  H100 effect is projected (8.8 → ~5 ms fused, ~2.5-2.9 ms with trees), not measured. Opt-in via
+  `modal_rd.graph_decode.set_decoder_class`. Details: `experiments/exp_22_decode_speed/README.md`.
+- Triton folds `x.to(bf16).to(fp32)` into neighbouring FMAs, dropping the BF16 rounding HF does (RoPE outputs then
+  differ from HF in the last bit). Round with inline PTX `cvt.rn.bf16.f32` (`fused_kernels._bf`) when matching HF.
+- FP8 E4M3 without FP8 hardware: `(b & 0x7F) << 7 | (b & 0x80) << 8` read as FP16 is exactly value / 256 for every
+  finite code; fold the 256 into the row scale (FP8 GEMV 440 → 615-690 GB/s on sm86).
 
 ## Sparse Attention Experiments
 - exp 0: Dense baseline (SDPA, causal)

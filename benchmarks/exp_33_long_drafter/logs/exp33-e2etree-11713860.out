@@ -1,0 +1,38 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+........................................                                 [100%]
+=============================== warnings summary ===============================
+tests/test_exp33_taps.py::test_tap_session_matches_plain_step[cuda]
+  /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+40 passed, 1 warning in 179.57s (0:02:59)
+...                                                                      [100%]
+=============================== warnings summary ===============================
+tests/test_exp31_ext_hook.py::test_kv_move_seq_applies_moves_in_order
+  /scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+75 passed, 1 warning in 51.59s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/dwjj/exp33_snap/experiments/exp_33_long_drafter/spec_decode.py", line 244, in <module>
+    main()
+  File "/scratch/dwjj/exp33_snap/experiments/exp_33_long_drafter/spec_decode.py", line 224, in main
+    from experiments.exp_21_kascade.common import load_model, load_tok
+  File "/scratch/dwjj/exp33_snap/experiments/exp_21_kascade/common.py", line 29, in <module>
+    from modal_rd.niah import MODEL_PATH  # noqa: E402  ($SCRATCH/models/<BB_MODEL checkpoint>)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/exp33_snap/modal_rd/niah.py", line 16, in <module>
+    from eval.lra_llama.lra_llama_dataset import _ids_to_text
+  File "/scratch/dwjj/exp33_snap/eval/lra_llama/lra_llama_dataset.py", line 22, in <module>
+    LRA_CFG = OmegaConf.load(CONFIG_DIR / "benchmarks" / "lra.yaml")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/omegaconf/omegaconf.py", line 441, in load
+    with io.open(os.path.abspath(file_), "r", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/dwjj/exp33_snap/configs/benchmarks/lra.yaml'
+spec step failed (non-fatal)

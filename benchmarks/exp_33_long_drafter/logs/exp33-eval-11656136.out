@@ -1,0 +1,23 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+................                                                         [100%]
+=============================== warnings summary ===============================
+tests/test_exp33_taps.py::test_tap_session_matches_plain_step[cuda]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 1 warning in 152.18s (0:02:32)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/dwjj/utmist-bigger-bird/experiments/exp_33_long_drafter/gen_data.py", line 233, in <module>
+    main()
+  File "/scratch/dwjj/utmist-bigger-bird/experiments/exp_33_long_drafter/gen_data.py", line 212, in main
+    ps, logs = doc_job(obj.doc_ids, [c.turns for c in obj.convs], meta, arms, keep_prompt=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/utmist-bigger-bird/experiments/exp_33_long_drafter/gen_data.py", line 166, in doc_job
+    return run_doc(model, tok, parts, pre, convs, a, meta, writer, ref_arms, keep_prompt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/utmist-bigger-bird/experiments/exp_33_long_drafter/gen_data.py", line 78, in run_doc
+    t.copy_(t0)
+RuntimeError: Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.

@@ -1,0 +1,534 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+.........................                                                [100%]
+=============================== warnings summary ===============================
+tests/test_exp33_taps.py::test_tap_session_matches_plain_step[cuda]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 1 warning in 136.77s (0:02:16)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[   2.4 min] pg19 L=8192 traj=2 gen_tokens=1206 rows=1766 [([496], 6.62), ([710], 5.02)] 28.0s
+[   3.3 min] chat L=None traj=3 gen_tokens=1267 rows=1979 [([17, 44], 30.47)] 52.1s
+[   3.6 min] pg19 L=32768 traj=6 gen_tokens=2921 rows=4499 [([457], 5.59), ([487, 223], 5.5), ([487], 5.5)] 15.9s
+[   3.8 min] pg19 L=8192 traj=8 gen_tokens=4147 rows=6325 [([404, 84], 5.22), ([404, 334], 5.1)] 13.0s
+[   4.0 min] chat L=None traj=9 gen_tokens=4545 rows=7097 [([173, 225], 5.27)] 10.3s
+[   4.3 min] code L=65536 traj=12 gen_tokens=6366 rows=9784 [([429], 6.06), ([600, 400], 5.86), ([392], 5.99)] 21.0s
+[   4.5 min] wiki L=2048 traj=14 gen_tokens=7474 rows=11468 [([337], 9.49), ([371, 400], 4.96)] 12.4s
+[   4.6 min] chat L=None traj=15 gen_tokens=7629 rows=11750 [([75, 80], 6.63)] 6.0s
+[   4.9 min] arxiv L=32768 traj=18 gen_tokens=9191 rows=14196 [([600], 5.49), ([332, 116], 5.48), ([332, 182], 5.48)] 15.1s
+[   5.1 min] arxiv L=16384 traj=20 gen_tokens=10165 rows=15760 [([530], 5.48), ([189, 255], 5.32)] 11.0s
+[   5.2 min] chat L=None traj=21 gen_tokens=11249 rows=17785 [([584, 500], 4.93)] 10.1s
+[   5.4 min] wiki L=8192 traj=23 gen_tokens=12313 rows=19402 [([597], 5.06), ([467], 5.09)] 11.2s
+[   5.7 min] pg19 L=32768 traj=26 gen_tokens=13939 rows=21884 [([593], 5.62), ([466], 5.56), ([391, 176], 5.52)] 16.2s
+[   5.8 min] chat L=None traj=27 gen_tokens=15010 rows=23084 [([687, 384], 4.85)] 9.0s
+[   6.0 min] code L=16384 traj=29 gen_tokens=15778 rows=24416 [([575], 5.34), ([193], 5.65)] 9.4s
+[   6.2 min] wiki L=4096 traj=31 gen_tokens=16926 rows=26201 [([800, 107], 4.91), ([161, 80], 5.31)] 11.0s
+[   6.8 min] chat L=None traj=32 gen_tokens=18126 rows=27607 [([700, 500], 6.49)] 39.5s
+[  17.4 min] pg19 L=32768 traj=35 gen_tokens=19523 rows=29899 [([800], 5.75), ([141], 5.53), ([456], 5.49)] 633.9s
+[  18.0 min] pg19 L=131072 traj=38 gen_tokens=21768 rows=33029 [([425, 87], 7.07), ([533], 6.96), ([800, 400], 6.82)] 33.7s
+[  18.1 min] chat L=None traj=39 gen_tokens=22851 rows=34301 [([583, 500], 4.93)] 9.6s
+[  18.3 min] arxiv L=8192 traj=41 gen_tokens=24102 rows=36122 [([572], 5.07), ([481, 198], 5.11)] 11.7s
+[  18.6 min] arxiv L=65536 traj=44 gen_tokens=25464 rows=38329 [([536], 6.05), ([630], 5.96), ([196], 6.26)] 16.7s
+[  18.8 min] chat L=None traj=45 gen_tokens=26664 rows=39657 [([700, 500], 4.85)] 10.1s
+[  19.1 min] pg19 L=65536 traj=48 gen_tokens=28586 rows=42440 [([700], 5.96), ([700], 5.86), ([434, 88], 6.05)] 21.1s
+[  19.4 min] pg19 L=8192 traj=50 gen_tokens=29978 rows=44413 [([469], 5.18), ([800, 123], 4.96)] 13.7s
+[  19.5 min] chat L=None traj=51 gen_tokens=31018 rows=45640 [([540, 500], 4.91)] 9.5s
+[  19.7 min] pg19 L=16384 traj=53 gen_tokens=32399 rows=47623 [([511, 327], 5.36), ([373, 170], 5.4)] 12.7s
+[  20.1 min] wiki L=65536 traj=56 gen_tokens=34518 rows=50632 [([700, 450], 5.92), ([603, 186], 5.9), ([180], 6.26)] 21.9s
+[  20.3 min] chat L=None traj=57 gen_tokens=35718 rows=52000 [([700, 500], 4.84)] 10.3s
+[  20.6 min] pg19 L=32768 traj=60 gen_tokens=38140 rows=55338 [([553, 346], 5.55), ([592, 328], 5.39), ([153, 450], 5.65)] 19.3s
+[  20.9 min] code L=32768 traj=63 gen_tokens=39871 rows=57913 [([590], 5.5), ([558], 5.42), ([583], 5.48)] 15.8s
+[  21.0 min] chat L=None traj=64 gen_tokens=41071 rows=59300 [([700, 500], 4.85)] 11.4s
+[  21.2 min] arxiv L=16384 traj=66 gen_tokens=41769 rows=60593 [([124], 5.81), ([431, 143], 5.26)] 8.8s
+[  21.4 min] pg19 L=32768 traj=69 gen_tokens=43374 rows=63038 [([501], 5.62), ([552], 5.48), ([552], 5.47)] 14.9s
+[  21.5 min] chat L=None traj=70 gen_tokens=43422 rows=63387 [([20, 28], 9.98)] 4.6s
+[  21.9 min] pg19 L=65536 traj=73 gen_tokens=45118 rows=65957 [([334], 6.04), ([262, 100], 6.09), ([600, 400], 5.86)] 19.9s
+[  22.1 min] govreport L=65536 traj=76 gen_tokens=45840 rows=67534 [([419], 6.15), ([174], 5.95), ([129], 6.57)] 12.8s
+[  22.2 min] chat L=None traj=77 gen_tokens=47040 rows=68925 [([700, 500], 4.85)] 10.4s
+[  22.5 min] code L=32768 traj=80 gen_tokens=49062 rows=71829 [([364], 5.59), ([600, 108], 5.39), ([800, 150], 5.39)] 17.2s
+[  22.7 min] arxiv L=8192 traj=82 gen_tokens=50432 rows=73782 [([329, 400], 5.21), ([430, 211], 4.98)] 12.0s
+[  22.9 min] chat L=None traj=83 gen_tokens=51632 rows=75221 [([700, 500], 4.85)] 9.8s
+[  23.1 min] code L=4096 traj=85 gen_tokens=52524 rows=76678 [([563], 5.05), ([329], 4.95)] 9.7s
+[  23.2 min] arxiv L=16384 traj=87 gen_tokens=53005 rows=77842 [([172, 92], 5.66), ([217], 5.42)] 8.1s
+[  23.4 min] chat L=None traj=88 gen_tokens=53884 rows=78924 [([379, 500], 4.96)] 10.3s
+[  23.9 min] pg19 L=131072 traj=91 gen_tokens=56119 rows=82122 [([800, 450], 6.89), ([121, 92], 7.22), ([600, 172], 6.82)] 33.1s
+[  24.1 min] pg19 L=8192 traj=93 gen_tokens=57318 rows=83965 [([600, 233], 5.03), ([212, 154], 5.23)] 10.9s
+[  24.2 min] chat L=None traj=94 gen_tokens=57414 rows=84244 [([25, 71], 7.97)] 5.1s
+[  24.5 min] wiki L=32768 traj=97 gen_tokens=58734 rows=86470 [([164, 263], 6.11), ([700], 8.59), ([193], 5.84)] 20.7s
+[  24.8 min] govreport L=2048 traj=99 gen_tokens=59607 rows=87922 [([391], 5.66), ([402, 80], 4.96)] 15.4s
+[  25.0 min] chat L=None traj=100 gen_tokens=60807 rows=89285 [([700, 500], 4.84)] 13.2s
+[  25.3 min] pg19 L=16384 traj=102 gen_tokens=62148 rows=91232 [([600, 400], 5.33), ([341], 5.41)] 15.1s
+[  25.5 min] code L=8192 traj=104 gen_tokens=63677 rows=93392 [([479, 450], 5.07), ([600], 4.96)] 14.4s
+[  25.7 min] chat L=None traj=105 gen_tokens=64877 rows=94733 [([700, 500], 4.84)] 11.8s
+[  25.9 min] code L=16384 traj=107 gen_tokens=66091 rows=96556 [([191, 450], 5.54), ([262, 311], 5.44)] 11.9s
+[  26.1 min] pg19 L=4096 traj=109 gen_tokens=67020 rows=98063 [([600, 86], 4.93), ([243], 5.11)] 9.2s
+[  26.2 min] chat L=None traj=110 gen_tokens=67559 rows=99193 [([109, 430], 5.34)] 8.1s
+[  26.5 min] pg19 L=32768 traj=113 gen_tokens=69674 rows=102276 [([166, 345], 6.04), ([800, 450], 5.39), ([265, 89], 5.54)] 17.9s
+[  26.7 min] arxiv L=8192 traj=115 gen_tokens=71006 rows=104188 [([525], 5.08), ([357, 450], 5.1)] 11.4s
+[  26.8 min] chat L=None traj=116 gen_tokens=71278 rows=104550 [([172, 100], 5.13)] 5.7s
+[  26.9 min] arxiv L=16384 traj=118 gen_tokens=71949 rows=105771 [([143], 5.63), ([528], 5.24)] 9.4s
+[  27.5 min] pg19 L=131072 traj=121 gen_tokens=73851 rows=108591 [([486], 7.09), ([700], 6.82), ([266, 450], 6.98)] 31.0s
+[  27.6 min] chat L=None traj=122 gen_tokens=75051 rows=109892 [([700, 500], 4.84)] 10.1s
+[  27.8 min] wiki L=8192 traj=124 gen_tokens=76074 rows=111475 [([758], 5.08), ([265], 5.08)] 10.0s
+[  27.9 min] code L=16384 traj=126 gen_tokens=76849 rows=112826 [([300], 5.47), ([475], 5.29)] 9.1s
+[  28.1 min] chat L=None traj=127 gen_tokens=77968 rows=114033 [([642, 477], 4.94)] 9.6s
+[  28.4 min] wiki L=65536 traj=130 gen_tokens=79064 rows=116073 [([207, 98], 6.14), ([191], 5.9), ([600], 5.86)] 18.1s
+[  28.7 min] pg19 L=32768 traj=133 gen_tokens=80863 rows=118761 [([477], 5.55), ([267, 400], 5.51), ([477, 178], 5.44)] 16.1s
+[  28.8 min] chat L=None traj=134 gen_tokens=82063 rows=120136 [([700, 500], 4.85)] 10.2s
+[  29.0 min] govreport L=32768 traj=137 gen_tokens=83184 rows=122102 [([236], 5.71), ([399, 87], 5.42), ([399], 5.42)] 12.2s
+[  29.4 min] govreport L=65536 traj=140 gen_tokens=85378 rows=125177 [([654, 387], 5.94), ([600], 5.85), ([553], 5.93)] 22.3s
+[  29.6 min] chat L=None traj=141 gen_tokens=86578 rows=126551 [([700, 500], 4.84)] 10.1s
+[  29.8 min] pg19 L=8192 traj=143 gen_tokens=88203 rows=128768 [([489, 383], 5.13), ([353, 400], 5.17)] 13.0s
+[  30.1 min] govreport L=32768 traj=146 gen_tokens=90061 rows=131500 [([581], 5.59), ([581, 119], 5.5), ([384, 193], 5.4)] 16.6s
+[  30.2 min] chat L=None traj=147 gen_tokens=90427 rows=132803 [([44, 322], 6.29)] 6.7s
+[  30.6 min] arxiv L=131072 traj=150 gen_tokens=91162 rows=134406 [([200], 7.42), ([227], 7.24), ([308], 7.12)] 22.9s
+[  30.8 min] wiki L=32768 traj=153 gen_tokens=92708 rows=136838 [([600], 5.47), ([243], 5.69), ([479, 224], 5.4)] 15.1s
+[  30.9 min] chat L=None traj=154 gen_tokens=93031 rows=137656 [([195, 128], 5.34)] 6.2s
+[  31.1 min] pg19 L=8192 traj=156 gen_tokens=93824 rows=139005 [([461], 5.09), ([332], 5.01)] 8.8s
+[  31.3 min] arxiv L=16384 traj=158 gen_tokens=94806 rows=140559 [([319, 368], 5.42), ([295], 5.41)] 10.3s
+[  31.4 min] chat L=None traj=159 gen_tokens=95209 rows=141205 [([180, 223], 5.35)] 6.2s
+[  31.6 min] pg19 L=32768 traj=162 gen_tokens=96792 rows=143688 [([192], 5.67), ([500, 250], 5.4), ([199, 442], 5.67)] 17.1s
+[  31.8 min] code L=16384 traj=164 gen_tokens=97984 rows=145477 [([292], 5.63), ([450, 450], 5.41)] 11.6s
+[  32.0 min] chat L=None traj=165 gen_tokens=99184 rows=146888 [([700, 500], 4.85)] 9.8s
+[  32.3 min] arxiv L=65536 traj=168 gen_tokens=100637 rows=149249 [([223, 216], 6.12), ([632, 79], 5.96), ([303], 5.9)] 17.2s
+[  32.5 min] pg19 L=32768 traj=171 gen_tokens=102183 rows=151697 [([147, 280], 6.25), ([448], 5.42), ([448, 223], 5.41)] 15.1s
+[  32.7 min] chat L=None traj=172 gen_tokens=103383 rows=153034 [([700, 500], 4.84)] 10.0s
+[  32.9 min] govreport L=8192 traj=174 gen_tokens=104507 rows=154770 [([524], 5.08), ([600], 4.95)] 10.5s
+[  33.1 min] pg19 L=8192 traj=176 gen_tokens=105748 rows=156593 [([465], 5.22), ([326, 450], 5.1)] 11.1s
+[  33.2 min] chat L=None traj=177 gen_tokens=106948 rows=157962 [([700, 500], 4.84)] 10.1s
+[  33.5 min] wiki L=65536 traj=180 gen_tokens=108041 rows=159951 [([342], 6.2), ([151], 6.25), ([600], 5.88)] 15.1s
+[  33.7 min] wiki L=32768 traj=183 gen_tokens=109131 rows=161964 [([87, 135], 6.58), ([168], 5.7), ([700], 5.4)] 12.3s
+[  33.8 min] chat L=None traj=184 gen_tokens=109714 rows=162714 [([340, 243], 5.09)] 7.1s
+[  34.0 min] pg19 L=16384 traj=186 gen_tokens=110714 rows=164326 [([258, 162], 5.72), ([580], 5.35)] 10.7s
+[  34.1 min] arxiv L=4096 traj=188 gen_tokens=111547 rows=165708 [([545], 5.06), ([288], 4.84)] 8.8s
+[  34.3 min] chat L=None traj=189 gen_tokens=112563 rows=166888 [([516, 500], 4.98)] 9.6s
+[  34.6 min] code L=32768 traj=192 gen_tokens=114383 rows=169551 [([800], 5.45), ([599], 5.47), ([421], 5.54)] 18.1s
+[  34.7 min] pg19 L=4096 traj=194 gen_tokens=114953 rows=170682 [([286], 5.05), ([284], 4.91)] 7.5s
+[  34.9 min] chat L=None traj=195 gen_tokens=115909 rows=172037 [([456, 500], 4.99)] 9.2s
+[  35.2 min] wiki L=65536 traj=198 gen_tokens=117718 rows=174755 [([600, 222], 5.94), ([246, 379], 6.12), ([362], 5.96)] 20.0s
+[  35.6 min] wiki L=65536 traj=201 gen_tokens=119813 rows=177889 [([600], 5.95), ([237, 208], 5.95), ([600, 450], 5.87)] 21.6s
+[  42.8 min] chat L=None traj=202 gen_tokens=120045 rows=178846 [([129, 103], 5.83)] 436.1s
+[  43.1 min] wiki L=32768 traj=205 gen_tokens=121614 rows=181307 [([478, 400], 5.52), ([534], 5.5), ([157], 5.55)] 16.5s
+[  43.3 min] pg19 L=16384 traj=207 gen_tokens=122449 rows=182711 [([493, 101], 5.37), ([241], 5.56)] 9.7s
+[  43.4 min] chat L=None traj=208 gen_tokens=122628 rows=183225 [([26, 153], 7.7)] 5.3s
+[  43.6 min] pg19 L=16384 traj=210 gen_tokens=123713 rows=184933 [([600, 124], 5.33), ([361], 5.34)] 11.0s
+[  43.7 min] wiki L=16384 traj=212 gen_tokens=124282 rows=186101 [([379], 5.44), ([190], 5.29)] 7.9s
+[  43.8 min] chat L=None traj=213 gen_tokens=125351 rows=187262 [([700, 369], 4.84)] 9.4s
+[  44.1 min] pg19 L=65536 traj=216 gen_tokens=125997 rows=188769 [([368], 6.01), ([152], 6.21), ([126], 6.0)] 12.4s
+[  44.3 min] arxiv L=32768 traj=219 gen_tokens=127661 rows=191299 [([551], 5.58), ([489, 135], 5.48), ([489], 5.48)] 15.6s
+[  44.5 min] chat L=None traj=220 gen_tokens=128549 rows=192281 [([408, 480], 4.97)] 8.8s
+[  44.7 min] code L=32768 traj=223 gen_tokens=129621 rows=194208 [([228], 5.9), ([374], 5.55), ([470], 5.51)] 12.7s
+[  44.9 min] code L=32768 traj=226 gen_tokens=130504 rows=195958 [([182], 5.99), ([221], 5.48), ([293, 187], 5.6)] 12.2s
+[  45.1 min] chat L=None traj=227 gen_tokens=131704 rows=197335 [([700, 500], 4.84)] 10.1s
+[  45.5 min] wiki L=65536 traj=230 gen_tokens=134407 rows=200951 [([561, 354], 6.1), ([800, 450], 5.85), ([138, 400], 6.14)] 24.8s
+[  45.6 min] arxiv L=4096 traj=232 gen_tokens=135306 rows=202430 [([208], 5.08), ([562, 129], 4.97)] 9.2s
+[  45.8 min] chat L=None traj=233 gen_tokens=136506 rows=203819 [([700, 500], 4.84)] 9.9s
+[  46.3 min] pg19 L=131072 traj=236 gen_tokens=138820 rows=207009 [([600, 450], 6.94), ([330], 6.96), ([534, 400], 6.96)] 33.3s
+[  46.5 min] pg19 L=16384 traj=238 gen_tokens=139810 rows=208608 [([587], 5.38), ([403], 5.42)] 10.4s
+[  46.6 min] chat L=None traj=239 gen_tokens=140362 rows=209602 [([450, 102], 5.03)] 7.3s
+[  46.8 min] wiki L=8192 traj=241 gen_tokens=141533 rows=211376 [([301, 443], 5.17), ([427], 5.0)] 10.5s
+[  47.0 min] pg19 L=16384 traj=243 gen_tokens=142080 rows=212547 [([117], 6.16), ([430], 5.27)] 8.2s
+[  47.0 min] chat L=None traj=244 gen_tokens=142209 rows=212803 [([49, 80], 7.17)] 5.0s
+[  47.3 min] wiki L=32768 traj=247 gen_tokens=143733 rows=215225 [([490], 5.56), ([183], 5.67), ([600, 251], 5.39)] 14.5s
+[  47.6 min] code L=65536 traj=250 gen_tokens=145256 rows=217680 [([600], 5.95), ([323], 6.11), ([600], 5.87)] 17.8s
+[  47.7 min] chat L=None traj=251 gen_tokens=146456 rows=219033 [([700, 500], 4.84)] 10.1s
+[  47.9 min] arxiv L=2048 traj=253 gen_tokens=146842 rows=219963 [([181], 5.35), ([205], 4.86)] 6.5s
+[  48.0 min] wiki L=2048 traj=255 gen_tokens=147680 rows=221391 [([268], 5.03), ([156, 414], 4.92)] 8.6s
+[  48.1 min] chat L=None traj=256 gen_tokens=148309 rows=222100 [([375, 254], 5.01)] 8.1s
+[  48.4 min] arxiv L=16384 traj=258 gen_tokens=150283 rows=224736 [([600, 361], 5.34), ([616, 397], 5.33)] 15.8s
+[  48.7 min] pg19 L=65536 traj=261 gen_tokens=151941 rows=227294 [([247], 6.29), ([418], 6.07), ([593, 400], 6.02)] 18.8s
+[  48.9 min] chat L=None traj=262 gen_tokens=153141 rows=228655 [([700, 500], 4.84)] 9.8s
+[  49.0 min] arxiv L=8192 traj=264 gen_tokens=153571 rows=229689 [([183], 5.46), ([247], 5.13)] 7.4s
+[  49.3 min] code L=65536 traj=267 gen_tokens=155513 rows=232504 [([600], 5.94), ([446, 450], 5.89), ([446], 5.89)] 20.6s
+[  49.4 min] chat L=None traj=268 gen_tokens=155656 rows=232756 [([44, 99], 6.2)] 5.3s
+[  49.7 min] pg19 L=32768 traj=271 gen_tokens=157398 rows=235385 [([474, 355], 5.57), ([172], 5.54), ([474, 267], 5.46)] 15.7s
+[  49.9 min] govreport L=2048 traj=273 gen_tokens=158676 rows=237238 [([228], 5.25), ([600, 450], 4.79)] 10.9s
+[  50.0 min] chat L=None traj=274 gen_tokens=159622 rows=238347 [([700, 246], 4.84)] 8.8s
+[  50.5 min] code L=131072 traj=277 gen_tokens=161293 rows=240864 [([600], 6.94), ([471], 6.98), ([600], 6.85)] 29.1s
+[  50.8 min] pg19 L=32768 traj=280 gen_tokens=162966 rows=243480 [([244, 223], 5.88), ([600], 5.4), ([516, 90], 5.53)] 15.4s
+[  50.9 min] chat L=None traj=281 gen_tokens=164166 rows=244859 [([700, 500], 4.84)] 10.1s
+[  51.1 min] arxiv L=4096 traj=283 gen_tokens=165596 rows=246875 [([593, 450], 4.99), ([387], 5.01)] 11.6s
+[  51.4 min] pg19 L=32768 traj=286 gen_tokens=167134 rows=249259 [([626], 5.6), ([260], 5.66), ([375, 277], 5.54)] 14.7s
+[  51.5 min] chat L=None traj=287 gen_tokens=167242 rows=250031 [([70, 38], 6.15)] 5.1s
+[  52.0 min] pg19 L=131072 traj=290 gen_tokens=169281 rows=252931 [([556], 7.0), ([478, 205], 6.9), ([800], 6.87)] 32.8s
+[  52.2 min] code L=2048 traj=292 gen_tokens=170350 rows=254576 [([284], 5.03), ([785], 4.89)] 9.9s
+[  52.3 min] chat L=None traj=293 gen_tokens=171434 rows=255843 [([628, 456], 4.94)] 9.6s
+[  52.6 min] govreport L=32768 traj=296 gen_tokens=172573 rows=257990 [([191, 99], 5.71), ([246, 96], 5.63), ([507], 5.47)] 13.0s
+[  52.9 min] arxiv L=65536 traj=299 gen_tokens=174298 rows=260601 [([600], 5.93), ([600], 5.86), ([525], 5.88)] 18.9s
+[  53.3 min] chat L=None traj=300 gen_tokens=175498 rows=262019 [([700, 500], 4.85)] 28.4s
+[  53.5 min] pg19 L=2048 traj=302 gen_tokens=176197 rows=263298 [([294, 100], 5.11), ([305], 5.03)] 8.1s
+[  53.6 min] code L=8192 traj=304 gen_tokens=176898 rows=264585 [([153], 5.5), ([398, 150], 4.98)] 8.5s
+[  53.8 min] chat L=None traj=305 gen_tokens=178098 rows=265920 [([700, 500], 4.85)] 10.0s
+[  54.3 min] code L=131072 traj=308 gen_tokens=180429 rows=269140 [([541, 400], 6.96), ([470], 6.96), ([800, 120], 6.82)] 33.4s
+[  54.5 min] pg19 L=2048 traj=310 gen_tokens=180969 rows=270327 [([298], 5.05), ([242], 5.07)] 7.2s
+[  54.6 min] chat L=None traj=311 gen_tokens=182169 rows=271739 [([700, 500], 4.85)] 10.8s
+[  54.9 min] code L=32768 traj=314 gen_tokens=183496 rows=273951 [([432], 5.51), ([432, 293], 5.4), ([170], 5.6)] 13.7s
+[  55.0 min] wiki L=16384 traj=316 gen_tokens=183885 rows=275020 [([228], 5.82), ([161], 5.72)] 7.6s
+[  55.2 min] chat L=None traj=317 gen_tokens=185085 rows=276386 [([700, 500], 4.84)] 10.3s
+[  57.3 min] pg19 L=32768 traj=320 gen_tokens=187623 rows=279808 [([700, 168], 5.47), ([700, 270], 5.4), ([700], 5.4)] 126.0s
+[  57.6 min] code L=65536 traj=323 gen_tokens=189468 rows=282568 [([230, 153], 6.35), ([459, 400], 5.94), ([449, 154], 6.07)] 19.8s
+[  57.7 min] chat L=None traj=324 gen_tokens=189838 rows=283085 [([33, 337], 8.36)] 6.1s
+[  57.8 min] pg19 L=2048 traj=326 gen_tokens=190335 rows=284175 [([110, 55], 5.31), ([332], 4.85)] 7.1s
+[  58.0 min] pg19 L=8192 traj=328 gen_tokens=191231 rows=285678 [([321], 5.34), ([575], 4.96)] 9.2s
+[  58.1 min] chat L=None traj=329 gen_tokens=191801 rows=286327 [([493, 77], 4.9)] 7.1s
+[  58.3 min] govreport L=16384 traj=331 gen_tokens=193028 rows=288134 [([483, 377], 5.5), ([367], 5.26)] 12.0s
+[  58.6 min] pg19 L=32768 traj=334 gen_tokens=194611 rows=290585 [([142], 5.86), ([501], 5.52), ([540, 400], 5.44)] 14.9s
+[  58.7 min] chat L=None traj=335 gen_tokens=195721 rows=291809 [([610, 500], 4.95)] 10.1s
+[  59.0 min] govreport L=4096 traj=337 gen_tokens=197600 rows=294286 [([506, 450], 5.0), ([523, 400], 4.9)] 14.1s
+[  59.2 min] wiki L=65536 traj=340 gen_tokens=198782 rows=296321 [([371], 6.21), ([324], 6.1), ([487], 5.99)] 15.8s
+[  59.4 min] chat L=None traj=341 gen_tokens=199982 rows=297609 [([700, 500], 4.84)] 9.9s
+[  59.8 min] govreport L=131072 traj=344 gen_tokens=201372 rows=299910 [([445], 7.0), ([174], 6.91), ([445, 326], 6.87)] 27.3s
+[  60.2 min] code L=65536 traj=347 gen_tokens=203600 rows=303005 [([717], 5.94), ([540, 450], 5.91), ([521], 5.93)] 22.0s
+[  60.3 min] chat L=None traj=348 gen_tokens=204037 rows=303892 [([159, 278], 5.12)] 6.5s
+[  60.6 min] pg19 L=65536 traj=351 gen_tokens=205849 rows=306545 [([800], 5.93), ([412], 5.93), ([600], 5.87)] 19.3s
+[  60.9 min] pg19 L=32768 traj=354 gen_tokens=207277 rows=308886 [([800], 5.46), ([309], 5.59), ([251, 68], 5.51)] 15.1s
+[  61.0 min] chat L=None traj=355 gen_tokens=208189 rows=309878 [([445, 467], 4.91)] 8.8s
+[  61.2 min] arxiv L=16384 traj=357 gen_tokens=208998 rows=311287 [([231], 5.66), ([578], 5.37)] 9.8s
+[  61.4 min] arxiv L=16384 traj=359 gen_tokens=210296 rows=313154 [([800], 5.3), ([195, 303], 5.58)] 12.1s
+[  61.5 min] chat L=None traj=360 gen_tokens=210640 rows=313697 [([107, 237], 5.45)] 6.5s
+[  61.9 min] wiki L=65536 traj=363 gen_tokens=212801 rows=316759 [([421, 92], 6.14), ([598], 5.89), ([600, 450], 5.87)] 21.6s
+[  62.2 min] pg19 L=65536 traj=366 gen_tokens=214921 rows=319781 [([362, 207], 6.09), ([528, 409], 5.86), ([425, 189], 5.95)] 21.1s
+[  62.4 min] chat L=None traj=367 gen_tokens=215567 rows=320843 [([266, 380], 5.06)] 7.5s
+[  62.6 min] govreport L=65536 traj=370 gen_tokens=216753 rows=322956 [([491, 210], 6.01), ([171], 6.04), ([314], 5.97)] 15.8s
+[  62.8 min] code L=16384 traj=372 gen_tokens=217577 rows=324367 [([148], 6.01), ([226, 450], 5.57)] 9.6s
+[  62.9 min] chat L=None traj=373 gen_tokens=217904 rows=324893 [([117, 210], 5.63)] 5.9s
+[  63.0 min] pg19 L=8192 traj=375 gen_tokens=218413 rows=326015 [([216], 5.36), ([293], 5.14)] 7.5s
+[  63.4 min] code L=65536 traj=378 gen_tokens=220664 rows=329133 [([800], 5.93), ([529, 434], 6.04), ([488], 5.97)] 22.1s
+[  63.5 min] chat L=None traj=379 gen_tokens=220899 rows=329607 [([130, 105], 5.66)] 5.5s
+[  64.0 min] govreport L=131072 traj=382 gen_tokens=222565 rows=332150 [([335, 137], 7.17), ([372, 450], 7.07), ([372], 7.07)] 29.8s
+[  64.2 min] wiki L=65536 traj=385 gen_tokens=223389 rows=333877 [([104], 6.79), ([515], 6.0), ([122, 83], 6.17)] 14.9s
+[  64.4 min] chat L=None traj=386 gen_tokens=224365 rows=335016 [([529, 447], 5.0)] 9.1s
+[  64.5 min] pg19 L=8192 traj=388 gen_tokens=224845 rows=336126 [([72, 104], 6.19), ([304], 4.95)] 7.4s
+[  64.7 min] pg19 L=32768 traj=391 gen_tokens=225977 rows=338191 [([200], 5.88), ([381, 332], 5.45), ([219], 5.53)] 12.6s
+[  64.9 min] chat L=None traj=392 gen_tokens=226939 rows=339262 [([481, 481], 5.02)] 9.2s
+[  65.0 min] arxiv L=4096 traj=394 gen_tokens=227652 rows=340567 [([222], 5.1), ([491], 4.9)] 8.2s
+[  65.2 min] govreport L=4096 traj=396 gen_tokens=228821 rows=342357 [([353], 5.19), ([600, 216], 4.85)] 10.5s
+[  65.3 min] chat L=None traj=397 gen_tokens=230021 rows=343742 [([700, 500], 4.84)] 10.0s
+[  65.5 min] govreport L=8192 traj=399 gen_tokens=231149 rows=345445 [([357, 248], 5.24), ([523], 5.0)] 10.4s
+[  65.9 min] code L=65536 traj=402 gen_tokens=233085 rows=348291 [([405, 94], 6.16), ([405, 146], 6.04), ([800, 86], 5.88)] 20.4s
+[  66.0 min] chat L=None traj=403 gen_tokens=233334 rows=349094 [([70, 179], 6.12)] 5.9s
+[  66.1 min] pg19 L=16384 traj=405 gen_tokens=234304 rows=350699 [([94], 5.89), ([426, 450], 5.32)] 10.3s
+[  66.3 min] code L=4096 traj=407 gen_tokens=235655 rows=352691 [([600], 4.93), ([351, 400], 4.87)] 11.2s
+[  66.4 min] chat L=None traj=408 gen_tokens=236257 rows=353390 [([540, 62], 4.9)] 7.3s
+[  66.5 min] wiki L=16384 traj=410 gen_tokens=236547 rows=354243 [([181], 5.83), ([109], 5.38)] 6.7s
+[  66.7 min] arxiv L=2048 traj=412 gen_tokens=237808 rows=356175 [([261, 400], 5.18), ([600], 4.8)] 10.6s
+[  66.9 min] chat L=None traj=413 gen_tokens=239008 rows=357452 [([700, 500], 4.84)] 10.0s
+[  67.2 min] pg19 L=65536 traj=416 gen_tokens=240733 rows=360035 [([248, 400], 6.27), ([377], 5.99), ([700], 5.87)] 20.0s
+[  67.4 min] pg19 L=16384 traj=418 gen_tokens=241499 rows=361415 [([600], 5.38), ([166], 5.56)] 9.5s
+[  67.5 min] chat L=None traj=419 gen_tokens=242472 rows=362469 [([547, 426], 4.97)] 9.4s
+[  67.7 min] govreport L=16384 traj=421 gen_tokens=243418 rows=363980 [([511], 5.36), ([435], 5.41)] 10.2s
+[  67.9 min] govreport L=8192 traj=423 gen_tokens=245133 rows=366316 [([711], 5.08), ([600, 404], 4.95)] 13.5s
+[  68.0 min] chat L=None traj=424 gen_tokens=245411 rows=366671 [([187, 91], 5.14)] 5.6s
+[  68.3 min] govreport L=65536 traj=427 gen_tokens=246973 rows=369074 [([462], 6.0), ([600], 5.87), ([500], 6.01)] 18.1s
+[  68.5 min] pg19 L=16384 traj=429 gen_tokens=248314 rows=370976 [([641], 5.45), ([700], 5.25)] 12.3s
+[  68.7 min] chat L=None traj=430 gen_tokens=249250 rows=372066 [([607, 329], 4.86)] 8.9s
+[  69.0 min] arxiv L=65536 traj=433 gen_tokens=250527 rows=374270 [([600], 5.96), ([247], 6.1), ([430], 5.9)] 16.2s
+[  69.1 min] arxiv L=8192 traj=435 gen_tokens=251880 rows=376194 [([565, 223], 5.14), ([565], 5.06)] 11.5s
+[  69.2 min] chat L=None traj=436 gen_tokens=252260 rows=376767 [([60, 320], 5.88)] 6.0s
+[  69.4 min] pg19 L=2048 traj=438 gen_tokens=253051 rows=378162 [([191], 5.07), ([600], 4.79)] 8.3s
+[  69.6 min] govreport L=32768 traj=441 gen_tokens=254287 rows=380264 [([180, 98], 6.05), ([478], 5.42), ([480], 5.4)] 13.1s
+[  69.8 min] chat L=None traj=442 gen_tokens=255487 rows=381555 [([700, 500], 4.84)] 9.8s
+[  70.3 min] pg19 L=131072 traj=445 gen_tokens=257215 rows=384147 [([537], 7.04), ([479], 6.86), ([600, 112], 6.84)] 29.6s
+[  70.5 min] arxiv L=32768 traj=448 gen_tokens=258760 rows=386577 [([622], 5.49), ([323], 5.61), ([600], 5.39)] 16.8s
+[  70.7 min] chat L=None traj=449 gen_tokens=259821 rows=387806 [([561, 500], 4.99)] 9.4s
+[  70.9 min] wiki L=16384 traj=451 gen_tokens=260748 rows=389302 [([800], 5.31), ([127], 5.28)] 10.0s
+[  71.0 min] wiki L=8192 traj=453 gen_tokens=261606 rows=390706 [([429], 5.1), ([429], 4.98)] 8.9s
+[  71.2 min] chat L=None traj=454 gen_tokens=262806 rows=392067 [([700, 500], 4.84)] 10.1s
+[  71.3 min] pg19 L=8192 traj=456 gen_tokens=263702 rows=393523 [([645], 5.11), ([251], 5.04)] 9.4s
+[  71.6 min] code L=8192 traj=458 gen_tokens=265446 rows=395873 [([788, 65], 5.09), ([700, 191], 4.95)] 13.9s
+[  71.7 min] chat L=None traj=459 gen_tokens=266041 rows=397184 [([95, 500], 5.34)] 7.4s
+[  72.0 min] code L=65536 traj=462 gen_tokens=267411 rows=399409 [([345], 6.14), ([800], 5.87), ([225], 6.28)] 16.9s
+[  72.2 min] govreport L=4096 traj=464 gen_tokens=268895 rows=401470 [([800], 4.91), ([511, 173], 4.86)] 12.1s
+[  72.4 min] chat L=None traj=465 gen_tokens=270095 rows=402802 [([700, 500], 4.84)] 9.9s
+[  72.5 min] pg19 L=16384 traj=467 gen_tokens=270978 rows=404333 [([600], 5.33), ([283], 5.34)] 9.8s
+[  73.0 min] pg19 L=131072 traj=470 gen_tokens=272461 rows=406739 [([342, 178], 7.19), ([600], 6.82), ([158, 205], 6.91)] 28.0s
+[  73.1 min] chat L=None traj=471 gen_tokens=272770 rows=407500 [([162, 147], 5.49)] 6.1s
+[  73.3 min] code L=16384 traj=473 gen_tokens=274170 rows=409488 [([800], 5.31), ([200, 400], 5.45)] 12.7s
+[  73.7 min] code L=65536 traj=476 gen_tokens=276603 rows=412854 [([600, 400], 5.94), ([183], 6.16), ([800, 450], 5.85)] 23.3s
+[  73.8 min] chat L=None traj=477 gen_tokens=276844 rows=413232 [([119, 122], 5.52)] 5.5s
+[  74.2 min] arxiv L=131072 traj=480 gen_tokens=277982 rows=415208 [([189], 7.27), ([189], 6.96), ([360, 400], 7.0)] 26.8s
+[  74.4 min] govreport L=4096 traj=482 gen_tokens=279015 rows=416830 [([462, 195], 5.02), ([198, 178], 5.09)] 10.1s
+[  74.6 min] chat L=None traj=483 gen_tokens=280215 rows=418482 [([700, 500], 4.85)] 10.3s
+[  74.8 min] pg19 L=65536 traj=486 gen_tokens=281495 rows=420627 [([800], 5.92), ([279], 6.05), ([103, 98], 6.4)] 16.6s
+[  75.2 min] code L=32768 traj=489 gen_tokens=283826 rows=423898 [([600], 5.48), ([613, 105], 5.49), ([613, 400], 5.49)] 19.4s
+[  75.3 min] chat L=None traj=490 gen_tokens=284868 rows=425025 [([542, 500], 4.87)] 9.6s
+[  75.5 min] pg19 L=4096 traj=492 gen_tokens=286282 rows=427070 [([418, 450], 5.13), ([546], 4.98)] 11.8s
+[  75.9 min] govreport L=131072 traj=495 gen_tokens=287267 rows=429007 [([600], 6.94), ([113, 102], 7.75), ([170], 7.09)] 24.4s
+[  76.1 min] chat L=None traj=496 gen_tokens=288018 rows=429845 [([467, 284], 5.01)] 8.1s
+[  76.2 min] arxiv L=16384 traj=498 gen_tokens=288853 rows=431275 [([192, 176], 5.5), ([467], 5.39)] 9.7s
+[  76.5 min] pg19 L=32768 traj=501 gen_tokens=290520 rows=433864 [([187, 223], 5.83), ([571, 416], 5.44), ([136, 134], 5.74)] 15.7s
+[  76.7 min] chat L=None traj=502 gen_tokens=291435 rows=434874 [([538, 377], 4.91)] 8.9s
+[  76.9 min] code L=65536 traj=505 gen_tokens=292246 rows=436609 [([175], 6.19), ([267], 5.99), ([291, 78], 6.14)] 13.7s
+[  77.1 min] arxiv L=8192 traj=507 gen_tokens=293457 rows=438501 [([211], 5.49), ([600, 400], 4.96)] 10.9s
+[  77.2 min] chat L=None traj=508 gen_tokens=294226 rows=439352 [([700, 69], 4.84)] 8.0s
+[  77.3 min] arxiv L=4096 traj=510 gen_tokens=294927 rows=440649 [([388, 127], 5.13), ([186], 5.01)] 8.7s
+[  77.6 min] code L=8192 traj=512 gen_tokens=296062 rows=442380 [([350], 5.09), ([616, 169], 5.02)] 14.4s
+[  77.7 min] chat L=None traj=513 gen_tokens=297262 rows=443763 [([700, 500], 4.85)] 10.0s
+[  77.9 min] pg19 L=8192 traj=515 gen_tokens=298469 rows=445607 [([600], 5.03), ([157, 450], 5.05)] 11.1s
+[  78.3 min] wiki L=65536 traj=518 gen_tokens=300776 rows=448790 [([483, 147], 6.13), ([800, 400], 5.87), ([477], 5.91)] 22.7s
+[  78.5 min] chat L=None traj=519 gen_tokens=301728 rows=449844 [([574, 378], 4.87)] 9.1s
+[  78.7 min] code L=65536 traj=522 gen_tokens=302905 rows=451912 [([255], 6.07), ([214], 6.14), ([708], 5.95)] 16.3s
+[  78.9 min] wiki L=2048 traj=524 gen_tokens=304543 rows=454197 [([649, 287], 4.92), ([377, 325], 4.88)] 12.6s
+[  79.1 min] chat L=None traj=525 gen_tokens=305123 rows=455136 [([499, 81], 5.0)] 7.6s
+[  79.2 min] govreport L=8192 traj=527 gen_tokens=305811 rows=456442 [([520], 5.12), ([168], 5.19)] 8.2s
+[  79.5 min] arxiv L=32768 traj=530 gen_tokens=307781 rows=459275 [([560, 400], 5.49), ([527, 196], 5.41), ([287], 5.43)] 17.3s
+[  79.6 min] chat L=None traj=531 gen_tokens=308538 rows=460549 [([257, 500], 5.24)] 8.2s
+[  79.8 min] arxiv L=16384 traj=533 gen_tokens=309386 rows=461980 [([397], 5.41), ([242, 209], 5.54)] 10.1s
+[  80.0 min] arxiv L=32768 traj=536 gen_tokens=310787 rows=464276 [([600], 5.48), ([178], 5.83), ([623], 5.41)] 13.9s
+[  80.2 min] chat L=None traj=537 gen_tokens=311551 rows=465104 [([427, 337], 4.93)] 7.9s
+[  80.5 min] arxiv L=65536 traj=540 gen_tokens=313391 rows=467852 [([482], 6.14), ([510, 143], 5.89), ([600, 105], 5.87)] 19.7s
+[  80.8 min] wiki L=65536 traj=543 gen_tokens=315038 rows=470359 [([517], 6.37), ([641], 6.01), ([395, 94], 5.95)] 20.1s
+[  81.1 min] chat L=None traj=544 gen_tokens=315565 rows=471053 [([391, 136], 5.01)] 17.2s
+[  81.4 min] arxiv L=4096 traj=546 gen_tokens=316323 rows=472371 [([275, 208], 5.25), ([275], 5.08)] 14.1s
+[  81.6 min] arxiv L=2048 traj=548 gen_tokens=317850 rows=474492 [([450, 225], 5.05), ([746, 106], 4.84)] 12.2s
+[  81.7 min] chat L=None traj=549 gen_tokens=319050 rows=475842 [([700, 500], 4.84)] 10.2s
+[  82.0 min] code L=65536 traj=552 gen_tokens=320727 rows=478392 [([377], 6.1), ([600], 5.87), ([700], 5.87)] 18.4s
+[  82.3 min] wiki L=32768 traj=555 gen_tokens=322730 rows=481277 [([700, 450], 5.47), ([357], 5.56), ([147, 349], 5.9)] 17.1s
+[  82.5 min] chat L=None traj=556 gen_tokens=323930 rows=482567 [([700, 500], 4.84)] 10.1s
+[  82.7 min] pg19 L=8192 traj=558 gen_tokens=325139 rows=484389 [([482, 127], 5.2), ([600], 4.96)] 11.1s
+[  83.1 min] pg19 L=131072 traj=561 gen_tokens=326319 rows=486486 [([150, 264], 7.66), ([600], 6.82), ([166], 7.23)] 26.0s
+[  83.3 min] chat L=None traj=562 gen_tokens=327519 rows=487808 [([700, 500], 4.84)] 10.3s
+[  83.4 min] pg19 L=8192 traj=564 gen_tokens=328411 rows=489321 [([384, 242], 5.08), ([266], 5.07)] 9.5s
+[  83.8 min] wiki L=65536 traj=567 gen_tokens=330051 rows=491836 [([427], 6.06), ([345, 80], 6.0), ([480, 308], 5.87)] 18.6s
+[  83.9 min] chat L=None traj=568 gen_tokens=331251 rows=493239 [([700, 500], 4.84)] 10.3s
+[  84.1 min] pg19 L=8192 traj=570 gen_tokens=332348 rows=494910 [([343, 157], 5.23), ([597], 4.98)] 10.3s
+[  84.4 min] code L=32768 traj=573 gen_tokens=334128 rows=497562 [([569, 450], 5.55), ([391], 5.52), ([370], 5.61)] 16.2s
+[  84.5 min] chat L=None traj=574 gen_tokens=334968 rows=499057 [([418, 422], 5.05)] 9.5s
+[  84.9 min] pg19 L=65536 traj=577 gen_tokens=336394 rows=501386 [([390, 87], 6.43), ([233, 195], 6.05), ([521], 5.94)] 21.3s
+[  85.2 min] pg19 L=65536 traj=580 gen_tokens=337739 rows=503566 [([177], 6.65), ([651], 5.93), ([517], 6.01)] 17.0s
+[  85.3 min] chat L=None traj=581 gen_tokens=338141 rows=504049 [([329, 73], 5.01)] 6.4s
+[  85.5 min] pg19 L=16384 traj=583 gen_tokens=339742 rows=506288 [([600, 106], 5.33), ([495, 400], 5.26)] 13.8s
+[  85.7 min] code L=16384 traj=585 gen_tokens=340930 rows=508032 [([800], 5.31), ([388], 5.4)] 11.4s
+[  85.8 min] chat L=None traj=586 gen_tokens=341438 rows=509807 [([275, 233], 5.19)] 8.0s
+[  86.0 min] code L=2048 traj=588 gen_tokens=342562 rows=511485 [([800], 4.85), ([324], 4.97)] 10.5s
+[  86.2 min] pg19 L=2048 traj=590 gen_tokens=343549 rows=513073 [([357, 236], 5.07), ([324, 70], 4.97)] 9.7s
+[  86.3 min] chat L=None traj=591 gen_tokens=344732 rows=514397 [([700, 483], 4.84)] 10.2s
+[  86.7 min] code L=65536 traj=594 gen_tokens=346859 rows=517425 [([237, 196], 6.16), ([600, 94], 5.88), ([600, 400], 5.88)] 21.4s
+[  86.9 min] code L=2048 traj=596 gen_tokens=347951 rows=519084 [([523], 4.93), ([569], 4.86)] 10.1s
+[  87.0 min] chat L=None traj=597 gen_tokens=348977 rows=520233 [([696, 330], 4.87)] 9.5s
+[  87.3 min] pg19 L=32768 traj=600 gen_tokens=351105 rows=523270 [([481], 5.67), ([600, 400], 5.4), ([478, 169], 5.42)] 18.1s
+[  87.9 min] pg19 L=131072 traj=603 gen_tokens=353378 rows=526423 [([510], 6.97), ([439, 324], 6.96), ([600, 400], 6.85)] 34.2s
+[  88.0 min] chat L=None traj=604 gen_tokens=354020 rows=527147 [([431, 211], 4.89)] 7.5s
+[  88.5 min] pg19 L=131072 traj=607 gen_tokens=355769 rows=529738 [([569], 7.04), ([569], 6.93), ([611], 7.0)] 29.7s
+[  88.7 min] pg19 L=8192 traj=609 gen_tokens=356213 rows=530794 [([294, 82], 5.28), ([68], 5.82)] 8.3s
+[  88.8 min] chat L=None traj=610 gen_tokens=357413 rows=532208 [([700, 500], 4.84)] 10.0s
+[  89.0 min] wiki L=32768 traj=613 gen_tokens=358577 rows=534265 [([309, 89], 5.78), ([600], 5.41), ([99, 67], 6.16)] 12.9s
+[  89.5 min] govreport L=131072 traj=616 gen_tokens=360062 rows=536629 [([170], 7.43), ([433, 315], 7.08), ([476, 91], 6.9)] 28.0s
+[  89.7 min] chat L=None traj=617 gen_tokens=361142 rows=537802 [([580, 500], 4.95)] 9.7s
+[  90.0 min] code L=65536 traj=620 gen_tokens=362920 rows=540483 [([208], 6.12), ([600, 400], 5.87), ([570], 5.93)] 19.1s
+[  90.2 min] code L=32768 traj=623 gen_tokens=364123 rows=542551 [([151], 6.07), ([435, 101], 5.56), ([516], 5.52)] 12.8s
+[  90.4 min] chat L=None traj=624 gen_tokens=365170 rows=543671 [([547, 500], 4.97)] 9.3s
+[  90.5 min] pg19 L=4096 traj=626 gen_tokens=365784 rows=544851 [([426], 5.03), ([188], 4.95)] 7.5s
+[  90.8 min] pg19 L=32768 traj=629 gen_tokens=367556 rows=547533 [([507], 5.55), ([564], 5.52), ([251, 450], 5.51)] 16.2s
+[  90.9 min] chat L=None traj=630 gen_tokens=368219 rows=548849 [([247, 416], 5.14)] 8.2s
+[  91.1 min] code L=16384 traj=632 gen_tokens=369472 rows=550703 [([583, 149], 5.42), ([429, 92], 5.28)] 12.1s
+[  91.4 min] arxiv L=32768 traj=635 gen_tokens=371282 rows=553368 [([427, 216], 5.64), ([396], 5.45), ([771], 5.49)] 16.7s
+[  91.5 min] chat L=None traj=636 gen_tokens=372314 rows=554479 [([589, 443], 4.87)] 9.5s
+[  92.1 min] code L=131072 traj=639 gen_tokens=374208 rows=557251 [([547], 7.13), ([350, 450], 6.85), ([547], 7.02)] 30.5s
+[  92.3 min] pg19 L=32768 traj=642 gen_tokens=375538 rows=559478 [([240], 5.62), ([417], 5.59), ([417, 256], 5.6)] 14.4s
+[  92.4 min] chat L=None traj=643 gen_tokens=376111 rows=560685 [([135, 438], 5.45)] 7.5s
+[  92.8 min] code L=65536 traj=646 gen_tokens=378334 rows=563775 [([514, 400], 6.11), ([800], 5.86), ([509], 5.9)] 21.6s
+[  93.0 min] pg19 L=32768 traj=649 gen_tokens=379355 rows=565662 [([542], 5.51), ([252, 88], 5.49), ([139], 5.61)] 12.1s
+[  93.1 min] chat L=None traj=650 gen_tokens=379808 rows=566577 [([150, 303], 5.42)] 6.8s
+[  93.6 min] code L=131072 traj=653 gen_tokens=381316 rows=568998 [([600], 6.94), ([221], 6.94), ([449, 238], 7.07)] 28.1s
+[  93.8 min] arxiv L=65536 traj=656 gen_tokens=382403 rows=570919 [([188], 6.28), ([360], 6.01), ([539], 5.93)] 15.3s
+[  94.0 min] chat L=None traj=657 gen_tokens=383603 rows=572278 [([700, 500], 4.84)] 10.0s
+[  94.2 min] arxiv L=4096 traj=659 gen_tokens=385587 rows=574856 [([509, 275], 4.98), ([800, 400], 4.86)] 14.6s
+[  94.5 min] pg19 L=32768 traj=662 gen_tokens=386952 rows=577157 [([565, 74], 5.58), ([341], 5.57), ([212, 173], 5.71)] 13.8s
+[  94.6 min] chat L=None traj=663 gen_tokens=388057 rows=578428 [([700, 405], 4.84)] 9.6s
+[  94.8 min] code L=4096 traj=665 gen_tokens=389181 rows=580125 [([435], 5.11), ([600, 89], 4.85)] 10.1s
+[  95.1 min] arxiv L=65536 traj=668 gen_tokens=390875 rows=582683 [([152, 400], 6.5), ([600], 5.85), ([542], 5.88)] 18.7s
+[  95.3 min] chat L=None traj=669 gen_tokens=392075 rows=583975 [([700, 500], 4.84)] 10.0s
+[  95.9 min] pg19 L=131072 traj=672 gen_tokens=394737 rows=587514 [([545, 400], 7.26), ([517, 400], 6.99), ([800], 6.84)] 38.4s
+[  96.0 min] pg19 L=16384 traj=674 gen_tokens=395182 rows=588524 [([164], 5.93), ([281], 5.37)] 7.8s
+[  96.2 min] chat L=None traj=675 gen_tokens=396382 rows=589951 [([700, 500], 4.85)] 10.2s
+[  96.5 min] wiki L=32768 traj=678 gen_tokens=397919 rows=592385 [([394], 5.61), ([299], 5.5), ([394, 450], 5.49)] 14.7s
+[  96.6 min] govreport L=32768 traj=681 gen_tokens=398751 rows=594045 [([196], 6.0), ([396], 5.47), ([240], 5.41)] 11.0s
+[  96.8 min] chat L=None traj=682 gen_tokens=399384 rows=595525 [([266, 367], 5.08)] 7.7s
+[  97.1 min] arxiv L=65536 traj=685 gen_tokens=400756 rows=597825 [([600], 5.93), ([541], 5.89), ([231], 6.09)] 17.4s
+[  97.3 min] pg19 L=16384 traj=687 gen_tokens=402145 rows=599808 [([392, 108], 5.48), ([563, 326], 5.37)] 12.7s
+[  97.4 min] chat L=None traj=688 gen_tokens=402685 rows=600424 [([40, 500], 6.83)] 6.7s
+[  97.7 min] wiki L=65536 traj=691 gen_tokens=403814 rows=602424 [([487], 6.08), ([164, 70], 6.32), ([408], 6.0)] 15.5s
+[  97.9 min] pg19 L=32768 traj=694 gen_tokens=405125 rows=604661 [([600, 175], 5.48), ([360], 5.52), ([176], 5.41)] 13.3s
+[  98.0 min] chat L=None traj=695 gen_tokens=406325 rows=606015 [([700, 500], 4.84)] 10.0s
+[  98.5 min] arxiv L=131072 traj=698 gen_tokens=407997 rows=608584 [([603, 201], 7.0), ([363, 237], 6.94), ([268], 6.95)] 29.1s
+[  98.7 min] arxiv L=8192 traj=700 gen_tokens=409022 rows=610174 [([570], 5.09), ([455], 5.05)] 10.0s
+[  98.8 min] chat L=None traj=701 gen_tokens=409953 rows=611281 [([431, 500], 4.89)] 8.6s
+[  99.0 min] arxiv L=16384 traj=703 gen_tokens=411027 rows=612910 [([503], 5.44), ([571], 5.29)] 11.0s
+[  99.5 min] arxiv L=131072 traj=706 gen_tokens=412380 rows=615173 [([230], 7.4), ([294, 400], 7.11), ([429], 6.92)] 28.2s
+[  99.6 min] chat L=None traj=707 gen_tokens=413067 rows=616040 [([277, 410], 5.14)] 8.3s
+[  99.8 min] wiki L=16384 traj=709 gen_tokens=414087 rows=617625 [([600], 5.33), ([420], 5.39)] 11.0s
+[ 100.4 min] arxiv L=131072 traj=712 gen_tokens=416186 rows=620632 [([600], 6.95), ([449, 450], 7.08), ([600], 6.85)] 32.1s
+[ 100.5 min] chat L=None traj=713 gen_tokens=417356 rows=622058 [([700, 470], 4.85)] 10.0s
+[ 101.0 min] code L=131072 traj=716 gen_tokens=418985 rows=624556 [([503, 86], 7.09), ([662], 6.96), ([378], 6.96)] 28.9s
+[ 101.2 min] pg19 L=4096 traj=718 gen_tokens=420016 rows=626148 [([543], 4.95), ([488], 4.93)] 9.5s
+[ 101.3 min] chat L=None traj=719 gen_tokens=420323 rows=626888 [([77, 230], 5.58)] 6.5s
+[ 101.7 min] code L=65536 traj=722 gen_tokens=422573 rows=630023 [([600], 5.93), ([600], 5.86), ([600, 450], 5.86)] 22.0s
+[ 101.8 min] arxiv L=2048 traj=724 gen_tokens=423704 rows=631750 [([208, 376], 5.03), ([462, 85], 4.82)] 10.0s
+[ 102.0 min] chat L=None traj=725 gen_tokens=424904 rows=633105 [([700, 500], 4.84)] 9.9s
+[ 102.2 min] code L=32768 traj=728 gen_tokens=426295 rows=635350 [([481], 5.67), ([600, 73], 5.39), ([237], 5.47)] 13.9s
+[ 102.4 min] pg19 L=32768 traj=731 gen_tokens=427402 rows=637339 [([485], 5.66), ([137], 5.7), ([485], 5.52)] 13.3s
+[ 102.6 min] chat L=None traj=732 gen_tokens=428541 rows=638661 [([700, 439], 4.84)] 9.8s
+[ 102.9 min] wiki L=65536 traj=735 gen_tokens=429858 rows=640842 [([370], 6.2), ([422], 5.99), ([422, 103], 5.99)] 16.6s
+[ 103.1 min] govreport L=8192 traj=737 gen_tokens=430673 rows=642231 [([180], 5.56), ([402, 233], 5.13)] 10.0s
+[ 103.2 min] chat L=None traj=738 gen_tokens=431873 rows=643578 [([700, 500], 4.84)] 9.9s
+[ 103.7 min] code L=131072 traj=741 gen_tokens=433673 rows=646229 [([600], 6.92), ([600], 6.82), ([600], 6.82)] 30.0s
+[ 103.9 min] arxiv L=16384 traj=743 gen_tokens=434722 rows=647847 [([589, 196], 5.36), ([264], 5.41)] 10.7s
+[ 104.1 min] chat L=None traj=744 gen_tokens=435922 rows=649169 [([700, 500], 4.84)] 10.1s
+[ 104.3 min] code L=16384 traj=746 gen_tokens=437524 rows=651358 [([800], 5.32), ([595, 207], 5.37)] 13.7s
+[ 104.5 min] pg19 L=2048 traj=748 gen_tokens=439026 rows=653437 [([500, 450], 4.89), ([552], 4.86)] 11.9s
+[ 104.6 min] chat L=None traj=749 gen_tokens=439923 rows=654414 [([421, 476], 5.01)] 8.5s
+[ 105.1 min] code L=131072 traj=752 gen_tokens=441686 rows=657085 [([427, 90], 7.04), ([800], 6.83), ([446], 6.86)] 29.5s
+[ 105.4 min] arxiv L=32768 traj=755 gen_tokens=442978 rows=659217 [([414], 5.54), ([388], 5.56), ([490], 5.47)] 13.4s
+[ 105.5 min] chat L=None traj=756 gen_tokens=443799 rows=660173 [([321, 500], 5.14)] 8.2s
+[ 106.0 min] pg19 L=131072 traj=759 gen_tokens=445472 rows=662681 [([384], 7.0), ([489], 6.95), ([800], 6.85)] 29.0s
+[ 106.2 min] pg19 L=32768 traj=762 gen_tokens=447090 rows=665180 [([600], 5.48), ([113, 305], 6.13), ([600], 5.38)] 15.9s
+[ 106.4 min] chat L=None traj=763 gen_tokens=448290 rows=666532 [([700, 500], 4.97)] 11.2s
+[ 106.8 min] govreport L=65536 traj=766 gen_tokens=450773 rows=669958 [([600], 5.95), ([742, 158], 5.95), ([600, 383], 5.88)] 23.7s
+[ 107.0 min] pg19 L=8192 traj=768 gen_tokens=451977 rows=671759 [([600], 5.04), ([604], 4.99)] 12.1s
+[ 107.2 min] chat L=None traj=769 gen_tokens=452360 rows=673233 [([181, 202], 5.34)] 7.1s
+[ 107.7 min] govreport L=131072 traj=772 gen_tokens=454328 rows=676058 [([700], 6.91), ([600, 145], 6.83), ([523], 6.89)] 31.4s
+[ 107.9 min] arxiv L=8192 traj=774 gen_tokens=455718 rows=678027 [([426], 5.14), ([514, 450], 5.09)] 11.8s
+[ 108.0 min] chat L=None traj=775 gen_tokens=455779 rows=678221 [([14, 47], 8.76)] 4.6s
+[ 108.1 min] pg19 L=2048 traj=777 gen_tokens=456518 rows=679576 [([217, 151], 5.17), ([371], 4.97)] 8.2s
+[ 108.3 min] code L=16384 traj=779 gen_tokens=457445 rows=681111 [([350], 5.39), ([350, 227], 5.25)] 10.2s
+[ 108.4 min] chat L=None traj=780 gen_tokens=458645 rows=682492 [([700, 500], 4.84)] 10.1s
+[ 108.6 min] wiki L=8192 traj=782 gen_tokens=459791 rows=684221 [([146], 5.78), ([600, 400], 4.96)] 10.6s
+[ 108.8 min] pg19 L=2048 traj=784 gen_tokens=461095 rows=686114 [([470, 364], 5.0), ([470], 4.9)] 11.2s
+[ 109.0 min] chat L=None traj=785 gen_tokens=462295 rows=687482 [([700, 500], 4.84)] 10.1s
+[ 109.2 min] wiki L=65536 traj=788 gen_tokens=463475 rows=689570 [([600], 5.94), ([113, 98], 6.65), ([369], 6.1)] 16.0s
+[ 109.4 min] pg19 L=8192 traj=790 gen_tokens=464925 rows=691593 [([500], 5.05), ([500, 450], 4.95)] 12.3s
+[ 109.6 min] chat L=None traj=791 gen_tokens=466125 rows=692977 [([700, 500], 4.84)] 10.3s
+[ 109.8 min] pg19 L=8192 traj=793 gen_tokens=467143 rows=694555 [([509], 5.08), ([509], 4.98)] 10.3s
+[ 110.1 min] code L=32768 traj=796 gen_tokens=469033 rows=697295 [([490], 5.57), ([700], 5.4), ([700], 5.4)] 16.9s
+[ 110.2 min] chat L=None traj=797 gen_tokens=469867 rows=698263 [([373, 461], 5.04)] 8.2s
+[ 110.4 min] govreport L=8192 traj=799 gen_tokens=471214 rows=700214 [([600, 346], 5.04), ([401], 5.14)] 11.8s
+[ 110.8 min] code L=131072 traj=802 gen_tokens=472357 rows=702245 [([600], 6.92), ([171], 7.05), ([372], 7.04)] 26.6s
+[ 111.0 min] chat L=None traj=803 gen_tokens=472936 rows=703084 [([218, 361], 5.13)] 7.3s
+[ 111.2 min] arxiv L=4096 traj=805 gen_tokens=474568 rows=705295 [([600], 4.93), ([731, 301], 4.89)] 12.9s
+[ 111.5 min] wiki L=65536 traj=808 gen_tokens=476060 rows=707637 [([447], 5.99), ([700, 118], 5.87), ([227], 6.22)] 17.6s
+[ 111.6 min] chat L=None traj=809 gen_tokens=476857 rows=708524 [([527, 270], 4.87)] 8.1s
+[ 111.9 min] pg19 L=32768 traj=812 gen_tokens=478456 rows=711012 [([312, 87], 5.7), ([600], 5.39), ([600], 5.4)] 15.0s
+[ 112.2 min] govreport L=65536 traj=815 gen_tokens=480038 rows=713548 [([187], 6.28), ([345], 5.98), ([600, 450], 5.86)] 18.2s
+[ 112.3 min] chat L=None traj=816 gen_tokens=480649 rows=714280 [([360, 251], 5.01)] 7.1s
+[ 112.6 min] govreport L=65536 traj=819 gen_tokens=482495 rows=717067 [([176, 74], 6.16), ([600, 450], 5.88), ([457, 89], 5.97)] 19.8s
+[ 112.8 min] arxiv L=8192 traj=821 gen_tokens=483423 rows=718545 [([464], 5.05), ([464], 4.94)] 10.0s
+[ 112.9 min] chat L=None traj=822 gen_tokens=484331 rows=719575 [([700, 208], 4.84)] 8.9s
+[ 113.2 min] arxiv L=65536 traj=825 gen_tokens=485564 rows=721715 [([428], 6.05), ([155], 6.08), ([250, 400], 6.02)] 16.7s
+[ 113.6 min] wiki L=65536 traj=828 gen_tokens=487782 rows=724788 [([600], 5.95), ([663, 292], 5.95), ([663], 5.95)] 22.5s
+[ 113.8 min] chat L=None traj=829 gen_tokens=488982 rows=726076 [([700, 500], 4.84)] 10.6s
+[ 114.1 min] code L=65536 traj=832 gen_tokens=490465 rows=728532 [([700], 5.94), ([298], 5.99), ([374, 111], 6.03)] 18.7s
+[ 114.3 min] govreport L=32768 traj=835 gen_tokens=491826 rows=730800 [([700], 5.47), ([372, 82], 5.58), ([207], 5.44)] 14.3s
+[ 114.4 min] chat L=None traj=836 gen_tokens=492492 rows=731740 [([436, 230], 5.02)] 8.4s
+[ 115.0 min] pg19 L=131072 traj=839 gen_tokens=494539 rows=734653 [([441], 7.09), ([317, 380], 6.91), ([509, 400], 6.89)] 31.9s
+[ 115.3 min] pg19 L=32768 traj=842 gen_tokens=496400 rows=737441 [([190], 5.73), ([592, 319], 5.39), ([435, 325], 5.57)] 16.7s
+[ 115.4 min] chat L=None traj=843 gen_tokens=497330 rows=738457 [([498, 432], 4.99)] 8.9s
+[ 115.6 min] code L=2048 traj=845 gen_tokens=498202 rows=739993 [([152, 101], 5.36), ([464, 155], 4.8)] 9.2s
+[ 115.8 min] govreport L=8192 traj=847 gen_tokens=499522 rows=741986 [([470, 450], 5.17), ([192, 208], 4.95)] 11.4s
+[ 115.9 min] chat L=None traj=848 gen_tokens=500099 rows=743473 [([259, 318], 5.21)] 7.8s
+[ 116.0 min] arxiv L=8192 traj=850 gen_tokens=500977 rows=744901 [([656], 5.03), ([222], 4.99)] 9.2s
+[ 116.2 min] code L=4096 traj=852 gen_tokens=501541 rows=746057 [([7], 17.93), ([557], 4.88)] 7.7s
+[ 116.3 min] chat L=None traj=853 gen_tokens=501735 rows=746463 [([111, 83], 5.26)] 5.4s
+[ 116.5 min] code L=65536 traj=856 gen_tokens=502966 rows=748580 [([233], 6.27), ([454], 6.0), ([544], 5.87)] 16.4s
+[ 116.7 min] govreport L=4096 traj=858 gen_tokens=503947 rows=750230 [([185, 102], 5.42), ([600, 94], 4.86)] 10.5s
+[ 116.9 min] chat L=None traj=859 gen_tokens=504813 rows=751229 [([366, 500], 4.92)] 8.5s
+[ 117.3 min] arxiv L=131072 traj=862 gen_tokens=506432 rows=753708 [([522, 117], 7.05), ([435], 7.06), ([303, 242], 6.87)] 28.9s
+[ 117.6 min] govreport L=32768 traj=865 gen_tokens=508100 rows=756245 [([281, 119], 5.72), ([462], 5.43), ([356, 450], 5.58)] 16.7s
+[ 117.7 min] chat L=None traj=866 gen_tokens=508778 rows=757033 [([286, 392], 4.96)] 7.5s
+[ 118.0 min] pg19 L=32768 traj=869 gen_tokens=510335 rows=759506 [([369, 314], 5.76), ([259, 261], 5.68), ([354], 5.61)] 15.2s
+[ 118.2 min] arxiv L=32768 traj=872 gen_tokens=511558 rows=761729 [([190, 84], 5.73), ([600], 5.39), ([155, 194], 5.58)] 13.7s
+[ 118.4 min] chat L=None traj=873 gen_tokens=512693 rows=762953 [([635, 500], 4.89)] 10.0s
+[ 118.7 min] pg19 L=65536 traj=876 gen_tokens=514261 rows=765410 [([434], 6.18), ([319], 5.9), ([600, 215], 5.87)] 18.0s
+[ 119.2 min] pg19 L=131072 traj=879 gen_tokens=516322 rows=768370 [([649], 6.98), ([534, 278], 6.95), ([600], 6.82)] 31.7s
+[ 119.4 min] chat L=None traj=880 gen_tokens=517198 rows=769497 [([644, 232], 4.94)] 8.7s
+[ 119.9 min] pg19 L=131072 traj=883 gen_tokens=518859 rows=772012 [([607], 6.96), ([316, 192], 6.94), ([546], 7.03)] 29.3s
+[ 120.0 min] pg19 L=16384 traj=885 gen_tokens=519731 rows=773440 [([500], 5.34), ([372], 5.41)] 9.6s
+[ 120.1 min] chat L=None traj=886 gen_tokens=519944 rows=773856 [([95, 118], 5.33)] 5.4s
+[ 120.6 min] pg19 L=131072 traj=889 gen_tokens=521934 rows=776726 [([259, 440], 7.42), ([411], 6.96), ([700, 180], 6.88)] 31.6s
+[ 120.9 min] govreport L=65536 traj=892 gen_tokens=522562 rows=778321 [([178], 6.62), ([344], 6.02), ([106], 6.23)] 12.6s
+[ 121.0 min] chat L=None traj=893 gen_tokens=523204 rows=779650 [([289, 353], 5.2)] 7.8s
+[ 121.3 min] pg19 L=32768 traj=896 gen_tokens=524892 rows=782239 [([600], 5.48), ([394, 300], 5.48), ([394], 5.48)] 16.4s
+[ 121.6 min] arxiv L=65536 traj=899 gen_tokens=526801 rows=785061 [([600], 5.94), ([417, 400], 6.06), ([492], 5.9)] 20.1s
+[ 121.8 min] chat L=None traj=900 gen_tokens=528001 rows=786375 [([700, 500], 4.84)] 10.0s
+[ 122.1 min] wiki L=32768 traj=903 gen_tokens=530154 rows=789401 [([435, 400], 5.68), ([600], 5.39), ([458, 260], 5.47)] 18.9s
+[ 122.3 min] pg19 L=8192 traj=905 gen_tokens=531261 rows=791137 [([279], 5.29), ([600, 228], 4.95)] 10.6s
+[ 122.4 min] chat L=None traj=906 gen_tokens=532461 rows=792423 [([700, 500], 4.84)] 10.0s
+[ 122.6 min] govreport L=8192 traj=908 gen_tokens=533405 rows=793953 [([189], 5.29), ([508, 247], 4.99)] 9.6s
+[ 122.9 min] wiki L=65536 traj=911 gen_tokens=534522 rows=795950 [([89], 6.89), ([161, 67], 6.42), ([800], 5.85)] 15.7s
+[ 123.0 min] chat L=None traj=912 gen_tokens=535700 rows=797306 [([700, 478], 4.84)] 10.2s
+[ 123.4 min] arxiv L=131072 traj=915 gen_tokens=536722 rows=799158 [([287], 7.06), ([202], 7.03), ([533], 6.97)] 24.8s
+[ 123.7 min] pg19 L=65536 traj=918 gen_tokens=538064 rows=801348 [([348], 6.09), ([500], 5.88), ([165, 329], 6.29)] 16.9s
+[ 123.9 min] chat L=None traj=919 gen_tokens=538813 rows=802451 [([378, 371], 4.98)] 8.3s
+[ 124.0 min] arxiv L=16384 traj=921 gen_tokens=539278 rows=803574 [([282], 5.52), ([183], 5.49)] 7.8s
+[ 124.2 min] govreport L=8192 traj=923 gen_tokens=540340 rows=805204 [([313, 399], 5.23), ([350], 4.98)] 11.0s
+[ 124.3 min] chat L=None traj=924 gen_tokens=541130 rows=806076 [([445, 345], 5.0)] 8.4s
+[ 124.6 min] pg19 L=32768 traj=927 gen_tokens=542846 rows=808641 [([314, 300], 5.66), ([400], 5.4), ([702], 5.4)] 15.6s
+[ 124.9 min] wiki L=65536 traj=930 gen_tokens=544036 rows=810735 [([600], 5.95), ([115, 127], 6.54), ([348], 5.95)] 17.0s
+[ 125.0 min] chat L=None traj=931 gen_tokens=544837 rows=811922 [([441, 360], 4.96)] 8.7s
+[ 125.2 min] pg19 L=4096 traj=933 gen_tokens=545602 rows=813256 [([284, 196], 5.09), ([285], 4.9)] 8.8s
+[ 125.5 min] pg19 L=65536 traj=936 gen_tokens=547281 rows=815817 [([600], 5.95), ([520, 98], 5.96), ([339, 122], 6.1)] 19.0s
+[ 125.6 min] chat L=None traj=937 gen_tokens=548481 rows=817208 [([700, 500], 4.84)] 10.1s
+[ 125.8 min] arxiv L=4096 traj=939 gen_tokens=549588 rows=818911 [([507], 5.0), ([600], 4.85)] 10.0s
+[ 126.0 min] wiki L=4096 traj=941 gen_tokens=550444 rows=820382 [([378], 5.06), ([138, 340], 5.07)] 9.0s
+[ 126.1 min] chat L=None traj=942 gen_tokens=551206 rows=821229 [([498, 264], 5.0)] 7.9s
+[ 126.6 min] arxiv L=131072 traj=945 gen_tokens=552753 rows=823652 [([516, 450], 7.13), ([365], 6.91), ([127, 89], 6.91)] 28.2s
+[ 126.7 min] pg19 L=16384 traj=947 gen_tokens=553531 rows=825014 [([132], 6.1), ([484, 162], 5.38)] 9.7s
+[ 126.8 min] chat L=None traj=948 gen_tokens=554049 rows=826136 [([127, 391], 5.18)] 7.1s
+[ 127.2 min] code L=32768 traj=951 gen_tokens=556049 rows=829003 [([600], 5.6), ([600], 5.39), ([800], 5.4)] 20.2s
+[ 127.3 min] code L=16384 traj=953 gen_tokens=556817 rows=830350 [([443], 5.41), ([325], 5.42)] 9.3s
+[ 127.5 min] chat L=None traj=954 gen_tokens=557660 rows=831451 [([343, 500], 5.04)] 8.8s
+[ 127.7 min] pg19 L=32768 traj=957 gen_tokens=558734 rows=833371 [([427], 5.57), ([249], 5.55), ([398], 5.42)] 12.1s
+[ 128.3 min] code L=131072 traj=960 gen_tokens=560988 rows=836537 [([600, 181], 6.92), ([600], 6.82), ([455, 418], 6.96)] 34.6s
+[ 128.4 min] chat L=None traj=961 gen_tokens=561933 rows=837631 [([445, 500], 4.91)] 8.8s
+[ 128.8 min] code L=65536 traj=964 gen_tokens=564092 rows=840718 [([712, 328], 5.99), ([223, 96], 5.89), ([800], 5.85)] 21.8s
+[ 129.0 min] arxiv L=32768 traj=967 gen_tokens=565570 rows=843117 [([547], 5.62), ([586], 5.46), ([225, 120], 5.78)] 14.7s
+[ 129.2 min] chat L=None traj=968 gen_tokens=566396 rows=844077 [([413, 413], 4.93)] 8.9s
+[ 129.7 min] arxiv L=131072 traj=971 gen_tokens=568454 rows=847065 [([544, 450], 6.93), ([244], 7.16), ([370, 450], 7.08)] 31.8s
+[ 130.0 min] wiki L=65536 traj=974 gen_tokens=570307 rows=849837 [([440, 400], 6.1), ([505], 5.96), ([162, 346], 6.4)] 19.8s
+[ 130.2 min] chat L=None traj=975 gen_tokens=570952 rows=850575 [([419, 226], 5.02)] 7.3s
+[ 130.5 min] pg19 L=65536 traj=978 gen_tokens=573284 rows=853788 [([583, 362], 6.03), ([519], 5.96), ([583, 285], 5.95)] 23.0s
+[ 131.1 min] code L=131072 traj=981 gen_tokens=575061 rows=856562 [([278], 7.28), ([254, 195], 6.87), ([600, 450], 6.82)] 30.3s
+[ 131.2 min] chat L=None traj=982 gen_tokens=576261 rows=857954 [([700, 500], 4.84)] 10.0s
+[ 131.7 min] pg19 L=131072 traj=985 gen_tokens=577786 rows=860356 [([295], 7.26), ([436, 194], 7.04), ([600], 6.85)] 28.7s
+[ 131.9 min] code L=2048 traj=987 gen_tokens=578879 rows=862076 [([185, 450], 5.24), ([458], 4.86)] 10.2s
+[ 132.0 min] chat L=None traj=988 gen_tokens=580079 rows=863465 [([700, 500], 4.86)] 10.2s
+[ 132.3 min] code L=65536 traj=991 gen_tokens=581191 rows=865531 [([165, 84], 6.56), ([430], 5.89), ([433], 6.06)] 15.5s
+[ 132.5 min] code L=8192 traj=993 gen_tokens=582001 rows=866909 [([600], 5.03), ([210], 5.27)] 12.2s
+[ 132.7 min] chat L=None traj=994 gen_tokens=583172 rows=868212 [([671, 500], 4.85)] 10.0s
+[ 132.9 min] govreport L=32768 traj=997 gen_tokens=584776 rows=870688 [([600, 400], 5.49), ([391], 5.53), ([213], 5.7)] 15.2s
+[ 133.1 min] arxiv L=16384 traj=999 gen_tokens=586201 rows=872739 [([600, 140], 5.34), ([685], 5.29)] 12.9s
+[ 133.3 min] chat L=None traj=1000 gen_tokens=587207 rows=873826 [([595, 411], 4.95)] 9.2s
+[ 133.8 min] code L=131072 traj=1003 gen_tokens=588818 rows=876360 [([198], 7.46), ([192, 355], 6.82), ([466, 400], 7.03)] 29.0s
+[ 134.0 min] arxiv L=8192 traj=1005 gen_tokens=589945 rows=878073 [([554], 5.09), ([173, 400], 5.03)] 10.3s
+[ 134.1 min] chat L=None traj=1006 gen_tokens=590947 rows=879202 [([502, 500], 4.96)] 9.1s
+[ 134.2 min] code L=16384 traj=1008 gen_tokens=591522 rows=880346 [([398], 5.39), ([177], 5.68)] 8.3s
+[ 134.4 min] pg19 L=8192 traj=1010 gen_tokens=592344 rows=881802 [([345], 5.17), ([293, 184], 5.14)] 9.1s
+[ 134.5 min] chat L=None traj=1011 gen_tokens=593121 rows=882818 [([277, 500], 5.14)] 8.0s
+[ 134.7 min] govreport L=8192 traj=1013 gen_tokens=594229 rows=884551 [([508], 5.09), ([600], 4.95)] 10.7s
+[ 134.9 min] wiki L=8192 traj=1015 gen_tokens=595480 rows=886390 [([205, 124], 5.27), ([472, 450], 5.04)] 11.6s
+[ 135.1 min] chat L=None traj=1016 gen_tokens=596580 rows=887604 [([600, 500], 4.91)] 10.5s
+[ 135.2 min] govreport L=16384 traj=1018 gen_tokens=597186 rows=888808 [([166], 5.86), ([440], 5.34)] 9.0s
+[ 135.4 min] govreport L=8192 traj=1020 gen_tokens=598058 rows=890344 [([464, 103], 5.06), ([188, 117], 5.05)] 9.7s
+[ 135.5 min] chat L=None traj=1021 gen_tokens=598813 rows=891281 [([467, 288], 5.01)] 8.3s
+[ 135.7 min] pg19 L=2048 traj=1023 gen_tokens=599844 rows=892886 [([593], 5.0), ([210, 228], 5.12)] 10.2s
+[ 136.0 min] code L=2048 traj=1025 gen_tokens=601023 rows=894680 [([600], 4.87), ([418, 161], 4.96)] 21.0s
+[ 136.1 min] chat L=None traj=1026 gen_tokens=601086 rows=894816 [([32, 31], 6.19)] 4.8s
+[ 136.3 min] govreport L=8192 traj=1028 gen_tokens=602452 rows=896757 [([505, 386], 5.12), ([475], 5.0)] 11.9s
+[ 136.4 min] wiki L=2048 traj=1030 gen_tokens=602960 rows=897934 [([375], 5.04), ([133], 5.19)] 7.1s
+[ 136.5 min] chat L=None traj=1031 gen_tokens=603077 rows=898240 [([41, 76], 6.74)] 5.1s
+[ 137.1 min] code L=131072 traj=1034 gen_tokens=605162 rows=901225 [([600, 85], 6.95), ([800], 6.85), ([600], 6.85)] 32.5s
+[ 137.2 min] arxiv L=8192 traj=1036 gen_tokens=606128 rows=902789 [([366], 5.12), ([600], 4.96)] 9.9s
+[ 137.4 min] chat L=None traj=1037 gen_tokens=607328 rows=904068 [([700, 500], 4.83)] 10.4s
+[ 137.7 min] pg19 L=32768 traj=1040 gen_tokens=609106 rows=906708 [([609], 5.66), ([381], 5.44), ([585, 203], 5.46)] 18.2s
+[ 137.9 min] code L=4096 traj=1042 gen_tokens=610606 rows=908843 [([142, 400], 5.26), ([600, 358], 4.85)] 12.2s
+[ 138.0 min] chat L=None traj=1043 gen_tokens=610960 rows=909312 [([53, 301], 6.63)] 6.3s
+[ 138.3 min] arxiv L=32768 traj=1046 gen_tokens=612397 rows=911660 [([342], 5.7), ([656, 94], 5.39), ([345], 5.48)] 14.3s
+[ 138.4 min] arxiv L=16384 traj=1048 gen_tokens=613525 rows=913354 [([488, 450], 5.44), ([190], 5.3)] 11.2s
+[ 138.6 min] chat L=None traj=1049 gen_tokens=614676 rows=914679 [([651, 500], 4.89)] 10.0s
+[ 138.8 min] pg19 L=16384 traj=1051 gen_tokens=615801 rows=916431 [([268], 5.52), ([643, 214], 5.36)] 11.2s
+[ 138.9 min] wiki L=4096 traj=1053 gen_tokens=616323 rows=917568 [([360], 5.09), ([87, 75], 5.35)] 7.4s
+[ 139.1 min] chat L=None traj=1054 gen_tokens=617450 rows=918837 [([700, 427], 4.84)] 9.7s
+[ 139.6 min] arxiv L=131072 traj=1057 gen_tokens=619601 rows=921907 [([600, 221], 6.92), ([451], 7.02), ([429, 450], 6.9)] 33.5s
+[ 140.0 min] wiki L=65536 traj=1060 gen_tokens=621437 rows=924611 [([600], 5.93), ([464, 240], 5.85), ([363, 169], 5.94)] 19.5s
+[ 140.1 min] chat L=None traj=1061 gen_tokens=622637 rows=925988 [([700, 500], 4.85)] 10.3s
+done: 1061 trajectories, 622637 generated tokens, 925988 rows, 140.2 min

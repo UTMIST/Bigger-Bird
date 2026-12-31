@@ -1,0 +1,78 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "draft": [],
+ "adaptive": [
+  {
+   "fp8": false,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 2,
+   "d_max": 15,
+   "fixed_graph_ms": 2.6755,
+   "fixed_wall_ms": 2.7311,
+   "adaptive_wall_ms": 2.76,
+   "overhead_ms": 0.0289
+  },
+  {
+   "fp8": false,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 4,
+   "d_max": 15,
+   "fixed_graph_ms": 5.1808,
+   "fixed_wall_ms": 5.2262,
+   "adaptive_wall_ms": 5.3516,
+   "overhead_ms": 0.1254
+  },
+  {
+   "fp8": false,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 6,
+   "d_max": 15,
+   "fixed_graph_ms": 7.6942,
+   "fixed_wall_ms": 7.7413,
+   "adaptive_wall_ms": 7.9695,
+   "overhead_ms": 0.2282
+  },
+  {
+   "fp8": false,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 8,
+   "d_max": 15,
+   "fixed_graph_ms": 10.2109,
+   "fixed_wall_ms": 10.2235,
+   "adaptive_wall_ms": 10.5811,
+   "overhead_ms": 0.3576
+  },
+  {
+   "fp8": false,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 12,
+   "d_max": 15,
+   "fixed_graph_ms": 19.5504,
+   "fixed_wall_ms": 15.2937,
+   "adaptive_wall_ms": 16.1701,
+   "overhead_ms": 0.8764
+  },
+  {
+   "fp8": false,
+   "window": 1024,
+   "k": 8,
+   "T": 15,
+   "D": 15,
+   "d_max": 15,
+   "fixed_graph_ms": 20.4376,
+   "fixed_wall_ms": 20.4294,
+   "adaptive_wall_ms": 22.4053,
+   "overhead_ms": 1.9759
+  }
+ ]
+}

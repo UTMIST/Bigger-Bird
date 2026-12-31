@@ -1,0 +1,137 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 1980 MHz, 700.00 W
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:14<1:12:16, 14.96s/it]Loading weights:  14%|█▎        | 40/291 [00:16<01:18,  3.20it/s] Loading weights:  15%|█▍        | 43/291 [00:17<01:14,  3.33it/s]Loading weights:  15%|█▌        | 45/291 [00:17<01:10,  3.48it/s]Loading weights:  17%|█▋        | 49/291 [00:19<01:12,  3.32it/s]Loading weights:  17%|█▋        | 50/291 [00:19<01:13,  3.27it/s]Loading weights:  20%|█▉        | 58/291 [00:21<01:04,  3.60it/s]Loading weights:  22%|██▏       | 65/291 [00:21<00:42,  5.34it/s]Loading weights:  23%|██▎       | 68/291 [00:23<01:00,  3.71it/s]Loading weights:  26%|██▌       | 76/291 [00:27<01:14,  2.88it/s]Loading weights:  29%|██▉       | 85/291 [00:27<00:49,  4.19it/s]Loading weights:  31%|███▏      | 91/291 [00:28<00:37,  5.38it/s]Loading weights:  32%|███▏      | 93/291 [00:28<00:35,  5.50it/s]Loading weights:  33%|███▎      | 95/291 [00:33<01:40,  1.95it/s]Loading weights:  35%|███▌      | 103/291 [00:36<01:20,  2.34it/s]Loading weights:  36%|███▌      | 104/291 [00:36<01:21,  2.29it/s]Loading weights:  36%|███▌      | 105/291 [00:37<01:22,  2.24it/s]Loading weights:  38%|███▊      | 112/291 [00:38<00:51,  3.45it/s]Loading weights:  39%|███▉      | 113/291 [00:38<00:49,  3.63it/s]Loading weights:  41%|████      | 118/291 [00:38<00:34,  4.99it/s]Loading weights:  42%|████▏     | 121/291 [00:39<00:43,  3.92it/s]Loading weights:  42%|████▏     | 122/291 [00:40<00:46,  3.66it/s]Loading weights:  45%|████▍     | 130/291 [00:46<01:31,  1.76it/s]Loading weights:  45%|████▌     | 132/291 [00:46<01:17,  2.06it/s]Loading weights:  48%|████▊     | 139/291 [00:47<00:42,  3.58it/s]Loading weights:  48%|████▊     | 141/291 [00:50<01:17,  1.93it/s]Loading weights:  51%|█████     | 148/291 [00:51<00:47,  3.00it/s]Loading weights:  53%|█████▎    | 154/291 [00:51<00:33,  4.06it/s]Loading weights:  54%|█████▍    | 157/291 [00:53<00:38,  3.46it/s]Loading weights:  54%|█████▍    | 158/291 [00:53<00:36,  3.64it/s]Loading weights:  56%|█████▋    | 164/291 [00:53<00:21,  5.95it/s]Loading weights:  57%|█████▋    | 166/291 [00:55<00:35,  3.50it/s]Loading weights:  58%|█████▊    | 168/291 [00:55<00:29,  4.15it/s]Loading weights:  60%|██████    | 175/291 [00:56<00:26,  4.38it/s]Loading weights:  61%|██████    | 177/291 [00:57<00:23,  4.89it/s]Loading weights:  63%|██████▎   | 184/291 [01:01<00:43,  2.44it/s]Loading weights:  64%|██████▎   | 185/291 [01:01<00:41,  2.57it/s]Loading weights:  66%|██████▋   | 193/291 [01:02<00:23,  4.22it/s]Loading weights:  67%|██████▋   | 194/291 [01:05<00:41,  2.32it/s]Loading weights:  69%|██████▉   | 202/291 [01:05<00:24,  3.69it/s]Loading weights:  70%|███████   | 204/291 [01:06<00:25,  3.39it/s]Loading weights:  73%|███████▎  | 211/291 [01:08<00:21,  3.65it/s]Loading weights:  73%|███████▎  | 213/291 [01:08<00:18,  4.11it/s]Loading weights:  75%|███████▍  | 217/291 [01:08<00:13,  5.52it/s]Loading weights:  76%|███████▌  | 220/291 [01:10<00:19,  3.69it/s]Loading weights:  76%|███████▋  | 222/291 [01:10<00:18,  3.77it/s]Loading weights:  79%|███████▊  | 229/291 [01:14<00:22,  2.73it/s]Loading weights:  82%|████████▏ | 238/291 [01:18<00:22,  2.36it/s]Loading weights:  84%|████████▍ | 244/291 [01:19<00:15,  2.96it/s]Loading weights:  84%|████████▍ | 245/291 [01:19<00:14,  3.10it/s]Loading weights:  85%|████████▍ | 247/291 [01:21<00:19,  2.26it/s]Loading weights:  85%|████████▌ | 248/291 [01:22<00:19,  2.18it/s]Loading weights:  86%|████████▌ | 249/291 [01:23<00:22,  1.87it/s]Loading weights:  88%|████████▊ | 256/291 [01:24<00:10,  3.40it/s]Loading weights:  88%|████████▊ | 257/291 [01:24<00:11,  3.04it/s]Loading weights:  91%|█████████ | 265/291 [01:26<00:06,  3.91it/s]Loading weights:  92%|█████████▏| 267/291 [01:26<00:05,  4.31it/s]Loading weights:  94%|█████████▍| 274/291 [01:28<00:03,  4.46it/s]Loading weights:  95%|█████████▍| 276/291 [01:28<00:03,  4.77it/s]Loading weights:  97%|█████████▋| 283/291 [01:31<00:02,  2.95it/s]Loading weights:  98%|█████████▊| 285/291 [01:32<00:01,  3.18it/s]Loading weights: 100%|██████████| 291/291 [01:32<00:00,  3.16it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[pg190 n=1048096] prefill=84.0s index_evict=5.65s plain=23.35 ms/tok over 173
+  fixed_256               10.90 ms/tok (3.73x stock) tpv=4.35 tokens=173 match=True windows=[4.35]
+  fixed_1024              10.89 ms/tok (3.73x stock) tpv=4.35 tokens=173 match=True windows=[4.35]
+  ext_k4_D8_T12_l3_256     9.13 ms/tok (4.45x stock) tpv=3.35 tokens=173 match=True windows=[3.35]
+  ext_k4_D8_T12_l3_1024    9.11 ms/tok (4.46x stock) tpv=3.35 tokens=173 match=True windows=[3.35]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 30.237, 'ext_round_torch': 30.266, 'ext_tree': 1.584, 'ext_verify': 28.31, 'ext_advance': 0.303, 'ext_book_fused': 0.014, 'ext_book_torch': 0.675}
+  ext_k8_D6_T15_l0_256     8.87 ms/tok (4.58x stock) tpv=3.41 tokens=173 match=True windows=[3.41]
+  ext_k8_D6_T15_l0_1024    8.84 ms/tok (4.59x stock) tpv=3.41 tokens=173 match=True windows=[3.41]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 29.964, 'ext_round_torch': 29.832, 'ext_tree': 1.152, 'ext_verify': 28.313, 'ext_advance': 0.302, 'ext_book_fused': 0.013, 'ext_book_torch': 0.611}
+  parts {'plain': 23.303, 'draft': 4.634, 'verify13': 26.619, 'draft_hier4': 4.82, 'round_tree_12_4_4_3': 46.735}
+
+[arxiv1 n=1048025] prefill=81.0s index_evict=5.86s plain=23.54 ms/tok over 366
+  fixed_256               11.45 ms/tok (3.54x stock) tpv=4.18 tokens=256 match=True windows=[4.18]
+  fixed_1024              10.99 ms/tok (3.69x stock) tpv=4.35 tokens=366 match=True windows=[4.18, 4.83]
+  ext_k4_D8_T12_l3_256     8.63 ms/tok (4.71x stock) tpv=3.56 tokens=256 match=True windows=[3.56]
+  ext_k4_D8_T12_l3_1024    8.41 ms/tok (4.83x stock) tpv=3.67 tokens=366 match=True windows=[3.56, 3.96]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 29.991, 'ext_round_torch': 30.353, 'ext_tree': 1.577, 'ext_verify': 28.387, 'ext_advance': 0.303, 'ext_book_fused': 0.014, 'ext_book_torch': 0.679}
+  ext_k8_D6_T15_l0_256     8.28 ms/tok (4.90x stock) tpv=3.70 tokens=256 match=True windows=[3.7]
+  ext_k8_D6_T15_l0_1024    8.04 ms/tok (5.05x stock) tpv=3.78 tokens=366 match=True windows=[3.7, 4.0]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 29.675, 'ext_round_torch': 30.176, 'ext_tree': 1.208, 'ext_verify': 28.497, 'ext_advance': 0.301, 'ext_book_fused': 0.014, 'ext_book_torch': 0.608}
+  parts {'plain': 23.424, 'draft': 4.646, 'verify13': 25.806, 'draft_hier4': 4.839, 'round_tree_12_4_4_3': 46.827}
+
+[govreport2 n=1048030] prefill=82.9s index_evict=5.64s plain=23.48 ms/tok over 388
+  fixed_256                9.39 ms/tok (4.32x stock) tpv=5.06 tokens=256 match=True windows=[5.06]
+  fixed_1024               9.47 ms/tok (4.29x stock) tpv=4.97 tokens=388 match=True windows=[5.06, 4.81]
+  ext_k4_D8_T12_l3_256     7.27 ms/tok (5.58x stock) tpv=4.23 tokens=256 match=True windows=[4.23]
+  ext_k4_D8_T12_l3_1024    7.42 ms/tok (5.47x stock) tpv=4.14 tokens=388 match=True windows=[4.23, 3.97]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 30.05, 'ext_round_torch': 30.293, 'ext_tree': 1.571, 'ext_verify': 28.465, 'ext_advance': 0.306, 'ext_book_fused': 0.015, 'ext_book_torch': 0.682}
+  ext_k8_D6_T15_l0_256     7.40 ms/tok (5.48x stock) tpv=4.08 tokens=256 match=True windows=[4.08]
+  ext_k8_D6_T15_l0_1024    7.34 ms/tok (5.53x stock) tpv=4.14 tokens=388 match=True windows=[4.08, 4.26]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 30.02, 'ext_round_torch': 29.848, 'ext_tree': 1.177, 'ext_verify': 28.537, 'ext_advance': 0.305, 'ext_book_fused': 0.014, 'ext_book_torch': 0.608}
+  parts {'plain': 23.345, 'draft': 4.65, 'verify13': 26.499, 'draft_hier4': 4.866, 'round_tree_12_4_4_3': 46.963}
+
+[wiki3 n=1048035] prefill=72.9s index_evict=5.64s plain=23.59 ms/tok over 1024
+  fixed_256               12.40 ms/tok (3.27x stock) tpv=3.85 tokens=256 match=True windows=[3.85]
+  fixed_1024               5.89 ms/tok (6.90x stock) tpv=8.06 tokens=1024 match=True windows=[3.85, 12.33, 13.0, 13.0]
+  ext_k4_D8_T12_l3_256     9.34 ms/tok (4.35x stock) tpv=3.29 tokens=256 match=True windows=[3.29]
+  ext_k4_D8_T12_l3_1024    5.17 ms/tok (7.85x stock) tpv=5.96 tokens=1024 match=True windows=[3.29, 7.85, 8.4, 8.32]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 30.141, 'ext_round_torch': 30.428, 'ext_tree': 1.578, 'ext_verify': 28.589, 'ext_advance': 0.305, 'ext_book_fused': 0.014, 'ext_book_torch': 0.67}
+  ext_k8_D6_T15_l0_256     9.34 ms/tok (4.34x stock) tpv=3.25 tokens=256 match=True windows=[3.25]
+  ext_k8_D6_T15_l0_1024    5.66 ms/tok (7.17x stock) tpv=5.37 tokens=1024 match=True windows=[3.25, 6.62, 7.0, 7.0]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 29.834, 'ext_round_torch': 30.238, 'ext_tree': 1.203, 'ext_verify': 28.561, 'ext_advance': 0.306, 'ext_book_fused': 0.013, 'ext_book_torch': 0.611}
+  parts {'plain': 23.484, 'draft': 4.643, 'verify13': 26.516, 'draft_hier4': 4.863, 'round_tree_12_4_4_3': 46.922}
+
+[code4 n=1048072] prefill=86.9s index_evict=5.84s plain=23.51 ms/tok over 1024
+  fixed_256               10.15 ms/tok (4.00x stock) tpv=4.86 tokens=256 match=True windows=[4.85]
+  fixed_1024               6.05 ms/tok (6.71x stock) tpv=7.84 tokens=1024 match=True windows=[4.85, 7.91, 11.77, 11.27]
+  ext_k4_D8_T12_l3_256    10.50 ms/tok (3.87x stock) tpv=2.98 tokens=256 match=True windows=[2.98]
+  ext_k4_D8_T12_l3_1024    7.29 ms/tok (5.57x stock) tpv=4.24 tokens=1024 match=True windows=[2.98, 4.15, 5.43, 5.51]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 29.894, 'ext_round_torch': 30.594, 'ext_tree': 1.593, 'ext_verify': 28.342, 'ext_advance': 0.297, 'ext_book_fused': 0.013, 'ext_book_torch': 0.676}
+  ext_k8_D6_T15_l0_256    11.57 ms/tok (3.51x stock) tpv=2.65 tokens=256 match=True windows=[2.65]
+  ext_k8_D6_T15_l0_1024    8.31 ms/tok (4.89x stock) tpv=3.66 tokens=1024 match=True windows=[2.65, 3.64, 4.52, 4.58]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 29.792, 'ext_round_torch': 29.831, 'ext_tree': 1.169, 'ext_verify': 28.552, 'ext_advance': 0.3, 'ext_book_fused': 0.013, 'ext_book_torch': 0.597}
+  parts {'plain': 23.339, 'draft': 4.66, 'verify13': 26.262, 'draft_hier4': 4.834, 'round_tree_12_4_4_3': 47.016}
+
+[pg195 n=1048030] prefill=80.3s index_evict=5.64s plain=23.43 ms/tok over 411
+  fixed_256               11.25 ms/tok (3.61x stock) tpv=4.25 tokens=256 match=True windows=[4.25]
+  fixed_1024              11.02 ms/tok (3.68x stock) tpv=4.31 tokens=411 match=True windows=[4.25, 4.43]
+  ext_k4_D8_T12_l3_256     7.98 ms/tok (5.09x stock) tpv=3.84 tokens=256 match=True windows=[3.84]
+  ext_k4_D8_T12_l3_1024    8.20 ms/tok (4.95x stock) tpv=3.75 tokens=411 match=True windows=[3.84, 3.6]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 30.182, 'ext_round_torch': 30.357, 'ext_tree': 1.58, 'ext_verify': 28.099, 'ext_advance': 0.302, 'ext_book_fused': 0.014, 'ext_book_torch': 0.679}
+  ext_k8_D6_T15_l0_256     7.54 ms/tok (5.39x stock) tpv=4.02 tokens=256 match=True windows=[4.02]
+  ext_k8_D6_T15_l0_1024    7.73 ms/tok (5.25x stock) tpv=3.92 tokens=411 match=True windows=[4.02, 3.78]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 29.558, 'ext_round_torch': 29.611, 'ext_tree': 1.169, 'ext_verify': 28.632, 'ext_advance': 0.302, 'ext_book_fused': 0.013, 'ext_book_torch': 0.599}
+  parts {'plain': 23.421, 'draft': 4.629, 'verify13': 26.181, 'draft_hier4': 4.86, 'round_tree_12_4_4_3': 46.819}
+
+[niahdoc0 n=1044471] prefill=72.3s index_evict=5.62s plain=23.34 ms/tok over 255
+  fixed_256                8.49 ms/tok (4.78x stock) tpv=5.54 tokens=255 match=True windows=[5.54]
+  fixed_1024               8.50 ms/tok (4.78x stock) tpv=5.54 tokens=255 match=True windows=[5.54]
+  ext_k4_D8_T12_l3_256     8.94 ms/tok (4.54x stock) tpv=3.41 tokens=255 match=True windows=[3.41]
+  ext_k4_D8_T12_l3_1024    8.96 ms/tok (4.53x stock) tpv=3.41 tokens=255 match=True windows=[3.41]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 30.23, 'ext_round_torch': 30.102, 'ext_tree': 1.603, 'ext_verify': 28.062, 'ext_advance': 0.303, 'ext_book_fused': 0.013, 'ext_book_torch': 0.681}
+  ext_k8_D6_T15_l0_256     8.85 ms/tok (4.59x stock) tpv=3.41 tokens=255 match=True windows=[3.41]
+  ext_k8_D6_T15_l0_1024    8.81 ms/tok (4.61x stock) tpv=3.41 tokens=255 match=True windows=[3.41]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 29.353, 'ext_round_torch': 30.62, 'ext_tree': 1.175, 'ext_verify': 28.459, 'ext_advance': 0.302, 'ext_book_fused': 0.013, 'ext_book_torch': 0.606}
+  parts {'plain': 23.278, 'draft': 4.637, 'verify13': 26.537, 'draft_hier4': 4.844, 'round_tree_12_4_4_3': 46.307}
+  oldbest_ev8192_static_256   8.84 ms/tok (4.59x stock) tpv=5.40 tokens=255 match=True windows=[5.4]
+
+[niahdoc1 n=1045112] prefill=72.0s index_evict=5.62s plain=23.28 ms/tok over 194
+  fixed_256                9.45 ms/tok (4.30x stock) tpv=5.08 tokens=194 match=True windows=[5.08]
+  fixed_1024               9.44 ms/tok (4.30x stock) tpv=5.08 tokens=194 match=True windows=[5.08]
+  ext_k4_D8_T12_l3_256     9.84 ms/tok (4.12x stock) tpv=3.10 tokens=194 match=True windows=[3.1]
+  ext_k4_D8_T12_l3_1024    9.82 ms/tok (4.13x stock) tpv=3.10 tokens=194 match=True windows=[3.1]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 29.604, 'ext_round_torch': 30.303, 'ext_tree': 1.577, 'ext_verify': 28.558, 'ext_advance': 0.297, 'ext_book_fused': 0.013, 'ext_book_torch': 0.672}
+  ext_k8_D6_T15_l0_256     9.71 ms/tok (4.18x stock) tpv=3.08 tokens=194 match=True windows=[3.08]
+  ext_k8_D6_T15_l0_1024    9.76 ms/tok (4.16x stock) tpv=3.08 tokens=194 match=True windows=[3.08]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 29.613, 'ext_round_torch': 29.792, 'ext_tree': 1.161, 'ext_verify': 28.286, 'ext_advance': 0.301, 'ext_book_fused': 0.013, 'ext_book_torch': 0.6}
+  parts {'plain': 23.152, 'draft': 4.65, 'verify13': 26.386, 'draft_hier4': 4.857, 'round_tree_12_4_4_3': 46.57}
+  oldbest_ev8192_static_256  10.14 ms/tok (4.01x stock) tpv=4.69 tokens=194 match=True windows=[4.69]
+
+=== HONEST SUMMARY (fixed config; mean over prompts; total = sum time / sum tokens) ===
+1048576: 8 prompts, plain 23.44 ms/tok, prefill 79.0s, index_evict 5.69s (stock 40.6 ms)
+  prefill cache: 0/8 hits, compute 79.0s + save 28.8s
+  fixed_256    mean  10.43 ms/tok (total  10.45) | 3.89x stock | tpv  4.64 (min 3.85) | match True | per prompt [('pg190', 10.895, 173), ('arxiv1', 11.452, 256), ('govreport2', 9.391, 256), ('wiki3', 12.396, 256), ('code4', 10.154, 256), ('pg195', 11.247, 256), ('niahdoc0', 8.492, 255), ('niahdoc1', 9.445, 194)]
+  fixed_1024   mean   9.03 ms/tok (total   7.91) | 4.50x stock | tpv  5.56 (min 4.31) | match True | per prompt [('pg190', 10.893, 173), ('arxiv1', 10.99, 366), ('govreport2', 9.47, 388), ('wiki3', 5.886, 1024), ('code4', 6.048, 1024), ('pg195', 11.024, 411), ('niahdoc0', 8.503, 255), ('niahdoc1', 9.441, 194)]
+  ext_k4_D8_T12_l3_256 mean   8.95 ms/tok (total   8.92) | 4.53x stock | tpv  3.47 (min 2.98) | match True | per prompt [('pg190', 9.134, 173), ('arxiv1', 8.627, 256), ('govreport2', 7.274, 256), ('wiki3', 9.339, 256), ('code4', 10.497, 256), ('pg195', 7.983, 256), ('niahdoc0', 8.94, 255), ('niahdoc1', 9.844, 194)]
+  ext_k4_D8_T12_l3_1024 mean   8.05 ms/tok (total   7.26) | 5.05x stock | tpv  3.95 (min 3.10) | match True | per prompt [('pg190', 9.107, 173), ('arxiv1', 8.406, 366), ('govreport2', 7.423, 388), ('wiki3', 5.174, 1024), ('code4', 7.287, 1024), ('pg195', 8.196, 411), ('niahdoc0', 8.963, 255), ('niahdoc1', 9.822, 194)]
+  ext_k8_D6_T15_l0_256 mean   8.95 ms/tok (total   8.92) | 4.54x stock | tpv  3.45 (min 2.65) | match True | per prompt [('pg190', 8.875, 173), ('arxiv1', 8.283, 256), ('govreport2', 7.403, 256), ('wiki3', 9.345, 256), ('code4', 11.571, 256), ('pg195', 7.538, 256), ('niahdoc0', 8.847, 255), ('niahdoc1', 9.708, 194)]
+  ext_k8_D6_T15_l0_1024 mean   8.06 ms/tok (total   7.55) | 5.04x stock | tpv  3.85 (min 3.08) | match True | per prompt [('pg190', 8.843, 173), ('arxiv1', 8.038, 366), ('govreport2', 7.34, 388), ('wiki3', 5.664, 1024), ('code4', 8.307, 1024), ('pg195', 7.732, 411), ('niahdoc0', 8.814, 255), ('niahdoc1', 9.761, 194)]
+  niahdoc0 oldbest_ev8192_static_256: 8.84 ms/tok tpv 5.40 match True
+  niahdoc1 oldbest_ev8192_static_256: 10.14 ms/tok tpv 4.69 match True
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:14<1:09:14, 14.33s/it]Loading weights:  11%|█         | 31/291 [00:16<01:40,  2.58it/s] Loading weights:  11%|█▏        | 33/291 [00:17<01:40,  2.57it/s]Loading weights:  14%|█▎        | 40/291 [00:18<01:24,  2.97it/s]Loading weights:  14%|█▍        | 41/291 [00:20<01:44,  2.39it/s]Loading weights:  17%|█▋        | 49/291 [00:21<01:20,  2.99it/s]Loading weights:  17%|█▋        | 50/291 [00:22<01:19,  3.04it/s]Loading weights:  20%|█▉        | 58/291 [00:23<01:00,  3.83it/s]Loading weights:  21%|██        | 60/291 [00:23<00:56,  4.07it/s]Loading weights:  23%|██▎       | 67/291 [00:25<00:50,  4.44it/s]Loading weights:  23%|██▎       | 68/291 [00:25<00:48,  4.57it/s]Loading weights:  26%|██▌       | 76/291 [00:28<01:04,  3.32it/s]Loading weights:  29%|██▉       | 85/291 [00:29<00:45,  4.56it/s]Loading weights:  30%|██▉       | 86/291 [00:29<00:44,  4.61it/s]Loading weights:  31%|███       | 90/291 [00:29<00:33,  5.98it/s]Loading weights:  32%|███▏      | 92/291 [00:30<00:46,  4.31it/s]Loading weights:  32%|███▏      | 94/291 [00:35<02:05,  1.57it/s]Loading weights:  33%|███▎      | 96/291 [00:36<01:47,  1.82it/s]Loading weights:  35%|███▌      | 103/291 [00:38<01:15,  2.50it/s]Loading weights:  36%|███▌      | 104/291 [00:38<01:14,  2.52it/s]Loading weights:  36%|███▌      | 105/291 [00:38<01:17,  2.40it/s]Loading weights:  38%|███▊      | 112/291 [00:40<00:50,  3.57it/s]Loading weights:  39%|███▉      | 114/291 [00:41<00:58,  3.02it/s]Loading weights:  42%|████▏     | 121/291 [00:42<00:41,  4.13it/s]Loading weights:  42%|████▏     | 122/291 [00:42<00:41,  4.03it/s]Loading weights:  42%|████▏     | 123/291 [00:42<00:44,  3.81it/s]Loading weights:  45%|████▍     | 130/291 [00:48<01:25,  1.88it/s]Loading weights:  45%|████▌     | 132/291 [00:48<01:13,  2.17it/s]Loading weights:  48%|████▊     | 139/291 [00:49<00:41,  3.64it/s]Loading weights:  48%|████▊     | 141/291 [00:51<01:08,  2.18it/s]Loading weights:  51%|█████     | 148/291 [00:52<00:46,  3.10it/s]Loading weights:  51%|█████     | 149/291 [00:53<00:49,  2.87it/s]Loading weights:  54%|█████▍    | 157/291 [00:54<00:35,  3.82it/s]Loading weights:  55%|█████▍    | 159/291 [00:55<00:33,  3.95it/s]Loading weights:  57%|█████▋    | 166/291 [00:56<00:30,  4.14it/s]Loading weights:  58%|█████▊    | 169/291 [00:57<00:24,  5.04it/s]Loading weights:  59%|█████▉    | 173/291 [00:57<00:18,  6.52it/s]Loading weights:  60%|██████    | 175/291 [00:58<00:32,  3.62it/s]Loading weights:  63%|██████▎   | 184/291 [01:03<00:45,  2.37it/s]Loading weights:  66%|██████▋   | 193/291 [01:04<00:27,  3.60it/s]Loading weights:  67%|██████▋   | 194/291 [01:07<00:45,  2.15it/s]Loading weights:  69%|██████▉   | 202/291 [01:08<00:27,  3.29it/s]Loading weights:  70%|██████▉   | 203/291 [01:08<00:25,  3.43it/s]Loading weights:  70%|███████   | 204/291 [01:08<00:24,  3.54it/s]Loading weights:  71%|███████▏  | 208/291 [01:09<00:20,  4.11it/s]Loading weights:  73%|███████▎  | 211/291 [01:10<00:20,  3.99it/s]Loading weights:  73%|███████▎  | 212/291 [01:10<00:20,  3.92it/s]Loading weights:  76%|███████▌  | 220/291 [01:12<00:17,  3.96it/s]Loading weights:  76%|███████▌  | 221/291 [01:12<00:16,  4.18it/s]Loading weights:  76%|███████▋  | 222/291 [01:12<00:15,  4.44it/s]Loading weights:  79%|███████▊  | 229/291 [01:16<00:24,  2.53it/s]Loading weights:  82%|████████▏ | 238/291 [01:19<00:18,  2.94it/s]Loading weights:  84%|████████▍ | 244/291 [01:20<00:13,  3.36it/s]Loading weights:  85%|████████▍ | 247/291 [01:22<00:15,  2.87it/s]Loading weights:  85%|████████▌ | 248/291 [01:22<00:14,  2.98it/s]Loading weights:  86%|████████▌ | 249/291 [01:22<00:15,  2.77it/s]Loading weights:  87%|████████▋ | 253/291 [01:23<00:10,  3.58it/s]Loading weights:  88%|████████▊ | 256/291 [01:24<00:10,  3.46it/s]Loading weights:  88%|████████▊ | 257/291 [01:24<00:09,  3.45it/s]Loading weights:  90%|█████████ | 262/291 [01:25<00:05,  5.34it/s]Loading weights:  91%|█████████ | 265/291 [01:26<00:07,  3.42it/s]Loading weights:  94%|█████████▍| 274/291 [01:28<00:03,  4.48it/s]Loading weights:  95%|█████████▍| 275/291 [01:28<00:03,  4.54it/s]Loading weights:  96%|█████████▌| 280/291 [01:28<00:01,  6.59it/s]Loading weights:  97%|█████████▋| 283/291 [01:32<00:03,  2.61it/s]Loading weights: 100%|██████████| 291/291 [01:32<00:00,  3.16it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[pg190 n=1048096] prefill=9.5s index_evict=6.14s plain=23.35 ms/tok over 173
+  fixed_256               10.91 ms/tok (3.72x stock) tpv=4.35 tokens=173 match=True windows=[4.35]
+  ext_k4_D8_T12_l3_256     9.10 ms/tok (4.46x stock) tpv=3.35 tokens=173 match=True windows=[3.35]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 29.837, 'ext_round_torch': 30.215, 'ext_tree': 1.574, 'ext_verify': 27.989, 'ext_advance': 0.299, 'ext_book_fused': 0.014, 'ext_book_torch': 0.676}
+  ext_k8_D6_T15_l0_256     8.86 ms/tok (4.58x stock) tpv=3.41 tokens=173 match=True windows=[3.41]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 29.302, 'ext_round_torch': 29.713, 'ext_tree': 1.196, 'ext_verify': 28.65, 'ext_advance': 0.3, 'ext_book_fused': 0.013, 'ext_book_torch': 0.599}
+  parts {'plain': 23.268, 'draft': 4.637, 'verify13': 25.944, 'draft_hier4': 4.816, 'round_tree_12_4_4_3': 46.81}
+
+[niahdoc0 n=1044471] prefill=8.8s index_evict=5.66s plain=23.36 ms/tok over 255
+  fixed_256                8.66 ms/tok (4.69x stock) tpv=5.43 tokens=255 match=True windows=[5.43]
+  ext_k4_D8_T12_l3_256     8.93 ms/tok (4.55x stock) tpv=3.41 tokens=255 match=True windows=[3.41]
+  ext parts ext_k4_D8_T12_l3 {'ext_round_fused': 29.632, 'ext_round_torch': 30.216, 'ext_tree': 1.588, 'ext_verify': 28.121, 'ext_advance': 0.298, 'ext_book_fused': 0.013, 'ext_book_torch': 0.664}
+  ext_k8_D6_T15_l0_256     8.85 ms/tok (4.59x stock) tpv=3.41 tokens=255 match=True windows=[3.41]
+  ext parts ext_k8_D6_T15_l0 {'ext_round_fused': 29.546, 'ext_round_torch': 29.746, 'ext_tree': 1.155, 'ext_verify': 28.524, 'ext_advance': 0.297, 'ext_book_fused': 0.013, 'ext_book_torch': 0.597}
+  parts {'plain': 23.256, 'draft': 4.646, 'verify13': 26.389, 'draft_hier4': 4.887, 'round_tree_12_4_4_3': 46.631}
+  oldbest_ev8192_static_256   8.82 ms/tok (4.61x stock) tpv=5.42 tokens=255 match=True windows=[5.42]
+
+=== HONEST SUMMARY (fixed config; mean over prompts; total = sum time / sum tokens) ===
+1048576: 2 prompts, plain 23.36 ms/tok, prefill 9.2s, index_evict 5.90s (stock 40.6 ms)
+  prefill cache: 2/2 hits, reload 9.2s
+  fixed_256    mean   9.78 ms/tok (total   9.57) | 4.15x stock | tpv  4.89 (min 4.35) | match True | per prompt [('pg190', 10.907, 173), ('niahdoc0', 8.662, 255)]
+  ext_k4_D8_T12_l3_256 mean   9.01 ms/tok (total   9.00) | 4.50x stock | tpv  3.38 (min 3.35) | match True | per prompt [('pg190', 9.098, 173), ('niahdoc0', 8.93, 255)]
+  ext_k8_D6_T15_l0_256 mean   8.86 ms/tok (total   8.86) | 4.58x stock | tpv  3.41 (min 3.41) | match True | per prompt [('pg190', 8.862, 173), ('niahdoc0', 8.853, 255)]
+  niahdoc0 oldbest_ev8192_static_256: 8.82 ms/tok tpv 5.42 match True

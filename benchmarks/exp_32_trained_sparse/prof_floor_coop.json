@@ -1,0 +1,504 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "frac": 0.15625,
+ "lengths": {
+  "8192": {
+   "tokens": 8765,
+   "fp8_weight_gb": 8.036,
+   "weight_floor_ms_at_3.0TBps": 2.679,
+   "duo_direct": {
+    "kernel_ms": 6.02,
+    "groups_ms": {
+     "other": 2.769,
+     "gemm": 2.027,
+     "attention": 0.845,
+     "kv_write": 0.206,
+     "norm_rope": 0.174
+    },
+    "launches_per_step": 545,
+    "top": [
+     {
+      "name": "_fused_lin_kernel",
+      "ms": 2.2765,
+      "calls": 97
+     },
+     {
+      "name": "_fused_gate_up_silu_kernel",
+      "ms": 1.598,
+      "calls": 32
+     },
+     {
+      "name": "void (anonymous namespace)::stream_coop_kernel<128, 3, false, false>(__half const*, unsigned char const*, __half const*,",
+      "ms": 0.8448,
+      "calls": 32
+     },
+     {
+      "name": "sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cubla",
+      "ms": 0.4288,
+      "calls": 64
+     },
+     {
+      "name": "_quant_write_kernel",
+      "ms": 0.2058,
+      "calls": 32
+     },
+     {
+      "name": "void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal",
+      "ms": 0.1621,
+      "calls": 20
+     },
+     {
+      "name": "_rms",
+      "ms": 0.1228,
+      "calls": 65
+     },
+     {
+      "name": "void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,",
+      "ms": 0.092,
+      "calls": 20
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::nati",
+      "ms": 0.0678,
+      "calls": 64
+     },
+     {
+      "name": "void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int",
+      "ms": 0.0548,
+      "calls": 20
+     },
+     {
+      "name": "_rope_inplace_kernel",
+      "ms": 0.0476,
+      "calls": 32
+     },
+     {
+      "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l",
+      "ms": 0.0381,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::Half>, std::array<char*, 1ul> >(int, at::",
+      "ms": 0.0344,
+      "calls": 32
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>",
+      "ms": 0.0256,
+      "calls": 20
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int,",
+      "ms": 0.0039,
+      "calls": 3
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(int, at::n",
+      "ms": 0.0027,
+      "calls": 2
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_inte",
+      "ms": 0.0023,
+      "calls": 2
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, 2, 2, -2>(at::cuda::det",
+      "ms": 0.0022,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<long, long, unsigned int, 1, 1, -2>(at::cuda::detail::Tens",
+      "ms": 0.0021,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::sin_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::op",
+      "ms": 0.0017,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::cos_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::op",
+      "ms": 0.0017,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, f",
+      "ms": 0.0015,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace)::OpaqueTyp",
+      "ms": 0.0015,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<4u>",
+      "ms": 0.0012,
+      "calls": 1
+     }
+    ],
+    "graph_ms": 6.187,
+    "gap_ms": 0.167
+   },
+   "dense_direct": {
+    "kernel_ms": 4.995,
+    "groups_ms": {
+     "other": 2.996,
+     "gemm": 1.62,
+     "kv_write": 0.206,
+     "norm_rope": 0.174
+    },
+    "launches_per_step": 369,
+    "top": [
+     {
+      "name": "_fused_lin_kernel",
+      "ms": 2.2968,
+      "calls": 97
+     },
+     {
+      "name": "_fused_gate_up_silu_kernel",
+      "ms": 1.6202,
+      "calls": 32
+     },
+     {
+      "name": "void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal",
+      "ms": 0.409,
+      "calls": 32
+     },
+     {
+      "name": "_quant_write_kernel",
+      "ms": 0.2056,
+      "calls": 32
+     },
+     {
+      "name": "void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,",
+      "ms": 0.1473,
+      "calls": 32
+     },
+     {
+      "name": "_rms",
+      "ms": 0.123,
+      "calls": 65
+     },
+     {
+      "name": "void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int",
+      "ms": 0.0866,
+      "calls": 32
+     },
+     {
+      "name": "_rope_inplace_kernel",
+      "ms": 0.0471,
+      "calls": 32
+     },
+     {
+      "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l",
+      "ms": 0.0388,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int,",
+      "ms": 0.0038,
+      "calls": 3
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(int, at::n",
+      "ms": 0.0028,
+      "calls": 2
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_inte",
+      "ms": 0.0024,
+      "calls": 2
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<long, long, unsigned int, 1, 1, -2>(at::cuda::detail::Tens",
+      "ms": 0.0022,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, 2, 2, -2>(at::cuda::det",
+      "ms": 0.0021,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::cos_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::op",
+      "ms": 0.0017,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::sin_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::op",
+      "ms": 0.0017,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, f",
+      "ms": 0.0016,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace)::OpaqueTyp",
+      "ms": 0.0015,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<4u>",
+      "ms": 0.0012,
+      "calls": 1
+     }
+    ],
+    "graph_ms": 4.951,
+    "gap_ms": -0.044
+   }
+  },
+  "131072": {
+   "tokens": 136764,
+   "fp8_weight_gb": 8.036,
+   "weight_floor_ms_at_3.0TBps": 2.679,
+   "duo_direct": {
+    "kernel_ms": 6.955,
+    "groups_ms": {
+     "other": 3.517,
+     "gemm": 2.137,
+     "attention": 0.901,
+     "kv_write": 0.218,
+     "norm_rope": 0.181
+    },
+    "launches_per_step": 545,
+    "top": [
+     {
+      "name": "_fused_lin_kernel",
+      "ms": 2.3975,
+      "calls": 97
+     },
+     {
+      "name": "_fused_gate_up_silu_kernel",
+      "ms": 1.702,
+      "calls": 32
+     },
+     {
+      "name": "void (anonymous namespace)::stream_coop_kernel<128, 3, false, false>(__half const*, unsigned char const*, __half const*,",
+      "ms": 0.901,
+      "calls": 32
+     },
+     {
+      "name": "void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal",
+      "ms": 0.6468,
+      "calls": 20
+     },
+     {
+      "name": "sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cubla",
+      "ms": 0.4352,
+      "calls": 64
+     },
+     {
+      "name": "void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,",
+      "ms": 0.2289,
+      "calls": 20
+     },
+     {
+      "name": "_quant_write_kernel",
+      "ms": 0.2179,
+      "calls": 32
+     },
+     {
+      "name": "_rms",
+      "ms": 0.127,
+      "calls": 65
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::nati",
+      "ms": 0.0681,
+      "calls": 64
+     },
+     {
+      "name": "void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int",
+      "ms": 0.0567,
+      "calls": 20
+     },
+     {
+      "name": "_rope_inplace_kernel",
+      "ms": 0.049,
+      "calls": 32
+     },
+     {
+      "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l",
+      "ms": 0.0393,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::Half>, std::array<char*, 1ul> >(int, at::",
+      "ms": 0.0354,
+      "calls": 32
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>",
+      "ms": 0.0268,
+      "calls": 20
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int,",
+      "ms": 0.0041,
+      "calls": 3
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(int, at::n",
+      "ms": 0.0028,
+      "calls": 2
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::cos_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::op",
+      "ms": 0.0026,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::sin_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::op",
+      "ms": 0.0026,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_inte",
+      "ms": 0.0025,
+      "calls": 2
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, 2, 2, -2>(at::cuda::det",
+      "ms": 0.0023,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<long, long, unsigned int, 1, 1, -2>(at::cuda::detail::Tens",
+      "ms": 0.002,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, f",
+      "ms": 0.0015,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace)::OpaqueTyp",
+      "ms": 0.0015,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<4u>",
+      "ms": 0.0013,
+      "calls": 1
+     }
+    ],
+    "graph_ms": 6.801,
+    "gap_ms": -0.154
+   },
+   "dense_direct": {
+    "kernel_ms": 6.928,
+    "groups_ms": {
+     "other": 4.928,
+     "gemm": 1.61,
+     "kv_write": 0.213,
+     "norm_rope": 0.177
+    },
+    "launches_per_step": 369,
+    "top": [
+     {
+      "name": "_fused_lin_kernel",
+      "ms": 2.2961,
+      "calls": 97
+     },
+     {
+      "name": "void (anonymous namespace)::read_kernel<128, 4, 32, 3, 1, 1, 3, false, false>(__half const*, unsigned char const*, __hal",
+      "ms": 2.2579,
+      "calls": 32
+     },
+     {
+      "name": "_fused_gate_up_silu_kernel",
+      "ms": 1.6099,
+      "calls": 32
+     },
+     {
+      "name": "void (anonymous namespace)::merge_out_kernel<c10::BFloat16, 128>(float const*, float const*, float const*, float const*,",
+      "ms": 0.2306,
+      "calls": 32
+     },
+     {
+      "name": "_quant_write_kernel",
+      "ms": 0.2134,
+      "calls": 32
+     },
+     {
+      "name": "_rms",
+      "ms": 0.124,
+      "calls": 65
+     },
+     {
+      "name": "void (anonymous namespace)::prep_q_kernel<c10::BFloat16, 128>(c10::BFloat16 const*, float const*, __half*, int, int, int",
+      "ms": 0.0875,
+      "calls": 32
+     },
+     {
+      "name": "_rope_inplace_kernel",
+      "ms": 0.0479,
+      "calls": 32
+     },
+     {
+      "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, l",
+      "ms": 0.0383,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int,",
+      "ms": 0.0041,
+      "calls": 3
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(int, at::n",
+      "ms": 0.0027,
+      "calls": 2
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::sin_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::op",
+      "ms": 0.0026,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::cos_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::op",
+      "ms": 0.0025,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_inte",
+      "ms": 0.0023,
+      "calls": 2
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, 2, 2, -2>(at::cuda::det",
+      "ms": 0.0022,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<long, long, unsigned int, 1, 1, -2>(at::cuda::detail::Tens",
+      "ms": 0.002,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, f",
+      "ms": 0.0015,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace)::OpaqueTyp",
+      "ms": 0.0015,
+      "calls": 1
+     },
+     {
+      "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<4u>",
+      "ms": 0.0012,
+      "calls": 1
+     }
+    ],
+    "graph_ms": 6.825,
+    "gap_ms": -0.103
+   }
+  }
+ }
+}

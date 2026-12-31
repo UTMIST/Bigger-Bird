@@ -1,0 +1,86 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 1980 MHz, 700.00 W
+................................................                         [100%]
+=================================== FAILURES ===================================
+________ test_gated_suffix_multi_turn_after_a_stop_inside_a_round_cuda _________
+tests/test_exp31_suffix_lookup.py:321: in test_gated_suffix_multi_turn_after_a_stop_inside_a_round_cuda
+    pytest.fail("no EOS inside a round")
+E   Failed: no EOS inside a round
+=============================== warnings summary ===============================
+tests/test_exp31_suffix_lookup.py::test_prep_kernel_matches_reference_cuda[0]
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_exp31_suffix_lookup.py::test_gated_suffix_multi_turn_after_a_stop_inside_a_round_cuda
+1 failed, 119 passed, 1 warning in 325.30s (0:05:25)
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 18 deselected, 1 warning in 23.41s
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_exp31_suffix_lookup.py::test_gated_suffix_multi_turn_after_a_stop_inside_a_round_cuda
+1 failed, 6 passed, 97 deselected, 1 warning in 35.77s
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[pg190 n=130576] prefill=13.4s index_evict=0.46s plain=7.46 ms/tok over 1024
+  best plain (cuda/v8) 6.75 ms/tok over 1024 match_wg2_plain=False
+[arxiv1 n=130526] prefill=12.6s index_evict=0.39s plain=7.46 ms/tok over 334
+  best plain (cuda/v8) 6.75 ms/tok over 263 match_wg2_plain=False
+[govreport2 n=130586] prefill=12.6s index_evict=0.39s plain=7.46 ms/tok over 96
+  best plain (cuda/v8) 6.74 ms/tok over 129 match_wg2_plain=False
+[wiki3 n=130519] prefill=12.6s index_evict=0.39s plain=7.47 ms/tok over 419
+  best plain (cuda/v8) 6.78 ms/tok over 411 match_wg2_plain=False
+[code4 n=130526] prefill=12.6s index_evict=0.39s plain=7.46 ms/tok over 1024
+  best plain (cuda/v8) 6.75 ms/tok over 1024 match_wg2_plain=False
+[pg195 n=130531] prefill=12.6s index_evict=0.39s plain=7.46 ms/tok over 1024
+  best plain (cuda/v8) 6.77 ms/tok over 567 match_wg2_plain=False
+[ood_pg190 n=130532] prefill=12.6s index_evict=0.39s plain=7.46 ms/tok over 1024
+  best plain (cuda/v8) 6.75 ms/tok over 1024 match_wg2_plain=False
+[ood_arxiv1 n=130526] prefill=12.6s index_evict=0.39s plain=7.45 ms/tok over 609
+  best plain (cuda/v8) 6.75 ms/tok over 846 match_wg2_plain=False
+[ood_govreport2 n=130524] prefill=12.6s index_evict=0.39s plain=7.45 ms/tok over 613
+  best plain (cuda/v8) 6.75 ms/tok over 593 match_wg2_plain=False
+[ood_wiki3 n=130526] prefill=12.6s index_evict=0.39s plain=7.45 ms/tok over 282
+  best plain (cuda/v8) 6.74 ms/tok over 312 match_wg2_plain=False
+[ood_code4 n=130531] prefill=12.6s index_evict=0.39s plain=7.47 ms/tok over 1024
+  best plain (cuda/v8) 6.78 ms/tok over 343 match_wg2_plain=False
+[ood_pg195 n=130521] prefill=12.6s index_evict=0.39s plain=7.47 ms/tok over 177
+  best plain (cuda/v8) 6.78 ms/tok over 149 match_wg2_plain=False
+[niahdoc0 n=130854] prefill=12.7s index_evict=0.39s plain=7.46 ms/tok over 184
+  best plain (cuda/v8) 6.76 ms/tok over 126 match_wg2_plain=False
+[niahdoc1 n=130774] prefill=12.6s index_evict=0.39s plain=7.45 ms/tok over 146
+  best plain (cuda/v8) 6.76 ms/tok over 174 match_wg2_plain=False
+[pg190 n=523742] prefill=38.8s index_evict=1.45s plain=14.22 ms/tok over 579
+  best plain (cuda/v8) 11.81 ms/tok over 491 match_wg2_plain=False
+[arxiv1 n=523787] prefill=38.7s index_evict=1.45s plain=14.25 ms/tok over 244
+  best plain (cuda/v8) 11.97 ms/tok over 242 match_wg2_plain=False
+[govreport2 n=523738] prefill=38.7s index_evict=1.45s plain=14.18 ms/tok over 1024
+  best plain (cuda/v8) 11.77 ms/tok over 820 match_wg2_plain=False
+[wiki3 n=523742] prefill=38.6s index_evict=1.45s plain=14.25 ms/tok over 1024
+  best plain (cuda/v8) 11.81 ms/tok over 1024 match_wg2_plain=False
+[code4 n=523747] prefill=38.7s index_evict=1.45s plain=14.24 ms/tok over 1024
+  best plain (cuda/v8) 11.90 ms/tok over 1024 match_wg2_plain=False
+[pg195 n=523795] prefill=37.9s index_evict=1.45s plain=14.30 ms/tok over 1024
+  best plain (cuda/v8) 11.96 ms/tok over 1024 match_wg2_plain=False
+[ood_pg190 n=523742] prefill=37.8s index_evict=1.45s plain=14.24 ms/tok over 671
+  best plain (cuda/v8) 11.81 ms/tok over 1024 match_wg2_plain=False
+[ood_arxiv1 n=523740] prefill=37.2s index_evict=1.45s plain=14.25 ms/tok over 1024
+  best plain (cuda/v8) 11.81 ms/tok over 1024 match_wg2_plain=True
+[ood_govreport2 n=523742] prefill=38.3s index_evict=1.45s plain=14.24 ms/tok over 340
+  best plain (cuda/v8) 11.81 ms/tok over 260 match_wg2_plain=False
+[ood_wiki3 n=523747] prefill=37.3s index_evict=1.45s plain=14.24 ms/tok over 663
+  best plain (cuda/v8) 11.90 ms/tok over 742 match_wg2_plain=False
+[ood_code4 n=523737] prefill=36.1s index_evict=1.45s plain=14.23 ms/tok over 119
+  best plain (cuda/v8) 11.91 ms/tok over 119 match_wg2_plain=False
+[ood_pg195 n=523748] prefill=38.1s index_evict=1.45s plain=14.19 ms/tok over 1024
+  best plain (cuda/v8) 11.75 ms/tok over 1024 match_wg2_plain=False
+[niahdoc0 n=522531] prefill=38.6s index_evict=1.45s plain=14.28 ms/tok over 152
+  best plain (cuda/v8) 11.94 ms/tok over 231 match_wg2_plain=False
+[niahdoc1 n=522008] prefill=36.1s index_evict=1.45s plain=14.25 ms/tok over 161
+  best plain (cuda/v8) 11.79 ms/tok over 143 match_wg2_plain=False
+=== HONEST SUMMARY (fixed config; mean over prompts; total = sum time / sum tokens) ===
+131072: 14 prompts, plain 7.46 ms/tok, prefill 12.7s, index_evict 0.40s (stock 11.7 ms)
+  best plain (cuda/v8): mean 6.76 ms/tok over 14 prompts, same text as the wg2 plain on 0
+524288: 14 prompts, plain 14.24 ms/tok, prefill 37.9s, index_evict 1.45s (stock 23.8 ms)
+  best plain (cuda/v8): mean 11.85 ms/tok over 14 prompts, same text as the wg2 plain on 1

@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/prof_draft.py", line 50, in <module>
+    main()
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/prof_draft.py", line 14, in main
+    from experiments.exp_21_kascade.common import load_model
+  File "/scratch/dwjj/bbdev/experiments/exp_21_kascade/common.py", line 29, in <module>
+    from modal_rd.niah import MODEL_PATH  # noqa: E402  ($SCRATCH/models/<BB_MODEL checkpoint>)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/bbdev/modal_rd/niah.py", line 16, in <module>
+    from eval.lra_llama.lra_llama_dataset import _ids_to_text
+  File "/scratch/dwjj/bbdev/eval/lra_llama/lra_llama_dataset.py", line 29, in <module>
+    from eval.lra.lra_dataset import _LISTOPS_TOKENS
+  File "/scratch/dwjj/bbdev/eval/lra/lra_dataset.py", line 25, in <module>
+    from datasets import Dataset, load_dataset
+  File "/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/datasets/__init__.py", line 17, in <module>
+    from .arrow_dataset import Column, Dataset
+  File "/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 59, in <module>
+    import pyarrow as pa
+ModuleNotFoundError: No module named 'pyarrow'
+EXIT 0

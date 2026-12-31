@@ -1,0 +1,107 @@
+{
+ "fast": "1",
+ "wg_read_v2": "<scratch>/wgv2dev/repo/experiments/exp_31_fast_spec/wg_read_v2.py",
+ "rows": [
+  {
+   "prompt": "pg190",
+   "n": 1048096,
+   "prefill_cache": {
+    "key": "1e318a7fead38532c06cc083c177d72e76f033b0",
+    "hit": true,
+    "load_s": 10.526539639104158
+   },
+   "prefill_s": 10.5,
+   "L0": 1048096,
+   "capacity": 1049250,
+   "tree": {
+    "T": 16,
+    "npath": 6,
+    "L0_mod_64": 32
+   },
+   "reads_bit_identical": true,
+   "graph_ms": {
+    "verify_paths_taps NEW": [
+     27.444,
+     27.587,
+     27.657
+    ],
+    "verify_paths_taps OLD": [
+     28.891,
+     29.059,
+     28.887
+    ],
+    "verify_chain16": [
+     27.966,
+     27.854,
+     27.665
+    ],
+    "reads32_paths NEW": [
+     23.919,
+     24.075,
+     24.179
+    ],
+    "reads32_paths OLD": [
+     25.099,
+     25.086,
+     25.022
+    ],
+    "reads32_chain16": [
+     24.165,
+     24.152,
+     24.165
+    ]
+   }
+  },
+  {
+   "prompt": "pg190",
+   "n": 523742,
+   "prefill_cache": {
+    "key": "10a5a9350ce9884afa84d0a06f170c8629b9beed",
+    "hit": true,
+    "load_s": 5.427188459318131
+   },
+   "prefill_s": 5.4,
+   "L0": 523742,
+   "capacity": 524896,
+   "tree": {
+    "T": 16,
+    "npath": 4,
+    "L0_mod_64": 30
+   },
+   "reads_bit_identical": true,
+   "graph_ms": {
+    "verify_paths_taps NEW": [
+     16.145,
+     16.337,
+     16.343
+    ],
+    "verify_paths_taps OLD": [
+     16.682,
+     16.827,
+     16.812
+    ],
+    "verify_chain16": [
+     16.372,
+     16.183,
+     16.278
+    ],
+    "reads32_paths NEW": [
+     12.871,
+     12.988,
+     12.883
+    ],
+    "reads32_paths OLD": [
+     13.127,
+     13.278,
+     13.177
+    ],
+    "reads32_chain16": [
+     12.474,
+     12.498,
+     12.556
+    ]
+   }
+  }
+ ],
+ "elapsed_s": 272.7
+}

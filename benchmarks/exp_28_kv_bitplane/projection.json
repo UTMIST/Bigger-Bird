@@ -1,0 +1,93 @@
+{
+ "assumptions": {
+  "dense4_ms": 31.1,
+  "landmark4_ms": 2.7,
+  "weights_ms": 4.0,
+  "verify_x": 1.72,
+  "bench": "benchmarks/exp_28_kv_bitplane/bench_3080.json",
+  "e2e": "benchmarks/exp_28_kv_bitplane/e2e.json",
+  "out": "benchmarks/exp_28_kv_bitplane/projection.json"
+ },
+ "bytes_ratio_2_vs_4": 0.5151515151515151,
+ "measured_kernel_ratio_3080_512k": 0.8241632162606342,
+ "kernel_us_3080_512k": {
+  "planes 2-bit (hi, biased K)": 796.1693999999998,
+  "planes 2-bit (hi, plain)": 863.3416499999997,
+  "planes 2-bit (hi, biased KV)": 831.5254499999999,
+  "planes 4-bit (hi + lo)": 1441.10785,
+  "exp23 packed 4-bit": 966.03365,
+  "turbo_decode packed 4-bit": 1136.65535
+ },
+ "landmark_bytes_1m": {
+  "N": 1048576,
+  "scan": 8454144,
+  "always": 549120,
+  "selected": 1081344,
+  "total": 10084608,
+  "dense": 138412032,
+  "reduction": 13.725078059553727
+ },
+ "landmark_2bit_bytes_ratio": 0.9216104384027619,
+ "rows": [
+  {
+   "base": "dense",
+   "model": "bytes-bound",
+   "attn4_ms": 31.1,
+   "attn2_ms": 16.021212121212123,
+   "step4_ms": 35.1,
+   "step2_ms": 20.021212121212123,
+   "dense2_speedup": 1.7531406084455878,
+   "spec_speedup": {
+    "g4 tau 2.64": 0.6726158118569985,
+    "g8 tau 2.84": 0.45748597617019715,
+    "g4 tau 3.00": 0.765390406595895,
+    "g4 tau 5.00": 1.2756506776598246
+   }
+  },
+  {
+   "base": "dense",
+   "model": "3080 measured",
+   "attn4_ms": 31.1,
+   "attn2_ms": 25.631476025705723,
+   "step4_ms": 35.1,
+   "step2_ms": 29.631476025705723,
+   "dense2_speedup": 1.184551183665311,
+   "spec_speedup": {
+    "g4 tau 2.64": 0.5257213128859177,
+    "g8 tau 2.84": 0.3380725418051235,
+    "g4 tau 3.00": 0.5982345974219065,
+    "g4 tau 5.00": 0.997057662369844
+   }
+  },
+  {
+   "base": "landmark",
+   "model": "bytes-bound",
+   "attn4_ms": 2.7,
+   "attn2_ms": 2.4883481836874575,
+   "step4_ms": 6.7,
+   "step2_ms": 6.4883481836874575,
+   "dense2_speedup": 1.0326202926107855,
+   "spec_speedup": {
+    "g4 tau 2.64": 0.5105481935895967,
+    "g8 tau 2.84": 0.3139118435586041,
+    "g4 tau 3.00": 0.5809686340847136,
+    "g4 tau 5.00": 0.9682810568078558
+   }
+  },
+  {
+   "base": "landmark",
+   "model": "3080 measured",
+   "attn4_ms": 2.7,
+   "attn2_ms": 2.623241639778203,
+   "step4_ms": 6.7,
+   "step2_ms": 6.623241639778203,
+   "dense2_speedup": 1.0115892435149576,
+   "spec_speedup": {
+    "g4 tau 2.64": 0.5027080620041539,
+    "g8 tau 2.84": 0.30841520887568696,
+    "g4 tau 3.00": 0.5720471050392095,
+    "g4 tau 5.00": 0.9534118417320159
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+name, clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 1980 MHz, 700.00 W
+=== T. pytest, WG_V2_FAST=1
+=== V. real decoder A/B, 1M + 512K (WG_V2_FAST=1)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/291 [00:00<01:18,  3.69it/s]
+Loading weights:   4%|▍         | 13/291 [00:00<00:06, 40.55it/s]
+Loading weights:   7%|▋         | 19/291 [00:00<00:06, 40.49it/s]
+Loading weights:  10%|▉         | 28/291 [00:00<00:05, 48.46it/s]
+Loading weights:  12%|█▏        | 36/291 [00:00<00:05, 49.70it/s]
+Loading weights:  16%|█▌        | 47/291 [00:00<00:04, 59.92it/s]
+Loading weights:  19%|█▉        | 56/291 [00:01<00:03, 61.11it/s]
+Loading weights:  22%|██▏       | 65/291 [00:01<00:03, 64.14it/s]
+Loading weights:  25%|██▍       | 72/291 [00:01<00:03, 62.65it/s]
+Loading weights:  27%|██▋       | 79/291 [00:01<00:03, 59.12it/s]
+Loading weights:  30%|██▉       | 86/291 [00:01<00:03, 58.44it/s]
+Loading weights:  32%|███▏      | 94/291 [00:07<00:45,  4.29it/s]
+Loading weights:  34%|███▍      | 99/291 [00:07<00:36,  5.28it/s]
+Loading weights:  35%|███▌      | 103/291 [00:09<00:49,  3.84it/s]
+Loading weights:  36%|███▋      | 106/291 [00:09<00:43,  4.26it/s]
+Loading weights:  37%|███▋      | 109/291 [00:10<00:41,  4.43it/s]
+Loading weights:  38%|███▊      | 112/291 [00:12<00:52,  3.44it/s]
+Loading weights:  39%|███▉      | 114/291 [00:12<00:55,  3.20it/s]
+Loading weights:  42%|████▏     | 121/291 [00:14<00:48,  3.50it/s]
+Loading weights:  42%|████▏     | 123/291 [00:14<00:42,  3.98it/s]
+Loading weights:  45%|████▍     | 130/291 [00:20<01:21,  1.96it/s]
+Loading weights:  48%|████▊     | 139/291 [00:20<00:44,  3.41it/s]
+Loading weights:  48%|████▊     | 141/291 [00:23<01:04,  2.31it/s]
+Loading weights:  51%|█████     | 148/291 [00:25<00:49,  2.91it/s]
+Loading weights:  52%|█████▏    | 150/291 [00:25<00:43,  3.27it/s]
+Loading weights:  54%|█████▍    | 157/291 [00:27<00:40,  3.30it/s]
+Loading weights:  57%|█████▋    | 165/291 [00:27<00:23,  5.30it/s]
+Loading weights:  58%|█████▊    | 168/291 [00:29<00:35,  3.42it/s]
+Loading weights:  60%|██████    | 175/291 [00:31<00:32,  3.56it/s]
+Loading weights:  61%|██████    | 177/291 [00:31<00:29,  3.89it/s]
+Loading weights:  63%|██████▎   | 184/291 [00:37<00:51,  2.07it/s]
+Loading weights:  64%|██████▎   | 185/291 [00:37<00:48,  2.17it/s]
+Loading weights:  66%|██████▋   | 193/291 [00:38<00:26,  3.75it/s]
+Loading weights:  67%|██████▋   | 195/291 [00:40<00:41,  2.34it/s]
+Loading weights:  69%|██████▉   | 202/291 [00:43<00:33,  2.67it/s]
+Loading weights:  73%|███████▎  | 211/291 [00:44<00:24,  3.26it/s]
+Loading weights:  73%|███████▎  | 212/291 [00:45<00:23,  3.41it/s]
+Loading weights:  73%|███████▎  | 213/291 [00:45<00:21,  3.60it/s]
+Loading weights:  76%|███████▌  | 220/291 [00:47<00:20,  3.46it/s]
+Loading weights:  76%|███████▌  | 221/291 [00:47<00:19,  3.63it/s]
+Loading weights:  79%|███████▊  | 229/291 [00:51<00:23,  2.62it/s]
+Loading weights:  82%|████████▏ | 238/291 [00:54<00:20,  2.65it/s]
+Loading weights:  84%|████████▍ | 244/291 [00:55<00:15,  3.06it/s]
+Loading weights:  85%|████████▍ | 247/291 [00:57<00:16,  2.59it/s]
+Loading weights:  86%|████████▌ | 249/291 [00:59<00:19,  2.18it/s]
+Loading weights:  88%|████████▊ | 256/291 [01:00<00:10,  3.33it/s]
+Loading weights:  88%|████████▊ | 257/291 [01:00<00:10,  3.25it/s]
+Loading weights:  89%|████████▊ | 258/291 [01:00<00:09,  3.39it/s]
+Loading weights:  90%|█████████ | 262/291 [01:00<00:05,  5.06it/s]
+Loading weights:  91%|█████████ | 265/291 [01:03<00:08,  2.90it/s]
+Loading weights:  92%|█████████▏| 267/291 [01:03<00:07,  3.36it/s]
+Loading weights:  94%|█████████▍| 274/291 [01:05<00:04,  3.72it/s]
+Loading weights:  95%|█████████▍| 276/291 [01:05<00:03,  4.26it/s]
+Loading weights:  97%|█████████▋| 283/291 [01:07<00:02,  3.26it/s]
+Loading weights:  98%|█████████▊| 285/291 [01:08<00:01,  3.52it/s]
+Loading weights: 100%|██████████| 291/291 [01:08<00:00,  4.26it/s]
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+== pg190 n=1048096 L0=1048096 cap=1049250 tree={'T': 16, 'npath': 6, 'L0_mod_64': 32} cache={'key': '1e318a7fead38532c06cc083c177d72e76f033b0', 'hit': True, 'load_s': 10.526539639104158}
+  32 real PATHS reads bit-identical new vs old: True
+  verify_paths_taps NEW      [27.444, 27.587, 27.657] ms
+  verify_paths_taps OLD      [28.891, 29.059, 28.887] ms
+  verify_chain16             [27.966, 27.854, 27.665] ms
+  reads32_paths NEW          [23.919, 24.075, 24.179] ms
+  reads32_paths OLD          [25.099, 25.086, 25.022] ms
+  reads32_chain16            [24.165, 24.152, 24.165] ms
+== pg190 n=523742 L0=523742 cap=524896 tree={'T': 16, 'npath': 4, 'L0_mod_64': 30} cache={'key': '10a5a9350ce9884afa84d0a06f170c8629b9beed', 'hit': True, 'load_s': 5.427188459318131}
+  32 real PATHS reads bit-identical new vs old: True
+  verify_paths_taps NEW      [16.145, 16.337, 16.343] ms
+  verify_paths_taps OLD      [16.682, 16.827, 16.812] ms
+  verify_chain16             [16.372, 16.183, 16.278] ms
+  reads32_paths NEW          [12.871, 12.988, 12.883] ms
+  reads32_paths OLD          [13.127, 13.278, 13.177] ms
+  reads32_chain16            [12.474, 12.498, 12.556] ms
+ab rc=0
+=== done

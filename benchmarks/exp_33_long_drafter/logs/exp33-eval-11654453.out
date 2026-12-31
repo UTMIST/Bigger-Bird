@@ -1,0 +1,15 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+>           cos = torch.nn.functional.cosine_similarity(a, b, dim=-1)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           RuntimeError: The size of tensor a (140) must match the size of tensor b (139) at non-singleton dimension 0
+
+tests/test_exp33_taps.py:57: RuntimeError
+=============================== warnings summary ===============================
+tests/test_exp33_taps.py::test_tap_session_matches_plain_step[cuda]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_exp33_taps.py::test_tap_session_matches_plain_step[cuda] - ...
+FAILED tests/test_exp33_taps.py::test_tap_session_matches_plain_step[triton]
+2 failed, 14 passed, 1 warning in 101.06s (0:01:41)

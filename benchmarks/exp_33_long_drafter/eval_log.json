@@ -1,0 +1,1456 @@
+{
+ "args": {
+  "mode": "eval",
+  "part": 0,
+  "nparts": 2,
+  "seed": 3300,
+  "minutes": 95.0,
+  "max_len": null,
+  "read_kernel": "cuda",
+  "no_niah": false,
+  "out": "/scratch/dwjj/results/exp_33/eval"
+ },
+ "docs": [
+  {
+   "source": "pg19",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "pg19:eval:64"
+   ],
+   "prefill_s": 1.0,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 455,
+     "gen": [
+      181
+     ],
+     "plain_ms": 5.8,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.576,
+       "rounds": 33,
+       "emitted": 184,
+       "ms_per_token": 5.319,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.291,
+       "rounds": 55,
+       "emitted": 181,
+       "ms_per_token": 5.647,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 693,
+     "gen": [
+      384
+     ],
+     "plain_ms": 4.89,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 10.0,
+       "rounds": 39,
+       "emitted": 390,
+       "ms_per_token": 2.961,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 5.571,
+       "rounds": 70,
+       "emitted": 390,
+       "ms_per_token": 3.386,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 31.4
+  },
+  {
+   "source": "pg19",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "pg19:eval:16"
+   ],
+   "prefill_s": 0.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 638,
+     "gen": [
+      364
+     ],
+     "plain_ms": 5.08,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.903,
+       "rounds": 62,
+       "emitted": 366,
+       "ms_per_token": 4.963,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.65,
+       "rounds": 100,
+       "emitted": 365,
+       "ms_per_token": 5.102,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 695,
+     "gen": [
+      384
+     ],
+     "plain_ms": 4.89,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 8.34,
+       "rounds": 47,
+       "emitted": 392,
+       "ms_per_token": 3.567,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 4.987,
+       "rounds": 78,
+       "emitted": 389,
+       "ms_per_token": 3.771,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 15.6
+  },
+  {
+   "source": "arxiv",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "arxiv:eval:5543"
+   ],
+   "prefill_s": 0.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 658,
+     "gen": [
+      384
+     ],
+     "plain_ms": 5.03,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 6.433,
+       "rounds": 60,
+       "emitted": 386,
+       "ms_per_token": 4.557,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 4.021,
+       "rounds": 96,
+       "emitted": 386,
+       "ms_per_token": 4.646,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 712,
+     "gen": [
+      384
+     ],
+     "plain_ms": 4.9,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 10.722,
+       "rounds": 36,
+       "emitted": 386,
+       "ms_per_token": 2.734,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 7.529,
+       "rounds": 51,
+       "emitted": 384,
+       "ms_per_token": 2.468,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 14.9
+  },
+  {
+   "source": "govreport",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "govreport:eval:362"
+   ],
+   "prefill_s": 0.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 468,
+     "gen": [
+      194
+     ],
+     "plain_ms": 5.51,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.829,
+       "rounds": 41,
+       "emitted": 198,
+       "ms_per_token": 6.167,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.397,
+       "rounds": 58,
+       "emitted": 197,
+       "ms_per_token": 5.557,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 715,
+     "gen": [
+      384
+     ],
+     "plain_ms": 4.9,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 11.353,
+       "rounds": 34,
+       "emitted": 386,
+       "ms_per_token": 2.582,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 7.241,
+       "rounds": 54,
+       "emitted": 391,
+       "ms_per_token": 2.613,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 12.5
+  },
+  {
+   "source": "wiki",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "wiki:eval:83820",
+    "wiki:eval:21920",
+    "wiki:eval:120340",
+    "wiki:eval:142000",
+    "wiki:eval:137460",
+    "wiki:eval:37120",
+    "wiki:eval:51560",
+    "wiki:eval:137800"
+   ],
+   "prefill_s": 0.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 658,
+     "gen": [
+      384
+     ],
+     "plain_ms": 5.05,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 7.878,
+       "rounds": 49,
+       "emitted": 386,
+       "ms_per_token": 3.724,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 4.873,
+       "rounds": 79,
+       "emitted": 385,
+       "ms_per_token": 3.826,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 712,
+     "gen": [
+      384
+     ],
+     "plain_ms": 4.9,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 11.171,
+       "rounds": 35,
+       "emitted": 391,
+       "ms_per_token": 2.66,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 7.321,
+       "rounds": 53,
+       "emitted": 388,
+       "ms_per_token": 2.566,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 13.8
+  },
+  {
+   "source": "code",
+   "L": 8192,
+   "doc_tokens": 7592,
+   "names": [
+    "code:sympy/multipledispatch/tests/test_core.py",
+    "code:networkx/algorithms/shortest_paths/tests/test_weighted.py"
+   ],
+   "prefill_s": 0.2,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 464,
+     "gen": [
+      190
+     ],
+     "plain_ms": 5.21,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 6.4,
+       "rounds": 30,
+       "emitted": 192,
+       "ms_per_token": 4.611,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 4.152,
+       "rounds": 46,
+       "emitted": 191,
+       "ms_per_token": 4.502,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 715,
+     "gen": [
+      384
+     ],
+     "plain_ms": 4.9,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 11.667,
+       "rounds": 33,
+       "emitted": 385,
+       "ms_per_token": 2.507,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 6.576,
+       "rounds": 59,
+       "emitted": 388,
+       "ms_per_token": 2.856,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 11.7
+  },
+  {
+   "source": "pg19",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "pg19:eval:92"
+   ],
+   "prefill_s": 1.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 658,
+     "gen": [
+      384
+     ],
+     "plain_ms": 5.54,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.541,
+       "rounds": 85,
+       "emitted": 386,
+       "ms_per_token": 6.891,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.319,
+       "rounds": 116,
+       "emitted": 385,
+       "ms_per_token": 6.011,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 452,
+     "gen": [
+      129
+     ],
+     "plain_ms": 6.04,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 11.0,
+       "rounds": 12,
+       "emitted": 132,
+       "ms_per_token": 2.888,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 6.6,
+       "rounds": 20,
+       "emitted": 132,
+       "ms_per_token": 3.085,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 15.3
+  },
+  {
+   "source": "pg19",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "pg19:eval:28",
+    "pg19:eval:39"
+   ],
+   "prefill_s": 1.4,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 658,
+     "gen": [
+      384
+     ],
+     "plain_ms": 5.52,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.765,
+       "rounds": 81,
+       "emitted": 386,
+       "ms_per_token": 6.565,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.297,
+       "rounds": 118,
+       "emitted": 389,
+       "ms_per_token": 6.112,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 721,
+     "gen": [
+      384
+     ],
+     "plain_ms": 5.4,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 9.897,
+       "rounds": 39,
+       "emitted": 386,
+       "ms_per_token": 3.152,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 5.75,
+       "rounds": 68,
+       "emitted": 391,
+       "ms_per_token": 3.521,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 18.1
+  },
+  {
+   "source": "arxiv",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "arxiv:eval:3532",
+    "arxiv:eval:2820",
+    "arxiv:eval:931"
+   ],
+   "prefill_s": 1.4,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 542,
+     "gen": [
+      268
+     ],
+     "plain_ms": 5.66,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.38,
+       "rounds": 50,
+       "emitted": 269,
+       "ms_per_token": 5.817,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.573,
+       "rounds": 75,
+       "emitted": 268,
+       "ms_per_token": 5.575,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 702,
+     "gen": [
+      384
+     ],
+     "plain_ms": 5.4,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 10.316,
+       "rounds": 38,
+       "emitted": 392,
+       "ms_per_token": 3.081,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 6.328,
+       "rounds": 61,
+       "emitted": 386,
+       "ms_per_token": 3.163,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 15.3
+  },
+  {
+   "source": "govreport",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "govreport:eval:849",
+    "govreport:eval:904",
+    "govreport:eval:142",
+    "govreport:eval:437",
+    "govreport:eval:341"
+   ],
+   "prefill_s": 1.4,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 500,
+     "gen": [
+      226
+     ],
+     "plain_ms": 5.98,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.488,
+       "rounds": 43,
+       "emitted": 236,
+       "ms_per_token": 5.925,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 4.036,
+       "rounds": 56,
+       "emitted": 226,
+       "ms_per_token": 4.93,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 693,
+     "gen": [
+      384
+     ],
+     "plain_ms": 5.42,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 10.806,
+       "rounds": 36,
+       "emitted": 389,
+       "ms_per_token": 2.906,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 6.754,
+       "rounds": 57,
+       "emitted": 385,
+       "ms_per_token": 2.953,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 14.5
+  },
+  {
+   "source": "wiki",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "wiki:eval:97980",
+    "wiki:eval:62380",
+    "wiki:eval:154380",
+    "wiki:eval:9840",
+    "wiki:eval:87660",
+    "wiki:eval:135700",
+    "wiki:eval:143020",
+    "wiki:eval:31680",
+    "wiki:eval:8800",
+    "wiki:eval:133520",
+    "wiki:eval:139400",
+    "wiki:eval:44280",
+    "wiki:eval:21680",
+    "wiki:eval:45820",
+    "wiki:eval:40560",
+    "wiki:eval:19080",
+    "wiki:eval:84260",
+    "wiki:eval:95600",
+    "wiki:eval:29520",
+    "wiki:eval:73240"
+   ],
+   "prefill_s": 1.4,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 631,
+     "gen": [
+      357
+     ],
+     "plain_ms": 5.73,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 6.207,
+       "rounds": 58,
+       "emitted": 360,
+       "ms_per_token": 5.057,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.88,
+       "rounds": 92,
+       "emitted": 357,
+       "ms_per_token": 5.124,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 442,
+     "gen": [
+      127
+     ],
+     "plain_ms": 5.49,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.909,
+       "rounds": 22,
+       "emitted": 130,
+       "ms_per_token": 5.392,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.639,
+       "rounds": 36,
+       "emitted": 131,
+       "ms_per_token": 5.634,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 14.0
+  },
+  {
+   "source": "code",
+   "L": 32768,
+   "doc_tokens": 32168,
+   "names": [
+    "code:sympy/polys/polymatrix.py",
+    "code:sympy/stats/random_matrix_models.py",
+    "code:sympy/simplify/tests/test_simplify.py",
+    "code:networkx/generators/tests/test_stochastic.py",
+    "code:sympy/combinatorics/named_groups.py",
+    "code:sympy/simplify/trigsimp.py"
+   ],
+   "prefill_s": 1.4,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 535,
+     "gen": [
+      261
+     ],
+     "plain_ms": 5.83,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 6.575,
+       "rounds": 40,
+       "emitted": 263,
+       "ms_per_token": 4.777,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 4.031,
+       "rounds": 65,
+       "emitted": 262,
+       "ms_per_token": 4.962,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 690,
+     "gen": [
+      384
+     ],
+     "plain_ms": 5.42,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 11.143,
+       "rounds": 35,
+       "emitted": 390,
+       "ms_per_token": 2.837,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 7.358,
+       "rounds": 53,
+       "emitted": 390,
+       "ms_per_token": 2.749,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 14.7
+  },
+  {
+   "source": "pg19",
+   "L": 131072,
+   "doc_tokens": 130472,
+   "names": [
+    "pg19:eval:75",
+    "pg19:eval:47",
+    "pg19:eval:7"
+   ],
+   "prefill_s": 12.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 500,
+     "gen": [
+      226
+     ],
+     "plain_ms": 7.49,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.2,
+       "rounds": 45,
+       "emitted": 234,
+       "ms_per_token": 6.936,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.081,
+       "rounds": 74,
+       "emitted": 228,
+       "ms_per_token": 7.36,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 713,
+     "gen": [
+      384
+     ],
+     "plain_ms": 6.82,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 8.061,
+       "rounds": 49,
+       "emitted": 395,
+       "ms_per_token": 4.441,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 4.936,
+       "rounds": 78,
+       "emitted": 385,
+       "ms_per_token": 4.539,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 28.5
+  },
+  {
+   "source": "pg19",
+   "L": 131072,
+   "doc_tokens": 130472,
+   "names": [
+    "pg19:eval:67",
+    "pg19:eval:24",
+    "pg19:eval:6"
+   ],
+   "prefill_s": 13.1,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 658,
+     "gen": [
+      384
+     ],
+     "plain_ms": 6.99,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.518,
+       "rounds": 85,
+       "emitted": 384,
+       "ms_per_token": 7.766,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.072,
+       "rounds": 125,
+       "emitted": 384,
+       "ms_per_token": 7.335,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 495,
+     "gen": [
+      169
+     ],
+     "plain_ms": 7.18,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 9.053,
+       "rounds": 19,
+       "emitted": 172,
+       "ms_per_token": 3.946,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 5.182,
+       "rounds": 33,
+       "emitted": 171,
+       "ms_per_token": 4.398,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 31.4
+  },
+  {
+   "source": "arxiv",
+   "L": 131072,
+   "doc_tokens": 130472,
+   "names": [
+    "arxiv:eval:601",
+    "arxiv:eval:1839",
+    "arxiv:eval:1631",
+    "arxiv:eval:4482",
+    "arxiv:eval:911",
+    "arxiv:eval:2852",
+    "arxiv:eval:6154",
+    "arxiv:eval:6070",
+    "arxiv:eval:5463",
+    "arxiv:eval:4514",
+    "arxiv:eval:124",
+    "arxiv:eval:4475",
+    "arxiv:eval:6205",
+    "arxiv:eval:2473",
+    "arxiv:eval:1650",
+    "arxiv:eval:5935",
+    "arxiv:eval:4632",
+    "arxiv:eval:5783",
+    "arxiv:eval:1679",
+    "arxiv:eval:3404"
+   ],
+   "prefill_s": 12.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 532,
+     "gen": [
+      258
+     ],
+     "plain_ms": 7.42,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.18,
+       "rounds": 50,
+       "emitted": 259,
+       "ms_per_token": 6.785,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.321,
+       "rounds": 78,
+       "emitted": 259,
+       "ms_per_token": 6.798,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 707,
+     "gen": [
+      384
+     ],
+     "plain_ms": 6.86,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 8.234,
+       "rounds": 47,
+       "emitted": 387,
+       "ms_per_token": 4.286,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 5.342,
+       "rounds": 73,
+       "emitted": 390,
+       "ms_per_token": 4.274,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 29.4
+  },
+  {
+   "source": "govreport",
+   "L": 131072,
+   "doc_tokens": 130472,
+   "names": [
+    "govreport:eval:55",
+    "govreport:eval:953",
+    "govreport:eval:254",
+    "govreport:eval:693",
+    "govreport:eval:866",
+    "govreport:eval:626",
+    "govreport:eval:920",
+    "govreport:eval:803",
+    "govreport:eval:365",
+    "govreport:eval:148",
+    "govreport:eval:152",
+    "govreport:eval:894",
+    "govreport:eval:754",
+    "govreport:eval:391",
+    "govreport:eval:552",
+    "govreport:eval:555"
+   ],
+   "prefill_s": 12.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 488,
+     "gen": [
+      214
+     ],
+     "plain_ms": 7.4,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.375,
+       "rounds": 40,
+       "emitted": 215,
+       "ms_per_token": 6.54,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.375,
+       "rounds": 64,
+       "emitted": 216,
+       "ms_per_token": 6.717,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 723,
+     "gen": [
+      384
+     ],
+     "plain_ms": 6.86,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 9.897,
+       "rounds": 39,
+       "emitted": 386,
+       "ms_per_token": 3.555,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 5.691,
+       "rounds": 68,
+       "emitted": 387,
+       "ms_per_token": 3.977,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 27.8
+  },
+  {
+   "source": "niah_doc",
+   "L": 131072,
+   "doc_tokens": 130854,
+   "prefill_s": 12.6,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 402,
+     "gen": [
+      106
+     ],
+     "plain_ms": 7.78,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.955,
+       "rounds": 22,
+       "emitted": 109,
+       "ms_per_token": 7.237,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.633,
+       "rounds": 30,
+       "emitted": 109,
+       "ms_per_token": 6.344,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 19.6
+  },
+  {
+   "source": "pg19",
+   "L": 524288,
+   "doc_tokens": 523688,
+   "names": [
+    "pg19:eval:34",
+    "pg19:eval:98",
+    "pg19:eval:35",
+    "pg19:eval:31",
+    "pg19:eval:14",
+    "pg19:eval:99",
+    "pg19:eval:73"
+   ],
+   "prefill_s": 43.7,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 658,
+     "gen": [
+      384
+     ],
+     "plain_ms": 11.81,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 3.812,
+       "rounds": 101,
+       "emitted": 385,
+       "ms_per_token": 12.794,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 2.75,
+       "rounds": 140,
+       "emitted": 385,
+       "ms_per_token": 11.555,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 693,
+     "gen": [
+      384
+     ],
+     "plain_ms": 11.66,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 10.861,
+       "rounds": 36,
+       "emitted": 391,
+       "ms_per_token": 4.56,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 7.423,
+       "rounds": 52,
+       "emitted": 386,
+       "ms_per_token": 4.314,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 73.0
+  },
+  {
+   "source": "arxiv",
+   "L": 524288,
+   "doc_tokens": 523688,
+   "names": [
+    "arxiv:eval:6399",
+    "arxiv:eval:1660",
+    "arxiv:eval:5990",
+    "arxiv:eval:145",
+    "arxiv:eval:3498",
+    "arxiv:eval:6111",
+    "arxiv:eval:4332",
+    "arxiv:eval:5432",
+    "arxiv:eval:3430",
+    "arxiv:eval:2654",
+    "arxiv:eval:4283",
+    "arxiv:eval:4801",
+    "arxiv:eval:1256",
+    "arxiv:eval:2248",
+    "arxiv:eval:6167",
+    "arxiv:eval:5653",
+    "arxiv:eval:3166",
+    "arxiv:eval:3130",
+    "arxiv:eval:4030",
+    "arxiv:eval:1698"
+   ],
+   "prefill_s": 43.9,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 597,
+     "gen": [
+      323
+     ],
+     "plain_ms": 12.44,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.226,
+       "rounds": 62,
+       "emitted": 324,
+       "ms_per_token": 9.385,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.167,
+       "rounds": 102,
+       "emitted": 323,
+       "ms_per_token": 10.081,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 625,
+     "gen": [
+      297
+     ],
+     "plain_ms": 12.04,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.357,
+       "rounds": 70,
+       "emitted": 305,
+       "ms_per_token": 11.528,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 2.769,
+       "rounds": 108,
+       "emitted": 299,
+       "ms_per_token": 11.61,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 72.3
+  },
+  {
+   "source": "niah_doc",
+   "L": 524288,
+   "doc_tokens": 522531,
+   "prefill_s": 44.0,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 433,
+     "gen": [
+      137
+     ],
+     "plain_ms": 13.01,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 5.56,
+       "rounds": 25,
+       "emitted": 139,
+       "ms_per_token": 8.92,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.632,
+       "rounds": 38,
+       "emitted": 138,
+       "ms_per_token": 8.838,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 56.0
+  },
+  {
+   "source": "pg19",
+   "L": 1048576,
+   "doc_tokens": 1047976,
+   "names": [
+    "pg19:eval:22",
+    "pg19:eval:56",
+    "pg19:eval:21",
+    "pg19:eval:12",
+    "pg19:eval:51",
+    "pg19:eval:26"
+   ],
+   "prefill_s": 79.6,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 594,
+     "gen": [
+      320
+     ],
+     "plain_ms": 18.77,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 3.682,
+       "rounds": 88,
+       "emitted": 324,
+       "ms_per_token": 18.541,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 2.767,
+       "rounds": 116,
+       "emitted": 321,
+       "ms_per_token": 16.154,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 694,
+     "gen": [
+      384
+     ],
+     "plain_ms": 18.46,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 6.825,
+       "rounds": 57,
+       "emitted": 389,
+       "ms_per_token": 10.008,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 5.16,
+       "rounds": 75,
+       "emitted": 387,
+       "ms_per_token": 8.703,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 122.4
+  },
+  {
+   "source": "arxiv",
+   "L": 1048576,
+   "doc_tokens": 1047976,
+   "names": [
+    "arxiv:eval:2290",
+    "arxiv:eval:4268",
+    "arxiv:eval:6118",
+    "arxiv:eval:758",
+    "arxiv:eval:759",
+    "arxiv:eval:1735",
+    "arxiv:eval:4596",
+    "arxiv:eval:4751",
+    "arxiv:eval:2645",
+    "arxiv:eval:3100",
+    "arxiv:eval:2252",
+    "arxiv:eval:5600",
+    "arxiv:eval:2342",
+    "arxiv:eval:1719",
+    "arxiv:eval:5509",
+    "arxiv:eval:2578",
+    "arxiv:eval:1377",
+    "arxiv:eval:2651",
+    "arxiv:eval:1339",
+    "arxiv:eval:1490"
+   ],
+   "prefill_s": 88.5,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 407,
+     "gen": [
+      133
+     ],
+     "plain_ms": 20.66,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.5,
+       "rounds": 30,
+       "emitted": 135,
+       "ms_per_token": 15.257,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 2.956,
+       "rounds": 45,
+       "emitted": 133,
+       "ms_per_token": 15.089,
+       "match": true
+      }
+     }
+    },
+    {
+     "conv": 1,
+     "rows": 678,
+     "gen": [
+      360
+     ],
+     "plain_ms": 18.83,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 6.207,
+       "rounds": 58,
+       "emitted": 360,
+       "ms_per_token": 10.863,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 4.045,
+       "rounds": 89,
+       "emitted": 360,
+       "ms_per_token": 11.022,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 120.4
+  },
+  {
+   "source": "niah_doc",
+   "L": 1048576,
+   "doc_tokens": 1044471,
+   "prefill_s": 84.9,
+   "logs": [
+    {
+     "conv": 0,
+     "rows": 459,
+     "gen": [
+      163
+     ],
+     "plain_ms": 20.64,
+     "ref": {
+      "hier_g11_d4": {
+       "tpv": 4.743,
+       "rounds": 35,
+       "emitted": 166,
+       "ms_per_token": 14.35,
+       "match": true
+      },
+      "hier_g7_d2": {
+       "tpv": 3.511,
+       "rounds": 47,
+       "emitted": 165,
+       "ms_per_token": 12.682,
+       "match": true
+      }
+     }
+    }
+   ],
+   "s": 102.4
+  }
+ ],
+ "licenses": {
+  "torch": "",
+  "transformers": "",
+  "datasets": "License :: OSI Approved :: Apache Software License",
+  "huggingface_hub": "License :: OSI Approved :: Apache Software License",
+  "accelerate": "License :: OSI Approved :: Apache Software License",
+  "aiohttp": "Apache-2.0 AND MIT",
+  "jinja2": "License :: OSI Approved :: BSD License",
+  "numpy": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+  "networkx": "BSD-3-Clause",
+  "sympy": "License :: OSI Approved :: BSD License"
+ },
+ "n_traj": 43,
+ "n_rows": 25863,
+ "n_gen": 13067,
+ "minutes": 15.8
+}

@@ -1,0 +1,89 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "V": 128256,
+ "K": 4096,
+ "full_bf16_bytes": 1050673152,
+ "group": 32,
+ "scan_bytes": 296014848,
+ "N=1": {
+  "shortlist_noprobe": {
+   "median_us": 889.85595703125,
+   "mean_us": 989.8532104492188,
+   "p90_us": 1740.8316650390625
+  },
+  "shortlist": {
+   "median_us": 580.2559814453125,
+   "mean_us": 589.09033203125,
+   "p90_us": 603.0208129882812
+  },
+  "scan": {
+   "median_us": 549.8880004882812,
+   "mean_us": 551.853271484375,
+   "p90_us": 553.9840087890625
+  },
+  "full_bf16_head_argmax_kernel": {
+   "median_us": 1462.2720947265625,
+   "mean_us": 1463.7088623046875,
+   "p90_us": 1468.4288330078125
+  },
+  "mismatches": 0,
+  "checked": 600,
+  "survivors_mean": 201.28834533691406,
+  "survivors_p99": 4888.724609375,
+  "survivors_max": 13591.0
+ },
+ "N=4": {
+  "shortlist_noprobe": {
+   "median_us": 2451.4560546875,
+   "mean_us": 2386.793212890625,
+   "p90_us": 2763.5615234375
+  },
+  "shortlist": {
+   "median_us": 1285.7919921875,
+   "mean_us": 1316.2015380859375,
+   "p90_us": 1395.4302978515625
+  },
+  "scan": {
+   "median_us": 1200.1279296875,
+   "mean_us": 1199.0550537109375,
+   "p90_us": 1204.2239990234375
+  },
+  "full_bf16_torch_mm_argmax": {
+   "median_us": 1516.1920166015625,
+   "mean_us": 1519.768798828125,
+   "p90_us": 1519.3856201171875
+  },
+  "mismatches": 0,
+  "checked": 600,
+  "survivors_mean": 201.28834533691406,
+  "survivors_p99": 4888.724609375,
+  "survivors_max": 13591.0
+ },
+ "N=16": {
+  "shortlist_noprobe": {
+   "median_us": 9104.384765625,
+   "mean_us": 9062.458984375,
+   "p90_us": 9786.4697265625
+  },
+  "shortlist": {
+   "median_us": 5300.2236328125,
+   "mean_us": 5376.6845703125,
+   "p90_us": 5703.34716796875
+  },
+  "scan": {
+   "median_us": 4888.576171875,
+   "mean_us": 4900.1689453125,
+   "p90_us": 4929.18408203125
+  },
+  "full_bf16_torch_mm_argmax": {
+   "median_us": 1539.072021484375,
+   "mean_us": 1541.96630859375,
+   "p90_us": 1545.28955078125
+  },
+  "mismatches": 0,
+  "checked": 2400,
+  "survivors_mean": 266.3354187011719,
+  "survivors_p99": 5357.10107421875,
+  "survivors_max": 41019.0
+ }
+}

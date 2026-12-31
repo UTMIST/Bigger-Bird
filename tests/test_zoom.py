@@ -89,8 +89,8 @@ def test_zoom_scores_equal_router_scores(monkeypatch):
     seen = []
     orig = rd.RDAttention._route_col
 
-    def spy(self, q, k, qpos):
-        col = orig(self, q, k, qpos)
+    def spy(self, q, k, qpos, **kwargs):
+        col = orig(self, q, k, qpos, **kwargs)
         seen.append(col.clone())
         return col
 

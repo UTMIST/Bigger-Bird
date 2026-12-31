@@ -1,0 +1,213 @@
+
+== 131072  (rorqual: Fir constants not used; x plain = this run's own plain step)
+  [train-tpl] prompts=6 plain 7.43 ms
+    ext_k4_D8_T12_l3_1024    mean   2.95  pooled   2.92 ms/tok  tpv  3.55  n=6  (2.52x plain mean)
+    ext_k4_D8_T12_l3_1024_oldhost mean   2.95  pooled   2.93 ms/tok  tpv  3.55  n=6  (2.52x plain mean)
+    ext_k4_D8_T12_l3_256     mean   3.18  pooled   3.20 ms/tok  tpv  3.24  n=6  (2.34x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   2.73  pooled   2.59 ms/tok  tpv  4.02  n=6  (2.72x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   2.96  pooled   2.95 ms/tok  tpv  3.53  n=6  (2.51x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   2.94  pooled   3.09 ms/tok  tpv  3.24  n=6  (2.53x plain mean)
+    ext_k8_D6_T15_l0_1024_oldhost mean   2.94  pooled   3.09 ms/tok  tpv  3.24  n=6  (2.53x plain mean)
+    ext_k8_D6_T15_l0_256     mean   3.15  pooled   3.23 ms/tok  tpv  3.09  n=6  (2.36x plain mean)
+    fixed_1024               mean   5.01  pooled   4.49 ms/tok  tpv  6.61  n=6  (1.48x plain mean)
+    fixed_1024_oldhost       mean   5.01  pooled   4.49 ms/tok  tpv  6.61  n=6  (1.48x plain mean)
+    fixed_256                mean   5.35  pooled   5.26 ms/tok  tpv  5.66  n=6  (1.39x plain mean)
+    plain_1024_newhost       mean   7.43  pooled   7.43 ms/tok  tpv  1.00  n=6  (1.00x plain mean)
+    plain_1024_oldhost       mean   7.45  pooled   7.45 ms/tok  tpv  1.00  n=6  (1.00x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.808, 'pooled_ratio': 1.783, 'loses_on': []}
+    default vs self-draft @1024: {'mean_ratio': 1.832, 'pooled_ratio': 1.734, 'loses_on': []}
+    drafter vs self-draft @256: {'mean_ratio': 1.682, 'pooled_ratio': 1.644, 'loses_on': ['pg190']}
+    drafter vs self-draft @1024: {'mean_ratio': 1.7, 'pooled_ratio': 1.538, 'loses_on': ['pg190']}
+  [ood] prompts=6 plain 7.46 ms
+    ext_k4_D8_T12_l3_1024    mean   2.99  pooled   2.75 ms/tok  tpv  3.79  n=6  (2.49x plain mean)
+    ext_k4_D8_T12_l3_256     mean   3.30  pooled   3.26 ms/tok  tpv  3.20  n=6  (2.26x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   2.73  pooled   2.36 ms/tok  tpv  4.42  n=6  (2.73x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   3.01  pooled   2.95 ms/tok  tpv  3.55  n=6  (2.48x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   3.02  pooled   2.95 ms/tok  tpv  3.40  n=6  (2.47x plain mean)
+    ext_k8_D6_T15_l0_256     mean   3.38  pooled   3.36 ms/tok  tpv  2.99  n=6  (2.21x plain mean)
+    fixed_1024               mean   4.94  pooled   4.29 ms/tok  tpv  6.93  n=6  (1.51x plain mean)
+    fixed_256                mean   5.35  pooled   5.27 ms/tok  tpv  5.67  n=6  (1.39x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.777, 'pooled_ratio': 1.786, 'loses_on': []}
+    default vs self-draft @1024: {'mean_ratio': 1.806, 'pooled_ratio': 1.818, 'loses_on': []}
+    drafter vs self-draft @256: {'mean_ratio': 1.621, 'pooled_ratio': 1.617, 'loses_on': ['ood_code4']}
+    drafter vs self-draft @1024: {'mean_ratio': 1.653, 'pooled_ratio': 1.56, 'loses_on': ['ood_code4']}
+  [niah] prompts=2 plain 7.43 ms
+    ext_k4_D8_T12_l3_1024    mean   2.45  pooled   2.46 ms/tok  tpv  4.18  n=2  (3.03x plain mean)
+    ext_k4_D8_T12_l3_1024_oldhost mean   2.45  pooled   2.46 ms/tok  tpv  4.18  n=2  (3.03x plain mean)
+    ext_k4_D8_T12_l3_256     mean   2.45  pooled   2.46 ms/tok  tpv  4.18  n=2  (3.03x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   2.43  pooled   2.44 ms/tok  tpv  4.23  n=2  (3.06x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   2.43  pooled   2.44 ms/tok  tpv  4.23  n=2  (3.06x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   2.41  pooled   2.42 ms/tok  tpv  4.07  n=2  (3.08x plain mean)
+    ext_k8_D6_T15_l0_1024_oldhost mean   2.42  pooled   2.42 ms/tok  tpv  4.07  n=2  (3.07x plain mean)
+    ext_k8_D6_T15_l0_256     mean   2.42  pooled   2.42 ms/tok  tpv  4.07  n=2  (3.07x plain mean)
+    fixed_1024               mean   4.91  pooled   4.94 ms/tok  tpv  6.00  n=2  (1.51x plain mean)
+    fixed_1024_oldhost       mean   4.91  pooled   4.94 ms/tok  tpv  6.00  n=2  (1.51x plain mean)
+    fixed_256                mean   4.91  pooled   4.94 ms/tok  tpv  6.00  n=2  (1.51x plain mean)
+    oldbest_ev8192_static_256 mean   5.00  pooled   5.03 ms/tok  tpv  5.69  n=2  (1.49x plain mean)
+    plain_1024_newhost       mean   7.43  pooled   7.43 ms/tok  tpv  1.00  n=2  (1.00x plain mean)
+    plain_1024_oldhost       mean   7.44  pooled   7.44 ms/tok  tpv  1.00  n=2  (1.00x plain mean)
+    default vs self-draft @256: {'mean_ratio': 2.019, 'pooled_ratio': 2.025, 'loses_on': []}
+    default vs self-draft @1024: {'mean_ratio': 2.02, 'pooled_ratio': 2.025, 'loses_on': []}
+    drafter vs self-draft @256: {'mean_ratio': 2.007, 'pooled_ratio': 2.008, 'loses_on': []}
+    drafter vs self-draft @1024: {'mean_ratio': 2.008, 'pooled_ratio': 2.008, 'loses_on': []}
+  [all] prompts=14 plain 7.44 ms
+    ext_k4_D8_T12_l3_1024    mean   2.89  pooled   2.82 ms/tok  tpv  3.68  n=14  (2.57x plain mean)
+    ext_k4_D8_T12_l3_1024_oldhost mean   2.83  pooled   2.89 ms/tok  tpv  3.59  n=8  (2.63x plain mean)
+    ext_k4_D8_T12_l3_256     mean   3.13  pooled   3.15 ms/tok  tpv  3.30  n=14  (2.38x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   2.69  pooled   2.48 ms/tok  tpv  4.21  n=14  (2.77x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   2.91  pooled   2.90 ms/tok  tpv  3.60  n=14  (2.56x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   2.90  pooled   2.99 ms/tok  tpv  3.34  n=14  (2.57x plain mean)
+    ext_k8_D6_T15_l0_1024_oldhost mean   2.81  pooled   3.04 ms/tok  tpv  3.29  n=8  (2.65x plain mean)
+    ext_k8_D6_T15_l0_256     mean   3.14  pooled   3.21 ms/tok  tpv  3.12  n=14  (2.37x plain mean)
+    fixed_1024               mean   4.96  pooled   4.42 ms/tok  tpv  6.73  n=14  (1.50x plain mean)
+    fixed_1024_oldhost       mean   4.99  pooled   4.53 ms/tok  tpv  6.56  n=8  (1.49x plain mean)
+    fixed_256                mean   5.29  pooled   5.23 ms/tok  tpv  5.70  n=14  (1.41x plain mean)
+    oldbest_ev8192_static_256 mean   5.00  pooled   5.03 ms/tok  tpv  5.69  n=2  (1.49x plain mean)
+    plain_1024_newhost       mean   7.43  pooled   7.43 ms/tok  tpv  1.00  n=8  (1.00x plain mean)
+    plain_1024_oldhost       mean   7.45  pooled   7.45 ms/tok  tpv  1.00  n=8  (1.00x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.819, 'pooled_ratio': 1.803, 'loses_on': []}
+    default vs self-draft @1024: {'mean_ratio': 1.845, 'pooled_ratio': 1.782, 'loses_on': []}
+    drafter vs self-draft @256: {'mean_ratio': 1.691, 'pooled_ratio': 1.66, 'loses_on': ['pg190', 'ood_code4']}
+    drafter vs self-draft @1024: {'mean_ratio': 1.717, 'pooled_ratio': 1.567, 'loses_on': ['pg190', 'ood_code4']}
+
+== 524288  (rorqual: Fir constants not used; x plain = this run's own plain step)
+  [train-tpl] prompts=6 plain 14.3 ms
+    ext_k4_D8_T12_l3_1024    mean   4.93  pooled   4.92 ms/tok  tpv  3.82  n=6  (2.90x plain mean)
+    ext_k4_D8_T12_l3_1024_oldhost mean   4.94  pooled   4.92 ms/tok  tpv  3.82  n=6  (2.89x plain mean)
+    ext_k4_D8_T12_l3_256     mean   6.03  pooled   6.04 ms/tok  tpv  3.13  n=6  (2.37x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   4.34  pooled   4.20 ms/tok  tpv  4.48  n=6  (3.29x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   5.46  pooled   5.47 ms/tok  tpv  3.46  n=6  (2.62x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   4.94  pooled   4.96 ms/tok  tpv  3.72  n=6  (2.89x plain mean)
+    ext_k8_D6_T15_l0_1024_oldhost mean   4.94  pooled   4.96 ms/tok  tpv  3.72  n=6  (2.89x plain mean)
+    ext_k8_D6_T15_l0_256     mean   5.75  pooled   5.76 ms/tok  tpv  3.22  n=6  (2.49x plain mean)
+    fixed_1024               mean   6.36  pooled   5.95 ms/tok  tpv  6.62  n=6  (2.25x plain mean)
+    fixed_1024_oldhost       mean   6.36  pooled   5.95 ms/tok  tpv  6.62  n=6  (2.25x plain mean)
+    fixed_256                mean   7.93  pooled   7.93 ms/tok  tpv  4.98  n=6  (1.80x plain mean)
+    plain_1024_newhost       mean  14.28  pooled  14.28 ms/tok  tpv  1.00  n=6  (1.00x plain mean)
+    plain_1024_oldhost       mean  14.30  pooled  14.29 ms/tok  tpv  1.00  n=6  (1.00x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.451, 'pooled_ratio': 1.45, 'loses_on': []}
+    default vs self-draft @1024: {'mean_ratio': 1.465, 'pooled_ratio': 1.417, 'loses_on': []}
+    drafter vs self-draft @256: {'mean_ratio': 1.315, 'pooled_ratio': 1.313, 'loses_on': ['pg195']}
+    drafter vs self-draft @1024: {'mean_ratio': 1.289, 'pooled_ratio': 1.209, 'loses_on': ['pg195']}
+  [ood] prompts=6 plain 14.28 ms
+    ext_k4_D8_T12_l3_1024    mean   5.39  pooled   4.71 ms/tok  tpv  3.97  n=6  (2.65x plain mean)
+    ext_k4_D8_T12_l3_256     mean   6.20  pooled   6.11 ms/tok  tpv  3.06  n=6  (2.30x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   5.17  pooled   4.53 ms/tok  tpv  4.13  n=6  (2.76x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   5.99  pooled   5.92 ms/tok  tpv  3.17  n=6  (2.38x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   5.40  pooled   4.90 ms/tok  tpv  3.74  n=6  (2.64x plain mean)
+    ext_k8_D6_T15_l0_256     mean   6.03  pooled   5.96 ms/tok  tpv  3.08  n=6  (2.37x plain mean)
+    fixed_1024               mean   7.21  pooled   6.33 ms/tok  tpv  6.27  n=6  (1.98x plain mean)
+    fixed_256                mean   8.28  pooled   8.18 ms/tok  tpv  4.86  n=6  (1.72x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.382, 'pooled_ratio': 1.382, 'loses_on': ['ood_wiki3']}
+    default vs self-draft @1024: {'mean_ratio': 1.396, 'pooled_ratio': 1.397, 'loses_on': ['ood_wiki3']}
+    drafter vs self-draft @256: {'mean_ratio': 1.335, 'pooled_ratio': 1.339, 'loses_on': ['ood_wiki3']}
+    drafter vs self-draft @1024: {'mean_ratio': 1.339, 'pooled_ratio': 1.344, 'loses_on': ['ood_wiki3']}
+  [niah] prompts=2 plain 14.29 ms
+    ext_k4_D8_T12_l3_1024    mean   4.74  pooled   4.73 ms/tok  tpv  3.91  n=2  (3.01x plain mean)
+    ext_k4_D8_T12_l3_1024_oldhost mean   4.77  pooled   4.75 ms/tok  tpv  3.91  n=2  (3.00x plain mean)
+    ext_k4_D8_T12_l3_256     mean   4.71  pooled   4.69 ms/tok  tpv  3.91  n=2  (3.03x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   4.65  pooled   4.65 ms/tok  tpv  4.01  n=2  (3.07x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   4.58  pooled   4.57 ms/tok  tpv  4.01  n=2  (3.12x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   4.71  pooled   4.71 ms/tok  tpv  3.86  n=2  (3.03x plain mean)
+    ext_k8_D6_T15_l0_1024_oldhost mean   4.74  pooled   4.74 ms/tok  tpv  3.86  n=2  (3.01x plain mean)
+    ext_k8_D6_T15_l0_256     mean   4.63  pooled   4.63 ms/tok  tpv  3.86  n=2  (3.09x plain mean)
+    fixed_1024               mean   7.42  pooled   7.41 ms/tok  tpv  5.31  n=2  (1.93x plain mean)
+    fixed_1024_oldhost       mean   7.43  pooled   7.42 ms/tok  tpv  5.31  n=2  (1.92x plain mean)
+    fixed_256                mean   7.42  pooled   7.41 ms/tok  tpv  5.31  n=2  (1.93x plain mean)
+    oldbest_ev16384_static_256 mean   7.15  pooled   7.13 ms/tok  tpv  4.41  n=2  (2.00x plain mean)
+    plain_1024_newhost       mean  14.29  pooled  14.29 ms/tok  tpv  1.00  n=2  (1.00x plain mean)
+    plain_1024_oldhost       mean  14.30  pooled  14.30 ms/tok  tpv  1.00  n=2  (1.00x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.622, 'pooled_ratio': 1.621, 'loses_on': []}
+    default vs self-draft @1024: {'mean_ratio': 1.593, 'pooled_ratio': 1.594, 'loses_on': []}
+    drafter vs self-draft @256: {'mean_ratio': 1.577, 'pooled_ratio': 1.58, 'loses_on': []}
+    drafter vs self-draft @1024: {'mean_ratio': 1.565, 'pooled_ratio': 1.567, 'loses_on': []}
+  [all] prompts=14 plain 14.29 ms
+    ext_k4_D8_T12_l3_1024    mean   5.10  pooled   4.82 ms/tok  tpv  3.89  n=14  (2.80x plain mean)
+    ext_k4_D8_T12_l3_1024_oldhost mean   4.89  pooled   4.91 ms/tok  tpv  3.82  n=8  (2.92x plain mean)
+    ext_k4_D8_T12_l3_256     mean   5.91  pooled   5.94 ms/tok  tpv  3.16  n=14  (2.42x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   4.74  pooled   4.36 ms/tok  tpv  4.31  n=14  (3.01x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   5.56  pooled   5.58 ms/tok  tpv  3.37  n=14  (2.57x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   5.10  pooled   4.93 ms/tok  tpv  3.73  n=14  (2.80x plain mean)
+    ext_k8_D6_T15_l0_1024_oldhost mean   4.89  pooled   4.95 ms/tok  tpv  3.72  n=8  (2.92x plain mean)
+    ext_k8_D6_T15_l0_256     mean   5.71  pooled   5.74 ms/tok  tpv  3.21  n=14  (2.50x plain mean)
+    fixed_1024               mean   6.88  pooled   6.16 ms/tok  tpv  6.41  n=14  (2.08x plain mean)
+    fixed_1024_oldhost       mean   6.63  pooled   6.04 ms/tok  tpv  6.52  n=8  (2.16x plain mean)
+    fixed_256                mean   8.01  pooled   7.99 ms/tok  tpv  4.96  n=14  (1.78x plain mean)
+    oldbest_ev16384_static_256 mean   7.15  pooled   7.13 ms/tok  tpv  4.41  n=2  (2.00x plain mean)
+    plain_1024_newhost       mean  14.28  pooled  14.28 ms/tok  tpv  1.00  n=8  (1.00x plain mean)
+    plain_1024_oldhost       mean  14.30  pooled  14.29 ms/tok  tpv  1.00  n=8  (1.00x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.439, 'pooled_ratio': 1.432, 'loses_on': ['ood_wiki3']}
+    default vs self-draft @1024: {'mean_ratio': 1.451, 'pooled_ratio': 1.413, 'loses_on': ['ood_wiki3']}
+    drafter vs self-draft @256: {'mean_ratio': 1.354, 'pooled_ratio': 1.345, 'loses_on': ['pg195', 'ood_wiki3']}
+    drafter vs self-draft @1024: {'mean_ratio': 1.348, 'pooled_ratio': 1.278, 'loses_on': ['pg195', 'ood_wiki3']}
+
+== 1048576  (rorqual: Fir constants not used; x plain = this run's own plain step)
+  [train-tpl] prompts=6 plain 23.95 ms
+    ext_k4_D8_T12_l3_1024    mean   7.91  pooled   6.67 ms/tok  tpv  4.51  n=6  (3.03x plain mean)
+    ext_k4_D8_T12_l3_1024_oldhost mean   7.92  pooled   6.68 ms/tok  tpv  4.51  n=6  (3.02x plain mean)
+    ext_k4_D8_T12_l3_256     mean   8.40  pooled   8.30 ms/tok  tpv  3.63  n=6  (2.85x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   7.65  pooled   6.38 ms/tok  tpv  4.73  n=6  (3.13x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   8.12  pooled   8.02 ms/tok  tpv  3.76  n=6  (2.95x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   7.89  pooled   6.91 ms/tok  tpv  4.33  n=6  (3.04x plain mean)
+    ext_k8_D6_T15_l0_1024_oldhost mean   7.86  pooled   6.89 ms/tok  tpv  4.33  n=6  (3.05x plain mean)
+    ext_k8_D6_T15_l0_256     mean   8.26  pooled   8.17 ms/tok  tpv  3.65  n=6  (2.90x plain mean)
+    fixed_1024               mean   9.78  pooled   8.08 ms/tok  tpv  5.86  n=6  (2.45x plain mean)
+    fixed_1024_oldhost       mean   9.78  pooled   8.08 ms/tok  tpv  5.86  n=6  (2.45x plain mean)
+    fixed_256                mean  10.36  pooled  10.30 ms/tok  tpv  4.60  n=6  (2.31x plain mean)
+    plain_1024_newhost       mean  23.95  pooled  23.97 ms/tok  tpv  1.00  n=6  (1.00x plain mean)
+    plain_1024_oldhost       mean  23.97  pooled  23.98 ms/tok  tpv  1.00  n=6  (1.00x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.276, 'pooled_ratio': 1.284, 'loses_on': ['code4']}
+    default vs self-draft @1024: {'mean_ratio': 1.279, 'pooled_ratio': 1.266, 'loses_on': ['code4']}
+    drafter vs self-draft @256: {'mean_ratio': 1.233, 'pooled_ratio': 1.241, 'loses_on': ['code4']}
+    drafter vs self-draft @1024: {'mean_ratio': 1.236, 'pooled_ratio': 1.211, 'loses_on': ['wiki3', 'code4']}
+  [ood] prompts=6 plain 24.24 ms
+    ext_k4_D8_T12_l3_1024    mean   9.17  pooled   7.53 ms/tok  tpv  4.01  n=6  (2.64x plain mean)
+    ext_k4_D8_T12_l3_256     mean   9.92  pooled   9.50 ms/tok  tpv  3.18  n=6  (2.44x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   8.99  pooled   7.42 ms/tok  tpv  4.07  n=6  (2.70x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   9.74  pooled   9.35 ms/tok  tpv  3.24  n=6  (2.49x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   9.06  pooled   7.69 ms/tok  tpv  3.87  n=6  (2.68x plain mean)
+    ext_k8_D6_T15_l0_256     mean   9.71  pooled   9.37 ms/tok  tpv  3.19  n=6  (2.50x plain mean)
+    fixed_1024               mean   9.57  pooled   8.43 ms/tok  tpv  5.61  n=6  (2.53x plain mean)
+    fixed_256                mean  10.12  pooled   9.98 ms/tok  tpv  4.76  n=6  (2.40x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.039, 'pooled_ratio': 1.067, 'loses_on': ['ood_govreport2', 'ood_wiki3']}
+    default vs self-draft @1024: {'mean_ratio': 1.064, 'pooled_ratio': 1.136, 'loses_on': ['ood_govreport2', 'ood_wiki3']}
+    drafter vs self-draft @256: {'mean_ratio': 1.02, 'pooled_ratio': 1.051, 'loses_on': ['ood_govreport2', 'ood_wiki3', 'ood_pg195']}
+    drafter vs self-draft @1024: {'mean_ratio': 1.044, 'pooled_ratio': 1.12, 'loses_on': ['ood_govreport2', 'ood_wiki3']}
+  [niah] prompts=2 plain 23.76 ms
+    ext_k4_D8_T12_l3_1024    mean   9.26  pooled   9.20 ms/tok  tpv  3.21  n=2  (2.57x plain mean)
+    ext_k4_D8_T12_l3_1024_oldhost mean   9.28  pooled   9.23 ms/tok  tpv  3.21  n=2  (2.56x plain mean)
+    ext_k4_D8_T12_l3_256     mean   9.26  pooled   9.20 ms/tok  tpv  3.21  n=2  (2.57x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   9.09  pooled   9.03 ms/tok  tpv  3.30  n=2  (2.61x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   8.98  pooled   8.92 ms/tok  tpv  3.30  n=2  (2.65x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   8.98  pooled   8.94 ms/tok  tpv  3.27  n=2  (2.65x plain mean)
+    ext_k8_D6_T15_l0_1024_oldhost mean   8.96  pooled   8.91 ms/tok  tpv  3.27  n=2  (2.65x plain mean)
+    ext_k8_D6_T15_l0_256     mean   8.92  pooled   8.87 ms/tok  tpv  3.27  n=2  (2.66x plain mean)
+    fixed_1024               mean   9.04  pooled   9.03 ms/tok  tpv  5.16  n=2  (2.63x plain mean)
+    fixed_1024_oldhost       mean   9.04  pooled   9.03 ms/tok  tpv  5.16  n=2  (2.63x plain mean)
+    fixed_256                mean   9.03  pooled   9.02 ms/tok  tpv  5.16  n=2  (2.63x plain mean)
+    oldbest_ev8192_static_256 mean   9.17  pooled   9.11 ms/tok  tpv  5.09  n=2  (2.59x plain mean)
+    plain_1024_newhost       mean  23.78  pooled  23.79 ms/tok  tpv  1.00  n=2  (1.00x plain mean)
+    plain_1024_oldhost       mean  23.80  pooled  23.81 ms/tok  tpv  1.00  n=2  (1.00x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.006, 'pooled_ratio': 1.011, 'loses_on': ['niahdoc0']}
+    default vs self-draft @1024: {'mean_ratio': 0.995, 'pooled_ratio': 1.0, 'loses_on': ['niahdoc0']}
+    drafter vs self-draft @256: {'mean_ratio': 0.976, 'pooled_ratio': 0.98, 'loses_on': ['niahdoc0']}
+    drafter vs self-draft @1024: {'mean_ratio': 0.976, 'pooled_ratio': 0.982, 'loses_on': ['niahdoc0']}
+  [all] prompts=14 plain 24.04 ms
+    ext_k4_D8_T12_l3_1024    mean   8.64  pooled   7.27 ms/tok  tpv  4.14  n=14  (2.78x plain mean)
+    ext_k4_D8_T12_l3_1024_oldhost mean   8.26  pooled   7.01 ms/tok  tpv  4.29  n=8  (2.91x plain mean)
+    ext_k4_D8_T12_l3_256     mean   9.18  pooled   8.92 ms/tok  tpv  3.37  n=14  (2.62x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_1024 mean   8.43  pooled   7.08 ms/tok  tpv  4.26  n=14  (2.85x plain mean)
+    ext_k4_D8_T15_lsfx6_5_2_3_256 mean   8.94  pooled   8.70 ms/tok  tpv  3.46  n=14  (2.69x plain mean)
+    ext_k8_D6_T15_l0_1024    mean   8.55  pooled   7.43 ms/tok  tpv  4.00  n=14  (2.81x plain mean)
+    ext_k8_D6_T15_l0_1024_oldhost mean   8.14  pooled   7.15 ms/tok  tpv  4.15  n=8  (2.95x plain mean)
+    ext_k8_D6_T15_l0_256     mean   8.97  pooled   8.77 ms/tok  tpv  3.39  n=14  (2.68x plain mean)
+    fixed_1024               mean   9.58  pooled   8.32 ms/tok  tpv  5.68  n=14  (2.51x plain mean)
+    fixed_1024_oldhost       mean   9.60  pooled   8.20 ms/tok  tpv  5.76  n=8  (2.50x plain mean)
+    fixed_256                mean  10.07  pooled  10.01 ms/tok  tpv  4.73  n=14  (2.39x plain mean)
+    oldbest_ev8192_static_256 mean   9.17  pooled   9.11 ms/tok  tpv  5.09  n=2  (2.62x plain mean)
+    plain_1024_newhost       mean  23.91  pooled  23.95 ms/tok  tpv  1.00  n=8  (1.01x plain mean)
+    plain_1024_oldhost       mean  23.93  pooled  23.96 ms/tok  tpv  1.00  n=8  (1.00x plain mean)
+    default vs self-draft @256: {'mean_ratio': 1.126, 'pooled_ratio': 1.151, 'loses_on': ['code4', 'niahdoc0', 'ood_govreport2', 'ood_wiki3']}
+    default vs self-draft @1024: {'mean_ratio': 1.137, 'pooled_ratio': 1.175, 'loses_on': ['code4', 'niahdoc0', 'ood_govreport2', 'ood_wiki3']}
+    drafter vs self-draft @256: {'mean_ratio': 1.097, 'pooled_ratio': 1.122, 'loses_on': ['code4', 'niahdoc0', 'ood_govreport2', 'ood_wiki3', 'ood_pg195']}
+    drafter vs self-draft @1024: {'mean_ratio': 1.109, 'pooled_ratio': 1.144, 'loses_on': ['wiki3', 'code4', 'niahdoc0', 'ood_govreport2', 'ood_wiki3']}

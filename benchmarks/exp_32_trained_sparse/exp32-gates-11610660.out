@@ -1,0 +1,64 @@
+Fri Dec 18 15:05:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:06:00.0 Off |                    0 |
+| N/A   22C    P0             67W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+....                                                                     [100%]
+4 passed in 10.74s
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<02:24,  2.00it/s]Loading weights:   1%|          | 2/291 [00:08<23:23,  4.86s/it]Loading weights:  16%|█▌        | 46/291 [00:08<00:33,  7.42it/s]Loading weights:  18%|█▊        | 53/291 [00:09<00:31,  7.60it/s]Loading weights:  20%|█▉        | 58/291 [00:10<00:32,  7.18it/s]Loading weights:  21%|██        | 61/291 [00:10<00:29,  7.78it/s]Loading weights:  22%|██▏       | 64/291 [00:11<00:31,  7.28it/s]Loading weights:  23%|██▎       | 67/291 [00:11<00:34,  6.51it/s]Loading weights:  24%|██▎       | 69/291 [00:12<00:32,  6.89it/s]Loading weights:  25%|██▌       | 73/291 [00:12<00:27,  7.80it/s]Loading weights:  26%|██▌       | 76/291 [00:14<00:55,  3.86it/s]Loading weights:  29%|██▉       | 85/291 [00:14<00:31,  6.63it/s]Loading weights:  31%|███       | 90/291 [00:15<00:25,  7.99it/s]Loading weights:  32%|███▏      | 92/291 [00:15<00:31,  6.24it/s]Loading weights:  35%|███▌      | 103/291 [00:16<00:19,  9.46it/s]Loading weights:  36%|███▌      | 105/291 [00:17<00:26,  7.07it/s]Loading weights:  38%|███▊      | 112/291 [00:18<00:23,  7.73it/s]Loading weights:  40%|████      | 117/291 [00:18<00:20,  8.36it/s]Loading weights:  41%|████      | 118/291 [00:18<00:21,  7.99it/s]Loading weights:  42%|████▏     | 121/291 [00:19<00:21,  7.73it/s]Loading weights:  42%|████▏     | 123/291 [00:19<00:25,  6.63it/s]Loading weights:  45%|████▌     | 131/291 [00:20<00:18,  8.66it/s]Loading weights:  48%|████▊     | 141/291 [00:23<00:28,  5.23it/s]Loading weights:  51%|█████     | 148/291 [00:23<00:19,  7.41it/s]Loading weights:  52%|█████▏    | 151/291 [00:23<00:18,  7.45it/s]Loading weights:  53%|█████▎    | 153/291 [00:23<00:18,  7.41it/s]Loading weights:  53%|█████▎    | 155/291 [00:24<00:18,  7.40it/s]Loading weights:  54%|█████▍    | 157/291 [00:25<00:28,  4.66it/s]Loading weights:  54%|█████▍    | 158/291 [00:25<00:27,  4.79it/s]Loading weights:  56%|█████▌    | 163/291 [00:25<00:19,  6.40it/s]Loading weights:  57%|█████▋    | 166/291 [00:26<00:26,  4.75it/s]Loading weights:  58%|█████▊    | 168/291 [00:27<00:22,  5.54it/s]Loading weights:  59%|█████▉    | 172/291 [00:27<00:18,  6.46it/s]Loading weights:  60%|██████    | 175/291 [00:28<00:20,  5.75it/s]Loading weights:  60%|██████    | 176/291 [00:28<00:21,  5.46it/s]Loading weights:  62%|██████▏   | 181/291 [00:28<00:13,  8.40it/s]Loading weights:  65%|██████▍   | 188/291 [00:29<00:09, 10.45it/s]Loading weights:  65%|██████▌   | 190/291 [00:29<00:09, 10.60it/s]Loading weights:  67%|██████▋   | 194/291 [00:31<00:24,  3.95it/s]Loading weights:  67%|██████▋   | 195/291 [00:31<00:23,  4.13it/s]Loading weights:  69%|██████▉   | 202/291 [00:32<00:14,  6.20it/s]Loading weights:  70%|██████▉   | 203/291 [00:33<00:19,  4.58it/s]Loading weights:  70%|███████   | 204/291 [00:33<00:19,  4.58it/s]Loading weights:  71%|███████▏  | 208/291 [00:33<00:15,  5.45it/s]Loading weights:  73%|███████▎  | 211/291 [00:34<00:17,  4.57it/s]Loading weights:  73%|███████▎  | 212/291 [00:35<00:18,  4.19it/s]Loading weights:  75%|███████▍  | 218/291 [00:35<00:09,  7.85it/s]Loading weights:  76%|███████▌  | 220/291 [00:36<00:13,  5.34it/s]Loading weights:  78%|███████▊  | 226/291 [00:36<00:08,  7.50it/s]Loading weights:  79%|███████▊  | 229/291 [00:40<00:26,  2.30it/s]Loading weights:  82%|████████▏ | 238/291 [00:42<00:16,  3.14it/s]Loading weights:  82%|████████▏ | 240/291 [00:42<00:14,  3.55it/s]Loading weights:  84%|████████▍ | 244/291 [00:44<00:14,  3.22it/s]Loading weights:  85%|████████▍ | 247/291 [00:44<00:12,  3.59it/s]Loading weights:  85%|████████▌ | 248/291 [00:44<00:11,  3.82it/s]Loading weights:  86%|████████▌ | 249/291 [00:46<00:16,  2.49it/s]Loading weights:  88%|████████▊ | 256/291 [00:46<00:06,  5.25it/s]Loading weights:  89%|████████▊ | 258/291 [00:46<00:06,  5.34it/s]Loading weights:  90%|████████▉ | 261/291 [00:46<00:04,  6.55it/s]Loading weights:  91%|█████████ | 265/291 [00:47<00:04,  5.51it/s]Loading weights:  92%|█████████▏| 267/291 [00:48<00:03,  6.03it/s]Loading weights:  93%|█████████▎| 271/291 [00:48<00:02,  7.41it/s]Loading weights:  94%|█████████▍| 274/291 [00:48<00:02,  6.94it/s]Loading weights:  95%|█████████▍| 275/291 [00:49<00:02,  6.51it/s]Loading weights:  96%|█████████▌| 280/291 [00:49<00:01,  9.20it/s]Loading weights:  98%|█████████▊| 284/291 [00:49<00:00,  8.94it/s]Loading weights: 100%|██████████| 291/291 [00:49<00:00,  5.84it/s]
+/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[prep train 1] n_pre=26110 suf=266 teacher_ans_acc=0.97
+[prep train 2] n_pre=26138 suf=268 teacher_ans_acc=0.94
+[prep train 3] n_pre=26167 suf=266 teacher_ans_acc=0.94
+[prep train 4] n_pre=26148 suf=269 teacher_ans_acc=0.94
+[prep train 5] n_pre=51978 suf=266 teacher_ans_acc=0.94
+[prep train 6] n_pre=51943 suf=264 teacher_ans_acc=0.87
+[prep train 7] n_pre=51945 suf=262 teacher_ans_acc=0.86
+[prep train 8] n_pre=51975 suf=264 teacher_ans_acc=0.90
+[prep train 9] n_pre=103603 suf=267 teacher_ans_acc=0.91
+[prep train 10] n_pre=103598 suf=262 teacher_ans_acc=0.93
+[prep train 11] n_pre=103664 suf=262 teacher_ans_acc=0.93
+[prep train 12] n_pre=103673 suf=262 teacher_ans_acc=0.93
+Prepared 12 training caches in 129.6s
+[gate step   1/300] kl=0.0000 mse=0.0000 mean_a=0.960 >0.5:256/256 >0.1:256/256 (10.2s)
+[gate step  20/300] kl=0.0019 mse=0.0119 mean_a=0.732 >0.5:199/256 >0.1:256/256 (43.6s)
+[gate step  40/300] kl=0.0033 mse=0.0243 mean_a=0.525 >0.5:145/256 >0.1:179/256 (73.2s)
+[gate step  60/300] kl=0.0045 mse=0.0462 mean_a=0.427 >0.5:114/256 >0.1:151/256 (107.4s)
+[gate step  80/300] kl=0.0056 mse=0.0462 mean_a=0.383 >0.5:107/256 >0.1:140/256 (135.7s)
+[gate step 100/300] kl=0.0063 mse=0.0633 mean_a=0.367 >0.5:103/256 >0.1:128/256 (170.2s)
+[gate step 120/300] kl=0.0058 mse=0.0572 mean_a=0.358 >0.5:103/256 >0.1:123/256 (207.2s)
+[gate step 140/300] kl=0.0088 mse=0.0609 mean_a=0.352 >0.5:99/256 >0.1:120/256 (239.9s)
+[gate step 160/300] kl=0.0061 mse=0.0564 mean_a=0.349 >0.5:98/256 >0.1:120/256 (271.5s)
+[gate step 180/300] kl=0.0076 mse=0.0667 mean_a=0.348 >0.5:97/256 >0.1:120/256 (302.2s)
+[gate step 200/300] kl=0.0087 mse=0.0634 mean_a=0.345 >0.5:96/256 >0.1:120/256 (335.8s)
+[gate step 220/300] kl=0.0071 mse=0.0640 mean_a=0.344 >0.5:94/256 >0.1:120/256 (364.1s)
+[gate step 240/300] kl=0.0078 mse=0.0678 mean_a=0.344 >0.5:94/256 >0.1:120/256 (396.6s)
+[gate step 260/300] kl=0.0076 mse=0.0608 mean_a=0.344 >0.5:94/256 >0.1:119/256 (428.1s)
+[gate step 280/300] kl=0.0058 mse=0.0543 mean_a=0.344 >0.5:94/256 >0.1:120/256 (458.5s)
+[gate step 300/300] kl=0.0075 mse=0.0615 mean_a=0.344 >0.5:95/256 >0.1:120/256 (491.7s)
+Saved gates to /scratch/dwjj/results/exp_32/gates_nemotron.pt (train_s=491.8s)
+Top-24 retrieval heads (layer, kv, alpha): [(14, 3, 1.0), (7, 5, 1.0), (9, 3, 1.0), (10, 6, 1.0), (10, 7, 1.0), (13, 0, 1.0), (14, 7, 1.0), (16, 0, 1.0), (16, 2, 1.0), (17, 0, 1.0), (18, 4, 1.0), (21, 3, 1.0), (17, 7, 1.0), (17, 6, 0.999), (5, 2, 0.999), (13, 1, 0.998), (15, 7, 0.996), (10, 0, 0.994), (13, 5, 0.994), (15, 6, 0.992), (25, 1, 0.982), (9, 0, 0.978), (23, 3, 0.975), (13, 4, 0.972)]
+[val prompt 1/4 n=103667] p=1.0:3/4 p=0.25:3/4 p=0.1875:3/4 p=0.15625:4/4 p=0.125:3/4 p=0.09375:0/4 p=0.0625:0/4
+[val prompt 2/4 n=103714] p=1.0:7/8 p=0.25:7/8 p=0.1875:6/8 p=0.15625:7/8 p=0.125:5/8 p=0.09375:0/8 p=0.0625:0/8
+[val prompt 3/4 n=103595] p=1.0:11/12 p=0.25:11/12 p=0.1875:10/12 p=0.15625:11/12 p=0.125:9/12 p=0.09375:0/12 p=0.0625:0/12
+[val prompt 4/4 n=103695] p=1.0:15/16 p=0.25:15/16 p=0.1875:14/16 p=0.15625:15/16 p=0.125:10/16 p=0.09375:2/16 p=0.0625:0/16
+[val prompt 1/2 n=791243] p=1.0:3/4 p=0.25:3/4 p=0.1875:3/4 p=0.15625:3/4 p=0.125:0/4 p=0.09375:1/4
+[val prompt 2/2 n=791243] p=1.0:6/8 p=0.25:7/8 p=0.1875:6/8 p=0.15625:7/8 p=0.125:0/8 p=0.09375:1/8
+Saved report to /scratch/dwjj/results/exp_32/gates_nemotron.json

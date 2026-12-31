@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:15<1:16:08, 15.75s/it]Loading weights:  23%|██▎       | 67/291 [00:16<00:38,  5.80it/s] Loading weights:  28%|██▊       | 81/291 [00:17<00:33,  6.24it/s]Loading weights:  30%|███       | 88/291 [00:19<00:33,  6.05it/s]Loading weights:  32%|███▏      | 94/291 [00:20<00:33,  5.94it/s]Loading weights:  35%|███▌      | 103/291 [00:21<00:29,  6.39it/s]Loading weights:  36%|███▌      | 105/291 [00:22<00:34,  5.41it/s]Loading weights:  38%|███▊      | 112/291 [00:23<00:28,  6.19it/s]Loading weights:  39%|███▉      | 114/291 [00:23<00:28,  6.30it/s]Loading weights:  41%|████      | 118/291 [00:23<00:24,  6.94it/s]Loading weights:  42%|████▏     | 121/291 [00:24<00:29,  5.83it/s]Loading weights:  44%|████▎     | 127/291 [00:24<00:20,  7.99it/s]Loading weights:  45%|████▍     | 130/291 [00:30<01:16,  2.10it/s]Loading weights:  45%|████▌     | 132/291 [00:30<01:04,  2.45it/s]Loading weights:  48%|████▊     | 139/291 [00:31<00:37,  4.06it/s]Loading weights:  48%|████▊     | 141/291 [00:32<00:47,  3.17it/s]Loading weights:  50%|████▉     | 145/291 [00:32<00:33,  4.35it/s]Loading weights:  51%|█████     | 148/291 [00:34<00:44,  3.20it/s]Loading weights:  54%|█████▍    | 157/291 [00:35<00:26,  5.00it/s]Loading weights:  55%|█████▍    | 159/291 [00:35<00:24,  5.30it/s]Loading weights:  56%|█████▌    | 163/291 [00:35<00:20,  6.32it/s]Loading weights:  57%|█████▋    | 166/291 [00:36<00:22,  5.61it/s]Loading weights:  57%|█████▋    | 167/291 [00:36<00:24,  5.16it/s]Loading weights:  59%|█████▉    | 172/291 [00:36<00:15,  7.48it/s]Loading weights:  60%|██████    | 175/291 [00:37<00:19,  6.05it/s]Loading weights:  61%|██████    | 177/291 [00:37<00:16,  6.90it/s]Loading weights:  62%|██████▏   | 181/291 [00:38<00:12,  9.13it/s]Loading weights:  63%|██████▎   | 184/291 [00:38<00:16,  6.62it/s]Loading weights:  65%|██████▌   | 190/291 [00:38<00:09, 10.58it/s]Loading weights:  66%|██████▋   | 193/291 [00:39<00:11,  8.78it/s]Loading weights:  67%|██████▋   | 195/291 [00:41<00:30,  3.16it/s]Loading weights:  69%|██████▉   | 202/291 [00:43<00:22,  4.02it/s]Loading weights:  70%|███████   | 204/291 [00:43<00:20,  4.21it/s]Loading weights:  71%|███████▏  | 208/291 [00:44<00:18,  4.42it/s]Loading weights:  73%|███████▎  | 211/291 [00:45<00:18,  4.23it/s]Loading weights:  73%|███████▎  | 212/291 [00:45<00:18,  4.27it/s]Loading weights:  75%|███████▍  | 217/291 [00:45<00:12,  6.14it/s]Loading weights:  76%|███████▌  | 220/291 [00:46<00:14,  4.98it/s]Loading weights:  76%|███████▌  | 221/291 [00:46<00:14,  4.86it/s]Loading weights:  76%|███████▋  | 222/291 [00:47<00:15,  4.54it/s]Loading weights:  79%|███████▊  | 229/291 [00:47<00:07,  8.16it/s]Loading weights:  79%|███████▉  | 230/291 [00:48<00:11,  5.49it/s]Loading weights:  79%|███████▉  | 231/291 [00:48<00:11,  5.18it/s]Loading weights:  82%|████████▏ | 238/291 [00:49<00:07,  6.97it/s]Loading weights:  84%|████████▍ | 244/291 [00:50<00:09,  5.17it/s]Loading weights:  85%|████████▍ | 247/291 [00:51<00:07,  5.67it/s]Loading weights:  86%|████████▌ | 249/291 [00:52<00:10,  3.94it/s]Loading weights:  88%|████████▊ | 256/291 [00:53<00:06,  5.38it/s]Loading weights:  90%|█████████ | 262/291 [00:53<00:04,  6.82it/s]Loading weights:  91%|█████████ | 265/291 [00:54<00:05,  5.15it/s]Loading weights:  94%|█████████▍| 274/291 [00:55<00:02,  6.10it/s]Loading weights:  95%|█████████▍| 276/291 [00:56<00:02,  6.43it/s]Loading weights:  96%|█████████▌| 280/291 [00:56<00:01,  7.91it/s]Loading weights:  97%|█████████▋| 283/291 [00:59<00:02,  2.94it/s]Loading weights: 100%|██████████| 291/291 [00:59<00:00,  4.88it/s]
+graph-timed parts: {'plain': 5.614, 'draft': 5.346, 'verify8': 6.113, 'verify12': 6.203}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/prof_draft.py", line 50, in <module>
+    main()
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/prof_draft.py", line 29, in main
+    fn()
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/fast_spec.py", line 507, in _step_draft
+    nxt = self._forward(self.token.view(1), is_draft=True, harvest=False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/fast_spec.py", line 490, in _forward
+    return self._forward_triton(toks, is_draft=is_draft, harvest=harvest)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/bbdev/experiments/exp_31_fast_spec/fast_spec.py", line 375, in _forward_triton
+    h = model.embed_tokens(toks)                                    # [T, H_dim]
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+    return F.embedding(
+           ^^^^^^^^^^^^
+  File "/scratch/dwjj/venvs/bb/lib/python3.12/site-packages/torch/nn/functional.py", line 2615, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Inference tensors cannot be saved for backward. Please do not use Tensors created in inference mode in computation tracked by autograd. To work around this, you can make a clone to get a normal tensor and use it in autograd, or use `torch.no_grad()` instead of `torch.inference_mode()`.
+EXIT 0

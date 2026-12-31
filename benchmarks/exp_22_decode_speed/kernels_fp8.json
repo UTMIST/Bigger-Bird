@@ -1,0 +1,103 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3080",
+ "peak_gbs": 561.3512251321356,
+ "fp8": true,
+ "rows": [
+  {
+   "n": 32832,
+   "impl": "stock",
+   "op": "qkv_rope (norm+qkv+rope+cache write)",
+   "us": 112.63999938964844,
+   "bytes": 25190400,
+   "gbs": 223.63636484816053
+  },
+  {
+   "n": 32832,
+   "impl": "stock",
+   "op": "attention (partial+merge)",
+   "us": 215.91041088104248,
+   "bytes": 134479872,
+   "gbs": 622.8503361706478
+  },
+  {
+   "n": 32832,
+   "impl": "stock",
+   "op": "o_proj + residual",
+   "us": 41.01119935512543,
+   "bytes": 16793600,
+   "gbs": 409.48814626415447
+  },
+  {
+   "n": 32832,
+   "impl": "stock",
+   "op": "MLP (norm + gate/up/down + residual)",
+   "us": 396.32320404052734,
+   "bytes": 176291840,
+   "gbs": 444.818365926343
+  },
+  {
+   "n": 32832,
+   "impl": "stock",
+   "op": "head: norm + lm_head + argmax",
+   "us": 1715.8655166625977,
+   "bytes": 1050673152,
+   "gbs": 612.3283799324705
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "qkv_rope (norm+qkv+rope+cache write)",
+   "us": 44.84319984912872,
+   "bytes": 25190400,
+   "gbs": 561.7440344299924
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "attention (partial+merge)",
+   "us": 192.60159730911255,
+   "bytes": 134479872,
+   "gbs": 698.2282280046146
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "o_proj + residual",
+   "us": 27.289599180221558,
+   "bytes": 16793600,
+   "gbs": 615.384633870744
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "norm + gate/up + silu*mul",
+   "us": 185.34400463104248,
+   "bytes": 117555200,
+   "gbs": 634.2541277988076
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "down + residual",
+   "us": 85.50400137901306,
+   "bytes": 58736640,
+   "gbs": 686.9460967053278
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "head: norm + lm_head + argmax",
+   "us": 1660.923194885254,
+   "bytes": 1050673152,
+   "gbs": 632.5838276179812
+  },
+  {
+   "n": 32832,
+   "impl": "fused",
+   "op": "finish (argmax, state, embed)",
+   "us": 3.3263999968767166,
+   "bytes": 0,
+   "gbs": 0
+  }
+ ]
+}

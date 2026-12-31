@@ -1,0 +1,87 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "args": {
+  "n": [
+   131072,
+   524288,
+   1048576
+  ],
+  "budget": [
+   4096,
+   8192
+  ],
+  "window": 4096,
+  "sink": 64,
+  "C": 32,
+  "tag": "bench_h100"
+ },
+ "time": "2026-12-18 10:27",
+ "rows": [
+  {
+   "n": 131072,
+   "dense_dot_us": 181.4453116901109,
+   "dense_fma_us": 846.3524482517599,
+   "dense_us": 181.4453116901109,
+   "landmark4096_dot_us": 134.3210219746119,
+   "landmark4096_fma_us": 177.8816424506275,
+   "landmark4096_us": 134.3210219746119,
+   "speedup4096": 1.3508333172480327,
+   "landmark4096_MB": 17.140736,
+   "landmark8192_dot_us": 154.16775091732148,
+   "landmark8192_fma_us": 216.90169520687374,
+   "landmark8192_us": 154.16775091732148,
+   "speedup8192": 1.1769342849622169,
+   "landmark8192_MB": 21.466112,
+   "dense_MB": 138.412032,
+   "piece_summary_refresh_us": 8.26910724005553,
+   "piece_flat_topk_us": 133.32950532501584,
+   "piece_no_tail_us": 129.37544745984843,
+   "piece_budget_32_us": 102.23779431258427,
+   "piece_short_context_us": 101.00220632346218
+  },
+  {
+   "n": 524288,
+   "dense_dot_us": 555.6151708738704,
+   "dense_fma_us": 3059.5889274890606,
+   "dense_us": 555.6151708738704,
+   "landmark4096_dot_us": 158.6006381394673,
+   "landmark4096_fma_us": 200.7599196569136,
+   "landmark4096_us": 158.6006381394673,
+   "speedup4096": 3.503234144526479,
+   "landmark4096_MB": 42.30656,
+   "landmark8192_dot_us": 180.51178650061289,
+   "landmark8192_fma_us": 244.51774579689175,
+   "landmark8192_us": 180.51178650061289,
+   "speedup8192": 3.0779994018395245,
+   "landmark8192_MB": 46.631936,
+   "dense_MB": 553.648128,
+   "piece_summary_refresh_us": 8.246836972086017,
+   "piece_flat_topk_us": 202.55963102798984,
+   "piece_no_tail_us": 149.39861512085855,
+   "piece_budget_32_us": 117.76107743534507,
+   "piece_short_context_us": 112.9387518463439
+  },
+  {
+   "n": 1048576,
+   "dense_dot_us": 1034.6994535489516,
+   "dense_fma_us": 6006.591016596014,
+   "dense_us": 1034.6994535489516,
+   "landmark4096_dot_us": 195.97467996589893,
+   "landmark4096_fma_us": 236.946471629104,
+   "landmark4096_us": 195.97467996589893,
+   "speedup4096": 5.279760904464786,
+   "landmark4096_MB": 75.860992,
+   "landmark8192_dot_us": 223.30220149931057,
+   "landmark8192_fma_us": 286.05127795226525,
+   "landmark8192_us": 223.30220149931057,
+   "speedup8192": 4.633628538374022,
+   "landmark8192_MB": 80.186368,
+   "dense_MB": 1107.296256,
+   "piece_summary_refresh_us": 8.256547638695586,
+   "piece_flat_topk_us": 187.91165011502352,
+   "piece_no_tail_us": 183.02417342578818,
+   "piece_budget_32_us": 147.6295756432282,
+   "piece_short_context_us": 145.95155289550598
+  }
+ ]
+}

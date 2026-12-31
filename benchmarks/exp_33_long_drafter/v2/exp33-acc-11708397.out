@@ -1,0 +1,60 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+........................................                                 [100%]
+tests/test_exp33_taps.py::test_tap_session_matches_plain_step[cuda]
+
+{'fp8': False, 'window': 1024, 'k': 0, 'D': 3, 'T': 3, 'round_ms': 1.3523, 'advance_ms': 0.4206, 'kind': 'chain'}
+{'fp8': False, 'window': 2048, 'k': 0, 'D': 3, 'T': 3, 'round_ms': 1.4499, 'advance_ms': 0.4589, 'kind': 'chain'}
+{'fp8': True, 'window': 1024, 'k': 0, 'D': 3, 'T': 3, 'round_ms': 1.0228, 'advance_ms': 0.3578, 'kind': 'chain'}
+{'fp8': True, 'window': 2048, 'k': 0, 'D': 3, 'T': 3, 'round_ms': 1.136, 'advance_ms': 0.3929, 'kind': 'chain'}
+{'fp8': False, 'window': 1024, 'block': 10, 'round_ms': 2.9252}
+{'fp8': False, 'window': 2048, 'block': 10, 'round_ms': 3.463}
+[1/30 24s] ('doc', 8192) pg19 gen=559 best=ft_W1024_k8_D8_T15 tpv=3.21 ref={'hier_g11_d4_n256': 5.306, 'hier_g11_d4': 5.176, 'hier_g7_d2_n256': 3.395, 'hier_g7_d2': 3.463}
+[2/30 29s] ('doc', 8192) arxiv gen=451 best=ft_W1024_k8_D6_T15 tpv=3.29 ref={'hier_g11_d4_n256': 5.265, 'hier_g11_d4': 5.267, 'hier_g7_d2_n256': 3.569, 'hier_g7_d2': 3.539}
+[3/30 31s] ('doc', 8192) govreport gen=309 best=ft_W1024_k2_D10_T10+lookup_n5 tpv=4.54 ref={'hier_g11_d4_n256': 10.958, 'hier_g11_d4': 10.759, 'hier_g7_d2_n256': 6.59, 'hier_g7_d2': 6.574}
+[4/30 40s] ('doc', 8192) wiki gen=957 best=ft_W1024_k8_D8_T11+lookup_n4 tpv=3.83 ref={'hier_g11_d4_n256': 6.575, 'hier_g11_d4': 6.48, 'hier_g7_d2_n256': 4.016, 'hier_g7_d2': 3.979}
+[5/30 43s] ('doc', 8192) code gen=330 best=ft_W1024_k8_D8_T15 tpv=3.84 ref={'hier_g11_d4_n256': 5.844, 'hier_g11_d4': 5.825, 'hier_g7_d2_n256': 3.686, 'hier_g7_d2': 3.587}
+[6/30 47s] ('doc', 8192) pg19 gen=477 best=ft_W1024_k8_D6_T15 tpv=3.64 ref={'hier_g11_d4_n256': 4.691, 'hier_g11_d4': 4.79, 'hier_g7_d2_n256': 3.084, 'hier_g7_d2': 3.208}
+[7/30 52s] ('doc', 32768) pg19 gen=575 best=ft_W1024_k8_D6_T15 tpv=3.34 ref={'hier_g11_d4_n256': 4.655, 'hier_g11_d4': 4.974, 'hier_g7_d2_n256': 3.5, 'hier_g7_d2': 3.482}
+[8/30 54s] ('doc', 32768) arxiv gen=210 best=ft_W1024_k8_D8_T15 tpv=3.04 ref={'hier_g11_d4': 4.907, 'hier_g7_d2': 3.517}
+[9/30 58s] ('doc', 32768) govreport gen=439 best=ft_W1024_k8_D6_T15 tpv=3.57 ref={'hier_g11_d4_n256': 5.0, 'hier_g11_d4': 5.102, 'hier_g7_d2_n256': 3.534, 'hier_g7_d2': 3.411}
+[10/30 60s] ('doc', 32768) wiki gen=199 best=ft_W1024_k8_D6_T15 tpv=4.06 ref={'hier_g11_d4': 5.556, 'hier_g7_d2': 3.344}
+[11/30 62s] ('doc', 32768) code gen=279 best=ft_W1024_k4_D8_T12+lookup_n3 tpv=3.82 ref={'hier_g11_d4_n256': 6.0, 'hier_g11_d4': 5.979, 'hier_g7_d2_n256': 3.794, 'hier_g7_d2': 3.811}
+[12/30 67s] ('doc', 32768) pg19 gen=481 best=ft_W1024_k4_D8_T12+lookup_n3 tpv=3.04 ref={'hier_g11_d4_n256': 4.596, 'hier_g11_d4': 4.369, 'hier_g7_d2_n256': 3.108, 'hier_g7_d2': 3.051}
+[13/30 76s] ('doc', 131072) pg19 gen=1024 best=ft_W1024_k4_D8_T10+lookup_n5 tpv=2.74 ref={'hier_g11_d4_n256': 9.357, 'hier_g11_d4': 8.982, 'hier_g7_d2_n256': 5.447, 'hier_g7_d2': 5.198}
+[14/30 79s] ('doc', 131072) arxiv gen=362 best=ft_W1024_k8_D8_T15 tpv=2.85 ref={'hier_g11_d4_n256': 4.491, 'hier_g11_d4': 4.608, 'hier_g7_d2_n256': 3.241, 'hier_g7_d2': 3.241}
+[15/30 81s] ('doc', 131072) govreport gen=159 best=ft_W1024_k8_D8_T15 tpv=3.79 ref={'hier_g11_d4': 4.128, 'hier_g7_d2': 3.058}
+[16/30 84s] ('doc', 131072) wiki gen=343 best=ft_W1024_k4_D6_T15 tpv=3.69 ref={'hier_g11_d4_n256': 5.347, 'hier_g11_d4': 5.548, 'hier_g7_d2_n256': 3.427, 'hier_g7_d2': 3.495}
+[17/30 93s] ('doc', 131072) code gen=1024 best=dflash_W1024_B10+lookup_n5 tpv=5.79 ref={'hier_g11_d4_n256': 5.953, 'hier_g11_d4': 9.318, 'hier_g7_d2_n256': 3.779, 'hier_g7_d2': 6.131}
+[18/30 102s] ('doc', 131072) pg19 gen=1024 best=ft_W1024_k4_D10_T15 tpv=4.03 ref={'hier_g11_d4_n256': 4.3, 'hier_g11_d4': 4.995, 'hier_g7_d2_n256': 2.909, 'hier_g7_d2': 3.413}
+[19/30 107s] ('doc', 524288) pg19 gen=533 best=ft_W1024_k8_D8_T15 tpv=3.46 ref={'hier_g11_d4_n256': 4.079, 'hier_g11_d4': 4.0, 'hier_g7_d2_n256': 3.083, 'hier_g7_d2': 2.897}
+[20/30 109s] ('doc', 524288) arxiv gen=191 best=ft_W1024_k8_D6_T15 tpv=3.82 ref={'hier_g11_d4': 4.267, 'hier_g7_d2': 2.954}
+[21/30 114s] ('doc', 524288) govreport gen=596 best=ft_W1024_k8_D8_T15 tpv=3.90 ref={'hier_g11_d4_n256': 5.019, 'hier_g11_d4': 4.746, 'hier_g7_d2_n256': 3.382, 'hier_g7_d2': 3.335}
+[22/30 123s] ('doc', 524288) wiki gen=1024 best=ft_W1024_k1_D15_T15 tpv=10.67 ref={'hier_g11_d4_n256': 7.167, 'hier_g11_d4': 10.26, 'hier_g7_d2_n256': 4.778, 'hier_g7_d2': 6.84}
+[23/30 133s] ('doc', 524288) code gen=1024 best=ft_W1024_k4_D10_T15 tpv=4.25 ref={'hier_g11_d4_n256': 3.909, 'hier_g11_d4': 5.875, 'hier_g7_d2_n256': 2.695, 'hier_g7_d2': 4.158}
+[24/30 135s] ('doc', 524288) pg19 gen=285 best=ft_W1024_k8_D8_T15 tpv=2.59 ref={'hier_g11_d4_n256': 3.969, 'hier_g11_d4': 4.014, 'hier_g7_d2_n256': 2.932, 'hier_g7_d2': 2.938}
+[25/30 138s] ('doc', 1048576) pg19 gen=205 best=ft_W1024_k8_D8_T15 tpv=3.47 ref={'hier_g11_d4': 4.447, 'hier_g7_d2': 2.971}
+[26/30 143s] ('doc', 1048576) arxiv gen=573 best=ft_W1024_k8_D8_T15 tpv=3.95 ref={'hier_g11_d4_n256': 4.127, 'hier_g11_d4': 4.348, 'hier_g7_d2_n256': 2.977, 'hier_g7_d2': 3.032}
+[27/30 146s] ('doc', 1048576) govreport gen=348 best=ft_W1024_k8_D6_T15 tpv=4.35 ref={'hier_g11_d4_n256': 3.648, 'hier_g11_d4': 4.081, 'hier_g7_d2_n256': 2.66, 'hier_g7_d2': 2.877}
+[28/30 156s] ('doc', 1048576) wiki gen=1024 best=ft_W1024_k4_D10_T11+lookup_n4 tpv=6.24 ref={'hier_g11_d4_n256': 4.267, 'hier_g11_d4': 8.159, 'hier_g7_d2_n256': 2.911, 'hier_g7_d2': 5.309}
+[29/30 165s] ('doc', 1048576) code gen=1024 best=dflash_W1024_B10+lookup_n5 tpv=6.52 ref={'hier_g11_d4_n256': 5.911, 'hier_g11_d4': 9.486, 'hier_g7_d2_n256': 4.143, 'hier_g7_d2': 6.472}
+[30/30 170s] ('doc', 1048576) pg19 gen=543 best=ft_W1024_k8_D6_T15 tpv=4.18 ref={'hier_g11_d4_n256': 4.407, 'hier_g11_d4': 4.341, 'hier_g7_d2_n256': 2.867, 'hier_g7_d2': 2.888}
+
+#### first 256 generated tokens: arms selected on ['doc_8192', 'doc_32768'] (drafter / lookup arms fixed before looking at other groups)
+group            n                  zs_W1024_k8_D6_T15        zs_W1024_k8_D8_T11+lookup_n4                  ft_W1024_k8_D6_T15        ft_W1024_k4_D8_T12+lookup_n3                       dflash_W0_B10             dflash_W0_B10+lookup_n5                          lookup_n15                     ref_hier_g11_d4                      ref_hier_g7_d2
+doc_8192         6                               2.303                               2.603                               3.097                               3.275                               2.037                               2.408                               1.405                               5.973                               3.819
+doc_32768        6                               2.437                               2.501                               3.420                               3.380                               2.232                               2.392                               1.321                               5.059                               3.456
+doc_131072       6                               2.122                               2.456                               2.838                               3.036                               1.919                               2.266                               1.342                               5.272                               3.523
+doc_524288       6                               2.396                               2.400                               3.291                               3.226                               2.173                               2.263                               1.299                               4.538                               3.203
+doc_1048576      6                               2.610                               2.587                               3.649                               3.596                               2.317                               2.399                               1.195                               4.377                               3.030
+
+#### first 0 generated tokens: arms selected on ['doc_8192', 'doc_32768'] (drafter / lookup arms fixed before looking at other groups)
+group            n                  zs_W1024_k8_D6_T15        zs_W1024_k8_D8_T11+lookup_n4                  ft_W1024_k8_D6_T15        ft_W1024_k4_D8_T12+lookup_n3                       dflash_W0_B10             dflash_W0_B10+lookup_n5                          lookup_n15                     ref_hier_g11_d4                      ref_hier_g7_d2
+doc_8192         6                               2.480                               2.721                               3.333                               3.468                               2.162                               2.494                               1.394                               5.860                               3.773
+doc_32768        6                               2.453                               2.495                               3.348                               3.313                               2.166                               2.325                               1.307                               4.995                               3.390
+doc_131072       6                               2.203                               2.860                               2.842                               3.474                               2.241                               2.786                               1.806                               6.473                               4.252
+doc_524288       6                               3.244                               3.312                               4.109                               4.213                               3.096                               3.202                               1.851                               5.630                               3.970
+doc_1048576      6                               3.467                               3.557                               4.373                               4.578                               3.388                               3.471                               1.882                               5.979                               4.051
+
+selected: {"zs:tree": "zs_W1024_k8_D6_T15", "zs:tree+lookup": "zs_W1024_k8_D8_T11+lookup_n4", "ft:tree": "ft_W1024_k8_D6_T15", "ft:tree+lookup": "ft_W1024_k4_D8_T12+lookup_n3", "dflash:tree": "dflash_W0_B10", "dflash:tree+lookup": "dflash_W0_B10+lookup_n5", "lookup:chain": "lookup_n15"} 
+ref match: {"256:doc_8192": true, "256:doc_32768": true, "256:doc_131072": true, "256:doc_524288": true, "256:doc_1048576": true, "0:doc_8192": true, "0:doc_32768": true, "0:doc_131072": true, "0:doc_524288": true, "0:doc_1048576": true}
