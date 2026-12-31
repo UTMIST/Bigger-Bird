@@ -1,6 +1,21 @@
 # Bigger Bird: Content-Aware Sparse Transformer Attention
 
-## Start here (status as of 2026-10-25)
+## Start here · December 30, 2026
+
+[Team research report](docs/RESEARCH_STATUS.md) · [Benchmark explorer](output/bigger-bird-benchmarks.html) · [Cleanup proposal](docs/REPOSITORY_PLAN.md)
+
+The project has four related tracks. Choose the one that matches the question you want to test.
+
+| Track | Start with | Status |
+|---|---|---|
+| Sparse prefill | [R1 confirmation](modal_rd/RESULTS.md), [Nemotron](modal_rd/NEMOTRON.md), [budget studies A–U](modal_rd/BUDGET_RD.md) | Native sparse prefill measured through 4M on a single B200 |
+| Cache and generation | [Cache tradeoffs](experiments/exp_21_kascade/SUMMARY.md), [decode experiments](experiments/DECODE_SPEED_SUMMARY.md) | 8.43 ms per generated token at 1M on H100 with speculative verification, excluding prefill |
+| Retrieval and rereading | [Two-article replay](modal_rd/atlas_demo.html), [sparse selection](modal_rd/ATLAS_T.md), [4M evaluation](modal_rd/STAGE_U.md) | Frozen 8B with feedback search and a count tool scored 93.03/100 on a 104-prompt RULER pilot. All gains came from two frequency tasks. |
+| Sparse training | [Exp 32 results](experiments/exp_32_trained_sparse/RESULTS.md), [Exp 36 proposal review](docs/SPARSE_TRAINING_REVIEW.md) | Decode-gate training tested. Full-sequence sparse LoRA remains a proposal. |
+
+The [offline checks](docs/RESEARCH_STATUS.md#offline-checks) use committed evidence and require no paid compute. The commands below describe the original R1 workflow.
+
+## Bigger Bird v3 on R1
 
 **Bigger Bird v3** is a training-free sparse attention for long-context **prefill** on
 DeepSeek-R1-Distill-Llama-8B (BF16). For each layer, every token reads three things: the first 64 tokens (sink), the
@@ -9,40 +24,26 @@ probability (routed). The last 256 prompt tokens read everything exactly (exact 
 
 Final config: `{"sink":64,"window":16384,"vertical":512,"exact_tail":256}`.
 
-Everything below this section, plus `COMMANDS.md`, `research-plan*.md` and exp 1–19 under `experiments/`, is
-**earlier work** (BART/BigBird/LRA era and the Slurm R1 sweep). Keep it for history; the current code is listed here.
-
-### Where we are
+### R1 evaluation
 
 | Area | Result | Source |
 |---|---|---|
-| RULER NIAH, ~128K, 30 docs | 30/30 vs dense 28/30 (24/24 each on held-out prompts 6–29), 1.9× faster prefill | `modal_rd/RESULTS.md` |
-| Real benchmarks (exp 20, **A100 pilot**) | LongCodeQA 32K/64K/128K: identical to dense. LongBench v2, Code.Debug: near chance even for dense, no significant change. Prefill 1.47× at ~117K, slower than FlashAttention below ~50K | `experiments/exp_20_sota_long_context/` |
+| RULER NIAH, ~128K, 30 docs | 30/30 vs dense 28/30 (24/24 sparse vs 22/24 dense on held-out prompts 6–29), 1.9× faster prefill | `modal_rd/RESULTS.md` |
+| Real benchmarks (exp 20, **A100 pilot**) | LongCodeQA matched dense aggregate accuracy at 32K, 64K and 128K. LongBench v2, Code.Debug: near chance even for dense, no significant change. Prefill 1.47× at ~117K, slower than FlashAttention below ~50K | `experiments/exp_20_sota_long_context/` |
 | Memory (PRs #17–#23) | ~127K on an A100 40GB: peak 38.1 → 26.3 GB with KV eviction, 20/20 NIAH, decode ~2× faster | `modal_rd/MEMORY_DEFAULTS.md` |
 | Harder NIAH at ~128K | multi-key / multi-query / UUID tasks: both dense and sparse struggle; sparse trails on multi-key | `modal_rd/RESULTS.md` |
 
-### What is next (open work)
+### Open R1 evaluations
 
-1. **Exp 20 full run on a Modal H100** (`run_h100.sh h100_130k`, ~10–12 H100-hours). Still missing: 294 Code.Debug and
-   403 LongBench v2 items. Rerun all 1,178 items on one GPU type so speed numbers are comparable.
-2. **Dense baselines for multi-needle at ~125K.** Multiquery is 0/10 with and without eviction, so the sparse prefill
-   config is the suspect; the dense rows are unfinished (command in `MEMORY_DEFAULTS.md`).
-3. **Long-generation (CoT) eval** to test whether KV eviction hurts decode quality. Under the current no-CoT scoring,
-   eviction cannot change the answer.
-4. **Move to the new base model, NVIDIA Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct** (not in the repo yet). Start with
-   a matched dense vs sparse comparison at 128K, then extend. A full BF16 KV cache is ~128 GiB at 1M tokens and ~512 GiB
-   at 4M, so long runs need eviction / INT8 and multiple GPUs.
-5. **Kernel and memory work:** strided kernel output (−0.5 to −1 GB), drop HF's `inputs_embeds` reference
-   (−0.5 to −1 GB), a `window=4096` arm for speed below 64K. List in `MEMORY_DEFAULTS.md` → "Further memory improvements".
-6. **Unmerged branches to review:** `origin/exp20-sota-long-context` (full exp 20 write-up, one commit ahead of main)
-   and `origin/david-test` (exp 21: anchor-layer route reuse and a NoLiMa eval).
+* Exp 20 has a 481-example pilot. Completing the suite would add 294 Code.Debug and 403 LongBench v2 items. Use one GPU type for paired timing.
+* Test longer generation separately. A letter taken from prefill logits cannot measure how cache eviction affects a long answer.
 
 ### Files that matter
 
 | Path | What it is |
 |---|---|
 | `modal_rd/attention.py` | **The method.** `RDAttention`: `routes()` (last-64 scoring, top-512 per head), sparse prefill, exact tail, KV eviction, in-place RoPE |
-| `kernels/bigger_bird_flash.py` | Triton kernel for sink + window + routed attention (GQA K/V read in-kernel) |
+| `kernels/bigger_bird_flash.py` | Original sparse kernel. The [v8 dispatcher](modal_rd/attention.py) uses the FA3 window path on supported hardware and falls back to v7. |
 | `modal_rd/eval_niah.py` | RULER NIAH evaluation. Arms: `dense` (HF SDPA), `dense_rd` (exact, same memory savers), `vs` (Bigger Bird v3) |
 | `modal_rd/niah.py` | Prompt builder; matches the CCDB Round 4 prompts token for token (`modal_rd/manifests/`) |
 | `modal_rd/mlp_chunk.py`, `cpu_embed.py`, `kv_int8.py` | Memory savers: chunked MLP + RMSNorm (exact), CPU embedding table (exact), INT8 KV cache (lossy, opt-in) |
@@ -123,7 +124,7 @@ Standard sparse attention models, such as Big Bird and Longformer, utilize fixed
 
 > **Encoder reruns:** Add `--encoder-baseline` to experiment 0 (for example, `python run_experiment.py --exp 0 --size small --encoder-baseline`) to match the mean-pooled encoder classifier used by experiments 1–7. Use identical lengths, training budgets, and seed settings across runs. The corrected experimental implementations have no replacement benchmark scores yet.
 
-> **Implementation note (May 2026):** Exp 1–4 kernels were refactored for efficient PyTorch (head-shared routing, no full `T×T` score tensors, an encoder-only BART classifier). See [context/exp-1-4-fixes-may2026.md](context/exp-1-4-fixes-may2026.md) for why older benchmarks looked bad and what changed. Use `--fixed-length` for long-context tests (dynamic padding often yields ~150–200 tokens on IMDb).
+> **Implementation note (May 2026):** Exp 1–4 kernels were refactored for efficient PyTorch (head-shared routing, no full `T×T` score tensors, an encoder-only BART classifier). Use `--fixed-length` for long-context tests (dynamic padding often yields ~150–200 tokens on IMDb).
 
 1.  **DeepSeek-Inspired Top-K Routing (exp_1_deepseek_topk)**: Low-rank Lightning Indexer–style routing (`d_low=16`), then full-dim softmax on **K=64 keys per head** (shared across query positions for speed). Defaults: `top_k=64`, `low_rank_dim=16`.
 2.  **Lightning Hybrid Attention (exp_2_lightning_hybrid)**: Sliding-window softmax via `unfold` (no full `QK^T` matrix) plus optional linear attention when `T > 4 × block_size`. Default `block_size=128`.

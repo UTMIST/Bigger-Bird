@@ -185,12 +185,18 @@ checked Stage R, S or T slices. The generation gate agreed with the reference
 on 31 of 32 next-token choices. Both selection signals had cosine similarity
 above 0.9998 against their references. Small numerical differences remain.
 
-For a paid rerun on the existing `bb-vol`, use fresh tags. The generator
-reuses completed manifests, and the preflight also needs the old 128K data.
+For a paid rerun, use fresh tags and the existing `bb-vol` with both the
+128K preflight prompts and the completed 4M chunk. Commit `267b832`
+matches the model and runner hashes saved for validation. The newer team
+kernels changed some model source files. To reproduce the frozen run, use
+that commit for generation and the current report for offline scoring.
+The generator refuses to overwrite completed manifests. Only run the
+commented preparation command on a volume without this chunk. For a
+partial export, pass `--tasks` with only the missing task names.
 
 ```sh
 export MODAL_PROFILE=utmist-infrastructure MODAL_ENVIRONMENT=bigger-bird
-modal run modal_rd/ruler_data.py --tokens 4194304 --samples 8 --chunk-idx 200
+# modal run modal_rd/ruler_data.py --tokens 4194304 --samples 8 --chunk-idx 200
 export BB_MODEL=nemotron4m BB_GPU=B200
 modal run modal_rd/app.py --module modal_rd.stage_u_run --args "--tag new_a --start 0 --count 4 --hard-seconds 1400"
 modal run modal_rd/app.py --module modal_rd.stage_u_run --args "--tag new_b --start 4 --count 4 --hard-seconds 1400"
