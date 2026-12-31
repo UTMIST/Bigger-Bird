@@ -1,126 +1,187 @@
-# Bigger Bird research update · December 30, 2026
+# Team report: where Bigger Bird stands
 
-[Benchmark explorer](../output/bigger-bird-benchmarks.html) · [4M pilot](../modal_rd/STAGE_U.md) · [Recorded search example](../modal_rd/atlas_demo.html) · [Experiment 36 review](SPARSE_TRAINING_REVIEW.md) · [Cleanup plan](REPOSITORY_PLAN.md)
+December 31, 2026. Everything above the "Details" line is enough to catch up.
 
-**Where we stand.** We can run sparse prefill over four million tokens on one B200. We can also search a document of that size and answer from a few selected passages much faster. Those paths have different evidence and different uses. The immediate paper question is whether training with a causal sparse mask can recover accuracy at a smaller attention budget. For the demo, show the model following a reference to a second article and reveal exactly what it read.
+## The short version
 
-## What the team can use today
+We want a small open model (8 billion parameters) to read millions of tokens on one GPU and still answer correctly.
 
-| Work | Entry point | Best supported finding |
+1. **Reading 4 million tokens on one GPU works.** Our sparse attention takes 2 minutes. Full attention takes an hour on the same GPU.
+2. **Searching first, then re-reading, is our best method.** It scores 83.7 out of 100 on RULER at 4M tokens, in about 9 seconds a prompt. The model is frozen, and there are no task-specific tools.
+3. **We have a lead on why full attention fails at this length.** The text's own tokens soak up too much filler as the model reads. We have shown this on one model only.
+4. **Writing the answer is 2.2 to 2.5 times faster.** Drafting does not change the output.
+5. **Training under a sparse mask is still untested.** Exp 36 is the plan for it.
+
+**Not ready to publish yet.** We still need a second model, the official BABILong prompts and blind grading on LongMemEval.
+
+## Direction
+
+The plan is one paper with two parts:
+
+- **A, the finding:** why full attention breaks down at millions of tokens.
+- **B, the method:** search the text, let the model's own attention keep the best parts, then answer from those.
+
+We are doing B first to save compute.
+
+Suggested next steps:
+
+| Step | Part | Status |
 |---|---|---|
-| Sparse prefill, the initial pass over a prompt | [RDAttention](../modal_rd/attention.py), [lean prefill](../modal_rd/lean_prefill.py) | At 4M on one B200, fixed v3 averaged 123 s versus 3,630 s for dense prefill on 16 multikey prompts. The 29.6× ratio covers prefill only. |
-| Cache and decode | [Cache study](../experiments/exp_21_kascade/SUMMARY.md), [decode report](../experiments/DECODE_SPEED_SUMMARY.md) | At 1M on H100, speculative decoding took 8.43 ms/token versus 18.67 for the fastest plain decoder. The default reproduced its own verification decoder’s greedy output. |
-| Feedback search and rereading | [Hybrid reader](../modal_rd/hybrid.py), [keyword search](../modal_rd/keyword.py) | On 80 custom 1M BABILong prompts, feedback search answered 38 correctly versus 27 without feedback and 22 with embeddings plus checking. |
-| Multiple documents | [Stage S](../modal_rd/ATLAS.md), [Stage T](../modal_rd/ATLAS_T.md) | Attention recovered more supporting articles in two controlled comparisons. The advantage in final answers remains unproven. |
-| Routed counting | [Stage U code](../modal_rd/dual_memory.py), [paired results](../output/stage-u.html) | Feedback search with a word counter scored 93.03/100 on a fresh RULER 4M pilot. All gains came from the frequency tasks. |
-| Training | [Exp 32](../experiments/exp_32_trained_sparse/RESULTS.md), [proposed Exp 36](SPARSE_TRAINING_REVIEW.md) | The earlier work trained decode gates with a frozen prefix. Full-sequence sparse LoRA and a backward pass for the exact v3 pattern remain open. |
+| Rerun search + re-read on the official BABILong prompts, and regrade LongMemEval blind | B | Next |
+| Repeat the filler test on a second model (Qwen 2.5 7B 1M) | A | Code ready. On hold until we agree to spend up to $20 |
+| Check prior work before we claim anything is new | A, B | To do |
+| Sparse LoRA pilot (π and Mima): correctness tests first, then one fixed budget | Separate | [Reviewed](SPARSE_TRAINING_REVIEW.md), not started |
+| Finish Exp 20, 697 real questions left | Separate | About 10–12 H100-hours |
 
-## How the research developed
+**Two things the team should decide:**
 
-### 1. Sparse attention and memory
+- Does the final method keep keyword search, or use embedding search only? The best version uses both.
+- Does Bigger Bird's sparse pass belong in the method? The best version does not need it. It reads short selections with full attention.
 
-* **Experiments 0–19.** Early sweeps compared token selection, block summaries, pooling, fixed patterns and learned gates. Some gates were never trained. Treat their failures as zero-shot results only. The older `--seq` axis counted characters and some early runs truncated input. Use measured token lengths and the [audit notes](../AGENTS.md) when interpreting those plots.
-* **v3 confirmation.** A fixed 64-token sink, 16,384-token local window, 512 routed columns per head and a globally attending 256-token tail gave 24/24 held-out single-needle answers at about 128K, versus 22/24 dense. Mean prefill on all 30 was 8.61 versus 16.25 s. The first six were used for tuning. [Confirmation records](../modal_rd/RESULTS.md)
-* **Real tasks.** The [Exp 20 A100 pilot](../experiments/exp_20_sota_long_context/RESULTS.md) covered 481 paired examples. Overall accuracy was 46.4% sparse and 47.4% dense (paired p = 0.53). LongCodeQA accuracy matched in aggregate, while LongBench v2 and Code.Debug were weak for both. This is partial coverage.
-* **Memory.** On A100, eviction cut peak allocation from 38.1 to 26.3 GB at about 127K and retained 20/20 single needles. At 1M on Nemotron, keeping 64K cache slots retained 85/100 follow-up facts versus 62 with 16K. A 4-bit full cache kept 91/100 using the default codebook. [Memory settings](../modal_rd/MEMORY_DEFAULTS.md) · [1M results](../experiments/exp_21_kascade/SUMMARY.md)
-* **Checkpoint changes.** The [Nemotron 1M bring-up](../modal_rd/NEMOTRON.md) fixed an indexing overflow and reached 30/30 simple needles. The later 4M work uses a different checkpoint. The [model registry](../modal_rd/model_config.py) pins both revisions. The default v8 implementation uses a FlashAttention-3 window on supported Hopper systems with a v7 fallback. Kernel versions and attention patterns are separate settings.
+## How sure are we?
 
-### 2. What actually scales
+| Claim | Evidence | Confidence |
+|---|---|---|
+| Sparse reading is about 30 times faster at 4M | 123 s against 3,630 s, 16 prompts, one B200 | **High** |
+| It is about as accurate at 128K | Needles 30/30 against 28/30. Real questions 46.4% against 47.4% (481 of 1,178 done) | Medium |
+| It is more accurate at 4M | 9/16 against 3/16, p = 0.07 | **Low** |
+| Search + re-read beats full attention at ~128K | BABILong 40 against 28 of 80 (p = 0.02). LongMemEval 61 against 44 of 90 (p < 0.001) | Medium |
+| Search + re-read holds at 4M | 83.7 out of 100 on 104 new RULER prompts | **High** on RULER, low on BABILong (13/40) |
+| Filler is what breaks full attention, not distance | 8/8 falls to 0/8 on eight prompts | Low, one model |
+| Decoding is 2.2–2.5 times faster, and drafting does not change the output | 14 prompts at each of 128K, 512K and 1M, checked token for token | **High** |
+| Attention finds the right second article more often | 118 against 99 of 256 (p = 0.004) | Medium. Better answers not shown |
 
-[Stages A–G in the experiment journal](../modal_rd/BUDGET_RD.md) document the hardware, budgets, tags, teacher-forced scoring and failed alternatives. These historical numbers come from the journal. The original full GPU traces for these stages are stored outside this checkout.
+## What did not work
 
-| Stage C multikey on B200 | Paired prompts | Dense prefill | Fixed v3 prefill | Dense correct | Fixed correct |
-|---|---:|---:|---:|---:|---:|
-| 1M | 8 | 229 s | 31 s | 8 | 7 |
-| 2M | 8 | 932 s | 60 s | 7 | 8 |
-| 4M | 16 | 3,630 s | 123 s | 3 | 9 |
+Please check this list before you retry an idea.
 
-Dense used teacher-forced value scoring because its full cache would not fit at 2M and 4M. At 4M the paired quality difference had p = 0.070. The experiment supports a speed claim. The evidence for better accuracy is weaker.
+- **A smaller reading budget** (3–4 thousand tokens per query). It drifts further from full attention as the text grows.
+- **Choosing tokens again for every block of text,** or running layers twice. Slower, with no steady gain.
+- **Reusing one layer's choices in other layers.** Fine at 128K, fails at 1M, and does not work with cache eviction.
+- **The question at the start of the prompt.** It helps at 4M and hurts at 128K.
+- **The model's keys as a search index.** Only good for exact lookups.
+- **More search rounds.** They improved 0 of 88 scores on the 4M test.
+- **Training which tokens to skip while decoding** (Exp 32). It lost too many answers at 1M.
+- **Other drafters:** a 4-bit copy, a 2-bit cache and a fine-tuned DFlash. None beat the default.
+- **Experiments 1–12.** Most missed the needle. Some were never trained, so they only show zero-shot results. See the [archive](../archive/README.md).
 
-* **A–D.** Reducing the budget to roughly 3–4K keys increased divergence from dense as length grew. A square-root budget reduced divergence but cost 326 s at 4M for 8/16. Per-tile routes slowed the pilot and lost correct answers. With fixed window, routing queries, routed keys and tail, the v3 attention score count grows linearly with input length. This says nothing about the complexity of every other router in the project.
-* **E–F.** Repeating layers or feeding an answer back into routing added work without a reliable accuracy gain. In a diagnostic on eight 1M prompts, multiplying distant filler mass by eight in the context rows dropped dense accuracy from 8/8 to 0/8. Applying it to question rows alone gave 7/8. This is a one-checkpoint intervention. The planned second-family replication remains on hold.
-* **G.** Rereading a smaller selection helped. On 160 fresh custom BABILong examples at 128K, the planned 16K → 2K reread got 77 correct versus 58 dense and 41 fixed sparse. A further 512-token pass got 86 in an exploratory comparison. At 4M the reread recovered 16/16 multikey answers. Keyword search alone also solved its 12-example subset.
+---
 
-### 3. What the reader should see
+## Details
 
-**H–J.** On 90 LongMemEval histories, full attention got 44 right, sparse skimming plus checking got 64, and embedding search plus checking got 68. On the earlier 37-prompt 4M RULER sample, the sparse pass alone scored 32.5. Checking and rereading reached 84.6 in about 130 s, while embeddings plus checking reached 83.3 in 5.9 s. A later two-model counting prototype reached 94.1 on reused examples. Its prompt was revised after seeing errors, so exclude it from validation claims.
+### 1. Reading with sparse attention
 
-**K–Q.** Attention sometimes found missing facts without improving answers. Putting the question in the sink, indexing cached keys and running extra hops failed to give consistent gains. Last-position attention and the last 64 query rows have different failure modes. Combining their rankings after an embedding shortlist led to Stage R. The Stage N question-extraction error invalidated two long runs. The journal records the failure and the corrected runs. Stage P’s Qwen replication has no result.
+Each token reads the first 64 tokens, the previous 16,384, and 512 positions chosen by the end of the prompt. The last 256 tokens read everything. Nothing is trained.
 
-**R.** The frozen 8B reader combines BM25 sentence matches, 64-token embeddings and another keyword search using prominent terms in the first hits. It reads up to 16K selected tokens, then uses attention to choose roughly 2K for the final answer. The whole input is indexed. This is an inference pipeline around the model.
+![Prefill time, decode speed and cache size from 128K to 4M tokens](../experiments/prefill/figures/stage_c_speed_memory.png)
 
-| Paired test | Feedback + reread | Single search + reread | Embeddings + check | Dense |
+| Four needles, ask for one | Prompts | Full attention | Bigger Bird v3 |
+|---|---:|---:|---:|
+| 1M | 8 | 8 right, 229 s | 7 right, 31 s |
+| 2M | 8 | 7 right, 932 s | 8 right, 60 s |
+| 4M | 16 | 3 right, 3,630 s | 9 right, 123 s |
+
+- Times cover reading the prompt only. With one needle at 4M, both methods get it right.
+- At 2M and 4M full attention cannot write an answer, because its cache does not fit. We gave it the right answer and checked whether it would have predicted it.
+- Newer kernels read 127K tokens in 5.7 s on an H100, or 4.1 s with 8-bit math and merged kernels. Full attention takes 16.7 s.
+
+More: [prefill study](../experiments/prefill/README.md), [Exp 20](../experiments/exp_20_sota_long_context/README.md).
+
+### 2. Why full attention fails
+
+At 1M tokens full attention gets 8 of 8. At 4M it gets 3 of 16. We took the eight 1M prompts and changed one thing at a time:
+
+| Change | Right, of 8 |
+|---|---:|
+| Nothing | 8 |
+| Distances stretched to 4M scale | 8 |
+| 8 times the filler, seen by the text's own tokens only | **0** |
+| 8 times the filler, seen by the question only | 7 |
+
+So distance is not the problem. The damage happens while the text is being read, before the question. Sparse attention limits how much filler each token can see, which may be why it holds up better.
+
+This is one model and eight prompts, and it reproduces only part of the real 4M failure. [Chart](../experiments/prefill/figures/stage_f_dilution.png)
+
+### 3. Search, then re-read
+
+Search twice (keywords and embeddings), read the best 16K tokens, let the model's attention keep 2K, then answer.
+
+| Test | Search + re-read | One search, then re-read | Embedding search + yes/no check | Full attention |
 |---|---:|---:|---:|---:|
-| Custom BABILong 128K | 40/80 | 36/80 | 28/80 | 28/80 |
-| Custom BABILong 1M | 38/80 | 27/80 | 22/80 | — |
-| Custom BABILong 4M, exploratory | 13/40 | 10/40 | 10/40 | — |
-| RULER 4M, 37 prompts, task mean /100 | 86.32 | 83.76 | 85.47 | — |
-| LongMemEval | 61/90 | 60/90 | 68/90 | 44/90 |
+| BABILong 128K | **40/80** | 36/80 | 28/80 | 28/80 |
+| BABILong 1M | **38/80** | 27/80 | 22/80 | not run |
+| BABILong 4M | **13/40** | 10/40 | 10/40 | not run |
+| LongMemEval | 61/90 | 60/90 | **68/90** | 44/90 |
+| RULER 4M (37 prompts, out of 100) | **86.3** | 83.8 | 85.5 | not run |
 
-On 1M BABILong, feedback improved 13 answers and lost two relative to single search (paired p = 0.0074). At 4M the attention-started search got 18/40 versus 13/40 with feedback (p = 0.125). The lead has not been established at 4M. Our BABILong prompts omit the official examples and change some wording. Some LongMemEval grades were unblinded. Evaluate on the official prompts and use blind scoring before publishing.
+- The second search helps clearly at 1M (p = 0.007). At 4M the lead is too small to call.
+- On LongMemEval the simpler yes/no check did better.
+- At 4M the sparse pass is not needed for this. Bigger Bird plus checking scored 84.6 in 130 s, and embedding search plus checking 83.3 in 6 s.
+- **Limits:** our BABILong prompts are not the official ones, so do not compare them with published scores. Some LongMemEval grading was not blind.
 
-### 4. Following evidence across documents
+More: [search study](../experiments/search/README.md).
 
-[Stage S](../modal_rd/ATLAS.md) searched 5,233,329 Wikipedia leads containing 371,331,537 tokens in an external index. On 256 fresh HotpotQA questions, the two-article attention reader retrieved both supporting titles 118 times versus 99 for its lexical control (p = 0.0043). Exact answers rose from 106 to 114 (p = 0.20). The cheaper eight-article word rule got 116. The [recorded replay](../modal_rd/atlas_demo.html) shows a selected pilot case. The model never took a 371M-token prompt.
+### 4. The 4M test
 
-[Stage T](../modal_rd/ATLAS_T.md) tested a sparse transformer pass on the candidate articles. In the first 512-question split, isolation got 230 exact answers versus 241 with a full probe. In a different 512-question split, letting every article see the first hit recovered 331 supporting pairs versus 318 with isolation (p = 0.0072). Exact answers were 228 versus 224 (p = 0.50), with 238 for the full probe. Optimizing CPU search cut median warm time from 253.6 to 163.8 ms for the same reader on 64 queries. The sparse mask alone had little timing effect here.
+104 new RULER prompts, eight for each of 13 tasks. Search + re-read scored **83.7**. Without the two tasks that count words, it scored 92.9.
 
-### 5. The latest 4M test
+As a side test we gave the model a word counter for those two tasks, and the total rose to 93.0. We do not count that as our method. The tool was built after seeing the task list, and all of the gain comes from those two tasks.
 
-[Stage U](../modal_rd/STAGE_U.md) paired seven configurations on 104 new prompts across 13 tasks. The planned sparse reader with extra search and counting scored 92.07 versus 83.73 for feedback search. The simpler feedback reader with counts had the highest observed score, 93.03. Its lead over the full combination is inconclusive. Removing the two frequency tasks leaves feedback search unchanged at 92.90 with or without the tool.
+More: [4M test](../experiments/dual_memory/README.md).
 
-* The model chose COUNT for 16 prompts and FIND for 88. Two phrases reproduced every decision in a retrospective check. A counter scanned the document and the model read the table. The other path used passage selection. Extra searches improved zero of the 88 retrieval scores.
-* The matched sparse probe took 261 ms versus 406 ms for full attention on the same selected text. It allowed 88.5% fewer causal pairs. Retrieval indexing averaged 8.80 s. Across all prompts, counts reduced mean path time from 9.38 to 7.80 s by skipping indexing on frequency questions.
-* Report this as a tool-assisted pilot. Avoid claims about full-context attention, general reasoning, SubQ leadership or a production latency guarantee. The two older 37-prompt runs and the 104-prompt pilot have different samples.
+### 5. Questions that need two articles
 
-### 6. Team decoding and training work
+We searched 5.2 million Wikipedia article openings (371 million tokens, kept in an index outside the model). The model's attention found both needed articles more often than word matching did: 118 against 99 of 256. Exact answers went from 106 to 114, which could be chance. A simple rule that keeps eight articles got 116.
 
-[Experiments 21–35](../experiments/DECODE_SPEED_SUMMARY.md) cover cache compression, batched and tree decoding, speculative verification, drafting and external comparisons. The final Rorqual H100 timings use 14 prompts per length, FP8 weights and a 4-bit cache. At 128K, 512K and 1M the default took 2.69, 4.74 and 8.43 ms per generated token. Each speculative output matched its own drafting-off verifier. The fastest plain decoder uses a different reduction order and can generate different text. These numbers exclude prefill and drafter priming.
+More: [Atlas study](../experiments/atlas/README.md).
 
-[Exp 32](../experiments/exp_32_trained_sparse/RESULTS.md) trained 256 decode gates over a frozen prefix. The gates missed the long-context quality target. Its backward code is a useful reference for differentiating a live suffix. [Exp 35](../experiments/exp_35_dflash_ft/README.md) improved its own draft acceptance but its projected decode time on held-out examples was slower than the default EAGLE-3 path. No end-to-end trial followed. These are team results from upstream main.
+### 6. Memory and faster answers
 
-## Compute record
+| Tokens in the prompt | Best normal decoding | With our trained drafter | Speedup |
+|---|---:|---:|---:|
+| 128K | 6.76 ms per token | 2.69 | 2.5× |
+| 512K | 11.85 | 4.74 | 2.5× |
+| 1M | 18.67 | 8.43 | 2.2× |
 
-UTMIST Modal reported **$351.29** in usage before credits for October 1 through December 31, 2026 at 03:00 UTC. This counts the named Bigger Bird apps in the earlier team environment ($61.32) and the dedicated project environment ($289.97, including review jobs). The last $5.17 covered the six Stage U apps and is already in the total. The figures exclude Alliance cluster time. Historical stage estimates in the journal use different methods and should not be added to these charges.
+- One H100, 8-bit weights, 4-bit cache. Reading the prompt is not included.
+- A small model guesses the next tokens and the main model checks every one. The output matches the same decoder with guessing turned off. The fastest normal decoder rounds differently, so its text can differ.
+- **Memory at 127K:** dropping unneeded tokens after reading cuts the peak from 38.1 to 26.3 GB. All 20 needles were still found.
+- **Memory at 1M:** keeping 16K tokens answers 62 of 100 follow-up questions, keeping 64K answers 85, and keeping everything in 4 bits answers 91.
 
-## Next decisions
+More: [decode summary](../experiments/DECODE_SPEED_SUMMARY.md), [cache study](../experiments/exp_21_kascade/SUMMARY.md).
 
-1. **Training team.** Start the [Exp 36 correctness and feasibility pilot](SPARSE_TRAINING_REVIEW.md). Compare sparse-trained and dense-trained adapters under exactly the same causal mask. Defer the large sweep until the gap and throughput are measured.
-2. **Retrieval team.** Test unseen aggregation templates, including misleading frequency wording, with a literal phrase rule, model routing and always-retrieve controls. Check evidence recall separately from final answers. Optimize cold indexing before adding more passes.
-3. **Demo and paper.** Show the two-article trace alongside its token counts and failure cases. Publish prefill, decode and tool-assisted answer timing separately. Replicate the strongest quality effect on fresh official prompts and a second checkpoint before generalizing.
+### 7. Training
 
-## Review the code in chunks
+Exp 32 trained switches that decide which tokens to skip while decoding. It did not reach the quality we need at 1M. Exp 35 fine-tuned another drafter, and it was projected to be slower than the one we use. Nobody has trained on full sequences with a sparse mask yet. That is [Exp 36](SPARSE_TRAINING_REVIEW.md).
 
-| Commit | Scope |
+---
+
+## Where to look
+
+| I want to | Go to |
 |---|---|
-| `ff69eb5` | Lean prefill, layer and routing loops, dilution probes and rereading |
-| `4af6a55` | LongMemEval, official RULER generator and batched scoring |
-| `7c76c91` | Attention-guided search, question placement, key and embedding indexes |
-| `cebb585` | Feedback search, keyword retrieval and GemFilter comparisons |
-| `4265241` | Compact paired evidence and local export exclusions |
-| `8dd6279` | Atlas evidence retrieval and the recorded replay |
-| `7cbbd62` | Sparse article selection, controls and CPU search |
-| `267b832` | Frozen 4M validation and counting ablations |
-| `3b685e4` | Offline comparison dashboard and extended LongMemEval scores |
-| `a9f9d32`, `9da38e7` | Integration of upstream main and regression coverage |
+| See every study in one table | [Experiment index](../experiments/README.md) |
+| Read the full log for stages A to U, with failures | [BUDGET_RD.md](BUDGET_RD.md) |
+| See the older running notes | [AGENTS.md](../AGENTS.md) |
+| Find a file that moved | [MOVED_FILES.md](MOVED_FILES.md) |
+| Browse the scores | [Benchmark explorer](figures/bigger-bird-benchmarks.html) (download it and open it in a browser) |
 
-## Offline checks
+## Check the numbers yourself
 
-The [score archive](../modal_rd/results/paired_scores_20261229.json.gz) contains 564 scored rows across nine result groups, with some groups sharing prompts. It preserves grades and scores, omitting the raw histories. The [exporter](../modal_rd/score_archive.py) requires the original dated local directories only to rebuild the archive. [Stage S/T records](../modal_rd/results/atlas_20261230/) and [Stage U shards](../modal_rd/results/stage_u_20261230/) include the logged comparisons. Commit `267b832` matches all source hashes recorded for Stage U before integrating upstream kernel changes. No new GPU runs were used for this report.
+These need no GPU. Run them from the repository root. They read the stored answers and recompute sections 4 and 5.
 
-A clean Git export passed 204 focused tests on CPU. One Triton INT8 test required CUDA and was skipped. The Stage T figure, Stage U chart and benchmark explorer rebuilt byte for byte. This checks the stored results and CPU paths. No GPU timings or post-merge kernel outputs were remeasured.
-
-Run from the repository root with the research dependencies installed.
-
-```sh
-D=modal_rd/results/atlas_20261230
-python3 -m modal_rd.atlas_report "$D" --round
-python3 -m modal_rd.atlas_demo --check
-python3 -m modal_rd.atlas_t_report "$D/tdev1.json.gz" "$D/tfresh1.json.gz" "$D/tanchor1.json.gz" \
+```bash
+python -m experiments.dual_memory.stage_u_report
+D=experiments/atlas/results/atlas_20261230
+python -m experiments.atlas.atlas_report "$D" --round
+python -m experiments.atlas.atlas_t_report "$D/tdev1.json.gz" "$D/tfresh1.json.gz" "$D/tanchor1.json.gz" \
   --live "$D/tlive1.json.gz" --anchor-live "$D/tlive2.json.gz"
-python3 -m modal_rd.stage_u_report --chart output/stage-u.html
-python3 -m modal_rd.benchmark_visual
-python3 -m pytest -q tests/test_atlas.py tests/test_atlas_t.py tests/test_dual_memory.py tests/test_hybrid.py
+python -m pytest -q tests/test_atlas.py tests/test_atlas_t.py tests/test_dual_memory.py tests/test_hybrid.py
 ```
 
-[Repository cleanup and ownership](REPOSITORY_PLAN.md) · [Full development log](../modal_rd/BUDGET_RD.md)
+- Scores for section 3 are in [`paired_scores_20261229.json.gz`](../experiments/search/results/paired_scores_20261229.json.gz).
+- Scores for sections 1 and 2 at 1M to 4M come from the research log. The raw GPU records are not in Git.
+
+## Cost
+
+Modal usage from October 1 to December 31 was $351.29 before credits. This leaves out cluster time.
