@@ -5,7 +5,7 @@ from __future__ import annotations
 import torch
 
 from sparse_attn_utils import causal_sparse_attention
-from experiments.exp_13_dynamic_context.model_llama import dynamic_route_indices
+from archive.experiments.exp_13_dynamic_context.model_llama import dynamic_route_indices
 
 
 def _reference(Q, K, V, routed, W, token_mask, num_heads, routed_mask=None, dedupe=False):

@@ -7,12 +7,12 @@ Run on a GPU node:
 
 import sys
 import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
 
 import torch
 from eval.imdb.dataset import build_imdb_dataset
 from patches.llama.llama_runner import run_llama_experiment
-from experiments.exp_13_dynamic_context.model_llama import build_model
+from archive.experiments.exp_13_dynamic_context.model_llama import build_model
 
 from experiments.exp_data_train_configs.llama_configs import load_data_config, load_train_config
 from patches.llama.tokenizer import load_llama_tokenizer

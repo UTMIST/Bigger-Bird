@@ -1144,7 +1144,8 @@ def audit_sparse_models() -> dict:
         "F.scaled_dot_product_attention",
         "full_scores = torch.bmm(Q, K.transpose(1, 2))",
     )
-    for path in sorted((ROOT / "experiments").glob("**/model_llama.py")):
+    studies = (ROOT / "experiments", ROOT / "archive" / "experiments")
+    for path in sorted(p for folder in studies for p in folder.glob("exp_*/model_llama.py")):
         text = path.read_text(encoding="utf-8")
         exp_num = experiment_number(path.parent.name)
         found = [needle for needle in forbidden if needle in text]

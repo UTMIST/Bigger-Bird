@@ -31,7 +31,7 @@ from archive.experiments.exp_5_bigger_bird.model import BiggerBirdAttention
 from archive.experiments.exp_6_deepseek_pbs.model import DeepSeekPBSAttention
 from archive.experiments.exp_7_layer_adaptive.model import LayerAdaptiveAttention
 from archive.experiments.exp_9_attn_specul.model import AttnSpeculAttention
-from experiments.exp_10_gqa_sparse.model import GQASparseAttention
+from archive.experiments.exp_10_gqa_sparse.model import GQASparseAttention
 # Note: exp_8 (token_drop) doesn't have a standalone attention class — it modifies
 # the encoder loop, so it's excluded from the per-layer micro-benchmark.
 
