@@ -1050,6 +1050,14 @@ Pass 1 reproduced the stored fixed answer on 16/16 prompts. Same 16 prompts, 4.0
 * **At 128K the gain is the re-read, not Bigger Bird's skim:** a dense skim does at least as well (43 vs 37,
   +8 / -2 for dense, p = 0.11) and keyword search about as well (34 and 32). Keyword search fails on qa3 (1/17 vs 5/17).
 * The "oracle" is not a strict ceiling: the 4-pass loop passes it on the new 82 (45 vs 41).
+* **Fixed alone is less accurate than dense here** (paired test added 2026-12-31; per-prompt scores in
+  `experiments/prefill/results/g4_babilong_128k_scores.json`): 23 vs 33 on the new 82, +2 / -12, p = 0.013. With G.2
+  (+3 / -10) it is 41 vs 58 of the 160 fresh prompts, +5 / -22, p = 0.002. D.1's 80 prompts point the same way (28 vs
+  34, +3 / -9). So "level with dense at 128K" holds for single needles, LongMemEval (44 vs 44, H.2) and the exp 20
+  pilot, but not for BABILong. The re-read is what makes up the loss.
+* The loss is on every task, not only the multi-fact ones. D.1 + G.4, dense / fixed: qa1 12 / 10 of 31, qa2 7 / 1 of
+  33, qa3 7 / 3 of 33, qa4 10 / 8 of 31, qa5 31 / 29 of 34. It is largest on qa2 and qa3, but dense is itself near
+  chance there, so this does not show that the number of facts is the cause.
 
 Spend: ~$27 (UTMIST Modal, `bigger-bird` environment).
 

@@ -4,7 +4,11 @@ Prefill is the model's first pass over the prompt. With full attention its cost 
 
 **Question:** can a frozen model read the prompt with sparse attention and still answer correctly?
 
-**Answer:** yes for speed, up to 4M tokens on one GPU. Accuracy is about the same as full attention at 128K. At 4M it looks better, but the test is too small to be sure.
+**Answer:**
+
+- **Speed: yes.** It reads 4M tokens in 123 s on one GPU. Full attention takes 3,630 s.
+- **Accuracy at 128K: on most tests.** It is level with full attention on one needle, real questions and LongMemEval, and worse on BABILong. Re-reading a short selection makes up the loss ([team report](../../docs/RESEARCH_STATUS.md#does-linear-cost-keep-the-accuracy)).
+- **Accuracy at 4M: not settled.** It looks better than full attention, but on 16 prompts that could be chance.
 
 ## How it works
 
@@ -26,6 +30,8 @@ The last 256 prompt tokens read everything (exact tail). Nothing is trained. Wri
 |---|---|---|---|
 | One needle, ~128K, 30 prompts (6 used for tuning) | 30/30, 8.6 s | 28/30, 16.3 s | [RESULTS.md](RESULTS.md) |
 | Real questions (Exp 20 pilot), 481 pairs | 46.4% | 47.4% (p = 0.53) | [Exp 20](../exp_20_sota_long_context/RESULTS.md) |
+| LongMemEval, ~115K, 90 prompts | 44/90 | 44/90 | [Stage H](../../docs/BUDGET_RD.md) |
+| BABILong, 128K, 160 prompts | 41/160 | 58/160 (p = 0.002) | [Stage G](../../docs/BUDGET_RD.md), [scores](results/g4_babilong_128k_scores.json) for 82 of them |
 | Four needles, 1M, 8 prompts | 7/8, 31 s | 8/8, 229 s | [Stage C](../../docs/BUDGET_RD.md) |
 | Four needles, 4M, 16 prompts | 9/16, 123 s | 3/16, 3,630 s (p = 0.07) | [Stage C](../../docs/BUDGET_RD.md) |
 | Peak memory at ~127K, A100 | 26.3 GB with eviction, 20/20 needles | 38.1 GB without eviction | [MEMORY_DEFAULTS.md](MEMORY_DEFAULTS.md) |
