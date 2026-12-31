@@ -1,8 +1,10 @@
 # Experiment Commands Quick Reference
 
+These commands are for the retired experiments in [`archive/`](../archive/README.md), plus the NoLiMa benchmark. For current work, see the README of each study in [`experiments/`](../experiments/README.md).
+
 ## List Available Configs
 ```bash
-python run_experiment.py --list
+python archive/run_experiment.py --list
 ```
 
 ## By Compute Size
@@ -10,50 +12,50 @@ python run_experiment.py --list
 ### SMALL (Quick test / 8GB RAM / ~1GB mem usage)
 ```bash
 # Quick sanity check - runs in ~5 min
-python run_experiment.py --exp 0 --size small    # baseline (full attention)
-python run_experiment.py --exp 1 --size small    # DeepSeek Top-K
-python run_experiment.py --exp 2 --size small    # Lightning Hybrid
-python run_experiment.py --exp 3 --size small    # Dynamic Globals
-python run_experiment.py --exp 4 --size small    # PBS Attention
-python run_experiment.py --exp 5 --size small    # Bigger Bird (unified)
-python run_experiment.py --exp 6 --size small    # DeepSeek + PBS hybrid
-python run_experiment.py --exp 7 --size small    # Layer-Adaptive Sparsity
-python run_experiment.py --exp 8 --size small    # Token Dropping
-python run_experiment.py --exp 9 --size small    # Attention Speculation
-python run_experiment.py --exp 10 --size small   # GQA + Sparse Routing
-python run_experiment.py --exp 11 --size small   # NSA (arXiv:2502.11089, Triton kernels)
-python run_experiment.py --exp 12 --size small   # S2-Attention / HHST (arXiv:2407.17678)
+python archive/run_experiment.py --exp 0 --size small    # baseline (full attention)
+python archive/run_experiment.py --exp 1 --size small    # DeepSeek Top-K
+python archive/run_experiment.py --exp 2 --size small    # Lightning Hybrid
+python archive/run_experiment.py --exp 3 --size small    # Dynamic Globals
+python archive/run_experiment.py --exp 4 --size small    # PBS Attention
+python archive/run_experiment.py --exp 5 --size small    # Bigger Bird (unified)
+python archive/run_experiment.py --exp 6 --size small    # DeepSeek + PBS hybrid
+python archive/run_experiment.py --exp 7 --size small    # Layer-Adaptive Sparsity
+python archive/run_experiment.py --exp 8 --size small    # Token Dropping
+python archive/run_experiment.py --exp 9 --size small    # Attention Speculation
+python archive/run_experiment.py --exp 10 --size small   # GQA + Sparse Routing
+python archive/run_experiment.py --exp 11 --size small   # NSA (arXiv:2502.11089, Triton kernels)
+python archive/run_experiment.py --exp 12 --size small   # S2-Attention / HHST (arXiv:2407.17678)
 ```
 **Config:** 500 samples, seq=256, batch=1, 2 epochs
 
 ### MEDIUM (Good GPU / 16GB VRAM / ~6GB mem usage)
 ```bash
 # Decent training - runs in ~30 min
-python run_experiment.py --exp 1 --size medium
-python run_experiment.py --exp 2 --size medium
-python run_experiment.py --exp 3 --size medium
-python run_experiment.py --exp 4 --size medium
-python run_experiment.py --exp 5 --size medium
-python run_experiment.py --exp 6 --size medium
+python archive/run_experiment.py --exp 1 --size medium
+python archive/run_experiment.py --exp 2 --size medium
+python archive/run_experiment.py --exp 3 --size medium
+python archive/run_experiment.py --exp 4 --size medium
+python archive/run_experiment.py --exp 5 --size medium
+python archive/run_experiment.py --exp 6 --size medium
 ```
 **Config:** 2000 samples, seq=512, batch=2, accum=4, 3 epochs
 
 ### BIG (Big GPU / 24GB+ VRAM / ~12GB mem usage)
 ```bash
 # Full training - runs in ~2 hours
-python run_experiment.py --exp 1 --size big
-python run_experiment.py --exp 2 --size big
-python run_experiment.py --exp 3 --size big
-python run_experiment.py --exp 4 --size big
-python run_experiment.py --exp 5 --size big
-python run_experiment.py --exp 6 --size big
+python archive/run_experiment.py --exp 1 --size big
+python archive/run_experiment.py --exp 2 --size big
+python archive/run_experiment.py --exp 3 --size big
+python archive/run_experiment.py --exp 4 --size big
+python archive/run_experiment.py --exp 5 --size big
+python archive/run_experiment.py --exp 6 --size big
 ```
 **Config:** 6000 samples, seq=768, batch=4, accum=8, 3 epochs
 
 ### XL (Full IMDb / Large GPU / ~20GB mem usage)
 ```bash
 # Production run - full dataset
-python run_experiment.py --exp 3 --size xl
+python archive/run_experiment.py --exp 3 --size xl
 ```
 **Config:** 25000 samples, seq=1024, batch=8, accum=16, 5 epochs
 
@@ -61,19 +63,19 @@ python run_experiment.py --exp 3 --size xl
 
 ```bash
 # Medium but with more epochs
-python run_experiment.py --exp 3 --size medium --epochs 5
+python archive/run_experiment.py --exp 3 --size medium --epochs 5
 
 # Small batch size for low VRAM
-python run_experiment.py --exp 3 --size big --batch 2 --accum 16
+python archive/run_experiment.py --exp 3 --size big --batch 2 --accum 16
 
 # Longer sequences with gradient checkpointing (saves memory)
-python run_experiment.py --exp 3 --size medium --seq 768 --grad-checkpoint
+python archive/run_experiment.py --exp 3 --size medium --seq 768 --grad-checkpoint
 
 # Save weights after training so you can re-run eval without retraining
-python run_experiment.py --exp 1 --size big --save-weights
+python archive/run_experiment.py --exp 1 --size big --save-weights
 
 # Custom everything
-python run_experiment.py --exp 3 --size small \
+python archive/run_experiment.py --exp 3 --size small \
     --train-samples 1000 \
     --seq 512 \
     --batch 2 \
@@ -111,14 +113,14 @@ python run_experiment.py --exp 3 --size small \
 Run ALL experiments (small smoke test):
 ```bash
 for exp in 0 1 2 3 4 5 6 7 8 9 10 11 12; do
-  python run_experiment.py --exp $exp --size small
+  python archive/run_experiment.py --exp $exp --size small
 done
 ```
 
 Run ALL new experiments at scale:
 ```bash
 for exp in 5 6 7 8 9 10 11 12; do
-  python run_experiment.py --exp $exp --size big
+  python archive/run_experiment.py --exp $exp --size big
 done
 ```
 
@@ -135,10 +137,10 @@ Two opt-in accelerators for training/eval:
 
 ```bash
 # Training gather kernel + torch.compile (exp 5)
-BIGGER_BIRD_TRAIN_KERNELS=1 python run_experiment.py --exp 5 --size medium --compile
+BIGGER_BIRD_TRAIN_KERNELS=1 python archive/run_experiment.py --exp 5 --size medium --compile
 
 # Training gather kernel only (drop --compile if it doesn't help on your GPU)
-BIGGER_BIRD_TRAIN_KERNELS=1 python run_experiment.py --exp 5 --size small
+BIGGER_BIRD_TRAIN_KERNELS=1 python archive/run_experiment.py --exp 5 --size small
 ```
 
 > The training gather kernel does not apply attention dropout; this is safe because
@@ -148,15 +150,15 @@ BIGGER_BIRD_TRAIN_KERNELS=1 python run_experiment.py --exp 5 --size small
 
 Pass `--save-weights` to persist the model after training:
 ```bash
-python run_experiment.py --exp 1 --size big --save-weights
+python archive/run_experiment.py --exp 1 --size big --save-weights
 ```
-Weights are saved to `benchmarks/<exp_name>/weights_<timestamp>/` and the path is recorded in the matching `eval_<timestamp>.json` under `experiment_metadata.weights_path`.
+Weights are saved to `archive/benchmarks/<exp_name>/weights_<timestamp>/` and the path is recorded in the matching `eval_<timestamp>.json` under `experiment_metadata.weights_path`.
 
 To reload for eval-only later:
 ```python
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-weights_dir = "benchmarks/exp_1_deepseek_topk/weights_20260516_165432"
+weights_dir = "archive/benchmarks/exp_1_deepseek_topk/weights_20260516_165432"
 model = AutoModelForSequenceClassification.from_pretrained(weights_dir)
 tokenizer = AutoTokenizer.from_pretrained(weights_dir)
 # Re-apply patches if needed (exp_1-4 only):
@@ -177,19 +179,19 @@ BART-base has a native limit of 1024 tokens. The `--long` preset extends positio
 
 ```bash
 # Single long-context run (seq=2048, 500 train samples, fixed padding)
-python run_experiment.py --exp 5 --size long --grad-checkpoint
+python archive/run_experiment.py --exp 5 --size long --grad-checkpoint
 
 # Override sequence length beyond 2048 (extends position embeddings automatically)
-python run_experiment.py --exp 5 --size long --seq 4096 --grad-checkpoint
+python archive/run_experiment.py --exp 5 --size long --seq 4096 --grad-checkpoint
 
 # Baseline at 2048 (will likely OOM without grad-checkpoint on 16GB GPU)
-python run_experiment.py --exp 0 --size long --seq 2048 --grad-checkpoint
+python archive/run_experiment.py --exp 0 --size long --seq 2048 --grad-checkpoint
 
 # Full sweep: baseline vs sparse at 1024, 2048, 4096
-python run_long_context_sweep.py --seqs 1024,2048,4096 --exps 0,3,5,8 --grad-checkpoint
+python archive/run_long_context_sweep.py --seqs 1024,2048,4096 --exps 0,3,5,8 --grad-checkpoint
 
 # Sparse-only sweep (skip baseline OOMs)
-python run_long_context_sweep.py --seqs 2048,4096,8192 --exps 3,5,8,10
+python archive/run_long_context_sweep.py --seqs 2048,4096,8192 --exps 3,5,8,10
 ```
 
 **Key flags for long context:**
@@ -206,18 +208,18 @@ minimal question overlap, 10-way character classification (same host path as LRA
 
 ```bash
 # 1) Download official needlesets + shuffled book haystacks
-bash scripts/get_nolima_data.sh
+bash bigger_bird/runtime/get_nolima_data.sh
 
 # 2) List tasks / presets
-python -m eval.nolima.run --list
+python -m bigger_bird.eval.nolima.run --list
 
 # 3) Single run
-python -m eval.nolima.run --task onehop --exp 0 --seq 2048 --size nolima-smoke
-python -m eval.nolima.run --task twohop --exp 1 --seq 4096 --depth 0.5
-python -m eval.nolima.run --task hard --exp 0 --seq 4096 --size nolima-report
+python -m bigger_bird.eval.nolima.run --task onehop --exp 0 --seq 2048 --size nolima-smoke
+python -m bigger_bird.eval.nolima.run --task twohop --exp 1 --seq 4096 --depth 0.5
+python -m bigger_bird.eval.nolima.run --task hard --exp 0 --seq 4096 --size nolima-report
 
 # 4) Sweep (depth × context × experiment)
-python -m eval.nolima.sweep --tasks onehop,twohop,hard --exps 0,1 --seqs 2048,4096 --size nolima-smoke
+python -m bigger_bird.eval.nolima.sweep --tasks onehop,twohop,hard --exps 0,1 --seqs 2048,4096 --size nolima-smoke
 ```
 
 Tasks: `onehop`, `twohop`, `all`, `hard`, plus ablations `direct`, `mc`, `distractor`.
@@ -226,9 +228,9 @@ Tasks: `onehop`, `twohop`, `all`, `hard`, plus ablations `direct`, `mc`, `distra
 
 ```bash
 # After running experiments
-python viz/training_trajectory_viz.py  # Per-epoch curves
-python viz/compare_experiments.py      # Cross-experiment comparison
-python viz/scaling_laws_viz.py         # Scaling trends
+python archive/viz/training_trajectory_viz.py  # Per-epoch curves
+python archive/viz/compare_experiments.py      # Cross-experiment comparison
+python archive/viz/scaling_laws_viz.py         # Scaling trends
 ```
 
 ## Memory-Saving Tips
@@ -236,10 +238,10 @@ python viz/scaling_laws_viz.py         # Scaling trends
 For 8GB RAM machines:
 ```bash
 # Always use small + gradient checkpointing
-python run_experiment.py --exp 3 --size small --grad-checkpoint
+python archive/run_experiment.py --exp 3 --size small --grad-checkpoint
 
 # If still crashing, reduce sequence length
-python run_experiment.py --exp 3 --size small --seq 128
+python archive/run_experiment.py --exp 3 --size small --seq 128
 ```
 
 For cloud GPU instances:
@@ -248,5 +250,5 @@ For cloud GPU instances:
 ssh <user>@<server-ip>
 
 # Then run big/xl experiments
-python run_experiment.py --exp 3 --size xl
+python archive/run_experiment.py --exp 3 --size xl
 ```
