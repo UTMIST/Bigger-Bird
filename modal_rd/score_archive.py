@@ -42,11 +42,13 @@ def chat_scores(root, hybrid):
     for path in (root / "longmemeval_h3_20261211/new_grades.json", hybrid / "lme_new_grades.json"):
         known.update({(qid, answer): score for qid, answer, score in json.loads(path.read_text())})
     previous = {r["qid"]: r for r in raw(h2)}
+    union = {r["qid"]: r for r in raw(root / "longmemeval_h3_20261211")}
     for r in raw(hybrid / "f_lme"):
         qid = r["qid"]
         old = previous[qid]
         assert r["question"] == old["question"]
-        reads = {k: old["reads"][k] for k in ("dense", "fixed", "c2k", "ec2k", "e2k", "r2k", "z16k_2k")}
+        reads = dict(old["reads"])
+        reads.update({k: union[qid]["reads"][k] for k in ("uc2k", "uc2k_48", "u2k")})
         reads.update(r["arms"])
         scores = {k: {"score": known[qid, val["response"]]} for k, val in reads.items()}
         yield dict(name=r["name"], task=r["type"], arms=scores)
