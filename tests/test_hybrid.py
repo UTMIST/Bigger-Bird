@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 import torch
 
-from test_longmemeval import Tok, entry        # also stubs the GPU kernels on a machine without triton
+from tests.test_longmemeval import Tok, entry        # also stubs the GPU kernels on a machine without triton
 
 from modal_rd import hybrid, longmem_hybrid          # noqa: E402
 from modal_rd import ruler_pieces as rp              # noqa: E402

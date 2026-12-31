@@ -102,7 +102,7 @@ def test_interleave_topk_reference():
     assert torch.equal(rd.interleave_topk(a, b, 17), ref_interleave(a, b, 17))
 
 
-@pytest.mark.parametrize("m", [0, M])
+@pytest.mark.parametrize("m", [0, M, 33])
 def test_bridge_routes_match_reference(m):
     attn = model6().model.layers[0].self_attn
     attn.route_bridge = m
