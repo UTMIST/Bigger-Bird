@@ -43,10 +43,12 @@ python -m pytest -q tests/test_atlas.py tests/test_atlas_t.py tests/test_dual_me
 **On a Modal GPU** (ask for an invite to the team workspace first):
 
 ```bash
-pip install modal && modal setup                     # once
-modal run bigger_bird/runtime/app.py::download       # once: model weights
+pip install modal && modal setup                           # once
+export MODAL_ENVIRONMENT=bigger-bird BB_MODEL=nemotron4m   # our shared volume already has this model
 modal run bigger_bird/runtime/app.py --module experiments.prefill.selfcheck
 ```
+
+Without `MODAL_ENVIRONMENT`, Modal uses another environment, where our models are missing. To add a model to the volume, set `BB_MODEL` and run `modal run bigger_bird/runtime/app.py::download`.
 
 **On a cluster:** start with the [cluster notes](bigger_bird/runtime/clusters/README.md) or [`setup_trillium_env.sh`](bigger_bird/runtime/setup_trillium_env.sh), then run the same modules with `python -m`.
 

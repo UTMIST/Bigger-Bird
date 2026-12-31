@@ -38,9 +38,10 @@ The same folder holds the question of *why* full attention fails at 4M. See [Sta
 
 ## Run it
 
-From the repository root. Check the kernels first:
+From the repository root. Pick the team's Modal environment, then check the kernels:
 
 ```bash
+export MODAL_ENVIRONMENT=bigger-bird BB_MODEL=nemotron4m
 modal run bigger_bird/runtime/app.py --module experiments.prefill.selfcheck
 modal run bigger_bird/runtime/app.py --module experiments.prefill.kernelcheck
 ```
@@ -56,7 +57,7 @@ modal run bigger_bird/runtime/app.py --module bigger_bird.eval.eval_niah --args 
 - **Keep running after you close the terminal:** add `--detach` after `modal run`.
 - **Results** land in the Modal volume at `bb-vol:/vol/results/<tag>.json`.
 - **Your own GPU:** run the module directly, `python -m bigger_bird.eval.eval_niah ...`, with the model under `$SCRATCH/models`.
-- **Another model:** set `BB_MODEL=nemotron` (1M) or `BB_MODEL=nemotron4m` (4M). The default is `r1`. See [NEMOTRON.md](NEMOTRON.md).
+- **Which model:** `nemotron4m` is the 4M model, `nemotron` the 1M one and `r1` the default. The one-needle and memory results above used `r1`. To repeat them on Modal, set `BB_MODEL=r1` and run `modal run bigger_bird/runtime/app.py::download` first. See [NEMOTRON.md](NEMOTRON.md).
 
 Rebuild the 128K tables and charts with `python experiments/prefill/report.py`.
 
