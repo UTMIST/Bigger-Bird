@@ -144,7 +144,7 @@ def _exp1_layer(backend, device="cuda", dtype=torch.bfloat16, heads=32, kv_heads
                 head_dim=128, **kwargs):
     from transformers import LlamaConfig
     from transformers.models.llama.modeling_llama import LlamaAttention
-    from experiments.exp_1_deepseek_topk.model_llama import DeepSeekTopKAttention
+    from archive.experiments.exp_1_deepseek_topk.model_llama import DeepSeekTopKAttention
     cfg = LlamaConfig(hidden_size=heads * head_dim, num_attention_heads=heads,
                       num_key_value_heads=kv_heads, head_dim=head_dim)
     layer = DeepSeekTopKAttention(LlamaAttention(cfg, layer_idx=0), top_k=512,

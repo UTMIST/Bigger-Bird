@@ -29,10 +29,10 @@ from run_experiment import extend_position_embeddings
 from config_schema.imdb.data import DataConfig
 from config_schema.trainer.encoder import TrainConfig
 
-from experiments.exp_1_deepseek_topk.model import PatchedModel as DeepSeekModel
-from experiments.exp_2_lightning_hybrid.model import PatchedModel as LightningModel
-from experiments.exp_3_dynamic_globals.model import PatchedModel as DynamicGlobalsModel
-from experiments.exp_4_pbs_attn.model import PatchedModel as PBSModel
+from archive.experiments.exp_1_deepseek_topk.model import PatchedModel as DeepSeekModel
+from archive.experiments.exp_2_lightning_hybrid.model import PatchedModel as LightningModel
+from archive.experiments.exp_3_dynamic_globals.model import PatchedModel as DynamicGlobalsModel
+from archive.experiments.exp_4_pbs_attn.model import PatchedModel as PBSModel
 
 from pathlib import Path
 from omegaconf import OmegaConf
