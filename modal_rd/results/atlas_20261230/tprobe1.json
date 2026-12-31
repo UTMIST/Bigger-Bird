@@ -1,0 +1,39 @@
+{
+  "gpu": "NVIDIA B200",
+  "model": {
+    "model_id": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct",
+    "model_path": "/vol/models/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct",
+    "requested_revision": "02ae0431f885eb8f4994112a7f132a38451abe52",
+    "resolved_revision": "02ae0431f885eb8f4994112a7f132a38451abe52",
+    "prompt_format": "chat",
+    "max_context": 4292608,
+    "source_sha256": {
+      "modal_rd/model_config.py": "47ffe7709106a2f04e7df5287a9ec0f5862ef2c032b6e3f4de339c5d3e8c74f3",
+      "modal_rd/model_preflight.py": "14b46b881789ed1c2a5013ad20189c1d13bb5227c15cfecfbd1ba6bae09897f2",
+      "modal_rd/niah.py": "896cf86a561cfb06384c24ae0c49039d7d3ae94df326886220cd1d3d626d3ab9",
+      "modal_rd/attention.py": "68b6a398b95ff9d96cb8cc8ab3ba043e8d7a1b04eb505ee2b2239165ba6d0062",
+      "modal_rd/eval_niah.py": "312a0793543c7391eded2d5a5681cd2ad093422a9fbf7c027240c19e55fbc015",
+      "modal_rd/selfcheck.py": "b56d9c1bb052f1a0efe419d1b2ab2ddf9bac0031c2098bb4d03a5790c0f74e74",
+      "modal_rd/nemotron_bringup.py": "4e8f05c54047d59ee047fc50e8433bfd8df3151fb994e8af9e2bf6f25116cc52",
+      "kernels/bigger_bird_flash.py": "713c725888d42c1608b919cb66c7e376bd3fb52b7a79cc314e593344e522226d"
+    }
+  },
+  "errors": [
+    [
+      0.0003593146102502942,
+      0.009063959121704102
+    ],
+    [
+      0.00023392379807773978,
+      0.008975028991699219
+    ],
+    [
+      0.0004523938987404108,
+      0.008181333541870117
+    ]
+  ],
+  "cos_sparse": 0.9999632239341736,
+  "cos_dense": 0.9999995231628418,
+  "seconds": 81.76632406799999,
+  "count": 128
+}

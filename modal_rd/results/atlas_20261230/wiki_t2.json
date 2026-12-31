@@ -1,0 +1,24 @@
+{
+  "args": {
+    "tag": "wiki_t2",
+    "start": 896,
+    "count": 512
+  },
+  "corpus": [
+    "BeIR/hotpotqa",
+    "corpus/corpus-00000-of-00001.parquet",
+    "a7e8bab212f5a89f9be1bc9b654aa6dfa317f32b"
+  ],
+  "validation": [
+    "hotpotqa/hotpot_qa",
+    "distractor/validation-00000-of-00001.parquet",
+    "1908d6afbbead072334abe2965f91bd2709910ab"
+  ],
+  "model": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct",
+  "docs": 5233329,
+  "tokens": 371331537,
+  "build_s": 264.506987797,
+  "offset_hash": "0473aee7106d28e9b9438ae2ab948d1b4565ec875439adb34a78586fbaad2175",
+  "completed": 512,
+  "seconds": 327.210008602
+}
