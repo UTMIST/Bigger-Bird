@@ -18,3 +18,16 @@ docs/superpowers/
 .superpowers/
 .claude/
 CLAUDE.local.md
+
+# Local job logs, prompt exports, source tarballs and render outputs.
+# Compact paired scores and the Atlas / Stage U validation records stay versioned.
+/modal_rd/logs/
+/modal_rd/results/longmemeval_h2_20261210/
+/modal_rd/results/longmemeval_h3_20261211/
+/modal_rd/results/longmemeval_pilot_20261210/
+/modal_rd/results/ruler_20261211/
+/modal_rd/results/ruler_next_20261221/
+/modal_rd/results/attn_hop_20261228/
+/modal_rd/results/hybrid_20261229/
+/output/bigger-bird-replay.mp4
+/output/bigger-bird-benchmarks.png
