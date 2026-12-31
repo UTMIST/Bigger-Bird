@@ -218,7 +218,21 @@ On LongMemEval the selection keeps whole chat messages, cut at 256 tokens, inste
 - **Against GemFilter at 1M:** 45.0 against 25.0 for its best setting (p = 0.04). GemFilter here is our implementation of the authors' code.
 - **Limits:** our BABILong prompts are not the official ones, so do not compare them with published scores. Some LongMemEval answers were graded by someone who knew which method wrote them.
 
-More: [search study](../experiments/search/README.md).
+#### Does a wider first read help?
+
+**Keep the 16K first read for now.** We ran the same two searches on 40 BABILong 1M development questions and gave both 64K readers exactly the same passages. All three methods used full attention on the final 2K. These questions are separate from the 80 in the table above.
+
+| First read | Story tokens retrieved | Story tokens kept in the final 2K | Correct | Mean seconds per question |
+|---|---:|---:|---:|---:|
+| **16K full attention (main)** | 64.4% | **48.3%** | **21/40** | **2.59** |
+| 64K Bigger Bird v3 | 69.7% | 35.9% | 18/40 | 3.96 |
+| 64K full attention | 69.7% | 34.4% | 19/40 | 3.90 |
+
+Widening the search found more of the story, but both 64K readers lost more of it when choosing the final 2K. Percentages measure the share of **all inserted story tokens** retained, averaged over questions. Some story sentences are irrelevant to the answer.
+
+Compared with the main method, 64K v3 gained three correct answers and lost six (paired p = 0.51). This pilot is too small to establish an accuracy difference. It gives us no speed advantage for v3 at 64K either. Times include search and both reads on one B200. At 128K we measured retrieval only (74.5%). The gain over 64K fell just short of the [cutoff set before the run](BUDGET_RD.md#stage-r-follow-up-2026-12-31--wider-retrieval-with-bigger-bird-v3).
+
+[Search study](../experiments/search/README.md) · [Paired pilot records](../experiments/search/results/wide_bl1m_dev.json)
 
 ### 4. Search + Re-read on 104 new 4M-token prompts
 
@@ -274,9 +288,10 @@ Exp 32 trained gates that decide which tokens to skip during generation. It did 
 
 ## Check the numbers yourself
 
-These need no GPU. Run them from the repository root. They recompute sections 4 and 5 from the stored answers.
+These need no GPU. Run them from the repository root. They check the wider first read in section 3 and recompute sections 4 and 5 from the stored answers.
 
 ```bash
+python -m experiments.search.wide_report
 python -m experiments.dual_memory.stage_u_report
 D=experiments/atlas/results/atlas_20261230
 python -m experiments.atlas.atlas_report "$D" --round
@@ -292,4 +307,4 @@ python -m pytest -q tests/test_atlas.py tests/test_atlas_t.py tests/test_dual_me
 
 ## Cost
 
-Modal usage from October 1 to December 31 was $351.29 before credits. This leaves out cluster time.
+The October 1 to December 31 Modal snapshot was $351.29 before credits. The subsequent wider first-read pilot cost $0.74. Both figures exclude cluster time.

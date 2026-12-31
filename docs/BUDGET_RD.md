@@ -1917,3 +1917,53 @@ improved none of the 88 retrieval scores. Sparse attention cut median
 selection time from 406 to 261 ms against a matched full probe. This is a
 tool-assisted pilot on a frozen Nemotron 8B. Modal reported $5.17 for all
 six apps, including prompt generation and smoke tests. All stopped.
+
+## Stage R follow-up (2026-12-31) — wider retrieval with Bigger Bird v3
+
+**Question.** If the search keeps more of the story, can v3 find better evidence for the final 2K read?
+Stage O used embeddings alone. Here we keep Stage R's two searches, including the second BM25 query.
+
+**Development protocol.** Reuse the 40 custom BABILong 1M prompts from R.1 (qa1–5, indices 48–55).
+These are separate from R.4's 80 evaluation prompts. Use one frozen Nemotron UltraLong 8B 4M on a B200.
+Build the three ranked lists once per document with Stage U's deterministic tie breaking. Take spans in turn
+up to 16,384, 65,536 and 131,072 document tokens. The prompt frame and question are extra. Restore document
+order and verify that each wider selection contains the smaller one.
+
+**Decision before inference.** For each prompt, measure the fraction of tokens from the inserted bAbI
+sentences that the selection retained. This includes irrelevant story sentences. A complete story retains
+every such token. Run the wider selection if the mean rises by at least five percentage points or at least
+two more stories are complete. Test 64K against 16K first. If it qualifies, test 128K against 64K. Otherwise
+test 128K against 16K. Compare the first qualifying width with full attention on the identical selection.
+Use the same set of methods for every question, with order shuffled deterministically per question.
+
+**Reading.** Collect the last-token and last-64-token attention signals from layers 8–23 in one pass.
+Stop after layer 23 since later layers cannot change the ranking. The v3 pass uses Stage O's 16K window,
+64 sinks, 512 routed positions and 256 exact final queries. All methods interleave the two rankings and
+use full attention on up to 2,048 selected document tokens plus the frame to answer. Score the first
+answer-vocabulary word as in Stage R. Record recall again on the final selection.
+
+**Timing.** Charge each method its share of the pipeline as if run alone, including the entire index and
+search time, selection, and the final read with CUDA graph capture. Exclude data loading, warmup, model
+loading and grading. Compare times within this pilot. R.4's timing omitted graph capture.
+
+**Results.** Mean story-token recall at 16K, 64K and 128K was 64.42%, 69.70% and 74.47%.
+Complete stories rose from 8 to 9 to 10 of 40. The 5.28-point increase at 64K qualified.
+The next increase was 4.77 points and one story, so 128K stopped after retrieval.
+
+| First read | Correct | Final story-token recall | Mean selection s | Mean total s | Median total s |
+|---|---:|---:|---:|---:|---:|
+| 16K full | 21/40 | 48.29% | 0.309 | 2.588 | 2.551 |
+| 64K v3 | 18/40 | 35.90% | 1.639 | 3.964 | 3.834 |
+| 64K full | 19/40 | 34.42% | 1.563 | 3.899 | 3.857 |
+
+* Against 16K full, 64K v3 gained 3 and lost 6 (two-sided exact McNemar p = 0.508).
+  The 64K full control gained 3 and lost 5 (p = 0.727). At a matched 64K, v3 gained 1 and lost 2 (p = 1).
+  One v3 question took 8.07 s. The small mean speed difference between the 64K readers reverses at the median.
+* On the 13 questions where 64K retrieved extra story tokens, v3 gained one correct answer and lost one
+  against 16K full. On the other 27 it gained two and lost five. These are exploratory splits.
+  Both wider readers retained less story text at 2K. Check the narrowing step before widening the search again.
+* All 40 baseline responses matched R.2's completed archive verbatim. The R.2 decision above was made after
+  32 questions. Regrading all 120 saved answers against the pinned dataset reproduced every score.
+* Modal tag `wide_bl1m_dev1`, one B200, 309 s in the runner, $0.74 before credits.
+  [Runner and reproduction](../experiments/search/README.md#wider-first-read-on-babilong-1m) ·
+  [Scores and timings](../experiments/search/results/wide_bl1m_dev.json).

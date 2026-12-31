@@ -62,3 +62,27 @@ bash experiments/search/launch_longmem.sh my_tag "--bl-tasks qa1,qa2,qa3,qa4,qa5
 Tests, no GPU: `python -m pytest -q tests/test_hybrid.py tests/test_keyword.py`.
 
 Stored scores: [`results/paired_scores_20261229.json.gz`](results/paired_scores_20261229.json.gz) has 564 scored rows. The raw chat histories and prompts are not in Git.
+
+## Wider first read on BABILong 1M
+
+The [40-question development pilot](../../docs/BUDGET_RD.md#stage-r-follow-up-2026-12-31--wider-retrieval-with-bigger-bird-v3)
+compares the main method with Bigger Bird v3 after the same two searches. Every final read uses full attention at 2K.
+The prompt indices are 48–55 for each of qa1–5. The separate 80-question result above uses indices 56–71.
+
+Recompute the pilot from the [saved records](results/wide_bl1m_dev.json) without a GPU.
+Add `--regrade` to check the model responses against the pinned bAbI targets from Hugging Face.
+
+```bash
+python -m experiments.search.wide_report
+```
+
+To rerun on the team's Modal volume, choose an unused tag. The runner stops after 900 seconds and saves partial results.
+The report checks for missing rows before scoring.
+
+```bash
+export MODAL_ENVIRONMENT=bigger-bird BB_MODEL=nemotron4m BB_GPU=B200
+TAG=wide_bl1m_repeat
+modal run bigger_bird/runtime/app.py --module experiments.search.wide_read --args "--tag $TAG --hard-seconds 900"
+modal volume get bb-vol /results/wide_read/$TAG/pilot.json .local/$TAG.json
+python -m experiments.search.wide_report .local/$TAG.json
+```

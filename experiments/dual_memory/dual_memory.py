@@ -64,8 +64,8 @@ def frequency_prompt(tok, item):
                  "top": [[w[:80], n] for w, n in top]}
 
 
-def retrieve(reader, item):
-    """Stage R's three lists. Share the exact same selection across probe variants."""
+def ranked_lists(reader, item):
+    """Build Stage R rankings once so different retrieval budgets see the same hits."""
     spans = kw.sentences(item.breaks, item.head, item.tail)
     index = kw.Index(reader.tok.batch_decode([item.ids[a:b].tolist() for a, b in spans]))
     embedding = item.ps[reader.embedding_order(item)[:LIMIT]].tolist()
@@ -75,7 +75,14 @@ def retrieve(reader, item):
             if len(order) else {})
     keyword = spans[order[:LIMIT]].tolist()
     feedback = spans[index.search(more)[0][:LIMIT]].tolist()
-    initial = kw.in_turn(len(item.ids), item.head, item.tail, [keyword, embedding, feedback], PROBE)
+    return index, spans, [keyword, embedding, feedback], asked, more
+
+
+def retrieve(reader, item):
+    """Share the exact same selection across probe variants."""
+    index, spans, lists, asked, more = ranked_lists(reader, item)
+    keyword, embedding, _ = lists
+    initial = kw.in_turn(len(item.ids), item.head, item.tail, lists, PROBE)
     anchor = (keyword or embedding)[0][0]
     return index, spans, initial, anchor, asked, more
 
