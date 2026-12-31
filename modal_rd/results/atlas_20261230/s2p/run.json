@@ -1,0 +1,188 @@
+{
+  "index": {
+    "corpus": [
+      "BeIR/hotpotqa",
+      "corpus/corpus-00000-of-00001.parquet",
+      "a7e8bab212f5a89f9be1bc9b654aa6dfa317f32b"
+    ],
+    "validation": [
+      "hotpotqa/hotpot_qa",
+      "distractor/validation-00000-of-00001.parquet",
+      "1908d6afbbead072334abe2965f91bd2709910ab"
+    ],
+    "tokenizer": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct",
+    "checkpoints": [
+      {
+        "docs": 8192,
+        "tokens": 807706,
+        "elapsed": 4.206427722000001,
+        "maxrss_kib": 1233100
+      },
+      {
+        "docs": 32768,
+        "tokens": 3151753,
+        "elapsed": 5.334237818,
+        "maxrss_kib": 1233100
+      },
+      {
+        "docs": 131072,
+        "tokens": 10941173,
+        "elapsed": 9.039005261,
+        "maxrss_kib": 1233100
+      },
+      {
+        "docs": 417792,
+        "tokens": 34924623,
+        "elapsed": 20.632830364,
+        "maxrss_kib": 1270824
+      },
+      {
+        "docs": 524288,
+        "tokens": 43576984,
+        "elapsed": 25.127629391,
+        "maxrss_kib": 1380456
+      },
+      {
+        "docs": 827392,
+        "tokens": 67430611,
+        "elapsed": 37.774338643,
+        "maxrss_kib": 1711016
+      },
+      {
+        "docs": 1048576,
+        "tokens": 84267954,
+        "elapsed": 46.475182651,
+        "maxrss_kib": 2111528
+      },
+      {
+        "docs": 1236992,
+        "tokens": 98328021,
+        "elapsed": 54.364955965,
+        "maxrss_kib": 2268328
+      },
+      {
+        "docs": 1646592,
+        "tokens": 128040582,
+        "elapsed": 69.92699567899999,
+        "maxrss_kib": 2664404
+      },
+      {
+        "docs": 2056192,
+        "tokens": 155187641,
+        "elapsed": 83.60120739,
+        "maxrss_kib": 3069760
+      },
+      {
+        "docs": 2097152,
+        "tokens": 158078106,
+        "elapsed": 85.12395771099999,
+        "maxrss_kib": 3272832
+      },
+      {
+        "docs": 2465792,
+        "tokens": 184324789,
+        "elapsed": 97.813412062,
+        "maxrss_kib": 3577472
+      },
+      {
+        "docs": 2875392,
+        "tokens": 211875619,
+        "elapsed": 111.59574243799999,
+        "maxrss_kib": 3999020
+      },
+      {
+        "docs": 3284992,
+        "tokens": 239819903,
+        "elapsed": 125.203747661,
+        "maxrss_kib": 4508396
+      },
+      {
+        "docs": 3694592,
+        "tokens": 267727305,
+        "elapsed": 138.805872991,
+        "maxrss_kib": 4866348
+      },
+      {
+        "docs": 4104192,
+        "tokens": 296177578,
+        "elapsed": 152.804682223,
+        "maxrss_kib": 5187500
+      },
+      {
+        "docs": 4194304,
+        "tokens": 302576077,
+        "elapsed": 155.89138608899998,
+        "maxrss_kib": 5469404
+      },
+      {
+        "docs": 4513792,
+        "tokens": 323876178,
+        "elapsed": 166.395384933,
+        "maxrss_kib": 5678700
+      },
+      {
+        "docs": 4923392,
+        "tokens": 351485807,
+        "elapsed": 180.271708343,
+        "maxrss_kib": 6012740
+      }
+    ],
+    "docs": 5233329,
+    "tokens": 371331537,
+    "title_keys": 5227311,
+    "terms": 2766128,
+    "index_s": 190.126186169,
+    "setup_s": 1.4467891430000002
+  },
+  "args": {
+    "index": "wiki_s1",
+    "tag": "s2p",
+    "start": 0,
+    "count": 64,
+    "pair": true,
+    "arms": "bm2,text2,guided2",
+    "hard_seconds": 210
+  },
+  "model": {
+    "model_id": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct",
+    "model_path": "/vol/models/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct",
+    "requested_revision": "02ae0431f885eb8f4994112a7f132a38451abe52",
+    "resolved_revision": "02ae0431f885eb8f4994112a7f132a38451abe52",
+    "prompt_format": "chat",
+    "max_context": 4292608,
+    "source_sha256": {
+      "modal_rd/model_config.py": "47ffe7709106a2f04e7df5287a9ec0f5862ef2c032b6e3f4de339c5d3e8c74f3",
+      "modal_rd/model_preflight.py": "14b46b881789ed1c2a5013ad20189c1d13bb5227c15cfecfbd1ba6bae09897f2",
+      "modal_rd/niah.py": "896cf86a561cfb06384c24ae0c49039d7d3ae94df326886220cd1d3d626d3ab9",
+      "modal_rd/attention.py": "68b6a398b95ff9d96cb8cc8ab3ba043e8d7a1b04eb505ee2b2239165ba6d0062",
+      "modal_rd/eval_niah.py": "312a0793543c7391eded2d5a5681cd2ad093422a9fbf7c027240c19e55fbc015",
+      "modal_rd/selfcheck.py": "b56d9c1bb052f1a0efe419d1b2ab2ddf9bac0031c2098bb4d03a5790c0f74e74",
+      "modal_rd/nemotron_bringup.py": "4e8f05c54047d59ee047fc50e8433bfd8df3151fb994e8af9e2bf6f25116cc52",
+      "kernels/bigger_bird_flash.py": "713c725888d42c1608b919cb66c7e376bd3fb52b7a79cc314e593344e522226d"
+    }
+  },
+  "gpu": "NVIDIA B200",
+  "start": 1798661050.5541835,
+  "check_mae": 0.0,
+  "torch": "2.13.0+cu130",
+  "source": {
+    "atlas.py": "f2433b63c7d1fd8edfbff5ac30bee287a2181d964db68f3f9456fbcd7d541ea6",
+    "atlas_index.py": "b9e581d2fd76a26bfdccaa6121786ba2237903cc8586fb8013ac4428fe2ffd8d",
+    "atlas_pair.py": "f67b71b1ce534921cc8719d3e7654e1fd6f51dd58d7d979de31aafc9f9d0f239"
+  },
+  "completed": 64,
+  "elapsed": 73.32470417022705,
+  "totals": {
+    "bm8": 20,
+    "bm32": 32,
+    "lexical": 37,
+    "bm2": 8,
+    "bm2_em": 24,
+    "text2": 22,
+    "text2_em": 27,
+    "guided2": 26,
+    "guided2_em": 32,
+    "closed": 0
+  },
+  "peak_gb": 16.615370752
+}

@@ -1,0 +1,84 @@
+{
+  "args": {
+    "index": "wiki_s1",
+    "source": "s2p",
+    "start": 0,
+    "count": 64,
+    "neutral_start": 64,
+    "neutral_count": 256,
+    "hard_seconds": 200,
+    "tag": "s2edit"
+  },
+  "seconds": 42.43715167045593,
+  "records": [
+    {
+      "i": 15,
+      "id": "5a75e05c55429976ec32bc5f",
+      "original": "9,984",
+      "edited": "9,989",
+      "src": 1470313,
+      "dst": 42677,
+      "source_only": {
+        "response": "United States.",
+        "n": 173,
+        "hit": 0
+      },
+      "both": {
+        "response": "9,984",
+        "n": 266,
+        "hit": 1
+      },
+      "changed": {
+        "response": "9,989",
+        "n": 266,
+        "hit": 1
+      }
+    },
+    {
+      "i": 42,
+      "id": "5a79311755429970f5fffe67",
+      "original": "1962",
+      "edited": "1967",
+      "src": 317653,
+      "dst": 184319,
+      "source_only": {
+        "response": "1962",
+        "n": 228,
+        "hit": 1
+      },
+      "both": {
+        "response": "1962",
+        "n": 322,
+        "hit": 1
+      },
+      "changed": {
+        "response": "1967",
+        "n": 322,
+        "hit": 1
+      }
+    },
+    {
+      "i": 51,
+      "id": "5ab84bf555429916710eb01f",
+      "original": "1,462",
+      "edited": "1,467",
+      "src": 3968245,
+      "dst": 90538,
+      "source_only": {
+        "response": "1,500",
+        "n": 149,
+        "hit": 0
+      },
+      "both": {
+        "response": "1,462",
+        "n": 270,
+        "hit": 1
+      },
+      "changed": {
+        "response": "1,467",
+        "n": 270,
+        "hit": 1
+      }
+    }
+  ]
+}
