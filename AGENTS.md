@@ -7,7 +7,13 @@
 > `archive/`. If more than one study uses it, it goes in `bigger_bird/`. [Where files moved](docs/MOVED_FILES.md).
 
 ## Project Overview
-Evaluating sparse attention mechanisms on R1-Distill-Llama-8B using RULER (retrieval) and LRA (classification) benchmarks.
+**Main goal: remove the quadratic cost of self-attention, O(n²) to O(n), without losing accuracy.** Judge every method by
+how its cost grows with the prompt and by its accuracy. Current methods: Search + Re-read (main method, Stage R,
+`prf16k_u2k`) and Bigger Bird v3 (sparse attention, `vs` / `bb_v3` / `fixed`). Alone, v3 is level with full attention at
+~128K on needles, LongMemEval and the exp 20 pilot, but worse on BABILong (41 vs 58 of 160, p = 0.002). A re-read of the
+2K tokens it attends to most makes up the loss (77 of 160).
+
+The notes below started with sparse attention on R1-Distill-Llama-8B, on RULER (retrieval) and LRA (classification).
 
 ## Key Findings
 

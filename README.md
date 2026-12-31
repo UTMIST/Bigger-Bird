@@ -1,8 +1,17 @@
 # Bigger Bird
 
-A UTMIST research project. We want a small open model (8 billion parameters) to read millions of tokens on one GPU and still answer correctly.
+A UTMIST research project. **Our goal is to remove the quadratic cost of self-attention.**
 
-**Catching up? Read the [team report](docs/RESEARCH_STATUS.md).** It says what works, how sure we are, what failed and what comes next.
+A standard transformer compares every token with every earlier token, so twice the text takes four times the work: O(n²). We want the cost to grow linearly, O(n), without losing accuracy. Then an 8-billion-parameter model can answer from millions of tokens on one GPU.
+
+![Time per prompt from 128K to 4M tokens. Full attention reaches 3,630 seconds, Bigger Bird v3 123 seconds, Search + Re-read 9.5 seconds.](docs/figures/report/scaling.png)
+
+We have two methods. Both use a frozen model, with no training.
+
+- **Search + Re-read, the main method we are pursuing.** Search picks 16,384 tokens, the model's own attention narrows them to 2,048, and the model answers from those. It reads the same number of tokens at any length.
+- **Bigger Bird v3, our sparse attention.** The model still reads the whole prompt, but each token is compared with 16,960 others instead of all earlier ones. Whether it goes in the paper is still open.
+
+**Catching up? Read the [team report](docs/RESEARCH_STATUS.md).** It compares our methods with the baselines, and says how sure we are, what failed and what comes next.
 
 ## Where things are
 
