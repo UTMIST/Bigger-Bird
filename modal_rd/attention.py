@@ -85,7 +85,7 @@ class RDAttention(nn.Module):
                  evict_obs_max=False, evict_pool_back=0, evict_window=0, evict_full_layers=0, dense=False, block_m=64, block_n=64,
                  num_warps=4, num_stages=2, route_mode="shared", route_block=256, key_block=64, block_score="quest",
                  summary="none", summary_m=62, window_pow=0.0, budget_ref=131072, kernel_impl="v3",
-                 kernel_tma=False, route_extra="none", route_extra_k=512):
+                 kernel_tma=False, route_extra="none", route_extra_k=512, route_bridge=0):
         super().__init__()
         cfg = base.config
         self.layer_idx = base.layer_idx
@@ -128,6 +128,15 @@ class RDAttention(nn.Module):
         if route_extra not in ("none", "tile2"):
             raise ValueError("route_extra must be none or tile2")
         self.route_extra, self.route_extra_k = route_extra, route_extra_k
+        # Routing loop (stage E.3): the last `route_bridge` tokens are an earlier pass's reply appended after the prompt;
+        # half of the routed budget follows the prompt's last `n_route` queries and half the reply tokens' queries
+        # (`interleave_topk`). Off (0) by default.
+        self.route_bridge = route_bridge
+        # Runtime per prompt (not constructor settings): `route_force` positions are always routed (oracle diagnostic),
+        # `route_track` positions are counted in the routes (`track`: mean fraction over heads, any-head fraction, count).
+        self.route_force = None
+        self.route_track = None
+        self.track = None
         self.last_routes = None
         self.kept = None            # [Hkv, m] absolute positions left in the cache after eviction
         self._col = None
@@ -205,15 +214,47 @@ class RDAttention(nn.Module):
         """Per-head top-V key columns by mean softmax prob of the last n_route queries.
 
         K stays at KV-head width: each KV head scores all `groups` of its query heads in one
-        matmul, so no repeat_interleave'd copy of K is made."""
+        matmul, so no repeat_interleave'd copy of K is made. With `route_bridge` = m the prompt is the first n - m
+        tokens: half of the budget goes to its last n_route queries and half to the m reply queries; with
+        `route_force` those positions are routed on top of the budget."""
         n = k.shape[-2]
         budget = min(vertical_budget(n, self.vertical, self.vertical_sqrt), max(0, n - self.sink - self.window))
-        r = min(self.n_route, n)
+        m = self.route_bridge
+        r = min(self.n_route, n - m)
         if self.route_queries == "spread":
+            if m:
+                raise ValueError("route_bridge needs route_queries=last")
             # Queries evenly spaced over the prompt: globally attended columns, not question-specific.
             qpos = torch.linspace(self.sink + self.window, n - 1, r, device=q.device).long()
         else:
-            qpos = torch.arange(n - r, n, device=q.device)
+            qpos = torch.arange(n - m - r, n - m, device=q.device)
+        col = self._route_col(q, k, qpos)
+        if m:
+            if self.route_force is not None:
+                raise ValueError("route_bridge and route_force are exclusive")
+            colb = self._route_col(q, k, torch.arange(n - m, n, device=q.device))
+            idx = interleave_topk(col, colb, budget)
+            if self.kv_evict:   # eviction fills its extra slots by the better of the two (each scaled to its max)
+                self._col = torch.maximum(col / col.amax(-1, keepdim=True).clamp_min(1e-30),
+                                          colb / colb.amax(-1, keepdim=True).clamp_min(1e-30))
+            del colb
+        else:
+            force = self.route_force
+            if force is not None:
+                force = force[(force >= self.sink) & (force < n - self.window)].unique()
+                col[:, force] = 2.0                                     # above any probability
+                budget = min(budget + force.numel(), max(0, n - self.sink - self.window))
+            if self.kv_evict:
+                self._col = col
+            idx = col.topk(budget, dim=-1).indices.sort(-1).values.to(torch.int32)
+        self._track(idx, n)
+        return idx
+
+    def _route_col(self, q, k, qpos):
+        """[H, n] FP32 mean (or max, `route_pool`) causal softmax probability of the queries at `qpos`; the sink and the
+        final window are set to -1 (the window branch covers them)."""
+        n = k.shape[-2]
+        r = qpos.numel()
         g, hk = self.groups, self.num_kv_heads
         qa = q[0][:, qpos, :].reshape(hk, g * r, self.head_dim)         # [Hkv, g*r, d]
         qpos_g = qpos.repeat(g)                                         # row j*r+i -> position of query i
@@ -229,10 +270,22 @@ class RDAttention(nn.Module):
             col[k0 * g:k1 * g] = pooled.reshape((k1 - k0) * g, n)
         col[:, :self.sink] = -1
         col[:, n - self.window:] = -1                                   # handled by the window branch
-        if self.kv_evict:
-            self._col = col
-        idx = col.topk(budget, dim=-1).indices.sort(-1).values.to(torch.int32)
-        return idx
+        return col
+
+    def _track(self, idx, n):
+        """Share of the `route_track` positions (routable ones only) in this layer's routes."""
+        t = self.route_track
+        if t is None:
+            self.track = None
+            return
+        t = t[(t >= self.sink) & (t < n - self.window)]
+        if not t.numel():
+            self.track = None
+            return
+        member = torch.zeros(idx.shape[0], n, dtype=torch.bool, device=idx.device)
+        member.scatter_(1, idx.long(), True)
+        hit = member[:, t]
+        self.track = (float(hit.float().mean()), float(hit.any(0).float().mean()), int(t.numel()))
 
     def chunk_routes(self, q, k):
         """Per-query-chunk routing (v4 R&D): [H, ceil(n / route_block), budget] token indices, -1 = empty.
@@ -410,6 +463,19 @@ class RDAttention(nn.Module):
         layer = cache.layers[self.layer_idx]
         layer.keys, layer.values = k.gather(2, gi), v.gather(2, gi)
         self.kept = pos
+
+
+def interleave_topk(a, b, budget):
+    """[H, budget] sorted int32 keys per row: the first `budget` distinct keys of a1, b1, a2, b2, ... where a_i / b_i is
+    the row's i-th best key by `a` / `b` (an equal split of the budget, with a key both want counted once)."""
+    h, n = a.shape
+    ia = a.topk(budget, dim=-1).indices
+    ib = b.topk(budget, dim=-1).indices
+    ranks = torch.arange(budget, device=a.device, dtype=torch.float32)[None].expand(h, -1)
+    rank = torch.full((h, n), float("inf"), device=a.device)
+    rank.scatter_(1, ia, 2 * ranks)
+    rank.scatter_reduce_(1, ib, 2 * ranks + 1, reduce="amin")
+    return (-rank).topk(budget, dim=-1).indices.sort(-1).values.to(torch.int32)
 
 
 def install(model, arm, dense_layers=(), **kw):

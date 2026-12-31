@@ -67,10 +67,34 @@ def vocab(task):
     return sorted({s["target"].strip().lower() for s in _samples(task)})
 
 
+def facts_of(task, idx):
+    """The fact sentences of bAbI sample `idx`, in story order (as `build` inserts them)."""
+    return [f for f in re.split(r"(?<=\.)\s+", _samples(task)[idx]["input"].strip()) if f]
+
+
+def fact_positions(tokenizer, text, facts):
+    """Token positions (in `tokenize_prompt(text)`) of every token that overlaps a fact sentence. The facts are found in
+    order after "<context>", as `build` inserted them."""
+    from modal_rd.model_config import tokenize_prompt
+    enc = tokenize_prompt(tokenizer, text, truncation=False, return_offsets_mapping=True)
+    spans, at = [], text.index("<context>")
+    for f in facts:
+        s = text.index(f, at)
+        spans.append((s, s + len(f)))
+        at = s + len(f)
+    out, j = [], 0
+    for i, (a, b) in enumerate(enc["offset_mapping"]):
+        while j < len(spans) and spans[j][1] <= a:
+            j += 1
+        if j < len(spans) and b > spans[j][0] and a < spans[j][1]:
+            out.append(i)
+    return out
+
+
 def build(task, idx, n_chars, seed=42):
     """(context, question, target) for bAbI sample `idx` of `task` with ~n_chars of background."""
     s = _samples(task)[idx]
-    facts = [f for f in re.split(r"(?<=\.)\s+", s["input"].strip()) if f]
+    facts = facts_of(task, idx)
     rng = random.Random(seed * 1_000_003 + idx * 101 + int(task[2:]))
     books = _books()
     order = rng.sample(range(len(books)), len(books))
@@ -117,8 +141,18 @@ def prepare_babilong(tokenizer, task, n_tokens, count, start=0, seed=42):
         if len(ids) + 160 > MAX_CONTEXT:
             raise ValueError(f"{task} idx {idx}: {len(ids)} tokens exceeds the context")
         rows.append({"idx": idx, "task": task, "text": text, "answers": [target], "answer": target,
-                     "vocab": vocab(qa), "tokens": len(ids), "depth": None, "seed": seed, "spans": None})
+                     "vocab": vocab(qa), "tokens": len(ids), "depth": None, "seed": seed, "spans": None,
+                     "facts": facts_of(qa, idx)})
     return rows
+
+
+def question_after(text):
+    """The BABILong question in `text`, the prompt from "</context>" on. The filler books can hold "Question: " too, and
+    their sentences are joined without newlines, so a search over the whole prompt can return the rest of the context."""
+    q = re.search(r"Question: (.*)\n", text).group(1).strip()
+    if len(q) > 500:
+        raise ValueError(f"question of {len(q)} characters: {q[:80]!r}")
+    return q
 
 
 def score_vocab(gen, gold, words):

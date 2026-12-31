@@ -28,7 +28,7 @@ image = (
           "BB_MODEL": MODEL_ID, "BB_MODEL_REVISION": MODEL_REVISION, "BB_PROMPT_FORMAT": PROMPT_FORMAT})
     .add_local_dir(REPO, "/root/repo", ignore=[
         ".git", "**/__pycache__", "benchmarks", "viz", "context", "*.html",
-        "report_data.js", "venv", ".venv", "modal_rd/logs", "modal_rd/results"])
+        "report_data.js", "venv", ".venv", "modal_rd/logs", "modal_rd/results", "output"])
 )
 app = modal.App("bigger-bird-rd", image=image)
 
@@ -71,4 +71,10 @@ if GPU != "none":
 
 @app.local_entrypoint()
 def main(module: str, args: str = ""):
+    # BB_SPAWN=1 (with `modal run --detach`): start the job server-side and return, so a sleeping or disconnected
+    # laptop cannot cancel it; follow it with `modal app logs <app id>` and read the result from the volume.
+    if os.environ.get("BB_SPAWN"):
+        call = run.spawn(module, args)
+        print("SPAWNED", call.object_id, flush=True)
+        return
     run.remote(module, args)
