@@ -12,17 +12,27 @@ Growth factors are measured from 1M to 4M tokens. Full attention and Bigger Bird
 
 ## What we are pursuing
 
-**Search + Re-read is the method we are pursuing.** Bigger Bird v3 is our sparse attention. It can pick what to re-read without any search tool, but it is slower at 4M tokens, so its place in the paper is still open ([decision 1](#what-comes-next)).
+**Search + Re-read is our main method for answering long-document questions.** Bigger Bird v3 remains our approach to making self-attention itself scale linearly.
 
 | Label | Name | What it does | How it avoids the quadratic cost |
 |---|---|---|---|
-| **MAIN METHOD** | **Search + Re-read**<br>Stage R, `prf16k_u2k` | Finds the 16,384 most relevant tokens, lets the model's own attention narrow them to 2,048, and answers from those | The model reads the same number of tokens at any length. Only the search index grows, and it grows linearly |
-| **SPARSE ATTENTION** | **Bigger Bird v3**<br>Stages A–C, `fixed`, `vs`, `bb_v3` | Replaces full attention inside the model, which still reads the whole prompt | Each token is compared with 16,960 others at any length |
-| **MAIN FINDING** | **Attention dilution**<br>Stage F | Explains why full attention also loses accuracy at 4M tokens: irrelevant text absorbs attention while the model reads the document | A reason to read less, beyond speed |
+| **MAIN METHOD** | **Search + Re-read**<br>Stage R, `prf16k_u2k` | Searches the document, then uses full attention to select evidence and answer | The two reads have fixed evidence budgets of 16,384 and 2,048 tokens. Only retrieval has to process the whole document |
+| **SPARSE ATTENTION** | **Bigger Bird v3**<br>Stages A–C, `fixed`, `vs`, `bb_v3` | Changes which tokens can attend to each other inside the model | Most queries attend to at most 16,960 positions. Only the last 256 queries can attend to the full prefix at long lengths |
+| **MAIN FINDING** | **Attention dilution**<br>Stage F | Irrelevant text can absorb attention while the model reads the document | A possible reason shorter reads help accuracy as well as speed |
 
 Both methods use the frozen Nemotron 8B UltraLong model, with no training. The plan is one paper with the main method and the main finding, and we are doing the method first to save compute.
 
 In every chart, blue is what we pursue or use by default, orange uses Bigger Bird v3, and gray is everything else.
+
+### Why we lead with Search + Re-read
+
+**The biggest time saving comes from limiting how much text the 8B model reads.** With v3, all 4M tokens still pass through every layer before the model chooses what to re-read. With search, BM25 and an embedding model find the first 16K. The trade-off is that the 8B model cannot recover a passage the search missed.
+
+On the [same 24 RULER prompts at 4M](#accuracy-against-time), Search + Re-read averaged **10.0 seconds per answer** including indexing, versus **128.8 seconds** for v3 + Re-read on a B200. The scores were 90.3 and 85.6 out of 100. That sample is too small to establish an accuracy advantage. On LongMemEval, Search + Re-read answered 61 of 90 questions correctly versus 53 for v3 + Re-read (paired p = 0.021). Some graders knew which method produced the answers, so we plan to repeat the grading blind.
+
+**Why not combine them?** V3’s 16K window already covers the entire 2K answer prompt. We therefore tested v3 on a wider first read in a [40-question BABILong pilot](#does-a-wider-first-read-help). With 64K tokens after search, v3 took 3.96 seconds per question and got 18 right. Our 16K method took 2.59 seconds and got 21 right. Full attention at 64K got 19 right. Both wider reads found more story text initially but kept less of it in the final 2K. The next question is how to preserve useful evidence when narrowing the selection.
+
+**Where v3 still matters.** V3 directly addresses our original goal of linear-cost self-attention over the entire prompt. It can select evidence without an external search index. On [BABILong at 128K](#does-linear-cost-keep-the-accuracy), v3 alone fell behind full attention, but adding a re-read brought it ahead. We still need to [decide its role in the paper](#what-comes-next).
 
 ### Main method: Search + Re-read
 
@@ -41,10 +51,9 @@ The 8B model reads the whole text in one pass, with the pattern on the right in 
 1. **Reading cost is linear up to 4M tokens.** On one B200, Bigger Bird v3 reads 4M tokens in 123 s. Full attention takes 3,630 s, 29.6 times as long.
 2. **On its own, sparse attention keeps the accuracy on some tests but not all.** At about 128K tokens, Bigger Bird v3 is level with full attention on a single planted fact, on chat history and on real questions. On BABILong, where the facts are scattered through books, it gets 41 of 160 prompts right and full attention 58 (p = 0.002).
 3. **Re-reading a short selection more than makes up for it.** Bigger Bird v3 reads everything, its attention picks 2,048 tokens, and the model answers from those. That gets 77 of the same 160 right, more than one pass of full attention (p = 0.009).
-4. **Search finds the selection faster, which gives our main method.** Search + Re-read answers a 4M-token question in about 10 s instead of 129 s. On chat history (LongMemEval) it also scores higher, 61 against 53 of 90 (p = 0.02). On RULER at 4M the scores are 90.3 and 85.6, too close to separate on 24 prompts.
-5. **Full attention itself loses accuracy at 4M tokens.** With four planted facts it answers 8 of 8 prompts at 1M tokens and 3 of 16 at 4M. Attention dilution is our explanation, shown so far on one model and eight prompts.
-6. **Generation is 2.2 to 2.5 times faster with speculative decoding.** A small trained model, the *drafter*, proposes the next several tokens. The 8B model verifies them all in one forward pass and keeps only the tokens it would have generated itself. The output is therefore identical, token for token, to the same decoder with the drafter switched off.
-7. **No model has been trained with a sparse attention mask yet.** Exp 36 is the plan for that.
+4. **Full attention itself loses accuracy at 4M tokens.** With four planted facts it answers 8 of 8 prompts at 1M tokens and 3 of 16 at 4M. Our [attention dilution experiment](#2-attention-dilution-why-full-attention-fails) suggests one reason reducing irrelevant text could help. We have tested that mechanism on one model and eight prompts.
+5. **Generation is 2.2 to 2.5 times faster with speculative decoding.** A small trained model, the *drafter*, proposes the next several tokens. The 8B model verifies them all in one forward pass and keeps only the tokens it would have generated itself. The output is therefore identical, token for token, to the same decoder with the drafter switched off.
+6. **No model has been trained with a sparse attention mask yet.** Exp 36 is the plan for that.
 
 **Not ready to publish.** We still need a second model, the official BABILong prompts, and LongMemEval grading that hides which method wrote each answer.
 
@@ -112,7 +121,7 @@ So the second search and the re-read help on BABILong. On LongMemEval and RULER 
 | REPLACED | Embedding cut + Bigger Bird v3 + Re-read | Embeddings keep 128K tokens, Bigger Bird v3 reads those, and its attention picks 2,048 | Stage O, `e_u2k` |
 | EXPLORATORY | Linked articles (Atlas) | Attention picks the second article a question needs | Stages S, T |
 | SIDE TEST | Word counter | A tool for RULER's two counting tasks. Not our method | Stage U |
-| PLANNED | Sparse LoRA (π and Mima) | Fine-tune the model under the sparse mask | Exp 36 |
+| PLANNED | Sparse LoRA (π and Mima) | Fine-tune under Bigger Bird-B’s causal, block-routed mask. V3 serves as an inference comparison | Exp 36 |
 
 ## How sure are we?
 
@@ -140,7 +149,7 @@ So the second search and the re-read help on BABILong. On LongMemEval and RULER 
 
 **Two decisions for the team:**
 
-1. **Is Bigger Bird v3 part of the paper's method?** It removes the quadratic cost inside the model, which is the project's original goal. With a re-read it needs no search tool, and it beats one pass of full attention on all three tests that ran both. Search + Re-read is faster at 4M (10 s against 129 s) and scores higher on LongMemEval, but it contains no sparse attention.
+1. **Should the paper present v3 as a second method or as a comparison?** [Our current results](#why-we-lead-with-search--re-read) favor search for fast answers. A claim about changing self-attention itself would need to rest on the v3 experiments.
 2. **Do we keep keyword search (BM25), or use embeddings only?** The best version uses both. We tried embeddings only once, on development prompts. It scored 80.3 on RULER at 4M, against 83.3 for embedding search + check.
 
 ## What did not work
