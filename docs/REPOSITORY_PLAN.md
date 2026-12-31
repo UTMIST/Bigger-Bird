@@ -1,6 +1,47 @@
 # Bigger Bird repository cleanup
 
-**Decision requested** — let Han land the archive first, after fixing the paths below. Keep the inference, decoding and proposed training work independently runnable. The trees show directories. Braces group names for readability. Nothing in this proposal moves files.
+**Start in `experiments/` to run a study. Open `bigger_bird/` to change code shared by several studies.** The root README should link to each active study by topic.
+
+## Proposed layout
+
+```text
+Bigger-Bird/
+├── bigger_bird/    Shared models, attention, kernels, evaluation and compute helpers
+├── experiments/    One folder per study, including its instructions and results
+├── tests/          Shared tests and checks across studies
+├── docs/           Research reports, paper, figures and demos
+├── archive/        Retired experiments and legacy dashboards
+└── README.md       Start here
+```
+
+This is a proposal. The current paths still work. Root dependency files and Git configuration stay in place.
+
+### Example for a new study
+
+```text
+experiments/exp_36_sparse_lora/
+├── README.md       What it tests, how to run it and what we found
+├── run.py          Entry point
+├── config.yaml     Reproducible defaults
+└── results/        Small scores, plots and references to larger runs
+```
+
+Use the same command pattern for every new study. For the proposed LoRA pilot it would be `python -m experiments.exp_36_sparse_lora.run` from the repository root.
+
+Keep each study’s launch scripts beside its runner. Add files such as `train.py` only when needed. Move a component into `bigger_bird/` when a second study uses it. Leave weights and raw job dumps in persistent storage.
+
+### Where existing work goes
+
+| Current location | Proposed home |
+|---|---|
+| Shared parts of `modal_rd/`, `patches/`, `r1/`, `kernels/` and `eval/` | `bigger_bird/`, with `kernels/` and `eval/` inside it |
+| Shared Modal and Slurm helpers in `modal_rd/` and `scripts/` | `bigger_bird/runtime/`, with cloud dependencies loaded only on demand |
+| Stage runners, configs, scores and charts spread across `modal_rd/`, `benchmarks/` and `output/` | Their study under `experiments/`. For example, keep the Stage U runner, scoring script and 4M pilot records together. |
+| Existing numbered experiments | Keep their names. Group related A–U studies by research question and retain stage labels in their README files. |
+| Project-wide reports, `manuscript/`, slides and demos | `docs/`, preserving the paper’s relative asset paths |
+| Retired studies | `archive/experiments/`, starting with Han’s 1–17 move |
+
+The final layout retires `modal_rd/`. During migration, keep the old commands working through forwarding modules.
 
 ## Before
 
@@ -36,46 +77,11 @@ research plans under `docs/history/`. It retains the dense baseline, 18–35,
 and the shared training configs. It also updates several imports. These changes
 are absent from `dac2dd2`.
 
-## Proposed destination
+## Migration checklist
 
-```text
-Bigger-Bird/
-├── README.md   AGENTS.md   requirements*.txt
-├── docs/
-│   ├── RESEARCH_STATUS.md   REPOSITORY_PLAN.md   COMMANDS.md
-│   ├── research/             # A–U journal, Atlas reports and training decisions
-│   └── history/              # older plans, legacy README sections
-├── experiments/
-│   ├── exp_0_baseline/       # retained dense comparator
-│   ├── exp_18_…/ through exp_35_…/
-│   ├── exp_36_sparse_lora/   # proposed, no implementation here
-│   └── exp_data_train_configs/
-├── modal_rd/                 # preserve python -m modal_rd.… entry points
-│   ├── prefill/              # model patch, memory and routing
-│   ├── retrieval/            # search, rereading, Atlas, count tool
-│   ├── evaluation/           # task adapters and scoring
-│   ├── runtime/              # checkpoint and compute helpers
-│   ├── manifests/
-│   └── results/              # compact, versioned evidence and provenance
-├── kernels/   patches/   r1/   eval/   tests/
-├── configs/   config_schema/
-├── scripts/
-│   ├── modal/   slurm/       # launchers
-│   └── reports/              # offline analysis and figure builders
-├── benchmarks/               # existing benchmark records and their index
-├── manuscript/               # leave TeX and referenced assets together
-├── output/                   # HTML, figures, deck and replay source
-└── archive/
-    ├── experiments/          # 1–17, as on Han’s branch
-    └── legacy/               # retired dashboards, old runners and plots after dependency checks
-```
+<details>
+<summary>Archive fixes, merge order and verification</summary>
 
-Keep shared utilities such as `sparse_attn_utils.py` and the root launchers at
-their current import paths until their callers have been migrated. Leave local
-editor state out of new commits. Repo-tracked editor settings can be addressed
-separately. Preserve existing figure URLs in the deck and manuscript.
-
-## Merge order and acceptance checks
 
 1. **Han’s archive.** At `97f190d`, a static scan finds 69 references to
    pre-move experiment paths in 11 Python files. The RULER registry in
@@ -108,7 +114,7 @@ separately. Preserve existing figure URLs in the deck and manuscript.
    Consolidate `viz/`, `benchmark_artifacts/`, and generated pages after
    checking callers. Keep weights, large arrays, raw histories, videos and
    job dumps in persistent storage. Save run IDs, hashes and small scores in Git.
-6. **Split the flat package last.** Move one family per change. Preserve old
+6. **Retire the old package last.** Move one family per change. Preserve old
    module paths with forwarding entry points, update imports, source-hash
    lists, image mounts and launch commands, and compare an offline report
    before removing wrappers. Changing paths changes recorded source hashes.
@@ -126,3 +132,5 @@ The second command identifies candidate stale paths. Review hits in context
 before editing. After the archive lands, rerun on `HEAD` and include the
 evaluation imports in CI. Avoid a single repository-wide rename while the
 training and inference branches are active.
+
+</details>
