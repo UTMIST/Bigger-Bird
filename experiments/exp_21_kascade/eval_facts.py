@@ -7,10 +7,10 @@ Test B (long): the question asks for a ~300-word summary before the answer; scor
 
 Arms
   evict   v3 + KV eviction keeping --keep routed keys per KV head (MEMORY_DEFAULTS pooling); one budget per run.
-  turbo   v3 with no eviction over the TurboQuant-style compressed full cache (modal_rd/turbo_kv.py, --kv-bits).
+  turbo   v3 with no eviction over the TurboQuant-style compressed full cache (bigger_bird/attention/turbo_kv.py, --kv-bits).
           --landmark '<json>' decodes it with exp 24's landmark sparse attention instead of dense (config keys:
-          modal_rd.turbo_kv.LANDMARK; decoder: experiments/exp_24_landmark_sparse/graph.py).
-Decode is the CUDA-graph decoder (modal_rd/graph_decode.py) in both arms.
+          bigger_bird.attention.turbo_kv.LANDMARK; decoder: experiments/exp_24_landmark_sparse/graph.py).
+Decode is the CUDA-graph decoder (bigger_bird/attention/graph_decode.py) in both arms.
 --decoder selfspec / plain-new (turbo, dense decode only) run the same conversation on exp 25's TurboSelfSpec
 (experiments/exp_25_self_spec/turbo_self_spec.py) over the same prefilled 4-bit cache: "selfspec" = landmark-draft
 self-speculation with --gamma drafts per verify, "plain-new" = its one-token plain step (causal_kernel + row-invariant
@@ -32,10 +32,10 @@ import torch
 
 from experiments.exp_21_kascade.common import MODEL, OUT as EXP_OUT, QUANT, load_model, load_tok
 from experiments.exp_21_kascade.eval_decode import LONG_ASK, final_number, turn_suffix
-from modal_rd import attention as rd
-from modal_rd import graph_decode
-from modal_rd.model_config import model_metadata
-from modal_rd.niah import prepare_task
+from bigger_bird.attention import attention as rd
+from bigger_bird.attention import graph_decode
+from bigger_bird.runtime.model_config import model_metadata
+from bigger_bird.eval.niah import prepare_task
 
 OUT = EXP_OUT / "phase5"
 ATTN = {"sink": 64, "window": 16384, "vertical": 512, "exact_tail": 256}
@@ -221,7 +221,7 @@ def load_prompts(tok, a):
     path = OUT / f"prompts_mk1_{a.bytes}_{a.start}_{a.n}_{a.long_n}.pt"
     if path.exists():
         return torch.load(path), path
-    import modal_rd.hard_1m_pilot  # noqa: F401  (fast byte decoder: ~5x faster prompt building)
+    import experiments.prefill.hard_1m_pilot  # noqa: F401  (fast byte decoder: ~5x faster prompt building)
     rows = prepare_task(tok, "niah_multikey_1", a.bytes, a.n, start=a.start)[0]
     prompts = []
     for i, row in enumerate(rows):
@@ -251,7 +251,7 @@ def main(argv=None, loaded=None):
     p.add_argument("--kv-bits", type=int, default=4)
     p.add_argument("--lloyd", action="store_true", help="turbo: Lloyd-Max codebook instead of the evenly spaced default")
     p.add_argument("--landmark", default=None,
-                   help="turbo: landmark sparse decode config as JSON (keys of modal_rd.turbo_kv.LANDMARK)")
+                   help="turbo: landmark sparse decode config as JSON (keys of bigger_bird.attention.turbo_kv.LANDMARK)")
     p.add_argument("--bytes", type=int, default=4848732)
     p.add_argument("--start", type=int, default=5)
     p.add_argument("--n", type=int, default=25)
@@ -296,7 +296,7 @@ def main(argv=None, loaded=None):
     if a.landmark is not None:
         if a.arm != "turbo":
             p.error("--landmark needs --arm turbo")
-        from modal_rd.turbo_kv import landmark_config
+        from bigger_bird.attention.turbo_kv import landmark_config
         landmark = landmark_config(json.loads(a.landmark))
     spec = None
     if a.decoder != "static":
@@ -304,7 +304,7 @@ def main(argv=None, loaded=None):
             p.error("--decoder selfspec / plain-new / fastspec need --arm turbo, no --landmark, no --lloyd")
         if a.decoder in ("selfspec", "plain-new"):
             from experiments.exp_25_self_spec.bench_turbo_self_spec import DRAFT
-            from modal_rd.turbo_kv import landmark_config
+            from bigger_bird.attention.turbo_kv import landmark_config
             spec = {"decoder": a.decoder, "gamma": a.gamma if a.decoder == "selfspec" else 0,
                     "draft": landmark_config(json.loads(a.draft) if a.draft else DRAFT)}
         else:
@@ -332,7 +332,7 @@ def main(argv=None, loaded=None):
         return
     model = loaded[1] if loaded else load_model()
     if a.fp8:
-        from modal_rd.fp8 import install_fp8
+        from bigger_bird.runtime.fp8 import install_fp8
         install_fp8(model)
     drafter_rt = None
     if spec is not None and spec.get("drafter"):

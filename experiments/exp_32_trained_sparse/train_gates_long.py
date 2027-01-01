@@ -142,8 +142,8 @@ def main(argv=None):
     from experiments.exp_21_kascade.common import MODEL, load_model, load_tok
     from experiments.exp_32_trained_sparse.bench_and_eval import ATTN
     from experiments.exp_32_trained_sparse.facts_multi import eos_ids
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
 
     tok = load_tok(MODEL)
     model = load_model()

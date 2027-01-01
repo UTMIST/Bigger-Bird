@@ -49,7 +49,7 @@ There are **TWO simultaneous physical floors** at 1M context:
   - Final training metrics: `KL = 0.0075`, `MSE = 0.0615`, `mean_alpha = 0.344`, `95/256 > 0.5`, `120/256 > 0.1`.
   - Top retrieval heads (layer, kv, alpha): `(14,3)=1.0, (7,5)=1.0, (9,3)=1.0, (10,6)=1.0, (10,7)=1.0, (13,0)=1.0, (14,7)=1.0, (16,0)=1.0, (16,2)=1.0, (17,0)=1.0, (18,4)=1.0, (21,3)=1.0, (17,7)=1.0, (17,6)=0.999, (5,2)=0.999, (13,1)=0.998, (15,7)=0.996, ...`
 - **Checkpoints**:
-  - Repo: `benchmarks/exp_32_trained_sparse/gates_nemotron.pt` (4.6 KB)
+  - Repo: `experiments/exp_32_trained_sparse/results/gates_nemotron.pt` (4.6 KB)
   - Fir: `/scratch/dwjj/results/exp_32/gates_nemotron.pt` (validation JSON `gates_nemotron.json` will be written when job `11610660` finishes its 128K & 1M disjoint validation sweep).
 
 ### Component 2: Fast CUDA Head-Selective 4-bit TurboKV Kernel (`cuda_head_selective.py`) — **BUILT & TESTED**
@@ -70,7 +70,7 @@ There are **TWO simultaneous physical floors** at 1M context:
 
 ## 3. Measured Numbers So Far
 
-### H100 CUDA Head-Selective Kernel Microbenchmark (Fir Job `11612149`, eager PyTorch wrapper, `benchmarks/exp_32_trained_sparse/cuda_kernel_micro_h100.json`)
+### H100 CUDA Head-Selective Kernel Microbenchmark (Fir Job `11612149`, eager PyTorch wrapper, `experiments/exp_32_trained_sparse/results/cuda_kernel_micro_h100.json`)
 | Seq Len `N` | Dense Heads `nd` | `T=1` (us) | `T=4` (us) | `T=8` (us) | `T=16` (us) |
 |---|---|---|---|---|---|
 | 131,072 | 0/8 | 158.2 | 163.4 | 163.2 | 168.8 |
@@ -112,10 +112,10 @@ These eager numbers have ~130-150 us of avoidable overhead per layer (dynamic Py
 - `tests/test_exp32_cuda_kernel.py`
 - `tests/test_exp32_drafter.py`
 - `tests/test_exp32_decoder.py`
-- `benchmarks/exp_32_trained_sparse/gates_nemotron.pt`
-- `benchmarks/exp_32_trained_sparse/cuda_kernel_micro_h100.json`
-- `benchmarks/exp_32_trained_sparse/exp32-gates-11610660.out` (in-progress snapshot)
-- `benchmarks/exp_32_trained_sparse/exp32-drafter-11612149.out` (in-progress snapshot)
+- `experiments/exp_32_trained_sparse/results/gates_nemotron.pt`
+- `experiments/exp_32_trained_sparse/results/cuda_kernel_micro_h100.json`
+- `experiments/exp_32_trained_sparse/results/exp32-gates-11610660.out` (in-progress snapshot)
+- `experiments/exp_32_trained_sparse/results/exp32-drafter-11612149.out` (in-progress snapshot)
 
 ---
 
@@ -163,10 +163,10 @@ As of `2026-12-18 15:18 MST`:
 ### Step A: Collect finished results from Jobs `11610660` and `11612149`
 ```bash
 ssh fir "squeue -u dwjj; tail -n 30 /scratch/dwjj/logs/exp32-gates-11610660.out; tail -n 30 /scratch/dwjj/logs/exp32-drafter-11612149.out"
-scp 'fir:/scratch/dwjj/results/exp_32/*' benchmarks/exp_32_trained_sparse/
-scp 'fir:/scratch/dwjj/logs/exp32-*' benchmarks/exp_32_trained_sparse/
+scp 'fir:/scratch/dwjj/results/exp_32/*' experiments/exp_32_trained_sparse/results/
+scp 'fir:/scratch/dwjj/logs/exp32-*' experiments/exp_32_trained_sparse/results/
 ```
-Inspect `benchmarks/exp_32_trained_sparse/gates_nemotron.json` (`val` dict -> pick smallest `DENSE_FRAC` with >=90% validation fact retention) and `drafter_nemotron.json` (`chain_tpv` and `tree16_tpv`).
+Inspect `experiments/exp_32_trained_sparse/results/gates_nemotron.json` (`val` dict -> pick smallest `DENSE_FRAC` with >=90% validation fact retention) and `drafter_nemotron.json` (`chain_tpv` and `tree16_tpv`).
 
 ### Step B: Re-verify `test_exp32_decoder.py` on RTX 3080 (with CUDA-graph fix)
 ```bash
@@ -199,4 +199,4 @@ ssh fir "cd /scratch/dwjj/utmist-bigger-bird && sbatch --job-name=exp32-facts-du
 # Optional lossless arm check (if time permits, note lossless_tree16 / lossless_hier are bit-identical to dense 92/100):
 ssh fir "cd /scratch/dwjj/utmist-bigger-bird && sbatch --job-name=exp32-facts-ll --export=ALL,ARM=lossless_hier,DENSE_FRAC=0.15625,TAG=facts_1m_exp32_ll experiments/exp_32_trained_sparse/fir_facts_1m.sbatch"
 ```
-Copy all final JSONs, logs, and checkpoints (`gates_nemotron.pt` 4.6 KB + `drafter_nemotron_fp8.pt` ~38.3 MB, both <50 MB!) back into `benchmarks/exp_32_trained_sparse/`.
+Copy all final JSONs, logs, and checkpoints (`gates_nemotron.pt` 4.6 KB + `drafter_nemotron_fp8.pt` ~38.3 MB, both <50 MB!) back into `experiments/exp_32_trained_sparse/results/`.

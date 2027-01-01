@@ -1,7 +1,7 @@
 """Chunk summaries and sublinear token selection for one decode step over the 4-bit TurboKV cache.
 
 Everything works in TurboKV's rotated space: keys are y_hat = c[code] * |y| / sqrt(d) and the query is rotated once,
-q R, so q . x_hat = (q R) . y_hat (modal_rd/turbo_kv.py, kernels/turbo_decode.py). Summaries are built from y_hat,
+q R, so q . x_hat = (q R) . y_hat (bigger_bird/attention/turbo_kv.py, bigger_bird/kernels/turbo_decode.py). Summaries are built from y_hat,
 the vectors attention actually uses, so a bound on y_hat scores is a bound on the 4-bit attention logits.
 
 Per layer and KV head the cached keys are split into chunks of C tokens (the last one may be shorter). A chunk

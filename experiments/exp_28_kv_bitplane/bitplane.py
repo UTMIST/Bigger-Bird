@@ -1,6 +1,6 @@
 """Hierarchical 2-bit / 4-bit TurboKV cache: 4-bit codes whose top 2 bits are a 2-bit quantizer (bit planes).
 
-The 4-bit TurboKV quantizer (modal_rd/turbo_kv.py) rotates x by a random orthogonal R, keeps |y| (FP16) and
+The 4-bit TurboKV quantizer (bigger_bird/attention/turbo_kv.py) rotates x by a random orthogonal R, keeps |y| (FP16) and
 quantizes each coordinate of z = y / |y| * sqrt(d) (~N(0, 1)) with a 16-level codebook c4 whose levels are sorted, so
 code = bucketize(z, edges4) is monotone in z. Any monotone scalar quantizer is *embedded*: grouping 4 consecutive
 cells gives a 4-cell partition whose index is code >> 2. So the top 2 bits of every 4-bit code ARE a 2-bit
@@ -154,7 +154,7 @@ def merge_planes(hi, lo):
 
 
 def from_turbo(packed):
-    """modal_rd.turbo_kv packed nibbles [..., d/2] (low nibble i, high nibble i + d/2) -> codes [..., d]."""
+    """bigger_bird.attention.turbo_kv packed nibbles [..., d/2] (low nibble i, high nibble i + d/2) -> codes [..., d]."""
     return torch.cat([packed & 15, packed >> 4], -1)
 
 
@@ -166,7 +166,7 @@ def view_codes(codes, bits):
 # ---- quantizer ---------------------------------------------------------------------------------------------------
 
 class BitplaneQuantizer:
-    """TurboKV's rotation and norm (same seed -> same rotation as modal_rd.turbo_kv) with a nested codebook."""
+    """TurboKV's rotation and norm (same seed -> same rotation as bigger_bird.attention.turbo_kv) with a nested codebook."""
 
     def __init__(self, d, seed=0, codebook=None, device="cpu"):
         tq = _turbo_kv().TurboQuantizer(d, 4, device, seed=seed, uniform=True)

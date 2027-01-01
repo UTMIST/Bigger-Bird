@@ -25,13 +25,13 @@ All numbers below are from the 1B stand-in at 32K or from 3080 microbenchmarks. 
 |---|---|
 | `bitplane.py` | Nested codebooks (uniform / Lloyd-Max / residual), coarse-view reconstructions (affine / centroid / mid / unbiased), plane pack / split / merge, `BitplaneQuantizer` (TurboKV's rotation and norm, same seed, same codes) |
 | `kernel.py` | Triton decode over the planes: hi plane only (2-bit) or both (4-bit); FP16 magic-number 2-bit unpack and a biased no-subtract variant |
-| `bench.py` | 3080 microbenchmark vs exp 23's packed 4-bit kernel and `kernels/turbo_decode.py` |
+| `bench.py` | 3080 microbenchmark vs exp 23's packed 4-bit kernel and `bigger_bird/kernels/turbo_decode.py` |
 | `capture_raw.py` | 32K captures of FP16 K / V + decode queries (exp 24's prompt and recorder; exp 24 kept only 4-bit codes) |
 | `eval_quality.py` | MSE and attention-output error of every view vs FP16 on the captures |
 | `eval_e2e.py` | 32K needle / facts eval with dense 2/3/4-bit views and draft-verify speculation |
 | `projection.py` | H100 1M projection (dense, speculative, with landmark sparse) |
 | `tests/test_exp28_bitplane.py`, `tests/test_exp28_e2e.py` | 12 CPU + 27 CUDA tests; 6 CPU tests of the eval harness on a tiny random Llama |
-| `benchmarks/exp_28_kv_bitplane/` | `quality.json`, `e2e.json` (+ `e2e_run.log`), `bench_3080.json`, `projection.json` |
+| `experiments/exp_28_kv_bitplane/results/` | `quality.json`, `e2e.json` (+ `e2e_run.log`), `bench_3080.json`, `projection.json` |
 
 ## 1. Design: 4-bit codes whose top 2 bits are a 2-bit quantizer
 
@@ -72,7 +72,7 @@ table). The kernel's per-view STEP absorbs it, separately for K and V, at no cos
 **Planes.** For each coordinate, hi = code >> 2 and lo = code & 3. Each plane is packed as d/4 bytes per vector.
 Byte i holds coordinates i, i + d/4, i + d/2 and i + 3d/4, so a kernel works on 4 quarters with 4 dots and never
 interleaves. `split_planes` / `merge_planes` round-trip exactly (exhaustive over all bytes). `BitplaneQuantizer` produces
-bit-identical codes and norms to `modal_rd.turbo_kv.TurboQuantizer(bits=4)` (tested), so an existing 4-bit cache can
+bit-identical codes and norms to `bigger_bird.attention.turbo_kv.TurboQuantizer(bits=4)` (tested), so an existing 4-bit cache can
 be converted in place.
 
 ## 2. Quality on real K / V (Llama-3.2-1B, 3 × 32K captures, 16 layers, 12 decode queries each)

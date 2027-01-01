@@ -5,9 +5,9 @@ import torch
 from transformers import LlamaConfig, LlamaForCausalLM
 from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
 
-from modal_rd import attention as rd
-from modal_rd.cpu_embed import CPUEmbedding, install_cpu_embedding
-from modal_rd.mlp_chunk import install_chunked_mlp
+from bigger_bird.attention import attention as rd
+from bigger_bird.runtime.cpu_embed import CPUEmbedding, install_cpu_embedding
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
 from tests.test_rd_attention_gqa import DEV, DT
 
 

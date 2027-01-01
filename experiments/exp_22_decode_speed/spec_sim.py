@@ -12,7 +12,7 @@ Drafters:
   suffix  SuffixDecoding-style: longest matching suffix (up to 32 tokens), then extend the draft token by token with
           the most frequent continuation among the matching occurrences (ties: most recent).
 
-  BB_MODEL=nemotron python -m experiments.exp_22_decode_speed.spec_sim benchmarks/exp_21_kascade/phase4/nemotron_graph_long_128k.json
+  BB_MODEL=nemotron python -m experiments.exp_22_decode_speed.spec_sim experiments/exp_21_kascade/results/phase4/nemotron_graph_long_128k.json
 """
 import argparse
 import json
@@ -99,7 +99,7 @@ def load_runs(path):
     """[(prompt ids, generated ids)] for every run of every arm in an exp 21 `--mode long` result file."""
     from experiments.exp_21_kascade.common import load_tok
     from experiments.exp_21_kascade.eval_decode import LONG_ASK
-    from modal_rd.niah import prepare_task
+    from bigger_bird.eval.niah import prepare_task
     d = json.load(open(path))
     tok = load_tok()
     rows, _ = prepare_task(tok, d["task"], d["bytes"], len(d["manifest"]),

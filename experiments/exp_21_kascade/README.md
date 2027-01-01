@@ -3,7 +3,7 @@
 Based on Kascade (arXiv 2512.16391): high-attention keys are stable across
 neighbouring layers, so only a few "anchor" layers compute top-k routing and the
 layers in between reuse it. Here the base method is Bigger Bird v3
-(`modal_rd/attention.py`, arm `vs`), whose `routes()` picks per-head routed key
+(`bigger_bird/attention/attention.py`, arm `vs`), whose `routes()` picks per-head routed key
 columns at every layer. `model.py` makes non-anchor layers reuse the nearest
 earlier anchor's columns (same head index); everything else is unchanged v3.
 
@@ -36,13 +36,13 @@ python -m experiments.exp_21_kascade.analyze_overlap --tag p0_16k
 python -m experiments.exp_21_kascade.eval_reuse --sets "all;0;0,11;0,7,13,23" --start 6 --n 6 --tag p2a_16k
 ```
 
-Outputs go to `benchmarks/exp_21_kascade/` (locally) or `/vol/results/exp_21_kascade/` (Modal).
+Outputs go to `experiments/exp_21_kascade/results/` (locally) or `/vol/results/exp_21_kascade/` (Modal).
 
 ## Modal H100 (Nemotron-UltraLong-1M, ~128K tokens)
 
 `common.py` switches to BF16, an on-GPU KV cache and volume output paths when `SCRATCH=/vol`
-(set by `modal_rd/app.py`); `BB_QUANT=nf4|bf16` overrides. `BB_MODEL=nemotron` selects
-`nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct` and its chat format via `modal_rd.model_config`.
+(set by `bigger_bird/runtime/app.py`); `BB_QUANT=nf4|bf16` overrides. `BB_MODEL=nemotron` selects
+`nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct` and its chat format via `bigger_bird.runtime.model_config`.
 That checkpoint is byte-identical (revision `fa3a10b`) to the `Llama-3.1-8B-UltraLong-1M-Instruct`
 used for the local `ul_*` runs; symlink it under the Nemotron name to run locally with `BB_MODEL=nemotron`.
 
@@ -57,7 +57,7 @@ H100, to save credits; `dpK` = the K layers `analyze_overlap.py` picks (3: 0,9,1
 | `download` | Nemotron weights to `bb-vol` (CPU) | - |
 | `upload` | local Phase 0 run to `bb-vol` | - |
 | `smoke` | every arm on one ~16K prompt with a 2K window (plumbing only) | ~5 min |
-| `plan` accuracy | 30 single-needle prompts, exp 21 dp5 (dense / v3 are in `modal_rd/results/nemotron_confirm30_20261028`); multikey_1 n=6: v3 vs dp3 / dp5 / dp8 | ~15 min |
+| `plan` accuracy | 30 single-needle prompts, exp 21 dp5 (dense / v3 are in `experiments/prefill/results/nemotron_confirm30_20261028`); multikey_1 n=6: v3 vs dp3 / dp5 / dp8 | ~15 min |
 | `plan` long | `eval_decode.py --mode long`, ~384-token answers, n=6: v3, v3+evict, exp 21 with decode window 16384 / 4096 / 1024 (+ routed 1024) | ~15 min |
 | `plan` followup | `eval_decode.py --mode followup`, second question on the same cache, same arms | ~10 min |
 
@@ -195,7 +195,7 @@ together, the gain is not attributed to any single one. Small samples, 4-bit, 16
 
 NoLiMa (Modarressi et al., ICML 2025): needle and question share no keywords
 ("{CHAR} lives next to the Kiasma museum" / "Which character has been to Helsinki?").
-Data from `scripts/get_nolima_data.sh` into `$NOLIMA_DATA_DIR` (outside the repo).
+Data from `bigger_bird/runtime/get_nolima_data.sh` into `$NOLIMA_DATA_DIR` (outside the repo).
 
 Without thinking, R1-Distill-8B cannot make the latent hop even with dense attention at
 ~2K tokens (3/10), while the literal control set (`needle_set_ONLYDirect.json`) scores
@@ -237,10 +237,10 @@ Sparse decode scores in fp32: in bf16, Qwen2's large logits flipped a near-tie d
 
 BF16, v3 final config (`sink64 window16384 vertical512 exact_tail256`), exp 21 = v3 prefill + sparse decode
 with reuse/remap/pooling (`decodeonly`), anchors/head maps from the local 16K UltraLong Phase 0. Cost $2.6
-(`benchmarks/exp_21_kascade/phase2a/nemotron_*`, `phase4/nemotron_*`, log `phase4/nemotron_h100_plan.log`).
+(`experiments/exp_21_kascade/results/phase2a/nemotron_*`, `phase4/nemotron_*`, log `phase4/nemotron_h100_plan.log`).
 
 **Accuracy.** Single-needle NIAH on Thomas's 30 prompts (same token counts as
-`modal_rd/results/nemotron_confirm30_20261028`, where dense and v3 are 30/30): exp 21 (5 anchors) **30/30**,
+`experiments/prefill/results/nemotron_confirm30_20261028`, where dense and v3 are 30/30): exp 21 (5 anchors) **30/30**,
 24/24 on the held-out prompts 6-29. multikey_1, n=6: v3 3/6, exp 21 with 3 / 5 / 8 anchors 2/6, 3/6, 3/6.
 
 **Long answers** (summary of ~120-230 tokens, then the answer; n=6): every arm, including v3+evict and
@@ -273,22 +273,22 @@ eviction included: at 128K eviction keeps window 16384 + 16384 routed keys per K
 prompt, chosen differently per KV head), which still covers a short fact. Eviction may lose follow-up
 questions at 1M, where the same budget is ~3% of the prompt.
 
-## Decode kernels and CUDA graphs (`kernels/bigger_bird_decode.py`, `kernels/bigger_bird_route.py`, `graph_decode.py`)
+## Decode kernels and CUDA graphs (`bigger_bird/kernels/bigger_bird_decode.py`, `bigger_bird/kernels/bigger_bird_route.py`, `graph_decode.py`)
 
-* `kernels/bigger_bird_decode.py`: split-K (flash-decoding) attention for one query over sink + window +
+* `bigger_bird/kernels/bigger_bird_decode.py`: split-K (flash-decoding) attention for one query over sink + window +
   routed keys, read in place from the cache; with pooled routes the 4 query heads of a KV head read each key
   once. The cache length can be a GPU tensor (CUDA-graph safe); front=0 / window=capacity / no routes is
   plain dense flash-decoding. `sparse_decode.py` uses it on CUDA (BB_DECODE_KERNEL=0 for the PyTorch path).
-* `kernels/bigger_bird_route.py`: fused anchor routing (scores for the 4 query heads in one tl.dot, each
+* `bigger_bird/kernels/bigger_bird_route.py`: fused anchor routing (scores for the 4 query heads in one tl.dot, each
   key read once, per-head softmax statistics merged, pooled, masked; then torch.topk). Same selection rule.
 * `graph_decode.StaticDecoder`: fixed-capacity K/V buffers and a hand-written one-token Llama step with the
   length / slot / RoPE position on the GPU, captured once as a CUDA graph and replayed per token. Works for
   dense, v3 + eviction (cache slot and RoPE position tracked separately) and exp 21 (pooled routes).
   `eval_decode.py --graph` uses it after the usual eager prefill; `check_graph.py` checks it against eager
   decode (identical tokens through the answer; replay is bit-identical to the static step).
-* Tests: `kernels/tests/test_bigger_bird_decode.py`, `kernels/tests/test_bigger_bird_route.py`.
-* The CUDA-graph decoder now lives in `modal_rd/graph_decode.py` (`graph_decode.py` here re-exports it), with
-  `--graph` in `modal_rd.eval_niah` and exp 20 and a self-check `modal_rd.graphcheck`; it supports `--cpu-embed`,
+* Tests: `bigger_bird/kernels/tests/test_bigger_bird_decode.py`, `bigger_bird/kernels/tests/test_bigger_bird_route.py`.
+* The CUDA-graph decoder now lives in `bigger_bird/attention/graph_decode.py` (`graph_decode.py` here re-exports it), with
+  `--graph` in `bigger_bird.eval.eval_niah` and exp 20 and a self-check `experiments.prefill.graphcheck`; it supports `--cpu-embed`,
   stops within 8 steps of an EOS, prefills straight into its buffers without eviction and sizes them from the
   kept cache with eviction.
 * Dense mode of the decode kernel vs SDPA (RTX 3080, GPU time, median of 5): 128K 0.876 vs 0.890 ms, 256K 1.697

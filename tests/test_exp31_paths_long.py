@@ -32,7 +32,7 @@ TREES = _trees()
 
 
 def _cache(cap, n, seed):
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     g = torch.Generator(device="cuda").manual_seed(seed)
     quant = TurboQuantizer(D, 4, "cuda", seed=0)
     kc = torch.randint(0, 256, (HK, cap, D // 2), generator=g, dtype=torch.uint8, device="cuda")

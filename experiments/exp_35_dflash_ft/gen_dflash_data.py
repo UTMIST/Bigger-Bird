@@ -453,8 +453,8 @@ def main(argv: Optional[list[str]] = None) -> None:
 
     from experiments.exp_21_kascade.common import load_model, load_tok
     from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
 
     tok = load_tok()
     model = load_model()
@@ -605,7 +605,7 @@ def main(argv: Optional[list[str]] = None) -> None:
         raise SystemExit(3)
 
 
-AUTOTUNED_MODULES = ("kernels.fp8_gemv", "experiments.exp_31_fast_spec.fused_rows")
+AUTOTUNED_MODULES = ("bigger_bird.kernels.fp8_gemv", "experiments.exp_31_fast_spec.fused_rows")
 
 
 def _autotuners():
@@ -772,8 +772,8 @@ def plan_main(argv: Optional[list[str]] = None, on_flush=None) -> dict:
 
     from experiments.exp_21_kascade.common import load_model
     from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
 
     model = load_model()
     install_fp8(model)

@@ -1,6 +1,6 @@
 """Decode-step benchmark on a layer slice of the real model (see model_slice.py), with a per-kernel profile.
 
-For each layer count L and cache length n: build modal_rd.graph_decode.StaticDecoder (the production decode path:
+For each layer count L and cache length n: build bigger_bird.attention.graph_decode.StaticDecoder (the production decode path:
 dense flash-decoding over the cache, as in v3 and v3 + eviction), fill the cache to n tokens, capture the CUDA graph
 and time replays. Fits  t = fixed + L * per_layer  over the L values and reports the 32-layer estimate next to the
 memory roofline (bytes read per token / measured copy bandwidth).
@@ -47,7 +47,7 @@ def time_replay(fn, iters):
 
 
 def make_decoder(model, n, decoder_cls=None, **kw):
-    from modal_rd.graph_decode import StaticDecoder
+    from bigger_bird.attention.graph_decode import StaticDecoder
     cls = decoder_cls or StaticDecoder
     dec = cls(model, n + 512, **kw)
     with torch.inference_mode():
@@ -88,8 +88,8 @@ def main(argv=None):
     p.add_argument("--iters", type=int, default=50)
     p.add_argument("--profile", action="store_true")
     p.add_argument("--random", action="store_true", help="random weights (no checkpoint read)")
-    p.add_argument("--impl", default="static", help="static (modal_rd.graph_decode) or fused")
-    p.add_argument("--fp8", action="store_true", help="weight-only FP8 (modal_rd.fp8) for the decoder layers")
+    p.add_argument("--impl", default="static", help="static (bigger_bird.attention.graph_decode) or fused")
+    p.add_argument("--fp8", action="store_true", help="weight-only FP8 (bigger_bird.runtime.fp8) for the decoder layers")
     p.add_argument("--out", default="")
     a = p.parse_args(argv)
     torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = True
@@ -99,7 +99,7 @@ def main(argv=None):
     for L in map(int, a.layers.split(",")):
         model = load_slice(L, random=a.random)
         if a.fp8:
-            from modal_rd.fp8 import install_fp8
+            from bigger_bird.runtime.fp8 import install_fp8
             install_fp8(model)
         layer_bytes = sum(t.numel() * t.element_size() for t in [*model.model.layers[0].parameters(),
                                                                    *model.model.layers[0].buffers()])

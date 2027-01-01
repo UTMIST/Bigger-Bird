@@ -100,19 +100,19 @@ Both FAILED, so there are no numbers yet:
      state) at a dropped row. Each round now keeps its drafter rows (`_ext_last`), and `_rewind_drafter` undoes the
      round and re-advances the kept rows. Tests: `test_rewind_drafter_redoes_the_last_round_cpu`, and
      `test_stop_inside_a_round_leaves_the_drafter_at_the_cut_cuda` (H100; checks `last` is the cut row's).
-  4. **Prefill-cache key:** the source hash is now transitive over kernels.* / modal_rd.* imports from
-     turbo_kv / attention / fp8. It adds kernels.bigger_bird_flash(_ref) and kernels.turbo_decode.
+  4. **Prefill-cache key:** the source hash is now transitive over bigger_bird.* imports from
+     turbo_kv / attention / fp8. It adds bigger_bird.kernels.bigger_bird_flash(_ref) and bigger_bird.kernels.turbo_decode.
 - Rerun: stackS 11832136 / stackM 11832137.
 
 > **SUPERSEDED: do not quote these numbers (3.00 / 5.27 / 8.05 etc.).** They ran with the old split priming: the
 > last 1024 prompt tokens were encoded by the decode kernels, a target that scored 17 / 89 / 0 on the gate (0000D2).
 > They also predate the capacity fix (0000F), so their kernel split plan depended on max_new and gamma. The
-> re-baseline on the correct target is in 0000G. Files moved to `benchmarks/exp_31_fast_spec/stack/v1_split_prime/`.
+> re-baseline on the correct target is in 0000G. Files moved to `experiments/exp_31_fast_spec/results/stack/v1_split_prime/`.
 
 **Results (superseded): stackS 11832136 (128K + 512K) and stackM 11832137 (1M).** Setup: full stack (exp 33 fused drafter +
 wg2 FAST + splitk), 8 held-out prompts per length, every arm match=True. H100 tests: 220/220 on the exact build,
 16/16 on the FAST build (ext hook, PATHS at 1M, prefill cache, stop inside a round). Files:
-`benchmarks/exp_31_fast_spec/stack/`.
+`experiments/exp_31_fast_spec/results/stack/`.
 
 ms/token (mean over 8 prompts), 256 / 1024 tokens; drafter = default k4 D8 T12 + lookup 3:
 
@@ -165,7 +165,7 @@ Config for both runs: exp 33 drafter k4 D8 T12 + lookup 3, wg2 FAST, splitk.
 | combo gate (splitk + wg2 FAST, self-draft g12 d4 s3) | 11720735 / 11720736 | 19/25 | 90/100 | 3/10 |
 | pass bar | | ≥ 19 | ≥ 90 | ≥ 3 |
 
-Files are in `benchmarks/exp_31_fast_spec/gate_stack/`: `v1_split_prime/` (failed run) and `v2_prime/` (passing run,
+Files are in `experiments/exp_31_fast_spec/results/gate_stack/`: `v1_split_prime/` (failed run) and `v2_prime/` (passing run,
 facts JSONs + logs). The H100 ext-hook tests at the start of each gate job: 8 passed (both jobs).
 
 **Old run: why it failed.** `drafter_glue.prefill_with_drafter` prefilled `ids[:, :-1024]` and appended the last
@@ -222,7 +222,7 @@ rerun below.
 `suffix_lookup_sim.py` scores both on the 24 held-out bench_honest dumps (128K / 512K / 1M, 109–1024 generated
 tokens each; Mac CPU, 2.4 min). It finds the context's longest earlier-seen suffix and proposes the n tokens after
 its most recent occurrence; with fewer than g matching tokens it proposes nothing (the drafter alone).
-Output: `benchmarks/exp_31_fast_spec/stack/suffix_lookup_step1.json`.
+Output: `experiments/exp_31_fast_spec/results/stack/suffix_lookup_step1.json`.
 
 Pooled standalone tokens/verify (lookup only, no drafter):
 
@@ -339,7 +339,7 @@ at 7.05 / 12.03 / 18.84 on other prompts.
   step agrees across the two runs within 0.4% (7.44 / 14.29 / 24.04 in v4r).
 
 - Speedups below are against best plain; "x drafting off" keeps the old ratio under its correct name.
-- Files: `benchmarks/exp_31_fast_spec/stack/v5_bestplain_rorqual/`.
+- Files: `experiments/exp_31_fast_spec/results/stack/v5_bestplain_rorqual/`.
 
 **Review fixes (code).**
 - **#11 suffix index on an early stop.** A stop inside a round (EOS or max_tokens) rewound the target and the drafter
@@ -364,8 +364,8 @@ at 7.05 / 12.03 / 18.84 on other prompts.
   reports mean(self) / mean(drafter), for both the default and the drafter-only arm, and prints "x best plain" on Fir.
   `rebaseline_v3.json` and `rebaseline_v4r.json` / `.txt` were regenerated; the 0000M table above is corrected. 1M,
   drafter only vs self-draft: in-template 1.23x / 1.24x, OOD 1.02x / 1.04x, NIAH 0.98x (256 / 1024 tokens).
-- **#9 logs.** Cleaned logs of the v4r jobs (S, MA, MB, SO, MO, FD) are in `benchmarks/exp_31_fast_spec/stack/
-  v4_rorqual/`; Fir job 11890016 (wg2 main-tile addressing A/B) is in `benchmarks/exp_31_fast_spec/wgv2_mainaddr/`.
+- **#9 logs.** Cleaned logs of the v4r jobs (S, MA, MB, SO, MO, FD) are in `experiments/exp_31_fast_spec/results/stack/
+  v4_rorqual/`; Fir job 11890016 (wg2 main-tile addressing A/B) is in `experiments/exp_31_fast_spec/results/wgv2_mainaddr/`.
 - **H100 tests (BPA 29867636):** determinism (with the BK pin), suffix_lookup, ext_hook, eval_facts_lsfx and leaks:
   119 passed, 1 failed. The failure was the new multi-turn test's own EOS search: the tiny random model's greedy
   output repeats one token, so no token makes its first appearance past index 0 (jobs 29868835 / 29869170 /
@@ -384,7 +384,7 @@ govreport2, code4). On the other 11, at 1024 tokens, ratio of means against draf
   `--ext 4,8,12,3`. That gives the bench's lsfx arm, ext=(4, 8, 15, 0) + lsfx `6_5_2`: the suffix copy rows (5 or 3)
   replace the 3-token lookup branch, and the drafter's top-(15 - copy) tree fills the rest.
 - Same 25 prompts (`--start 5`), same R1-R4 split, same build as 0000M's Rorqual gate.
-- No prefill cache: on Rorqual it would reload more slowly than it computes (scripts/clusters/README.md), and the
+- No prefill cache: on Rorqual it would reload more slowly than it computes (bigger_bird/runtime/clusters/README.md), and the
   1 TB /project cannot hold one.
 - Jobs: R1 29864960, R2 29864961, R3 29865969, R4 29865971, all on `def-guerzhoy`, 11-21 min each.
 - Tests: `tests/test_exp31_eval_facts_lsfx.py`, 3 passed on Rorqual. They cover `drafter_arm` (default unchanged,
@@ -410,7 +410,7 @@ the same score as lsfx off.
 
 - The facts-dev sim predicted 0.81x; measured is 0.93x. The answers are short, and the first rounds of each are
   drafter-only until the suffix index has a hit.
-- Files: `benchmarks/exp_31_fast_spec/gate_stack/v5_lsfx_rorqual/` (4 JSONs, cleaned logs).
+- Files: `experiments/exp_31_fast_spec/results/gate_stack/v5_lsfx_rorqual/` (4 JSONs, cleaned logs).
 - The default was not changed by this run (`--lsfx` was opt-in then). On this evidence David made it the default on
   2026-12-20 (0000O): eval_facts, bench_honest and drafter_glue now default to it, with `--no-lsfx` to turn it off.
 
@@ -433,7 +433,7 @@ include the host-check, lsfx or facts-dev code. Drafter k4 D8 T12 + lookup 3.
   - Long idx 5, 6, 10 and 14 keep their score with different text.
   - All of this is the capacity fix moving every split plan (0000F). Long idx 14 gives 172 tokens, the same as the
     D2 check, where plain, the drafter and self-draft agree.
-- Files: `benchmarks/exp_31_fast_spec/gate_stack/v3_capfix/` (both JSONs, cleaned logs).
+- Files: `experiments/exp_31_fast_spec/results/gate_stack/v3_capfix/` (both JSONs, cleaned logs).
 
 **Bug found by the first Rorqual smoke run, now fixed.**
 - What it was: in `generate`, the `gamma = ext total + lookup` assignment had moved into the `lsfx` branch (0000L
@@ -447,7 +447,7 @@ include the host-check, lsfx or facts-dev code. Drafter k4 D8 T12 + lookup 3.
 - Fix: the assignment is back under `if ext is not None:`, and the lsfx branch only validates.
 
 **Clusters.** Timings from here on are per cluster and are never mixed with Fir numbers. Setup and differences are in
-`scripts/clusters/README.md`. In short, Rorqual /scratch reads compressible files at 25-50 MB/s, so the model,
+`bigger_bird/runtime/clusters/README.md`. In short, Rorqual /scratch reads compressible files at 25-50 MB/s, so the model,
 venv, drafter checkpoint and repo live on /project behind symlinks, and the gate runs with no prefill cache
 (`PFC=off`, parts R1-R4).
 
@@ -476,7 +476,7 @@ venv, drafter checkpoint and repo live on /project behind symlinks, and the gate
   cache. Rorqual also ran without Fir's autotune choices.
 - Prefill without the cache: 68-86 s per 1M item. Rorqual decode ms/token (facts 6.5-6.8, long 8.7-9.1) are not
   compared with Fir here.
-- Files: `benchmarks/exp_31_fast_spec/gate_stack/v4_rorqual/` (4 part JSONs, the smoke JSON, cleaned logs).
+- Files: `experiments/exp_31_fast_spec/results/gate_stack/v4_rorqual/` (4 part JSONs, the smoke JSON, cleaned logs).
 
 **Rorqual re-baseline (v4r), first attempt discarded.**
 - Jobs 29830060 (S), 29830065 (M), 29831497 (SO) and 29831664 (MO) ran on a degraded prompt set:
@@ -501,7 +501,7 @@ venv, drafter checkpoint and repo live on /project behind symlinks, and the gate
 - Jobs: S 29832047 (128K + 512K), MA 29832048 + MB 29832586 (1M), SO 29833545, MO 29833461.
 - Same 14 prompts per length as v3: 6 in-template, 6 OOD, 2 NIAH. Every arm on every prompt `match=True`, no errors.
 - Build: current, with FAST_HOST_CHECK on, main-tile addressing and the 0000H tables. No prefill cache.
-- Files: `benchmarks/exp_31_fast_spec/stack/v4_rorqual/` (`rebaseline_v4r.json` / `.txt`).
+- Files: `experiments/exp_31_fast_spec/results/stack/v4_rorqual/` (`rebaseline_v4r.json` / `.txt`).
 
 ms/token, per-prompt mean / pooled:
 - self = self-draft g12 d4 s3 (default view).
@@ -569,7 +569,7 @@ All 14 prompts, 1024 tokens (mean; "plain" = gamma 0, drafting off):
   - So the facts-style answers, which copy from the context, confirm the dev pick with no change. Pure T15 is worse
     (tpv 2.75).
   - Caveats: the sample is small, and the sim's ms come from the Fir round model (relative numbers only).
-  - Files: `benchmarks/exp_31_fast_spec/stack/v4_rorqual/lookup_gate_facts_v4r.json`. Trajectories (82 MB) stay on
+  - Files: `experiments/exp_31_fast_spec/results/stack/v4_rorqual/lookup_gate_facts_v4r.json`. Trajectories (82 MB) stay on
     Rorqual (`results/exp_31/facts_dev_v4r/`).
 - **lsfx in the facts gate:** done, see 0000N. It passed, with the same answers as lsfx off. It became the default
   on 2026-12-20 (0000O).
@@ -587,7 +587,7 @@ documents as before.
 
 **Jobs (v3, old wg2 addressing, all `match=True`):** stackS5 11888599 (128K + 512K, in-template + NIAH), stackM3
 11866243 (1M), OOD 11872124 (all three lengths). Every prefill reloaded from the cache or was saved for reuse.
-Files: `benchmarks/exp_31_fast_spec/stack/v3/` (`rebaseline_v3.json`: every arm, group, length).
+Files: `experiments/exp_31_fast_spec/results/stack/v3/` (`rebaseline_v3.json`: every arm, group, length).
 
 ms/token as **per-prompt mean / pooled** (token-weighted); tpv pooled; drafter = k4 D8 T12 + lookup 3,
 self-draft = default view g12 d4 s3:
@@ -682,7 +682,7 @@ jobs. This is the same class of problem as the capacity-dependent split (0000F).
   the decoder layers, so `lm_head` stays BF16 and `_lin(..., s=None)` goes to it. With `linears="exp31"` it and
   `_fused_gate_up_silu_kernel` are every linear.
 - **Other autotuned kernels** (exp 25 `causal_kernel`, `turbo_decode`, `verify_kernel`, `fp8_rows`,
-  `kernels/fp8_gemv`, `w4_rows`) run on other read-kernel configs, the stock / plain baselines, or the draft side.
+  `bigger_bird/kernels/fp8_gemv`, `w4_rows`) run on other read-kernel configs, the stock / plain baselines, or the draft side.
 - **Prefill:** FP8Linear multi-row is an elementwise dequant (autotuned, arithmetic-neutral) + cuBLAS; attention is
   `bigger_bird_flash`, not autotuned.
 - **Control on the 3080:** three fresh processes without pinning picked different `_fused_lin_kernel` configs
@@ -771,7 +771,7 @@ What `lsfx_6_5_2` does:
 
 Files:
 - `experiments/exp_31_fast_spec/lookup_gate_sim.py`;
-- `benchmarks/exp_31_fast_spec/stack/lookup_gate_sim.json` (every arm, dev / test / all, both round models).
+- `experiments/exp_31_fast_spec/results/stack/lookup_gate_sim.json` (every arm, dev / test / all, both round models).
 
 ### 0000L. Hit-gated suffix round, online (`suffix_lookup.py`; flag, off by default until H100-confirmed)
 
@@ -823,7 +823,7 @@ Draft side only: output == plain greedy for any index state.
     plain sequence.
 - **Sim with the exact online index** (`lookup_gate_sim --online-bits 22`, hashed tables, collision misses):
   identical to the ideal sim on test (2.84 / 3.77 / 6.51 ms/token). On dev: 128K 2.408 vs 2.403, 1M 6.191 vs 6.210.
-  The gate pick is unchanged. File: `benchmarks/exp_31_fast_spec/stack/lookup_gate_sim_online22.json`.
+  The gate pick is unchanged. File: `experiments/exp_31_fast_spec/results/stack/lookup_gate_sim_online22.json`.
 
 **Facts-style dev set (`facts_dev.py`, sbatch PART=FD, H100 ~10 min).**
 - Data: eval_facts-style single-question chats on exp 33's eval v2 dev-half 1M documents (pg19 #1, govreport,
@@ -907,7 +907,7 @@ draft-view config, and the decoder state is bit-identical.
 - the model config and a weight fingerprint (state-dict names / shapes / dtypes, so FP8 install changes it, plus
   sampled embedding and LM-head bytes);
 - the attention class and the caller's `attn_tag` (the `rd.install` config);
-- the source of from_prefill / _prefill_forward and of modal_rd turbo_kv / attention / fp8 and kernels/fp8_gemv;
+- the source of from_prefill / _prefill_forward and of Bigger Bird turbo_kv / attention / fp8 and bigger_bird/kernels/fp8_gemv;
 - the torch / transformers / triton versions and the GPU name;
 - bits, position_offset, ev_obs, the tokenizer name, and the prompt ids.
 
@@ -1003,7 +1003,7 @@ Setup:
   one task each). Two are the NIAH documents earlier tables used.
 - **Generation:** 256 and 1024 tokens; many answers end at EOS sooner (token counts below).
 - **Checks:** every arm `match=True`; lookup tables reset per arm; graphs captured before the reset.
-- **Files:** `benchmarks/exp_31_fast_spec/honest/` (JSON, logs, dumps, `sim_all.txt`).
+- **Files:** `experiments/exp_31_fast_spec/results/honest/` (JSON, logs, dumps, `sim_all.txt`).
 - **Reference points:** best plain = v8 plain (7.05 / 12.03 / 18.84 ms); own wg plain = 7.99 / 16.68 / 28.11 ms.
 
 | Length | n | spec ms/token, mean (total) | tpv | vs stock | vs best plain | vs own wg plain |
@@ -1111,7 +1111,7 @@ gate is needed.
 - The 1M `match=True` check runs in job 11720736: `exp31_wg2_exact_1m.json`.
 - Only `WG_V2_FAST=1` needs a gate.
 
-**Combined facts gate: splitk linears + wg2 FAST** (`scripts/fir/exp31_facts_combo.sbatch`, jobs 11720735 A /
+**Combined facts gate: splitk linears + wg2 FAST** (`experiments/exp_31_fast_spec/scripts/exp31_facts_combo.sbatch`, jobs 11720735 A /
 11720736 B; replaces the splitk-only gate).
 - Pass: ≥ 19/25 needle, ≥ 90/100 facts, ≥ 3/10 long, and spec == its own plain. The last is `bench_honest`
   `match=True` on the 1M NIAH prompts with the same splitk + FAST target: `exp31_combo_lossless_{A,B}.json`.
@@ -1126,7 +1126,7 @@ gate is needed.
     exp31 linears.
   - wg2 EXACT check (job 11720736): `test_wg2_exact_build_matches_wg_tokens_cuda` and the wg2 read-kernel test
     pass (2/2). 1M niahdoc0 `match=True`, same 134 tokens as the earlier wg runs, plain 25.0 ms/token (wg: 28.0).
-  - Files: `benchmarks/exp_31_fast_spec/gate_combo/` (the facts JSONs, logs, and lossless / exact JSONs).
+  - Files: `experiments/exp_31_fast_spec/results/gate_combo/` (the facts JSONs, logs, and lossless / exact JSONs).
   - Decode inside the gate (frozen-view self-draft g12 d4 s3): facts chat 5.8–6.0 ms/token at ~9.2 tpv; long
     answers 9.5 ms/token at ~4.9 tpv.
 
@@ -1250,7 +1250,7 @@ Every arm below emitted exactly the plain step's tokens (`match=True`). A, B and
 key layout of an exactly-equivalent verify. The step 2 switch to the wg read kernel did change the target's
 arithmetic (another reduction order from v8), so the 1M facts gate was rerun on it: section 00H, within noise of
 the v8 gate. Per-length baselines: stock 11.7 / 23.8 / 40.6 ms/token at 128K / 512K / 1M.
-Results and logs: `benchmarks/exp_31_fast_spec/` (`exp31_stepA_*`, `exp31_stepB_tree.json`, `exp31_parts.json`,
+Results and logs: `experiments/exp_31_fast_spec/results/` (`exp31_stepA_*`, `exp31_stepB_tree.json`, `exp31_parts.json`,
 `exp31_stepD_evict.json`, `wg_dev/` dev-server outputs `b01`–`b11`).
 
 ### 00A. Cheaper draft step
@@ -1362,7 +1362,7 @@ The verify read is now the larger share.
 Same 25 facts prompts + 10 long prompts and same decoder config as gate 0A (`--decoder fastspec --gamma 7
 --n-dfwd 2 --hier-k 4 --k-ws 16 --fp8 --kv-bits 4`), with `--read-kernel wg` instead of the v8 CUDA read. It ran as
 two ≤1 h halves (A: facts items 5–14 + long 5–14; B: facts items 15–29). The merged result is
-`benchmarks/exp_31_fast_spec/facts_1m_fastspec_wg_g7_d2.json`; the halves `..._partA.json` / `..._partB.json` and logs
+`experiments/exp_31_fast_spec/results/facts_1m_fastspec_wg_g7_d2.json`; the halves `..._partA.json` / `..._partB.json` and logs
 `exp31-factswg-{A-11664199,B-11664200}.out` are next to it.
 
 | 1M, 4-bit TurboKV, FP8 | needle | facts | long |
@@ -1537,7 +1537,7 @@ Tests:
 - `tests/test_exp31_wg_read.py` (5 tests): FP32 reference, strict row equality T = 1..16 vs every prefix, tree / harvest / LSE.
 - `tests/test_exp31_fast_spec.py::test_fast_spec_bit_identical_cuda_read_kernels[cuda|wg]`: end-to-end spec == plain up to gamma 15 + hier.
 
-Per-layer attention at 1M (µs, `bench_wg.py`; logs in `benchmarks/exp_31_fast_spec/wg_dev/`):
+Per-layer attention at 1M (µs, `bench_wg.py`; logs in `experiments/exp_31_fast_spec/results/wg_dev/`):
 
 | Kernel | T=1 | T=4 | T=8 | T=12 | T=16 |
 |---|---:|---:|---:|---:|---:|
@@ -1616,14 +1616,14 @@ must use the same kernel for losslessness.
 | Step | Status | Summary |
 |---|---|---|
 | **Step 1: Combine `FastSpecDecoder` with `fast_read.py` (CUDA mma)** | **COMPLETE & MEASURED on H100** | Extended `fast_read.py` (`v11b`) with `UM=2`, `MT=2 UM=2`, `coop`, `coop2`, 64-bit tree ancestor masks (`anc`), 4-stage buffered block-max harvesting (`harvest`, `blk_max`), and log2 LSE (`return_lse`). Wired into `FastSpecDecoder(read_kernel="cuda")` plus fused Triton `combine_residual_tail` (4.8× faster, saves ~1.7 ms/draft) and chunked 16-token row-invariant `extend()`. All 42 CUDA tests pass (incl. all 20 original `tests/test_exp25_fast_read.py`). Measured at 128K / 512K / 1M (`match=True` on every arm/prompt): **4.01 ms/tok at 128K**, **5.90 ms/tok at 512K**, **10.04–10.07 ms/tok mean at 1M** (**8.56–8.71 ms/tok** on 1M prompt 1), 100% bit-identical to its own plain step. |
-| **Step 2: Full 25-prompt 1M facts accuracy gate (`eval_facts.py`)** | **WIRED & UNIT-TESTED; NOT YET RUN ON FIR** | Wired `--decoder fastspec` / `--decoder fastspec-plain` + `FastSpecChat` into `experiments/exp_21_kascade/eval_facts.py` (records `decode_summary`, `decode_summary_facts`, `decode_summary_long`), verified by `test_eval_facts_fastspecchat_cpu` and CUDA 25-token chunked `extend()` bit-identity test. Sbatch `scripts/fir/exp31_facts_1m.sbatch` is ready to sync & submit (defaults updated to `GAMMA=7 N_DFWD=2 TILE_MODE=v8`). |
+| **Step 2: Full 25-prompt 1M facts accuracy gate (`eval_facts.py`)** | **WIRED & UNIT-TESTED; NOT YET RUN ON FIR** | Wired `--decoder fastspec` / `--decoder fastspec-plain` + `FastSpecChat` into `experiments/exp_21_kascade/eval_facts.py` (records `decode_summary`, `decode_summary_facts`, `decode_summary_long`), verified by `test_eval_facts_fastspecchat_cpu` and CUDA 25-token chunked `extend()` bit-identity test. Sbatch `experiments/exp_31_fast_spec/scripts/exp31_facts_1m.sbatch` is ready to sync & submit (defaults updated to `GAMMA=7 N_DFWD=2 TILE_MODE=v8`). |
 | **Step 3: INT4 / Trained Drafter + Tree Verify** | **NOT STARTED** | Deferred until Step 2 accuracy gate is reported. Note: parent confirmed lightweight single-GPU training is now allowed — a long-context-trained lightweight drafter (or INT4 AWQ W4A16 drafter from `exp_26_int4_draft`) can cut draft time from 5.36 ms → ~1.5–2.2 ms, projecting ~6–7 ms/tok at 1M lossless. |
 
 ---
 
 ## 2. Latest Measured Numbers (Fir H100 80GB HBM3, Nemotron-8B-UltraLong-1M, FP8 weights, 4-bit TurboKV)
 
-All Fir results and logs are archived locally in `benchmarks/exp_31_fast_spec/`.
+All Fir results and logs are archived locally in `experiments/exp_31_fast_spec/results/`.
 
 ### 2A. Per-Layer Attention Microbenchmark (Job `11612112`, `exp31_step1_v8_aligned_11612112.json`)
 
@@ -1718,14 +1718,14 @@ In `experiments/exp_25_self_spec/fast_read.py` (`bb_fast_read_v11b_sm90_b3_k1`):
 - `tests/test_exp31_kernels.py`
 - `tests/test_exp31_fast_spec.py`
 - `tests/test_exp31_fast_read.py` — covers `v8`/`um2`/`coop`/`coop2` bit-identity, harvest, LSE, residual tail, tree masks, `FastSpecDecoder(read_kernel="cuda")` bit-exactness, 25-token chunked `extend()` vs 1-token plain steps, and `FastSpecChat` CPU test.
-- `scripts/fir/exp31_probe.sbatch`, `scripts/fir/exp31_e2e.sbatch`, `scripts/fir/exp31_step1.sbatch`, `scripts/fir/exp31_facts_1m.sbatch`
-- `benchmarks/exp_31_fast_spec/*` — all archived JSONs and logs from Jobs `11583152`, `11588459`, `11591639`, `11602294`, `11610281`, `11612112`.
+- `experiments/exp_31_fast_spec/scripts/exp31_probe.sbatch`, `experiments/exp_31_fast_spec/scripts/exp31_e2e.sbatch`, `experiments/exp_31_fast_spec/scripts/exp31_step1.sbatch`, `experiments/exp_31_fast_spec/scripts/exp31_facts_1m.sbatch`
+- `experiments/exp_31_fast_spec/results/*` — all archived JSONs and logs from Jobs `11583152`, `11588459`, `11591639`, `11602294`, `11610281`, `11612112`.
 
 ---
 
 ## 5. Tests and Current Status
 
-Last full CUDA run: **Job `11612112` on Fir H100** (`benchmarks/exp_31_fast_spec/exp31_step1_v8_aligned_11612112.log`):
+Last full CUDA run: **Job `11612112` on Fir H100** (`experiments/exp_31_fast_spec/results/exp31_step1_v8_aligned_11612112.log`):
 ```
 python -m pytest -v tests/test_exp25_fast_read.py tests/test_exp31_fast_read.py tests/test_exp31_kernels.py tests/test_exp31_fast_spec.py
 ================== 42 passed, 1 warning in 247.92s (0:04:07) ===================
@@ -1747,10 +1747,10 @@ Checked at 2026-12-18 15:28 MST (`squeue -u dwjj`):
 
 ## 7. Known Bugs / Gotchas
 
-1. **`eval_facts.py` `--gamma` default is `2`**: When calling `--decoder fastspec`, ALWAYS pass `--gamma 7 --n-dfwd 2 --hier-k 4` (or `--gamma 3 --n-dfwd 2 --hier-k 4`). `scripts/fir/exp31_facts_1m.sbatch` already sets `GAMMA=7 N_DFWD=2 HIER_K=4 K_WS=16 READ_KERNEL=cuda TILE_MODE=v8`.
-2. **Sync `eval_facts.py` and `exp31_facts_1m.sbatch` to Fir before submitting Step 2**: `exp31_facts_1m.sbatch` has NOT been synced to Fir yet (`fast_read.py` v11b, `eval_facts.py`, and `exp_31_fast_spec` ARE synced, except `scripts/fir/exp31_facts_1m.sbatch` and any new edits).
+1. **`eval_facts.py` `--gamma` default is `2`**: When calling `--decoder fastspec`, ALWAYS pass `--gamma 7 --n-dfwd 2 --hier-k 4` (or `--gamma 3 --n-dfwd 2 --hier-k 4`). `experiments/exp_31_fast_spec/scripts/exp31_facts_1m.sbatch` already sets `GAMMA=7 N_DFWD=2 HIER_K=4 K_WS=16 READ_KERNEL=cuda TILE_MODE=v8`.
+2. **Sync `eval_facts.py` and `exp31_facts_1m.sbatch` to Fir before submitting Step 2**: `exp31_facts_1m.sbatch` has NOT been synced to Fir yet (`fast_read.py` v11b, `eval_facts.py`, and `exp_31_fast_spec` ARE synced, except `experiments/exp_31_fast_spec/scripts/exp31_facts_1m.sbatch` and any new edits).
 3. **`fast_read.py` build time**: First compile of `bb_fast_read_v11b` on Fir is already cached in `/home/dwjj/.cache/torch_extensions/py312_cu132/bb_fast_read_v11b_sm90_b3_k1/`. Avoid changing `fast_read.py` before Step 2 so Step 2 starts immediately with zero nvcc wait!
-4. **Baselines for Step 2 per-item diff** (already in `benchmarks/exp_21_kascade/phase5/`):
+4. **Baselines for Step 2 per-item diff** (already in `experiments/exp_21_kascade/results/phase5/`):
    - `facts_1m_turbo4u_fir.json`: needle **19/25**, facts **92/100**, long **3/10** (old StaticDecoder)
    - `facts_1m_turbo4u_plainnew_fir.json`: needle **19/25**, facts **91/100**, long **3/10** | facts `31.04 ms/tok`, long `24.85 ms/tok`, overall `27.95 ms/tok`
    - `facts_1m_turbo4u_selfspec_g2_fir.json`: needle **19/25**, facts **91/100**, long **3/10** | facts `24.54 ms/tok`, long `17.34 ms/tok`, overall `20.95 ms/tok` (2.80 tpv)
@@ -1761,16 +1761,16 @@ Checked at 2026-12-18 15:28 MST (`squeue -u dwjj`):
 ## 8. Precise Next Steps (with Commands)
 
 ### Immediate Step 2: Run the Full 25-Prompt 1M Accuracy Gate + `long_n=10`
-1. Sync `experiments/exp_21_kascade/eval_facts.py` and `scripts/fir/exp31_facts_1m.sbatch` to Fir and submit (expect ~45–60 min on H100, well inside the 2h limit):
+1. Sync `experiments/exp_21_kascade/eval_facts.py` and `experiments/exp_31_fast_spec/scripts/exp31_facts_1m.sbatch` to Fir and submit (expect ~45–60 min on H100, well inside the 2h limit):
    ```bash
-   COPYFILE_DISABLE=1 tar -czf - experiments/exp_21_kascade/eval_facts.py scripts/fir/exp31_facts_1m.sbatch \
-     | ssh -o BatchMode=yes fir 'tar -xzf - -C /scratch/dwjj/utmist-bigger-bird && cd /scratch/dwjj/utmist-bigger-bird && sbatch --job-name=exp31-facts1m scripts/fir/exp31_facts_1m.sbatch'
+   COPYFILE_DISABLE=1 tar -czf - experiments/exp_21_kascade/eval_facts.py experiments/exp_31_fast_spec/scripts/exp31_facts_1m.sbatch \
+     | ssh -o BatchMode=yes fir 'tar -xzf - -C /scratch/dwjj/utmist-bigger-bird && cd /scratch/dwjj/utmist-bigger-bird && sbatch --job-name=exp31-facts1m experiments/exp_31_fast_spec/scripts/exp31_facts_1m.sbatch'
    ```
    *(Optional second arm in parallel if desired: `GAMMA=3 N_DFWD=2` to compare `verify4=19.5 ms` vs `verify8=31.5 ms` on short 32-token fact answers!)*
-2. When complete, archive the JSON and log from Fir into `benchmarks/exp_31_fast_spec/`:
+2. When complete, archive the JSON and log from Fir into `experiments/exp_31_fast_spec/results/`:
    ```bash
-   scp fir:/scratch/dwjj/utmist-bigger-bird/benchmarks/exp_21_kascade/phase5/facts_1m_fastspec_v8_g7_d2.json benchmarks/exp_31_fast_spec/
-   scp fir:/scratch/dwjj/logs/exp31-facts1m-<JOBID>.out benchmarks/exp_31_fast_spec/
+   scp fir:/scratch/dwjj/utmist-bigger-bird/benchmarks/exp_21_kascade/phase5/facts_1m_fastspec_v8_g7_d2.json experiments/exp_31_fast_spec/results/
+   scp fir:/scratch/dwjj/logs/exp31-facts1m-<JOBID>.out experiments/exp_31_fast_spec/results/
    ```
 3. Run per-item diff against `facts_1m_turbo4u_fir.json` (92/100) and `facts_1m_turbo4u_plainnew_fir.json` (91/100) and report Step 1 + Step 2 to the coordinating agent (do NOT proceed to Step 3 until the parent decides):
    - Include: 128K/512K/1M ms/tok table with `match` flags (from Job `11612112`), full 25-prompt facts/needle/long accuracy + per-item diffs + ms/tok on facts & long, Fir job IDs, real pytest output, projected vs measured breakdown, and recommendation for Step 3.
@@ -1785,7 +1785,7 @@ Right now at 1M (`A2_hier_g7_d2`, `10.07 ms/tok`), the round budget is `2 × 5.3
 ## wg_read_v2 (Claude, 2026-12-19): software-pipelined wgmma verify read; Neon's port replaced
 
 Owner of this section: the wg_read_v2 kernel agent (took over from Neon). Files: `wg_read_v2.py`,
-`tests/test_exp31_wg_read_v2.py`, `scripts/fir/wgv2_bench.sbatch`, `scripts/fir/wgv2_devserver.sbatch`.
+`tests/test_exp31_wg_read_v2.py`, `bigger_bird/runtime/fir/wgv2_bench.sbatch`, `bigger_bird/runtime/fir/wgv2_devserver.sbatch`.
 `neon_wgv2_all.sbatch` is obsolete (it calls Neon's removed `WG_V2_MODE` / `pack_v` / `v_permuted` API).
 Neon's code is archived on Fir at `/scratch/dwjj/wgv2dev/archive/neon_wg_read_v2.py` (+ `neon_test_*.py`).
 
@@ -1826,7 +1826,7 @@ Neon's code is archived on Fir at `/scratch/dwjj/wgv2dev/archive/neon_wg_read_v2
 Dev-server job `11713505`, two full interleaved reps (5 runs × 20 iters per arm each). Both reps agree within
 ±1% except 1M T ≥ 12, where power capping (672 W, throttle reason 0x4) adds ±20–50 µs noise to every arm. Rep 1 shown.
 JSONs: `fir:/scratch/dwjj/logs/wgv2_bench_dev11713505_r{1,2}.json`.
-Independent job `11715168` (`scripts/fir/wgv2_bench.sbatch`, 3 more reps, JSONs `wgv2_bench_11715168_r{1,2,3}.json`)
+Independent job `11715168` (`bigger_bird/runtime/fir/wgv2_bench.sbatch`, 3 more reps, JSONs `wgv2_bench_11715168_r{1,2,3}.json`)
 reproduces every cell within ±2% except 1M T = 12 (power-cap noise):
 
 | 1M (job `11715168`, reps 1 / 2 / 3) | old wg | v8 | v2 exact | v2 FAST |
@@ -2169,7 +2169,7 @@ never run: `/scratch/dwjj/wgv2dev/archive/wg3_text.py`.
 
 ### wg_read_v2 FAST: PATHS verify gap and zero-P tiles (measurement only), 2026-12-19
 
-Job 11866433 (`scripts/fir/wgv2_paths.sbatch`, shared checkout read-only, WG_V2_FAST=1; scripts outside the repo:
+Job 11866433 (`bigger_bird/runtime/fir/wgv2_paths.sbatch`, shared checkout read-only, WG_V2_FAST=1; scripts outside the repo:
 `/scratch/dwjj/wgv2dev/wg_real.py`, `wg_paths_bench.py`; results `/scratch/dwjj/logs/wgv2_paths_11866433_*`). Real
 1M decoder: pg19 prompt 0, n = 1048096, prefill-cache hit, capacity 1049250, DEFAULT_EXT tree T = 16, npath 6.
 
@@ -2222,7 +2222,7 @@ Job 11866433 (`scripts/fir/wgv2_paths.sbatch`, shared checkout read-only, WG_V2_
   - FAST: 24 passed, 1 skipped (the exact-only wg_read test). Exact: 25 passed.
   - New: `test_paths_main_addressing_bit_identical` and its `_1m` variant. They check that output and LSE (also with harvest) are bit-identical to the `WG_V2_MAINADDR=0` build for chain16, the production-like tree and bushy16; `itb` = 0..7 and L0 % 64 = 0 / 32 / 56; two capacities; and the 1M production shape.
   - PATHS rows still equal the committed chain bit for bit, and the exact build is still bit-equal to wg_read.
-- **Real decoder** (job 11890016, `scripts/fir/wgv2_mainaddr.sbatch`, shared stack with the dev wg_read_v2 swapped in, FAST, graph-timed, 3 interleaved rounds).
+- **Real decoder** (job 11890016, `bigger_bird/runtime/fir/wgv2_mainaddr.sbatch`, shared stack with the dev wg_read_v2 swapped in, FAST, graph-timed, 3 interleaved rounds).
   - The 32 real PATHS reads are bit-identical new vs old at both lengths.
 
 | ms | 1M (npath 6) | 512K (npath 4) |

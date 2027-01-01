@@ -14,7 +14,7 @@ EXACT = int(os.environ.get("WG_V2_FAST", 0)) == 0
 
 
 def _make_cache(hk, cap, d, n, seed=0):
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     g = torch.Generator(device="cpu").manual_seed(seed)
     quant = TurboQuantizer(d, 4, "cuda", seed=0)
     kc = torch.randint(0, 256, (hk, cap, d // 2), generator=g, dtype=torch.uint8).cuda()
@@ -302,7 +302,7 @@ def test_paths_main_addressing_bit_identical_1m(monkeypatch):
     d, hk, h, t = 128, 8, 32, 16
     l0, cap = 1048096, 1049250
     g = torch.Generator(device="cuda").manual_seed(4)
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     quant = TurboQuantizer(d, 4, "cuda", seed=0)
     kc = torch.randint(0, 256, (hk, cap, d // 2), dtype=torch.uint8, device="cuda", generator=g)
     vc = torch.randint(0, 256, (hk, cap, d // 2), dtype=torch.uint8, device="cuda", generator=g)

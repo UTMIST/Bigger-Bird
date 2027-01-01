@@ -1,11 +1,11 @@
-"""Fused Triton kernels (kernels/fused_ops.py, modal_rd/fused.py) against HF's PyTorch ops, and the W8A8 FP8 path
-of modal_rd/fp8.py. CUDA only."""
+"""Fused Triton kernels (bigger_bird/kernels/fused_ops.py, bigger_bird/runtime/fused.py) against HF's PyTorch ops, and the W8A8 FP8 path
+of bigger_bird/runtime/fp8.py. CUDA only."""
 import pytest
 import torch
 from transformers import DynamicCache, LlamaConfig, LlamaForCausalLM
 from transformers.models.llama.modeling_llama import LlamaRMSNorm, LlamaRotaryEmbedding, apply_rotary_pos_emb
 
-from kernels.fused_ops import quant_rows_fp8, rmsnorm, rope_, silu_mul_
+from bigger_bird.kernels.fused_ops import quant_rows_fp8, rmsnorm, rope_, silu_mul_
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
 BF16 = torch.bfloat16
@@ -73,7 +73,7 @@ def test_quant_rows_fp8(m, k):
                     reason="FP8 GEMMs need Hopper")
 @pytest.mark.parametrize("fast", [False, True])
 def test_w8a8_linear(fast):
-    from modal_rd.fp8 import FP8Linear, quantize_rows
+    from bigger_bird.runtime.fp8 import FP8Linear, quantize_rows
     torch.manual_seed(0)
     lin = torch.nn.Linear(4096, 1024, bias=False).cuda().to(BF16)
     f = FP8Linear(lin)
@@ -99,9 +99,9 @@ def _tiny():
 @torch.inference_mode()
 @pytest.mark.parametrize("chunk", [0, 256])
 def test_install_fused_matches_unfused(chunk):
-    from modal_rd import attention as rd
-    from modal_rd.fused import _rope_ref, install_fused
-    from modal_rd.mlp_chunk import install_chunked_mlp
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fused import _rope_ref, install_fused
+    from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
     ids = torch.randint(0, 512, (1, 700), device="cuda")
     attn = dict(sink=4, window=64, vertical=32, exact_tail=16)
 
@@ -120,15 +120,15 @@ def test_install_fused_matches_unfused(chunk):
     finally:
         rd.rope_inplace = _rope_ref
     # A random 2-layer model has near-tied logits, so rare 1-ulp RMSNorm differences can flip an argmax; the real
-    # check is the token match on the 8B model at ~127K (scripts/fused_fp8_trillium.sbatch).
+    # check is the token match on the 8B model at ~127K (experiments/prefill/fused_fp8_trillium.sbatch).
     assert (y - ref).abs().max().item() < 0.1 * ref.abs().max().item()
     assert (y.argmax(-1) == ref.argmax(-1)).float().mean().item() > 0.95
 
 
 def test_install_order_is_enforced():
-    from modal_rd import attention as rd
-    from modal_rd.fused import _rope_ref, install_fused
-    from modal_rd.mlp_chunk import install_chunked_mlp
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fused import _rope_ref, install_fused
+    from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
     model = _tiny()
     install_chunked_mlp(model, 128)
     try:

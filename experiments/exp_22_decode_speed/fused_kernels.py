@@ -1,6 +1,6 @@
 """Fused Triton kernels for a batch-1 Llama decode step (6 kernels per layer + 2 for the head).
 
-The stock step (modal_rd/graph_decode.StaticDecoder) launches ~53 kernels per layer: HF RMSNorm alone is 7, RoPE ~12,
+The stock step (bigger_bird/attention/graph_decode.StaticDecoder) launches ~53 kernels per layer: HF RMSNorm alone is 7, RoPE ~12,
 the split-K merge ~10. Inside a CUDA graph each still costs a few microseconds, which at batch 1 is a large share of
 a layer whose real work (reading ~218-436 MB of weights + the KV cache) takes 65-600 us depending on the GPU.
 
@@ -21,7 +21,7 @@ Head:
 Rounding follows HF where it is cheap to: the normalised activations, RoPE products, SiLU, the gated product and the
 residual adds are rounded to BF16 at the same points as HF. GEMV sums are FP32 in a different order than cuBLAS, so
 outputs match HF to BF16 rounding, not bit for bit (same as the Triton attention the stock path already uses).
-Weights may be BF16/FP16 or FP8 E4M3 with one FP32 scale per output row (`modal_rd.fp8`).
+Weights may be BF16/FP16 or FP8 E4M3 with one FP32 scale per output row (`bigger_bird.runtime.fp8`).
 """
 import torch
 import triton

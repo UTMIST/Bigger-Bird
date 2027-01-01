@@ -9,7 +9,7 @@ cuda = pytest.mark.skipif(not CUDA, reason="CUDA sm_80+ required")
 
 
 def _make_cache(hk, cap, d, n, seed=0):
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     g = torch.Generator(device="cpu").manual_seed(seed)
     quant = TurboQuantizer(d, 4, "cuda", seed=0)
     kc = torch.randint(0, 256, (hk, cap, d // 2), generator=g, dtype=torch.uint8).cuda()
@@ -111,7 +111,7 @@ def test_fast_read_tree_mask(tile_mode):
 @cuda
 def test_fast_spec_decoder_cuda_read_bit_identical_and_extend():
     from transformers import LlamaConfig, LlamaForCausalLM
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
 
     torch.manual_seed(0)

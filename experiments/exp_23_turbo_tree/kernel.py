@@ -1,6 +1,6 @@
 """Multi-query (tree) decode attention over a TurboKV 4-bit cache: `turbo_tree_decode`.
 
-Same cache format and math as kernels/turbo_decode.py (rotate q once, score raw codes with the evenly spaced decode
+Same cache format and math as bigger_bird/kernels/turbo_decode.py (rotate q once, score raw codes with the evenly spaced decode
 folded into per-key scalars, un-rotate the output once), restructured along the lines of the H100 profile review:
 
 1. FP16 magic-number unpack. A byte b holds two 4-bit codes. `_unpack` takes 4 bytes per 32-bit register (inline PTX,
@@ -15,7 +15,7 @@ folded into per-key scalars, un-rotate the output once), restructured along the 
 4. The tree block (the T nodes' own BF16 k/v, rotated once in PyTorch) is one extra split with the ancestor mask
    (64-bit masks, exp 22's ANC layout); a Triton merge kernel combines all splits.
 
-Only the evenly spaced codebook (modal_rd.turbo_kv default, uniform=True) is supported; Lloyd-Max raises.
+Only the evenly spaced codebook (bigger_bird.attention.turbo_kv default, uniform=True) is supported; Lloyd-Max raises.
 """
 import math
 

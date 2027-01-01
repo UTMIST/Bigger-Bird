@@ -15,7 +15,7 @@ import time
 import torch
 import torch.nn.functional as F
 
-from modal_rd.turbo_kv import TurboKVCache
+from bigger_bird.attention.turbo_kv import TurboKVCache
 from experiments.exp_32_trained_sparse.cuda_head_selective import (
     TPAD,
     fast_head_selective_attend,
@@ -119,7 +119,7 @@ class _FastDraftWeights:
     """Packs CompactEagleDrafter linear weights into FP8 for ultra-fast Triton GEMV/GEMM (~0.18 ms/step on H100)."""
 
     def __init__(self, drafter: CompactEagleDrafter, lm_head, shortlist_ids=None, dev=None):
-        from modal_rd.fp8 import quantize_rows
+        from bigger_bird.runtime.fp8 import quantize_rows
 
         self.drafter = drafter
         dev = dev or next(drafter.parameters()).device

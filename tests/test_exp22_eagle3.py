@@ -95,7 +95,7 @@ def test_hidden_state_tap_matches_hf_output_hidden_states():
 
 
 def test_hidden_state_tap_streaming_fc_and_inplace_residual():
-    from modal_rd.inplace_residual import install_inplace_residual
+    from bigger_bird.runtime.inplace_residual import install_inplace_residual
 
     model = make_tiny_llama(num_layers=8)
     drafter = make_tiny_eagle(model, draft_vocab_size=64)

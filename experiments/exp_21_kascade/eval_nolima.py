@@ -2,12 +2,12 @@
 
 The needle and the question share no keywords ("{CHAR} lives next to the Kiasma museum"
 vs "Which character has been to Helsinki?"), so content routing cannot match on surface
-words. Prompts reuse the repo's NoLiMa loader (`eval.nolima.nolima_dataset`)
+words. Prompts reuse the repo's NoLiMa loader (`bigger_bird.eval.nolima.nolima_dataset`)
 with the official task template, sent as an R1 chat turn. By default the thinking block is
 already closed ("<think>\n\n</think>\n\n") so the model answers directly; with --think it
 reasons first and only the text after "</think>" is scored (no "</think>" = unfinished = wrong).
 Correct = the gold character name appears in the answer. Without thinking, R1-Distill-8B
-fails the latent inference even with dense attention at 2K (3/10; literal control 10/10). Data: `bash scripts/get_nolima_data.sh <dir>` and NOLIMA_DATA_DIR=<dir>.
+fails the latent inference even with dense attention at 2K (3/10; literal control 10/10). Data: `bash bigger_bird/runtime/get_nolima_data.sh <dir>` and NOLIMA_DATA_DIR=<dir>.
 
 Arms (";"-separated):
   dense                      exact attention
@@ -25,11 +25,11 @@ from pathlib import Path
 
 import torch
 
-from eval.nolima.nolima_dataset import (_TASK_TEMPLATE, _expand_pairs, _load_haystacks, _load_needle_groups,
+from bigger_bird.eval.nolima.nolima_dataset import (_TASK_TEMPLATE, _expand_pairs, _load_haystacks, _load_needle_groups,
                                         resolve_data_dir)
 from experiments.exp_21_kascade import model as kascade
 from experiments.exp_21_kascade.common import MODEL, load_tok, greedy, load_model, QUANT, OUT as EXP_OUT
-from modal_rd import attention as rd
+from bigger_bird.attention import attention as rd
 
 OUT = EXP_OUT / "phase3"
 

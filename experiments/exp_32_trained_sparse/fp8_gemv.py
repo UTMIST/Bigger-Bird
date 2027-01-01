@@ -21,7 +21,7 @@ import torch
 try:
     import triton
     import triton.language as tl
-    from kernels.fp8_gemv import _e4m3_to_f32
+    from bigger_bird.kernels.fp8_gemv import _e4m3_to_f32
     _HAS_TRITON = True
 except ModuleNotFoundError as e:
     if e.name != "triton":

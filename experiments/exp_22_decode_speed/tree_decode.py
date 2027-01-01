@@ -70,7 +70,7 @@ class TreeDecoder(FusedDecoder):
         pld: length of the prompt-lookup chain added below the root (0 = none); hist_capacity: prompt + generated
         tokens searched by prompt lookup (default: max(capacity, 2M));
         eagle: optional Eagle3Drafter for hybrid EAGLE-3 + TR + PLD drafting (default None = TR + PLD only);
-        turbo: a modal_rd.turbo_kv.TurboQuantizer (evenly spaced levels) to keep the cache as TurboKV codes."""
+        turbo: a bigger_bird.attention.turbo_kv.TurboQuantizer (evenly spaced levels) to keep the cache as TurboKV codes."""
         tr_tmpl = list(tree if tree is not None else default_template(15))
         self.tr_tmpl = tr_tmpl
         self.eagle = eagle
@@ -429,11 +429,11 @@ class TreeDecoder(FusedDecoder):
 
 @torch.inference_mode()
 def turbo_tree_prefill(model, input_ids, max_new, bits=4, **tree_kw):
-    """Eager HF prefill into a modal_rd.turbo_kv.TurboKVCache (exact attention, codes stored), then a TreeDecoder
+    """Eager HF prefill into a bigger_bird.attention.turbo_kv.TurboKVCache (exact attention, codes stored), then a TreeDecoder
     over those codes (`tree_kw`: tree / pld / eagle ... ; `tree=[], pld=0` = fused one-token turbo decode).
     Returns (decoder, first generated token); the first token is already fed. Same semantics as
-    modal_rd.graph_decode.graph_prefill(..., turbo_bits=bits) with the stock StaticDecoder."""
-    from modal_rd.turbo_kv import TurboKVCache
+    bigger_bird.attention.graph_decode.graph_prefill(..., turbo_bits=bits) with the stock StaticDecoder."""
+    from bigger_bird.attention.turbo_kv import TurboKVCache
     n = input_ids.shape[1]
     cache = TurboKVCache(model, n + 8, bits)
     pos = torch.arange(n, device=input_ids.device)[None]

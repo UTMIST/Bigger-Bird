@@ -41,7 +41,7 @@ def test_disjoint_templates_and_paragraphs():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     eval_src = (root / "experiments/exp_21_kascade/eval_facts.py").read_text()
-    ruler_src = (root / "eval/ruler/ruler_dataset.py").read_text()
+    ruler_src = (root / "bigger_bird/eval/ruler/ruler_dataset.py").read_text()
     for tmpl_set in (TRAIN_TEMPLATES, VAL_TEMPLATES):
         for _names, f_s, q_s in tmpl_set:
             assert f_s not in eval_src

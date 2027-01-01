@@ -1,8 +1,8 @@
 """CUDA-graph decode with landmark sparse attention over the TurboKV cache (for exp_21_kascade/eval_facts.py --landmark).
 
-`LandmarkDecoder` is modal_rd.graph_decode.StaticDecoder with the compressed cache plus per-layer fp8 chunk summaries:
+`LandmarkDecoder` is bigger_bird.attention.graph_decode.StaticDecoder with the compressed cache plus per-layer fp8 chunk summaries:
 after `load` it summarizes the prompt's codes, and each graph step refreshes the summary of the chunk holding the new
-token (one tiny kernel per layer) before kernels/turbo_decode.turbo_decode_landmark attends. Rewinds need no extra
+token (one tiny kernel per layer) before bigger_bird/kernels/turbo_decode.turbo_decode_landmark attends. Rewinds need no extra
 work: the open chunk is always in the window and is re-summarized on the next step.
 
 `landmark_prefill` mirrors graph_decode._turbo_prefill (codes staged on the CPU above 256K tokens, decoder rebuilt per
@@ -12,10 +12,10 @@ import time
 
 import torch
 
-from kernels.turbo_decode import landmark_summarize, turbo_decode_landmark
-from modal_rd import graph_decode
-from modal_rd.graph_decode import StaticDecoder
-from modal_rd.turbo_kv import TurboKVCache, landmark_config
+from bigger_bird.kernels.turbo_decode import landmark_summarize, turbo_decode_landmark
+from bigger_bird.attention import graph_decode
+from bigger_bird.attention.graph_decode import StaticDecoder
+from bigger_bird.attention.turbo_kv import TurboKVCache, landmark_config
 
 
 class LandmarkDecoder(StaticDecoder):

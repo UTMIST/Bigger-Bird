@@ -7,10 +7,10 @@ This initial variant uses frozen weights and no learned gate.
 """
 import torch
 from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
-from patches.llama.llama_patched_model import LlamaSparseAttention
-from sparse_attn_utils import token_mask_1d
-from kernels.bigger_bird_flash import bigger_bird_flash
-from kernels.bigger_bird_routing import context_schedule, select_bigger_bird
+from bigger_bird.patches.llama.llama_patched_model import LlamaSparseAttention
+from bigger_bird.attention.sparse_attn_utils import token_mask_1d
+from bigger_bird.kernels.bigger_bird_flash import bigger_bird_flash
+from bigger_bird.kernels.bigger_bird_routing import context_schedule, select_bigger_bird
 
 
 class BiggerBirdFlashAttention(LlamaSparseAttention):

@@ -2,7 +2,7 @@
 
 A CPU-scale stand-in for experiments/exp_21_kascade/eval_facts.py: prefill is exact (as the TurboKV arm), then
 every decode step, including the follow-up question tokens fed one at a time, attends through `SparseDecode`:
-the layer's cache is quantized with modal_rd/turbo_kv's 4-bit quantizer, chunk summaries are built once after
+the layer's cache is quantized with bigger_bird/attention/turbo_kv's 4-bit quantizer, chunk summaries are built once after
 prefill, and each step selects tokens with landmark.select (later tokens stay in the window). Questions: the
 prompt's needle, then the three distractor facts as follow-up turns. Arms: exact fp16 attention, dense 4-bit, and
 sparse configs. Model runs on MPS, attention for the decode steps on the CPU in fp32 (the exact arm too).
@@ -123,7 +123,7 @@ def main():
     ap.add_argument("--arms", nargs="*", help="subset of arm names")
     ap.add_argument("--max-new", type=int, default=12)
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
-    ap.add_argument("--out", default="benchmarks/exp_24_landmark_sparse/e2e.json")
+    ap.add_argument("--out", default="experiments/exp_24_landmark_sparse/results/e2e.json")
     a = ap.parse_args()
     arms = {k: v for k, v in ARMS.items() if not a.arms or k in a.arms}
 

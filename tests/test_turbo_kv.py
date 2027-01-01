@@ -1,9 +1,9 @@
-"""TurboQuant-style KV quantizer (modal_rd/turbo_kv.py): codebook, distortion, cache round trip on a tiny Llama."""
+"""TurboQuant-style KV quantizer (bigger_bird/attention/turbo_kv.py): codebook, distortion, cache round trip on a tiny Llama."""
 import pytest
 import torch
 from transformers import DynamicCache, LlamaConfig, LlamaForCausalLM
 
-from modal_rd.turbo_kv import TurboKVCache, TurboQuantizer, lloyd_max_gaussian
+from bigger_bird.attention.turbo_kv import TurboKVCache, TurboQuantizer, lloyd_max_gaussian
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
 
@@ -63,7 +63,7 @@ def test_cache_on_tiny_llama():
 @pytest.mark.parametrize("variant", ["dot", "fma", "auto"])
 @pytest.mark.parametrize("n,bits,device_n", [(3000, 4, False), (20000, 3, False), (9000, 4, True), (777, 2, False)])
 def test_fused_decode_matches_dequantized_attention(n, bits, device_n, variant, uniform):
-    from kernels.turbo_decode import turbo_decode
+    from bigger_bird.kernels.turbo_decode import turbo_decode
     torch.manual_seed(3)
     h, hk, d = 32, 8, 128
     q = torch.randn(h, d, device="cuda", dtype=torch.bfloat16)

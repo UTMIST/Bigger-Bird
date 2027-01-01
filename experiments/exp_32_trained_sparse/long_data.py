@@ -45,9 +45,9 @@ def build_rows(tok, *, split, nbytes, n, seed, start=0, long_every=1):
         raise ValueError("seed 42 is the exp 21 test seed")
     from experiments.exp_21_kascade.eval_decode import LONG_ASK
     from experiments.exp_32_trained_sparse.synth_data import TRAIN_TEMPLATES, VAL_TEMPLATES
-    from modal_rd.niah import prepare_task
+    from bigger_bird.eval.niah import prepare_task
     try:
-        import modal_rd.hard_1m_pilot  # noqa: F401  (fast byte decoder for building ~1M-token prompts)
+        import experiments.prefill.hard_1m_pilot  # noqa: F401  (fast byte decoder for building ~1M-token prompts)
     except Exception:
         pass
     templates = TRAIN_TEMPLATES if split == "train" else VAL_TEMPLATES

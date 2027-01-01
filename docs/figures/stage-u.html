@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bigger Bird · RULER at 4M</title>
+<style>
+:root{color-scheme:light dark;--base:var(--chart-1,light-dark(#315ea8,#92b9ff));
+--count:var(--chart-2,light-dark(#06765e,#60dec0));--rule:var(--border,light-dark(#d7dfe7,#35404e));
+--sub:var(--muted-foreground,light-dark(#495b6d,#abbacc))}
+body{max-width:750px;margin:0 auto;color:var(--foreground,light-dark(#1d2a37,#eff5fa));
+font:15px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+h2{font-size:19px;letter-spacing:-.02em;margin:0 0 3px} p{color:var(--sub);margin:0;font-size:14px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0 15px}
+th,td{font-weight:500;text-align:right;padding:7px 0 7px 12px}th:first-child{text-align:left;padding-left:0;width:32%}
+thead th,small{color:var(--sub);font-size:13px}tr+tr,tbody{border-top:1px solid var(--rule)}
+.track{background:var(--rule);height:8px;margin-top:4px;border-radius:2px;overflow:hidden}
+i{display:block;height:100%}.measure{display:flex;justify-content:space-between;align-items:baseline;gap:3px;flex-wrap:wrap}
+.groups tr.changed td:nth-child(3){font-weight:700;color:var(--count)}p+p{margin-top:5px}
+@media(max-width:490px){body,p{font-size:13px}th,td{padding:6px 0 6px 6px}small,thead th{font-size:12px}}
+</style></head><body>
+<h2>RULER at 4M · Nemotron 8B</h2>
+<p>104 paired prompts · 13 equally weighted tasks · Mean time and score out of 100</p>
+<table aria-label="Mean seconds per prompt and RULER scores"><thead><tr><th>Reader</th><th>Retrieval only</th>
+<th>With word counts</th></tr></thead><tbody><tr><th>Search + Re-read (R)</th><td><span class="measure"><small>9.38 s</small><b>83.73</b></span><div class="track"><i style="width:83.7340%;background:var(--base)"></i></div></td><td><span class="measure"><small>7.80 s</small><b>93.03</b></span><div class="track"><i style="width:93.0288%;background:var(--count)"></i></div></td></tr><tr><th>Full probe control</th><td><span class="measure"><small>9.52 s</small><b>82.53</b></span><div class="track"><i style="width:82.5321%;background:var(--base)"></i></div></td><td><span class="measure"><small>7.92 s</small><b>91.83*</b></span><div class="track"><i style="width:91.8269%;background:var(--count)"></i></div></td></tr><tr><th>Shared blocks</th><td><span class="measure"><small>9.36 s</small><b>83.41</b></span><div class="track"><i style="width:83.4135%;background:var(--base)"></i></div></td><td><span class="measure"><small>7.79 s</small><b>92.07</b></span><div class="track"><i style="width:92.0673%;background:var(--count)"></i></div></td></tr><tr><th>Shared + loop</th><td><span class="measure"><small>9.77 s</small><b>83.09</b></span><div class="track"><i style="width:83.0929%;background:var(--base)"></i></div></td><td><span class="measure"><small>8.09 s</small><b>92.07</b></span><div class="track"><i style="width:92.0673%;background:var(--count)"></i></div></td></tr></tbody></table>
+<table class="groups" aria-label="Scores by task group"><thead><tr><th>Task (prompts)</th>
+<th>Stage R</th><th>R + counts</th><th>Shared + loop + counts</th></tr></thead>
+<tbody><tr><th>Needles <small>(64)</small></th><td>98.05</td><td>98.05</td><td>96.48</td></tr><tr><th>Variable tracking <small>(8)</small></th><td>100.00</td><td>100.00</td><td>100.00</td></tr><tr class="changed"><th>Common words <small>(8)</small></th><td>0.00</td><td>87.50</td><td>87.50</td></tr><tr class="changed"><th>Frequent codes <small>(8)</small></th><td>66.67</td><td>100.00</td><td>100.00</td></tr><tr><th>Question answering <small>(16)</small></th><td>68.75</td><td>68.75</td><td>68.75</td></tr></tbody></table>
+<p>The model chose a word counter on 16 prompts and passage retrieval on 88.
+The tool scans the full text. The model reads selected passages or the count table.
+Times include indexing when used and exclude setup. RULER awards partial credit.</p>
+<p><small>* Full probe + counts was reconstructed afterward from the recorded route and responses.</small></p>
+</body></html>

@@ -12,8 +12,8 @@ bit-identical to a fresh one (tests/test_exp31_prefill_cache.py).
 
 Key = sha256 over: the set name ("bench" / "facts": separate keys by construction), the model config, a weight
 fingerprint (parameter names / shapes / dtypes, so install_fp8 changes it, plus sampled bytes of the embedding and
-LM head), the installed attention class and the caller's attn_tag (e.g. the modal_rd.attention.install config),
-the source of the prefill code path (from_prefill, modal_rd turbo_kv / attention / fp8), the torch / transformers /
+LM head), the installed attention class and the caller's attn_tag (e.g. the bigger_bird.attention.attention.install config),
+the source of the prefill code path (from_prefill, Bigger Bird turbo_kv / attention / fp8), the torch / transformers /
 triton versions, the GPU name, bits / position_offset / ev_obs, and the prompt ids. The prompt ids already pin the
 tokenizer; the tokenizer name is folded in too when given.
 
@@ -37,15 +37,15 @@ FORMAT = 1
 IO_THREADS = 8
 
 
-PREFILL_ROOTS = ("modal_rd.turbo_kv", "modal_rd.attention", "modal_rd.fp8")
-_IMPORT = re.compile(r"^\s*(?:from\s+((?:kernels|modal_rd)(?:\.\w+)+)\s+import|import\s+((?:kernels|modal_rd)(?:\.\w+)+))",
+PREFILL_ROOTS = ("bigger_bird.attention.turbo_kv", "bigger_bird.attention.attention", "bigger_bird.runtime.fp8")
+_IMPORT = re.compile(r"^\s*(?:from\s+(bigger_bird(?:\.\w+)+)\s+import|import\s+(bigger_bird(?:\.\w+)+))",
                      re.M)
 
 
 def prefill_sources(roots=PREFILL_ROOTS):
-    """The prefill path's modules: the roots plus every kernels.* / modal_rd.* module they import, transitively
-    (source scan, nothing imported: fp8 needs triton). E.g. modal_rd.attention -> kernels.bigger_bird_flash(_ref),
-    modal_rd.turbo_kv -> kernels.turbo_decode."""
+    """The prefill path's modules: the roots plus every bigger_bird.* module they import, transitively
+    (source scan, nothing imported: fp8 needs triton). E.g. bigger_bird.attention.attention -> bigger_bird.kernels.bigger_bird_flash(_ref),
+    bigger_bird.attention.turbo_kv -> bigger_bird.kernels.turbo_decode."""
     import importlib.util
     seen, todo, out = set(), list(roots), {}
     while todo:

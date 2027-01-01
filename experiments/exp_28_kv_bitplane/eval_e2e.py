@@ -9,7 +9,7 @@ FP32 over the arm's view of the cache, where each cached K / V vector (prompt an
   exact            FP16 cache, no quantization
   4-bit            TurboKV 4-bit, evenly spaced (the 1M compressed-cache arm)
   3-bit nested     code >> 1;  2-bit nested: hi plane only (code >> 2), recon "affine" / K "unbiased" (bitplane.py)
-  2-bit standalone modal_rd.turbo_kv's own 2-bit quantizer (not nested; the cost of nesting)
+  2-bit standalone bigger_bird.attention.turbo_kv's own 2-bit quantizer (not nested; the cost of nesting)
   +W               the last W positions before each query exact (KIVI-style BF16 window)
 Speculative arms ("spec"): greedy, the same model drafts `gamma` tokens attending through the draft view (2-bit hi
 plane of the SAME codes), then one target forward over [last token, drafts] attends through the 4-bit view (causal
@@ -212,7 +212,7 @@ def main():
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
     ap.add_argument("--dtype", default="float32", help="model weights / activations (attention is always FP32 on the "
                     "CPU); FP32 keeps a block forward and one-token forwards within ~1e-6, so greedy ties are rare")
-    ap.add_argument("--out", default="benchmarks/exp_28_kv_bitplane/e2e.json")
+    ap.add_argument("--out", default="experiments/exp_28_kv_bitplane/results/e2e.json")
     a = ap.parse_args()
     arms = {k: v for k, v in ARMS.items() if not a.arms or k in a.arms}
     path = model_path()

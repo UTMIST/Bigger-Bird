@@ -1,10 +1,10 @@
-from config_schema.imdb.data import DataConfig
-from config_schema.trainer.llama import LlamaTrainConfig
+from bigger_bird.config_schema.imdb.data import DataConfig
+from bigger_bird.config_schema.trainer.llama import LlamaTrainConfig
 
 from pathlib import Path
 from omegaconf import OmegaConf
 
-CONFIG_DIR = Path(__file__).parents[2] / "configs"
+CONFIG_DIR = Path(__file__).parents[2] / "bigger_bird/configs"
 
 def load_data_config() -> DataConfig:
     data_schema = OmegaConf.structured(DataConfig)

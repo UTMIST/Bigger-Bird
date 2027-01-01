@@ -13,7 +13,7 @@ def main():
     rk = sys.argv[2] if len(sys.argv) > 2 else "wg"
     from experiments.exp_21_kascade.common import load_model
     from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
 
     model = load_model()
     install_fp8(model)

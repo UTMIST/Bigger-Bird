@@ -1,11 +1,19 @@
 # Bigger Bird Project — Agent Notes
 
-> **New here? Read `README.md` → "Start here" first.** It lists the current code (`modal_rd/` + `kernels/bigger_bird_flash.py`
-> + `experiments/exp_20_sota_long_context/`), how to run it, where results stand and the open work. The notes below are
+> **New here? Read the [README](README.md) and the [team report](docs/RESEARCH_STATUS.md) first.** The notes below are
 > the detailed running log, oldest results first.
+>
+> **Layout:** shared code is in `bigger_bird/`, each study is in its own folder in `experiments/`, and retired work is in
+> `archive/`. If more than one study uses it, it goes in `bigger_bird/`. [Where files moved](docs/MOVED_FILES.md).
 
 ## Project Overview
-Evaluating sparse attention mechanisms on R1-Distill-Llama-8B using RULER (retrieval) and LRA (classification) benchmarks.
+**Main goal: remove the quadratic cost of self-attention, O(n²) to O(n), without losing accuracy.** Judge every method by
+how its cost grows with the prompt and by its accuracy. Current methods: Search + Re-read (main method, Stage R,
+`prf16k_u2k`) and Bigger Bird v3 (sparse attention, `vs` / `bb_v3` / `fixed`). Alone, v3 is level with full attention at
+~128K on needles, LongMemEval and the exp 20 pilot, but worse on BABILong (41 vs 58 of 160, p = 0.002). A re-read of the
+2K tokens it attends to most makes up the loss (77 of 160).
+
+The notes below started with sparse attention on R1-Distill-Llama-8B, on RULER (retrieval) and LRA (classification).
 
 ## Key Findings
 
@@ -133,8 +141,8 @@ Budget-accuracy phase transition at 128K: k=512→10-27%, k=1024→0%, k=2048→
   not call `dense_self_attention`.
 - Exp 9's training-only full-QK verifier was removed because it violated the sparse-only contract.
 - Exp 12's optional dense layer was removed; passing non-empty `dense_layers` now raises an error.
-- The audit is enforced by `scripts/build_dashboard.py` and recorded in
-  `benchmarks/dashboard_build.log` and `benchmarks/dashboard_build_report.json`.
+- The audit is enforced by `archive/scripts/build_dashboard.py` and recorded in
+  `archive/benchmarks/dashboard_build.log` and `archive/benchmarks/dashboard_build_report.json`.
 - Current audit result: PASS (only exp 0 contains `dense_self_attention`).
 - Dashboard analysis excludes R1 observations timestamped before `20260813_000000`, because those
   historical runs may have used the now-removed dense causal fallback. They remain visible in the
@@ -148,19 +156,19 @@ Budget-accuracy phase transition at 128K: k=512→10-27%, k=1024→0%, k=2048→
 - Pattern E (multi-branch): exp_11 (NSA) — causal 3-branch, exp_12 (S2-HHST) — causal strided
 - Pattern F (token budget): exp_8, 13, 15 — bounded token selection + sparse attention
 - Key utilities: causal_sparse_attention, last_query_topk_indices, last_query_block_topk_indices,
-  causal_linear_attention, causal_sparse_attention_with_indices (all in sparse_attn_utils.py)
+  causal_linear_attention, causal_sparse_attention_with_indices (all in bigger_bird/attention/sparse_attn_utils.py)
 - `causal_sparse_attention` gathers routed K/V once per call ([BH, k, d]) and scores the local
  window as a contiguous slice, instead of gathering [BH, chunk, W+k, d] per query chunk. Output is
  identical to the old version for seq_len >= window (verified to 1e-14 in fp64); measured ~22x less
  peak memory and ~17x faster at 32K/k=2048. Old version duplicated the last token when
  seq_len < window — fixed. Optional `routed_mask` / `dedupe_local` args (used by exp 13).
-- Triton: `kernels/routed_window_flash.py` is a tiled (BLOCK_M=64 queries) tensor-core kernel for
+- Triton: `bigger_bird/kernels/routed_window_flash.py` is a tiled (BLOCK_M=64 queries) tensor-core kernel for
  the same local-window + routed attention, with token_mask / routed_mask / dedupe_local, runtime
  route_k (no recompiles when the budget changes), causal prefix skipping over sorted routed keys,
  and optional un-expanded GQA K/V. Opt-in via `causal_sparse_attention(..., use_triton=True)`
  (exp 13: `--attn-kwargs '{"use_triton": true}'`); dispatch only uses it on sm_80+ because Triton
  lowers `tl.dot` to FMA on older GPUs (on a GTX 1660 it is ~4.5x slower than the PyTorch path).
- H100 speed is not yet measured: `sbatch kernels/bench_routed_window_slurm.sh`.
+ H100 speed is not yet measured: `sbatch bigger_bird/kernels/bench_routed_window_slurm.sh`.
 - The older per-query kernels (`online_softmax.py`, `routed_window_fast.py`) use one program per
  query and no `tl.dot`; `routed_window_fast` is ~3x slower than the PyTorch path. The
  `online_softmax`/`routed_window_autograd` kernels did not compile on Triton 3.x (non-constexpr
@@ -168,15 +176,15 @@ Budget-accuracy phase transition at 128K: k=512→10-27%, k=1024→0%, k=2048→
 - **Tokenizer bug on transformers 5.x**: `AutoTokenizer` loads R1-Llama's tokenizer as the
  SentencePiece-style `LlamaTokenizer`, which drops spaces/newlines and changes token ids (dense
  exp 0 fell to 20% at 4K on transformers 5.18). All R1 entry points now use
- `patches.llama.tokenizer.load_llama_tokenizer` (PreTrainedTokenizerFast + BOS post-processor).
+ `bigger_bird.patches.llama.tokenizer.load_llama_tokenizer` (PreTrainedTokenizerFast + BOS post-processor).
  With it, exp 0 / 1 / 13 (torch and Triton) are 5/5 at 4K on Trillium.
 - RULER answers may contain digit-group commas ("2,940,341"); `parse_prediction` and the early
  stop treat comma-separated digit groups as one number.
 - Trillium: repo at `$SCRATCH/bigger-bird-r1`, model at `$SCRATCH/models/DeepSeek-R1-Distill-Llama-8B`.
  `sbatch` forces `--export=NONE` (use script arguments, not env vars), `$HOME` is read-only on
  compute nodes (set `TRITON_CACHE_DIR`), and `debug` allows one job per user.
- `sbatch scripts/ruler_generative_trillium.sbatch EXP SEQS [MAX_EXAMPLES] [ATTN_KWARGS_JSON]`.
-- `eval/ruler_llama/run_generative.py` stops generation once the first number is complete
+ `sbatch bigger_bird/runtime/ruler_generative_trillium.sbatch EXP SEQS [MAX_EXAMPLES] [ATTN_KWARGS_JSON]`.
+- `bigger_bird/eval/ruler_llama/run_generative.py` stops generation once the first number is complete
  (`--no-early-stop` to disable). Predictions are unchanged since only the first number is parsed;
  latency numbers from earlier runs (always 10 new tokens) are not directly comparable to new runs.
 
@@ -202,17 +210,17 @@ export HF_HOME=/scratch/$USER/hf-cache
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 # RULER generative eval (zero-shot)
-python -m eval.ruler_llama.run_generative --task niah --exp 0 --seq 4096 --depth 0.5 --eval-samples 128 --max-examples 30
+python -m bigger_bird.eval.ruler_llama.run_generative --task niah --exp 0 --seq 4096 --depth 0.5 --eval-samples 128 --max-examples 30
 
 # LRA classification eval
-python -m eval.lra_llama.run --task listops --exp 0 --seq 1024 --size lra-report
+python -m bigger_bird.eval.lra_llama.run --task listops --exp 0 --seq 1024 --size lra-report
 
 # LRA listops generative eval (few-shot)
-python -m eval.lra_llama.run_generative_listops --exp 0 --seq 1024 --shots 5 --eval-samples 128 --max-examples 30
+python -m bigger_bird.eval.lra_llama.run_generative_listops --exp 0 --seq 1024 --shots 5 --eval-samples 128 --max-examples 30
 
 # Rebuild dashboard and durable diagnostics
-python scripts/build_dashboard.py
-cat benchmarks/dashboard_build.log
+python archive/scripts/build_dashboard.py
+cat archive/benchmarks/dashboard_build.log
 ```
 
 ## Slurm
@@ -220,18 +228,18 @@ cat benchmarks/dashboard_build.log
 - GPU: `nvidia_h100_80gb_hbm3_3g.40gb:1`
 - Account: `def-guerzhoy`
 
-## Modal (full H100) R&D harness — `modal_rd/`
+## Modal (full H100) R&D harness — `bigger_bird/runtime/app.py`
 - Workspace profile: activate the appropriate Modal workspace (`modal profile activate ...`). GPU functions need a payment method on file (credits are used first).
-- Volume `bb-vol`: weights at `/vol/models/DeepSeek-R1-Distill-Llama-8B` (`modal run modal_rd/app.py::download`), results at `/vol/results/<tag>.json`.
-- Run any module on an H100: `modal run [--detach] modal_rd/app.py --module modal_rd.eval_niah --args "--arm vs --attn '{...}' --bytes 512000 --n 6 --tag x"`.
-  CPU-only (no GPU billing needed): `BB_GPU=none modal run modal_rd/app.py::run_cpu --module modal_rd.check_prompts`.
-- Verify before long runs: `modal_rd.selfcheck` (kernel vs exact attention, wrapper parity), `modal_rd.kernelcheck` (128K, large budgets).
-- `modal_rd/niah.py` reproduces the CCDB Round 4 prompts token-for-token (checked against `modal_rd/manifests/`).
-- Pull results + rebuild charts/tables: `python modal_rd/report.py` → `modal_rd/RESULTS.md`, `modal_rd/figures/`; deck in `modal_rd/deck/`.
-- CUDA-graph decode (Llama, batch 1, greedy): `modal_rd/graph_decode.py`; `--graph` in `modal_rd.eval_niah` and
+- Volume `bb-vol`: weights at `/vol/models/DeepSeek-R1-Distill-Llama-8B` (`modal run bigger_bird/runtime/app.py::download`), results at `/vol/results/<tag>.json`.
+- Run any module on an H100: `modal run [--detach] bigger_bird/runtime/app.py --module bigger_bird.eval.eval_niah --args "--arm vs --attn '{...}' --bytes 512000 --n 6 --tag x"`.
+  CPU-only (no GPU billing needed): `BB_GPU=none modal run bigger_bird/runtime/app.py::run_cpu --module experiments.prefill.check_prompts`.
+- Verify before long runs: `experiments.prefill.selfcheck` (kernel vs exact attention, wrapper parity), `experiments.prefill.kernelcheck` (128K, large budgets).
+- `bigger_bird/eval/niah.py` reproduces the CCDB Round 4 prompts token-for-token (checked against `bigger_bird/eval/manifests/`).
+- Pull results + rebuild charts/tables: `python experiments/prefill/report.py` → `experiments/prefill/RESULTS.md`, `experiments/prefill/figures/`; deck in `docs/deck/`.
+- CUDA-graph decode (Llama, batch 1, greedy): `bigger_bird/attention/graph_decode.py`; `--graph` in `bigger_bird.eval.eval_niah` and
   `experiments/exp_20_sota_long_context/run.py`. Prefill is unchanged; decode replays a captured one-token step
   over fixed buffers (v3 at ~128K on an H100: 25.5 -> 15.1 ms/token; v3 + eviction 11.4 ms/token, 32.6 GB peak).
-  Tokens match HF `generate`; check with `modal_rd.graphcheck` (dense_rd / vs / vs + eviction, `--cpu-embed` ok).
+  Tokens match HF `generate`; check with `experiments.prefill.graphcheck` (dense_rd / vs / vs + eviction, `--cpu-embed` ok).
   Not with `--kv-int8`. Without eviction, prefill writes straight into the decode buffers (no second cache copy).
 - Manual decode loops after `kv_evict` must pass `position_ids`: the evicted cache is shorter than the prompt, so
   HF's default (cache length) gives decoded tokens wrong RoPE positions. exp 20's loop did not until Oct 30 2026:
@@ -241,47 +249,47 @@ cat benchmarks/dashboard_build.log
   set in every layer and KV head, so a cache slot means a different token in each, and route indices shared across
   layers / remapped heads read the wrong tokens (H100, 128K: 0/6). Any layer-sharing idea needs every layer's
   cache to hold the same tokens at the same slots (e.g. one kept set chosen once for all layers).
-- Do not write logs inside the repo tree while `modal run` builds (mount changes abort the build); `modal_rd/logs` is excluded from the image.
-- Default kernel (Dec 13 2026): `kernel_impl="v8"` (`kernels/bigger_bird_flash_v8.py`): FlashAttention-3 runs the window
+- Do not write logs inside the repo tree while `modal run` builds (mount changes abort the build); `.local/logs` is excluded from the image.
+- Default kernel (Dec 13 2026): `kernel_impl="v8"` (`bigger_bird/kernels/bigger_bird_flash_v8.py`): FlashAttention-3 runs the window
   band (causal, window_size=(W-1,0), query chunks of 256K so 4M fits), a Triton kernel runs sink + routed keys (v7's
   compacted loop) and merges both softmaxes exactly into Q's buffer. Equal to v7 to BF16 rounding (max 0.0039).
   H100 attention per layer vs v7: 128K 1.74x, 1M 1.65x (fixed) / 1.51x (sqrt), 4M 1.62x / 1.70x. Prefill vs v7:
   ~127K 6.59 -> 5.66 s (1.16x), 1M UltraLong 51.3 -> 44.2 s fixed (1.16x), 83.5 -> 65.6 s sqrt(n) (1.27x), same text.
   FA3 = prebuilt kernels-hub build `kernels-community/flash-attn3` (torch stable ABI, CUDA 13), imported straight from
-  the HF cache (the hub's loader package `kernels` is shadowed by this repo's `kernels/`); without Hopper + FA3, v8
+  the HF cache; without Hopper + FA3, v8
   runs v7 with a warning. Earlier default:
-  `kernel_impl="v7"` (`kernels/bigger_bird_flash_v7.py`: v6 + routed K/V compacted per head,
+  `kernel_impl="v7"` (`bigger_bird/kernels/bigger_bird_flash_v7.py`: v6 + routed K/V compacted per head,
   routed tiles past each query tile's window skipped; bit-identical to v6), block_m 64, no TMA. H100 (Trillium):
   ~127K end to end 8.20 -> 6.61 s prefill (1.24x over v3, same tokens); 1M UltraLong-4M lean prefill + eviction, 2 prompts:
   fixed v3 61.9 -> 51.3 s (1.21x), sqrt(n) 115.5 -> 82.6 s (1.40x), same generated text, peak 43 / 47 GB.
   bm128 + TMA is slower than bm64 on the H100 (it was the B200 choice). Trillium 1M run:
-  `sbatch --partition=compute scripts/scale_1m_trillium.sbatch` (model at `$SCRATCH/models/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct`).
+  `sbatch --partition=compute experiments/prefill/scale_1m_trillium.sbatch` (model at `$SCRATCH/models/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct`).
 - Prefill profile + fused kernels + FP8 prefill (Dec 19 2026, Trillium H100, ~127K tokens, default memory config).
-  `modal_rd/prefill_profile.py` (`scripts/prefill_profile_trillium.sbatch`): v8 prefill 5.73 s = GEMMs 2.42 s (~730
+  `experiments/prefill/prefill_profile.py` (`experiments/prefill/prefill_profile_trillium.sbatch`): v8 prefill 5.73 s = GEMMs 2.42 s (~730
   TFLOP/s) + sparse attention 1.59 s (FA3 band 1.45) + norms/RoPE/SiLU/other elementwise 1.26 s + routing/eviction 0.18 s
   + CPU embedding 0.17 s; dense_rd 16.65 s. MLP chunk 8192 costs only 0.15 s vs unchunked (24.1 vs 32.6 GB).
-  `--fused` (`kernels/fused_ops.py`, `modal_rd/fused.py`: Triton RMSNorm, in-place RoPE, SiLU*up; HF's BF16 rounding,
+  `--fused` (`bigger_bird/kernels/fused_ops.py`, `bigger_bird/runtime/fused.py`: Triton RMSNorm, in-place RoPE, SiLU*up; HF's BF16 rounding,
   rounding done on the bits since a `.to(bf16).to(fp32)` round trip gets folded away): elementwise 1.26 -> 0.28 s,
   prefill 5.74 -> 4.90 s (1.17x), NIAH 5/5 exact, 4/5 identical tokens (RMSNorm sum order). `--fp8 w8a8`
-  (`modal_rd/fp8.py`: per-token FP8 activations x per-row FP8 weights, `torch._scaled_mm`): + 4.08 s (1.41x over v8),
-  peak 24.1 -> 17.2 GB; `w8a8_fast` (fast accumulation) 3.89 s. Accuracy vs BF16 (`modal_rd/fp8_accuracy.py`, paired,
+  (`bigger_bird/runtime/fp8.py`: per-token FP8 activations x per-row FP8 weights, `torch._scaled_mm`): + 4.08 s (1.41x over v8),
+  peak 24.1 -> 17.2 GB; `w8a8_fast` (fast accumulation) 3.89 s. Accuracy vs BF16 (`experiments/prefill/fp8_accuracy.py`, paired,
   218 items): w8a8 61.0 -> 62.4% (lcqa128k +2.2, lcqa64k 0, niah +3.3, multikey 0; 9 gains / 6 losses), w8a8_fast
   59.6% (multikey -5.0, lcqa128k -2.2): use w8a8 without fast accumulation. Profiler caveat: a reference cycle keeps
   ~9 GB (about one full-length K per layer) alive after a ~127K forward until Python's GC runs; the profiler now calls
   `gc.collect()` after each forward. eval_niah / exp 20 do not, so back-to-back prompts can carry it.
 - Best all-sparse config (Oct 2026): `{"sink":64,"window":16384,"vertical":512,"exact_tail":256}` — 30/30 @~127K (depth .5 and .1)
   vs dense 28/30, 1.9x faster prefill. Exact tail and a small routed budget (256-512) are essential; larger budgets hurt.
-- Default memory config (Oct 2026, `modal_rd/MEMORY_DEFAULTS.md`): that attention config plus
+- Default memory config (Oct 2026, `experiments/prefill/MEMORY_DEFAULTS.md`): that attention config plus
   `"kv_evict":true,"evict_pool":8,"evict_keep":16384` and `--mlp-chunk 8192 --cpu-embed --inplace-residual`; `--kv-int8` only if it doesn't fit.
   ~127K on a 40 GB A100: 20/20 single NIAH, peak 26.3 GB (38.1 GB without eviction).
 
 ### Decode speed (exp 22, Dec 2026, local RTX 3080 only)
-- Stock graph decode (`modal_rd/graph_decode.StaticDecoder`) launches ~53 kernels per layer. Fused Triton step
+- Stock graph decode (`bigger_bird/attention/graph_decode.StaticDecoder`) launches ~53 kernels per layer. Fused Triton step
   (`experiments/exp_22_decode_speed/`, 6 kernels/layer, every kernel at 92-95% of bandwidth on the 3080): 32-layer
   ms/token 36.1 → 31.5 (BF16, eviction cache), 29.7 → 22.4 (FP8). Lossless tree speculation (Token Recycling + prompt
   lookup, one CUDA graph): 21.1 ms/token BF16 (1.71x vs stock), 1.87-2.45 tokens/step measured with the real model.
   H100 effect is projected (8.8 → ~5 ms fused, ~2.5-2.9 ms with trees), not measured. Opt-in via
-  `modal_rd.graph_decode.set_decoder_class`. Details: `experiments/exp_22_decode_speed/README.md`.
+  `bigger_bird.attention.graph_decode.set_decoder_class`. Details: `experiments/exp_22_decode_speed/README.md`.
 - Triton folds `x.to(bf16).to(fp32)` into neighbouring FMAs, dropping the BF16 rounding HF does (RoPE outputs then
   differ from HF in the last bit). Round with inline PTX `cvt.rn.bf16.f32` (`fused_kernels._bf`) when matching HF.
 - FP8 E4M3 without FP8 hardware: `(b & 0x7F) << 7 | (b & 0x80) << 8` read as FP16 is exactly value / 256 for every
@@ -314,11 +322,11 @@ cat benchmarks/dashboard_build.log
 - exp 18: Confidence-gated multi-resolution attention (local window + low-rank causal linear branch + head-shared routed global correction; optimized Triton inference kernels, validation in progress)
 - exp 20: Real long-context benchmarks (`experiments/exp_20_sota_long_context/`): LongBench v2 (503, incl. code repo QA),
  InfiniteBench Code.Debug (394), LongCodeBench LongCodeQA 32K/64K/128K (281). Arms run paired in one process:
- `dense` (HF SDPA), `bb_v3` (modal_rd vs final config), `bb_v3_evict` (+ PR #19 KV eviction; same answer letter as
+ `dense` (HF SDPA), `bb_v3` (the final `vs` config), `bb_v3_evict` (+ PR #19 KV eviction; same answer letter as
  bb_v3, lower memory). No-CoT letter scoring after an empty think block; tracks acc, letter probs, prefill s,
  decode ms/tok, peak GB. Short code benchmarks (LCC, RepoBench, HumanEval) are pointless here: < 16K tokens means
  bb_v3 == dense by construction (window 16384). A100 40GB fits 120K prompts with `--mlp-chunk 8192` (dense peak
- ~39 GB); without eviction both arms peak equally (full KV cache). `kernels/bigger_bird_flash.py` lengths/strides/window are
+ ~39 GB); without eviction both arms peak equally (full KV cache). `bigger_bird/kernels/bigger_bird_flash.py` lengths/strides/window are
  runtime args since exp 20 (previously every new prompt length recompiled, ~2 s, incl. the exact tail which passes
  window=n); outputs bit-identical, speed within ±5%.
  STATUS (2026-10-12): A100 pilot only (481 paired: all LongCodeQA + 100 Code.Debug + 100 LongBench v2; no significant

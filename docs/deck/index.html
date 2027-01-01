@@ -1,0 +1,1798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bigger Bird</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --fg:#111418; --muted:#6b7280; --accent:#1f4fd8; --good:#1a7f37; --bad:#cf222e;
+          --g:#a8d5a2; --b:#a9c4f5; --o:#f7c48f; --p:#b9a6dc; --r:#e06666; --y:#fde49c; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:#eceef1; color:var(--fg);
+               font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .slide { display:none; position:absolute; top:1vh; left:50%; transform:translateX(-50%);
+           width:min(96vw, 160vh); height:min(54vw, 90vh);
+           background:#fff; padding:5% 8%; box-shadow:0 8px 30px rgba(0,0,0,.12); overflow:hidden;
+           flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+  .slide.active { display:flex; }
+  .say { font-size:3.3vw; font-weight:700; line-height:1.25; letter-spacing:-.015em; margin:0; max-width:90%; text-wrap:balance; }
+  .sub { font-size:1.6vw; color:var(--muted); margin:.9em 0 0; max-width:85%; line-height:1.4; }
+  .slide img { max-width:100%; max-height:62vh; object-fit:contain; }
+  .k-img .say { font-size:2.4vw; margin-top:.6em; }
+  .k-photo img { border-radius:12px; max-height:64vh; }
+  .k-section .say { font-size:4.4vw; font-weight:800; color:var(--accent); }
+  .secnum { display:block; font-size:1.3vw; font-weight:700; color:#9aa3b2; letter-spacing:.28em; margin-bottom:1em; }
+  .num { font-size:9vw; font-weight:800; color:var(--accent); line-height:1; letter-spacing:-.03em; }
+  .corner { position:absolute; top:4%; right:4%; height:7%; max-height:none !important; }
+  .footer { position:absolute; bottom:2.5%; left:calc(4% + 4vw); font-size:.9vw; color:var(--muted); }
+  .timer { position:absolute; bottom:2.5%; left:4%; font-size:.9vw; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .pvw { position:absolute; bottom:1vh; right:2%; height:6.5vh; aspect-ratio:16/9; overflow:hidden;
+         border:1px solid #e3e6ee; border-radius:6px; background:#fff; opacity:.95;
+         box-shadow:0 2px 10px rgba(0,0,0,.12); }
+  .pvw .in { position:relative; width:100vw; height:100vh; transform-origin:top left; pointer-events:none; }
+  .pvw .in .slide { display:flex; }
+
+  /* Title */
+  .k-hero .row { display:flex; align-items:center; gap:3.5vw; position:absolute; top:30%; left:50%; transform:translateX(-50%); }
+  .k-hero .row img { max-height:23vh; }
+  .k-hero .big { font-size:5.5vw; font-weight:800; letter-spacing:-.02em; line-height:1.1; text-align:left; white-space:nowrap; }
+  .k-hero .small { font-size:2.1vw; font-weight:500; color:var(--muted); margin-top:.5em; text-align:left; }
+  .k-hero .say { position:absolute; top:68%; left:8%; right:8%; margin:0; }
+
+  /* Stage: visual stays fixed in the middle, the sentence changes at the bottom */
+  .stage .vis { position:absolute; top:7%; bottom:27%; left:6%; right:6%;
+                display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .stage .vis > img { max-height:100%; max-width:100%; }
+  .stage .cap { position:absolute; top:76%; left:7%; right:7%; display:flex; flex-direction:column; align-items:center; }
+  .stage .cap .say { font-size:2.6vw; max-width:100%; }
+  .stage .cap .sub { font-size:1.4vw; margin-top:.5em; }
+
+  /* Tokens */
+  .toks { display:flex; gap:.6vw; flex-wrap:wrap; justify-content:center; }
+  .tok { font-size:2.4vw; font-weight:600; padding:.35em .6em; border-radius:.4em; border:2px solid #d8dde3; background:#fff; }
+  .tok.back { background:#e8efff; border-color:var(--b); }
+  .tok.cur { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .toknote { font-size:1.4vw; color:var(--muted); margin-top:1.2em; }
+
+  /* Attention formula */
+  .formula { font-family: "Times New Roman", Georgia, serif; font-size:3.2vw; margin-bottom:.9em; }
+  .formula .qc { color:#b8860b; font-style:italic; } .formula .kc { color:#0f8f8f; font-style:italic; }
+  .vecs { display:flex; gap:3vw; }
+  .vec { border:3px solid; border-radius:10px; padding:.5em .9em; font-family:"Times New Roman", Georgia, serif;
+         font-style:italic; font-size:2.3vw; word-spacing:.45em; }
+  .vec.vq { border-color:#e0b400; color:#b8860b; } .vec.vk { border-color:#2bb3b3; color:#0f8f8f; }
+  .vec sub { font-size:.6em; letter-spacing:0; }
+
+  /* Growth animation */
+  .quadcv { height:100%; max-height:44vh; aspect-ratio: 660 / 480; }
+  .quadlab { font-size:1.9vw; font-weight:600; color:var(--muted); margin-top:.3em; }
+  .quadlab b { color:var(--accent); font-weight:800; }
+
+  /* Model chips */
+  .chips { display:flex; flex-wrap:wrap; gap:1vw; justify-content:center; max-width:80%; }
+  .chip { font-size:2vw; font-weight:700; padding:.45em .9em; border-radius:999px; background:#f2f4f7; }
+  .chip.hl { background:var(--accent); color:#fff; }
+
+  /* Big Bird grids */
+  .bbrow { display:flex; align-items:center; gap:1.6vw; }
+  .bbp { display:flex; flex-direction:column; align-items:center; transition:opacity .2s; }
+  .bbp.off, .op.off { opacity:.12; }
+  .grid { display:grid; grid-template-columns:repeat(10, 1fr); gap:2px; width:15vw; }
+  .grid i { aspect-ratio:1; border:1.5px solid #c9ced6; border-radius:2px; background:#fff; }
+  .grid i.g { background:var(--g); border-color:#86c07f; } .grid i.b { background:var(--b); border-color:#7fa6ee; }
+  .grid i.o { background:var(--o); border-color:#eba25c; }
+  .bbp b { font-family: ui-monospace, Menlo, monospace; font-weight:500; font-size:1.3vw; margin-top:.7em; }
+  .op { font-size:3vw; font-weight:800; color:#7fa6ee; }
+  .grid.kg { grid-template-columns:repeat(20, 1fr); width:min(23vw, 40vh); }
+  .grid.kg i { border-width:1px; }
+  .grid i.d { background:var(--accent); border-color:var(--accent); } .grid i.p { background:var(--p); border-color:#9a83c8; }
+  .grid i.t { background:#f7c9c9; border-color:#eda9a9; }
+  .grid.kg i:not([class=""]) { animation:kfill .04s linear both; animation-delay:calc(var(--d) * 2ms); }
+  @keyframes kfill { from { background:#fff; border-color:#c9ced6; } }
+  /* Masking: a soft red band sweeps over every cell, kept or not */
+  .grid i.m { background:#e3e6ec; border-color:#cfd3da; }
+  .grid.kg.scan i:not([class=""]) { animation:none; position:relative; }
+  .grid.kg.scan i::after { content:""; position:absolute; inset:-1px; border-radius:2px; background:var(--r); opacity:0;
+                           animation:kscan 9s linear infinite; animation-delay:calc(var(--d) * 18ms); }
+  @keyframes kscan { 0% { opacity:.6; } 10%, 100% { opacity:0; } }
+
+  /* Gather: the same keys copied once per token */
+  .gw { display:flex; flex-direction:column; gap:.45vw; align-items:flex-start; }
+  .grow { display:flex; align-items:center; gap:1vw; }
+  .glab { width:15vw; text-align:right; font-family:ui-monospace, Menlo, monospace; font-size:1.15vw; color:#3a3f4a; }
+  .gw .strip i { width:1.7vw; }
+  .gmore { animation:gpop .25s ease-out both; animation-delay:calc(var(--n) * .3s + .2s); }
+  .gcopy .glab { animation:gpop .25s ease-out both; animation-delay:calc(var(--n) * .4s + .7s); }
+  .gcopy .strip i { position:relative; z-index:1; animation:gfly .45s ease-in-out both;
+                    animation-delay:calc(var(--n) * .4s + var(--i) * .07s + .4s); }
+  @keyframes gfly { from { transform:translate(calc(var(--sx) * (1.7vw + 3px)), calc(var(--sy) * -2.15vw)); } }
+  @keyframes gpop { from { opacity:0; transform:translateY(-1vw); } }
+  .gmore { font-size:1.2vw; font-weight:600; color:var(--muted); margin:.1vw 0 .6vw 16vw; }
+  .gbar { height:1.5vw; border-radius:.25vw; transform-origin:left; animation:gbar .6s ease-out both; animation-delay:calc(var(--n) * .3s + .2s); }
+  @keyframes gbar { from { transform:scaleX(0); } }
+  /* One softmax: a token's keys leave the document row and line up in one box */
+  .smsrc { margin-bottom:6.5vw; position:relative; }
+  .smarrow { position:absolute; bottom:calc(100% + .5vw); left:calc(var(--c) * (3vw + 3px) + 1.5vw); transform:translateX(-50%);
+             display:flex; flex-direction:column; align-items:center; color:var(--r); font-size:1.4vw; font-weight:700; white-space:nowrap; line-height:1.15; }
+  .smarrow b { font-size:2.2vw; line-height:1; }
+  .strip.smsrc i, .smbox .strip i { width:3vw; }
+  .smbox { display:flex; flex-direction:column; align-items:center; padding:1.5vw 1.7vw .9vw; border:3px solid #3a3f4a; border-radius:.8vw;
+           animation:smon .4s ease both; animation-delay:2.1s; }
+  @keyframes smon { from { border-color:#dfe3ea; } }
+  .smbox .strip i { position:relative; z-index:1; animation:smfly .5s ease-in-out both; animation-delay:calc(var(--i) * .15s + .4s); }
+  @keyframes smfly { from { transform:translate(calc(var(--sx) * (3vw + 3px) - 12vw), calc(-11vw - 3px)); } }
+  .smwrap { display:flex; align-items:stretch; gap:3vw; }
+  .smscore { width:21vw; display:flex; flex-direction:column; justify-content:center; gap:.35vw;
+             text-align:left; white-space:nowrap; font-size:2vw; }
+  .smscore div { display:flex; align-items:center; gap:.5vw; }
+  .smscore i { width:1.9vw; height:1.9vw; border-radius:3px; display:inline-block; }
+  .smscore b { font-weight:800; min-width:3vw; }
+  .smbox .strip i { display:flex; align-items:center; justify-content:center; }
+  .smx { display:block; font-style:normal; font-size:1.55vw; font-weight:800; color:#3a3f4a; animation:smpop .3s cubic-bezier(.3, 1.6, .6, 1) both; animation-delay:calc(var(--i) * .07s + 2.5s); }
+  .smx.hi { color:#4b2e96; }
+  @keyframes smpop { from { opacity:0; transform:scale(0); } }
+  .smlab { font-family:ui-monospace, Menlo, monospace; font-size:1.7vw; font-weight:700; margin-top:.7vw; animation:gpop .3s ease-out both; animation-delay:2.1s; }
+  /* Tiling: the read cells of each 4-row band move into their program's slot at the same time */
+  .tgw2 { display:flex; flex-direction:column; align-items:center; }
+  .grid.tg2 { gap:.08vw; width:auto; }
+  .grid.tg2.tgsrc { grid-template-columns:repeat(19, .92vw); }
+  .grid.tg2 { grid-template-columns:repeat(9, .92vw); }
+  .grid.tg2 i { width:.92vw; border-width:1px; border-radius:1px; }
+  .tgsrc i:not([class=""]) { animation:tgfade .8s ease-in-out both; animation-delay:.7s; }
+  @keyframes tgfade { to { opacity:.3; } }
+  .tgslots { display:flex; gap:2vw; margin-top:2.2vw; }
+  .tgslot { padding:.6vw; border:2px solid #3a3f4a; border-radius:.6vw; display:flex; flex-direction:column; align-items:center; }
+  .tgslot .grid.tg2 i[class=""] { border-color:transparent; background:transparent; }
+  .tgslot .grid.tg2 i:not([class=""]) { position:relative; z-index:1; animation:tgmove .8s ease-in-out both; animation-delay:.7s; }
+  @keyframes tgmove { from { transform:translate(calc(var(--dc) * 1vw + (1.5 - var(--k)) * (12.12vw + 4px)), calc(var(--dr) * 1vw - 18.72vw - 2px)); } }
+  .tglab2 { font-family:ui-monospace, Menlo, monospace; font-size:1.25vw; font-weight:700; margin-top:.5vw; }
+  /* Online softmax: batches fly into the running values and vanish; the values update each time */
+  .os { display:flex; flex-direction:column; align-items:center; }
+  .osbatches { display:flex; gap:2.2vw; margin-bottom:3.5vw; }
+  .osb { display:flex; flex-direction:column; align-items:center; font-family:ui-monospace, Menlo, monospace; font-size:1.2vw; color:#3a3f4a; }
+  .osb div { display:flex; gap:.4vw; margin-top:.4vw; }
+  .osl { animation:osoff .25s calc(var(--t) + .25s) forwards; }
+  .osk { width:3.2vw; height:3.2vw; border-radius:.3vw; display:flex; align-items:center; justify-content:center; font:800 1.6vw Inter, sans-serif; font-style:normal; color:#3a3f4a;
+         animation:osfly .5s ease-in both; animation-delay:var(--t); }
+  @keyframes osfly { to { transform:translate(var(--x), 7vw) scale(.35); opacity:0; } }
+  .osbox { display:flex; gap:2.5vw; padding:1vw 2vw; border:3px solid #3a3f4a; border-radius:.8vw; }
+  .osf { display:flex; flex-direction:column; align-items:center; }
+  .osf > span { font-size:1.15vw; font-weight:600; color:var(--muted); margin-bottom:.35vw; white-space:nowrap; }
+  .osv { display:grid; justify-items:center; align-items:center; min-height:2.6vw; font-size:1.9vw; font-weight:800; font-variant-numeric:tabular-nums; }
+  .osv > b { grid-area:1 / 1; font-weight:800; white-space:nowrap; }
+  .osv .off { color:#c9ced6; animation:osoff .15s var(--to) forwards; }
+  .osv .mid { animation:oson .2s var(--on) both, osoff .15s var(--to) forwards; }
+  .osv .last { animation:oson .2s var(--on) both; }
+  @keyframes oson { from { opacity:0; } }
+  @keyframes osoff { to { opacity:0; } }
+  .osv.wide { width:32vw; display:block; }
+  .osbar { display:flex; height:2.6vw; width:100%; }
+  .osbar i { flex:none; display:grid; align-items:center; justify-items:center; font:700 1.05vw Inter, sans-serif; font-style:normal; color:#3a3f4a; overflow:hidden; box-shadow:inset -2px 0 #fff; }
+  .osbar i b { grid-area:1 / 1; font-weight:700; }
+  .osout { margin-top:1.1vw; font-size:1.5vw; font-weight:700; color:var(--accent); animation:gpop .35s ease-out both; animation-delay:6.3s; }
+  /* In place: tokens hold position numbers only; K's own cells light up as they get read */
+  .gw .strip.gread i.p { animation:gring .4s ease-out 5; animation-delay:.55s; }
+  @keyframes gring { 0% { box-shadow:0 0 0 .25vw var(--accent); transform:scale(1.15); } 100% { box-shadow:0 0 0 0 var(--accent); transform:scale(1); } }
+  .gchip { display:flex; align-items:center; justify-content:center; width:2.6vw; height:1.7vw; border:1.5px dashed #9a83c8; border-radius:2px;
+           font:700 1.05vw ui-monospace, Menlo, monospace; color:#4b2e96; }
+  .gchips { display:flex; gap:3px; }
+  .gpos { animation:gpop .25s ease-out both; animation-delay:calc(var(--n) * .4s + .4s); }
+  /* Exact tail: settings change, then the nearby window stretches left over the whole document */
+  .xtrow { display:flex; flex-direction:column; align-items:center; margin-top:3.4vw; }
+  .strip.smsrc.xt { margin-bottom:.7vw; }
+  .xtset { font-size:1.4vw; color:var(--muted); } .xtset b { color:var(--fg); font-weight:800; }
+  /* Recompile: the same four prompts, before and after lengths became run-time values */
+  .rcw { display:flex; flex-direction:column; align-items:center; gap:1vw; }
+  .rcbox { display:flex; flex-direction:column; align-items:center; gap:.4vw; margin-top:.3vw; }
+  .rctitle { font-size:1.25vw; font-weight:700; color:#3a3f4a; }
+  .rcbox .osbox { padding:.5vw 2vw; }
+  .rcbox .osf > span { font-family:ui-monospace, Menlo, monospace; }
+  .rcbox .osv { min-width:8vw; font-size:1.6vw; min-height:2vw; }
+  .rcrow { display:flex; align-items:center; gap:1.2vw; }
+  .rclab { width:7vw; text-align:right; font-size:1.7vw; font-weight:800; }
+  .rccard { width:13vw; border:2px solid #d8dde3; border-radius:.7vw; padding:.45vw 0; display:flex; flex-direction:column; align-items:center; gap:.3vw;
+            animation:gpop .3s ease-out both; animation-delay:calc(var(--n) * 1.1s + .3s); }
+  .rclen { font-family:ui-monospace, Menlo, monospace; font-size:1.25vw; color:#3a3f4a; }
+  .rcst { font-size:1.35vw; font-weight:800; padding:.2em .7em; border-radius:.4em; }
+  .rcst.c { background:#f7c9c9; color:#a32c2c; } .rcst.u { background:var(--g); color:#1f5c1a; }
+  .gval { font-size:1.25vw; font-weight:800; animation:gpop .25s ease-out both; animation-delay:calc(var(--n) * .3s + .5s); }
+  .kgw { position:relative; }
+  .kax { font-family: ui-monospace, Menlo, monospace; font-size:1.2vw; color:#3a3f4a; white-space:nowrap; display:flex; align-items:center; }
+  .kax svg { display:block; overflow:visible; fill:none; stroke:#8a93a3; stroke-width:2; }
+  .kax svg path { vector-effect:non-scaling-stroke; }
+  .kax.top { flex-direction:column; margin-bottom:.4vw; }
+  .kax.top svg { width:100%; height:.9vw; margin-top:.25vw; }
+  .kax.left { position:absolute; right:100%; top:0; bottom:0; margin-right:.5vw; }
+  .kax.left svg { width:.9vw; height:100%; margin-left:.5vw; }
+
+  /* Window strips */
+  .strip { display:flex; gap:3px; }
+  .strip i { width:2.4vw; aspect-ratio:1; border:1.5px solid #c9ced6; border-radius:2px; background:#fff; }
+  .strip i.y { background:var(--y); border-color:#efc95a; } .strip i.p { background:var(--p); border-color:#9a83c8; }
+  .strip i.r { background:var(--r); border-color:#c94a4a; } .strip i.g { background:var(--g); border-color:#86c07f; }
+  .strip i.b { background:var(--b); border-color:#7fa6ee; } .strip i.q { background:#3a3f4a; border-color:#3a3f4a; }
+  .strip i.cur { outline:3px solid var(--r); outline-offset:1px; }
+  .wrow { display:flex; flex-direction:column; align-items:center; margin:.9em 0; transition:opacity .2s; }
+  .wrow.off { opacity:.3; }
+  .wrow b { font-family: ui-monospace, Menlo, monospace; font-weight:500; font-size:1.3vw; margin-top:.5em; }
+  .legend { display:flex; gap:2vw; margin-top:1.6em; }
+  .legend span { font-size:1.35vw; display:flex; align-items:center; gap:.5em; transition:opacity .2s; }
+  .legend span.off { opacity:.15; }
+  .legend i { width:1.4vw; height:1.4vw; border-radius:3px; display:inline-block; }
+
+  .strip i.e { border-color:#3a3f4a; border-width:2.5px; } .strip i.all { background:#e3e6ec; border-color:#cfd3da; }
+
+  /* Routing scan: how the end picks spots */
+  .rtrow { display:flex; gap:3px; align-items:flex-end; }
+  .rtcol { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:9.5vw; gap:5px; }
+  .rtcol .bar { width:1.1vw; border-radius:2px 2px 0 0; background:#c9ced6; transition:opacity .25s; }
+  .rtcol .bar.win { background:var(--p); }
+  .rtcol .bar.off2 { opacity:0; }
+  .rtcol .cell { width:2.4vw; height:2.4vw; border:1.5px solid #c9ced6; border-radius:2px; background:#fff; transition:background .25s; }
+  .rtcol .cell.e { border-color:#3a3f4a; border-width:2.5px; }
+  .rtcol .cell.p { background:var(--p); border-color:#9a83c8; }
+  .rtcol .cell.r { background:var(--r); border-color:#c94a4a; }
+  .rtcol .cell.cur { outline:3px solid var(--r); outline-offset:1px; }
+
+  /* PART 5: one visual beat per routing operation. Values are real; mini-grids are labeled schematics. */
+  .flowviz { width:88%; display:flex; flex-direction:column; align-items:center; gap:1vw; }
+  .flowtitle { font-size:1.15vw; font-weight:700; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; }
+  .docline { display:flex; align-items:center; gap:.22vw; width:100%; }
+  .docline i { flex:1; height:2.2vw; min-width:2px; background:#e6e9ef; border-radius:.18vw; }
+  .docline i.sink { background:var(--g); }
+  .docline i.needle { background:var(--p); }
+  .docline i.query { background:var(--r); }
+  .docline i.routed { background:var(--p); animation:routepop .45s ease-out both; animation-delay:calc(var(--n) * 12ms); }
+  .docline i.window { background:var(--b); }
+  .docline i.dim { opacity:.3; }
+  @keyframes routepop { from { opacity:.2; transform:translateY(-.6vw) scaleY(.45); } }
+  .doclabels { width:100%; display:flex; justify-content:space-between; font-size:1vw; color:var(--muted); }
+  .querylayout { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:3vw; width:83%; }
+  .querydoc { width:100%; }
+  .querydoc .docline i { height:1.65vw; }
+  .qend { width:25%; height:1.65vw; background:var(--r); border-radius:.2vw; margin-left:auto; animation:qglow 1.25s ease-in-out infinite alternate; }
+  @keyframes qglow { to { box-shadow:0 0 1.2vw #e0666680; } }
+  .flowarrow { font-size:3.4vw; color:var(--accent); animation:arrowin .6s ease-out both; }
+  @keyframes arrowin { from { opacity:0; transform:translateX(-1vw); } }
+  .q64grid { display:grid; grid-template-columns:repeat(8,1fr); gap:.27vw; width:min(20vw,32vh); }
+  .q64grid i { aspect-ratio:1; border-radius:.22vw; background:#f7c9c9; border:1px solid #eda9a9;
+    animation:q64pulse .55s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--n) * 9ms); }
+  @keyframes q64pulse { from { opacity:.08; transform:scale(.35); } 75% { transform:scale(1.12); } }
+  .qcount { font-size:2vw; font-weight:800; color:var(--r); margin-top:.45vw; }
+  .qsmall { font-size:1vw; color:var(--muted); margin-top:.15vw; }
+  .scoreviz { width:94%; display:grid; grid-template-columns:1fr auto 1.4fr; align-items:center; gap:1.3vw; }
+  .scorepanel { display:flex; flex-direction:column; align-items:center; gap:.6vw; }
+  .scorehead { font-size:1.05vw; font-weight:800; color:#414754; }
+  .scorehint { font-size:.86vw; color:var(--muted); text-align:center; line-height:1.25; }
+  .sheat { display:grid; grid-template-columns:repeat(16,1fr); grid-template-rows:repeat(64,1fr); width:13vw; height:29vh; gap:1px; }
+  .sheat i { border-radius:1px; background:#e9edf3; animation:heatrow .18s ease-out both; animation-delay:calc(var(--r) * 14ms); }
+  .sheat i.h1 { background:#d7caec; } .sheat i.h2 { background:#b9a6dc; } .sheat i.h3 { background:#8b6fbd; }
+  @keyframes heatrow { from { opacity:.08; transform:scaleX(.25); transform-origin:left; } }
+  .mini64 { display:grid; grid-template-columns:repeat(8,1fr); gap:2px; width:5.6vw; }
+  .mini64 i { aspect-ratio:1; background:var(--r); border-radius:2px; animation:q64pulse .4s ease-out both; animation-delay:calc(var(--n) * 7ms); }
+  .meanviz { display:flex; align-items:center; justify-content:center; gap:2vw; width:88%; }
+  .meanleft { display:flex; flex-direction:column; align-items:center; gap:.55vw; }
+  .meanarrow { font-size:2.4vw; color:var(--accent); animation:arrowin .5s ease-out both; }
+  .meanbars { display:flex; align-items:flex-end; gap:.45vw; height:20vh; padding:.6vw; border-bottom:2px solid #bfc5d0; }
+  .meanbars i { width:1.2vw; border-radius:.2vw .2vw 0 0; height:var(--h); background:#c9ced6; transform-origin:bottom; animation:barup .55s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--n) * 40ms); }
+  .meanbars i.best { background:var(--p); }
+  @keyframes barup { from { transform:scaleY(.03); opacity:.2; } }
+  .meanlegend { display:flex; gap:1.4vw; font-size:.95vw; color:var(--muted); margin-top:.5vw; }
+  .routegrid512 { display:grid; grid-template-columns:repeat(32,1fr); gap:1.5px; width:18vw; }
+  .routegrid512 i { aspect-ratio:1; background:var(--p); border:1px solid #9a83c8; border-radius:1px;
+    animation:pickin .5s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--n) * 1.2ms); }
+  @keyframes pickin { from { opacity:.03; transform:scale(.25); } }
+  .routepanel { display:flex; align-items:center; gap:2.2vw; }
+  .routecount { font-size:3.1vw; line-height:1; font-weight:800; color:#6e50a7; }
+  .routecount small { display:block; font-size:.95vw; color:var(--muted); font-weight:600; margin-top:.5vw; }
+  .headrow { display:flex; gap:1.4vw; width:88%; justify-content:center; }
+  .headcard { flex:1; padding:.7vw; border:1px solid #e1e5eb; border-radius:.7vw; background:#fafbfc; }
+  .headlabel { font-size:1vw; font-weight:800; margin-bottom:.5vw; }
+  .headstrip { display:flex; gap:2px; }
+  .headstrip i { flex:1; height:2.4vw; background:#e8ebf0; border-radius:2px; }
+  .headstrip i.pick { background:var(--p); animation:routepop .5s ease-out both; animation-delay:calc(var(--n) * 35ms); }
+  .headsmall { font-size:.8vw; color:var(--muted); margin-top:.5vw; }
+  .budgetcards { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2vw; width:91%; align-items:stretch; }
+  .budgetcard { min-height:25vh; border:2px solid #e5e8ee; border-radius:.9vw; padding:1vw; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.65vw; background:#fff; }
+  .budgetcard.sink { border-color:#86c07f; } .budgetcard.local { border-color:#7fa6ee; } .budgetcard.route { border-color:#9a83c8; }
+  .budgetnum { font-size:2.5vw; font-weight:800; line-height:1; }
+  .budgetname { font-size:1vw; font-weight:700; color:var(--muted); }
+  .tile64 { display:grid; grid-template-columns:repeat(8,1fr); width:6vw; gap:2px; }
+  .tile64 i { aspect-ratio:1; background:var(--g); border-radius:1px; animation:q64pulse .4s ease-out both; animation-delay:calc(var(--n) * 5ms); }
+  .tile512 { display:grid; grid-template-columns:repeat(32,1fr); width:9vw; gap:1px; }
+  .tile512 i { aspect-ratio:1; background:var(--p); border-radius:1px; animation:pickin .45s ease-out both; animation-delay:calc(var(--n) * .5ms); }
+  .windowgroups { display:grid; grid-template-columns:repeat(32,1fr); gap:1px; width:13vw; }
+  .windowgroups i { aspect-ratio:1; background:var(--b); border-radius:1px; animation:winwave .8s ease-out both; animation-delay:calc(var(--n) * .7ms); }
+  @keyframes winwave { from { opacity:.12; transform:translateY(-.35vw); } }
+  .wincaption { font-size:.83vw; color:var(--muted); }
+  .fusion { width:92%; display:grid; grid-template-columns:1fr auto 1.3fr; align-items:center; gap:2vw; }
+  .fusionin { display:flex; flex-direction:column; gap:.7vw; }
+  .fusionrow { display:flex; align-items:center; gap:.8vw; font-size:1.15vw; font-weight:700; }
+  .fusionrow b { min-width:5.4vw; text-align:right; font-variant-numeric:tabular-nums; }
+  .fusionbar { height:1.35vw; width:var(--w); border-radius:.3vw; transform-origin:left; animation:fuse .65s cubic-bezier(.2,.8,.2,1) both; animation-delay:var(--delay); }
+  .fusionbar.g { background:var(--g); } .fusionbar.b { background:var(--b); } .fusionbar.p { background:var(--p); }
+  @keyframes fuse { from { transform:scaleX(.03); opacity:.3; } }
+  .fusionplus { font-size:2.4vw; color:#a1a8b4; }
+  .softbox { border:3px solid #3a3f4a; border-radius:1vw; padding:1.4vw 2.2vw; min-width:18vw; animation:softboxin .6s .7s ease-out both; }
+  @keyframes softboxin { from { opacity:.1; transform:scale(.8); border-color:#dfe3ea; } }
+  .softbox .softlabel { font-size:.95vw; color:var(--muted); font-weight:700; }
+  .softbox strong { display:block; font-size:2vw; margin-top:.35vw; }
+  .tail256viz { width:90%; display:flex; flex-direction:column; gap:1.1vw; align-items:center; }
+  .tailtimeline { display:flex; align-items:center; gap:2px; width:100%; }
+  .tailtimeline i { flex:1; height:1.8vw; border-radius:2px; background:#e7eaf0; }
+  .tailtimeline i.full { background:#f3c3c3; animation:tailfill .55s ease-out both; animation-delay:calc(var(--n) * 2ms); }
+  @keyframes tailfill { from { opacity:.05; transform:scaleY(.3); transform-origin:bottom; } }
+  .tailmatrix { display:grid; grid-template-columns:repeat(16,1fr); gap:2px; width:13vw; }
+  .tailmatrix i { aspect-ratio:1; border-radius:2px; background:var(--r); animation:q64pulse .48s ease-out both; animation-delay:calc(var(--n) * 1.4ms); }
+  .tailray { height:.8vw; width:68%; border-top:2px dashed #e06666; border-radius:50%; animation:rayin .65s ease-out both; }
+  @keyframes rayin { from { width:10%; opacity:.1; } }
+  .boundviz { display:flex; flex-direction:column; gap:1.1vw; width:88%; }
+  .boundrow { display:flex; align-items:center; gap:1.2vw; }
+  .boundrow label { width:12vw; text-align:right; font-size:1.1vw; font-weight:700; color:var(--muted); }
+  .boundbar { height:2vw; background:#edf0f4; position:relative; border-radius:.35vw; flex:1; overflow:hidden; }
+  .boundbar i { display:block; position:absolute; inset:0 auto 0 0; width:var(--w); background:var(--accent); border-radius:.35vw; transform-origin:left; animation:boundgrow .8s ease-out both; animation-delay:var(--delay); }
+  .boundbar i.sparse { background:#8c72bf; }
+  @keyframes boundgrow { from { transform:scaleX(.02); } }
+  .boundformula { margin-top:.35vw; font:700 1.38vw ui-monospace, Menlo, monospace; color:#3a3f4a; }
+  .boundnote { font-size:.92vw; color:var(--muted); margin-top:.15vw; }
+  /* Why the four support paths are combined, plus experiment-backed choices. */
+  .rolelogic { width:96%; display:flex; flex-direction:column; gap:.45vw; text-align:left; }
+  .rolelogic .rlhead { display:grid; grid-template-columns:15vw 1fr 26vw; gap:1.2vw; padding:0 .4vw .35vw;
+    color:var(--muted); font-size:.9vw; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .rlrow { display:grid; grid-template-columns:15vw 1fr 26vw; gap:1.2vw; align-items:center; min-height:4.5vw;
+    padding:.25vw .4vw; border-bottom:1px solid #e7e9ee; }
+  .rlname { display:flex; align-items:baseline; gap:.7vw; white-space:nowrap; }
+  .rlname b { font-size:1.75vw; font-weight:800; font-variant-numeric:tabular-nums; }
+  .rlname span { font-size:1.05vw; font-weight:700; }
+  .rlname.prefix b { color:#57964e; } .rlname.local b { color:#4779c7; }
+  .rlname.route b { color:#7657a7; } .rlname.tail b { color:#c75050; }
+  .rlstrip { display:flex; align-items:center; gap:.16vw; width:100%; }
+  .rlstrip i { flex:1; height:1.35vw; min-width:2px; border-radius:2px; background:#e8ebf0; }
+  .rlstrip i.prefix { background:var(--g); } .rlstrip i.local { background:var(--b); }
+  .rlstrip i.route { background:var(--p); } .rlstrip i.query { background:var(--r); }
+  .rlwhy { font-size:1.02vw; line-height:1.25; color:#454b55; }
+  .rltail { display:flex; align-items:center; gap:.8vw; }
+  .rltailgrid { display:grid; grid-template-columns:repeat(16,1fr); gap:1px; width:4.2vw; flex:none; }
+  .rltailgrid i { aspect-ratio:1; background:#f3c3c3; border-radius:1px; }
+  .rltailtext { font-size:.96vw; font-weight:700; color:#a83d3d; }
+  .rlfoot { text-align:center; color:var(--muted); font-size:.88vw; margin-top:.25vw; }
+
+  .methodhistory { width:92%; display:flex; flex-direction:column; gap:.55vw; text-align:left; }
+  .mh-kicker { font-size:.92vw; color:var(--muted); font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+  .mhrow { display:grid; grid-template-columns:21vw 1fr 5.5vw; gap:1vw; align-items:center; min-height:2.35vw; }
+  .mhname { font-size:1.03vw; font-weight:600; white-space:nowrap; }
+  .mhbar { height:1.05vw; position:relative; background:#eff1f5; border-radius:2px; overflow:hidden; }
+  .mhbar i { display:block; height:100%; background:var(--color); }
+  .mhscore { font-size:1.12vw; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; }
+  .mhlesson { border-top:2px solid #e6e8ed; padding-top:.45vw; margin-top:.15vw; font-size:1.05vw; line-height:1.3; font-weight:700; color:#454b55; }
+  .mhsource { color:var(--muted); font-size:.82vw; line-height:1.25; margin-top:.05vw; }
+
+  .ablationviz { width:95%; display:grid; grid-template-columns:1.25fr .85fr; gap:3vw; align-items:start; text-align:left; }
+  .abpanel { display:flex; flex-direction:column; gap:.52vw; }
+  .abtitle { font-size:1.25vw; font-weight:800; margin-bottom:.25vw; }
+  .abrow { display:grid; grid-template-columns:6vw 1fr 4.5vw; align-items:center; gap:.8vw; min-height:2.05vw; }
+  .abname { font-size:.98vw; color:#4d535d; font-variant-numeric:tabular-nums; }
+  .abbar { height:.95vw; background:#eff1f5; border-radius:2px; overflow:hidden; }
+  .abbar i { display:block; height:100%; background:var(--color); }
+  .abscore { font-size:1.06vw; text-align:right; font-weight:800; font-variant-numeric:tabular-nums; }
+  .abnote { grid-column:1 / -1; text-align:center; color:var(--muted); font-size:.86vw; line-height:1.25; margin-top:.2vw; }
+
+  .windowtrade { width:93%; display:flex; flex-direction:column; gap:.65vw; text-align:left; }
+  .wthead, .wtrow { display:grid; grid-template-columns:20vw 1fr 6vw 1fr 7vw; align-items:center; gap:.9vw; }
+  .wthead { color:var(--muted); font-size:.86vw; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding-bottom:.3vw; border-bottom:1px solid #dfe3ea; }
+  .wtrow { min-height:3.1vw; border-bottom:1px solid #eceef2; }
+  .wtname { font-size:1.03vw; font-weight:700; white-space:nowrap; }
+  .wttrack { height:1.05vw; background:#eff1f5; border-radius:2px; overflow:hidden; }
+  .wttrack i { display:block; height:100%; background:var(--color); }
+  .wtval { font-size:1.05vw; font-weight:800; font-variant-numeric:tabular-nums; }
+  .wtfoot { font-size:.86vw; line-height:1.25; color:var(--muted); text-align:center; margin-top:.15vw; }
+
+  /* Show how the 64 route queries fan out across heads and layers. */
+  .multiwork { width:96%; display:grid; grid-template-columns:12vw 1fr 19vw; gap:1vw; align-items:center; text-align:left; }
+  .mwsource, .mwside { min-height:16vw; border:1px solid #e2e6ed; border-radius:.8vw; background:#fbfcfe; padding:.85vw; }
+  .mwsource { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.55vw; text-align:center; }
+  .mwtag { color:var(--muted); font-size:.78vw; letter-spacing:.06em; font-weight:800; text-transform:uppercase; }
+  .mwqgrid { display:grid; grid-template-columns:repeat(8,1fr); gap:2px; width:6.3vw; }
+  .mwqgrid i { aspect-ratio:1; border-radius:2px; background:#e99b9b; }
+  .mwqcount { font-size:1.45vw; line-height:1; font-weight:800; color:#c75050; }
+  .mwqnote { max-width:10vw; font-size:.83vw; line-height:1.25; color:#555c66; }
+  .mwfan { text-align:center; color:#8d98aa; font-size:1.3vw; font-weight:800; animation:arrowin .5s .3s ease-out both; }
+  .mwcenter { display:flex; flex-direction:column; gap:.55vw; min-width:0; }
+  .mwalg { font-size:.88vw; font-weight:700; line-height:1.25; color:#414853; text-align:center; }
+  .mwtable { display:grid; grid-template-columns:4vw repeat(3,minmax(0,1fr)); gap:.3vw; align-items:center; }
+  .mwtablehead { text-align:center; color:#444b56; font-size:.88vw; font-weight:800; padding-bottom:.25vw; border-bottom:1px solid #dfe3ea; }
+  .mwtablehead small { display:block; margin-top:.12vw; color:var(--muted); font-size:.68vw; font-weight:600; }
+  .mwlayer { font-size:.76vw; color:var(--muted); text-align:right; font-weight:800; padding-right:.35vw; }
+  .mwcell { min-width:0; border:1px solid #eceef3; border-radius:.35vw; padding:.32vw .42vw; background:white; }
+  .mwstrip { display:grid; grid-template-columns:repeat(20,minmax(0,1fr)); gap:2px; width:100%; }
+  .mwstrip i { height:.75vw; border-radius:2px; background:#eceff4; }
+  .mwstrip i.pick { background:var(--head-color); }
+  .mwgap { grid-column:2 / -1; color:#9aa2af; text-align:center; font-size:1.2vw; line-height:.8; }
+  .mwroutefoot { text-align:center; font-size:.73vw; color:var(--muted); margin-top:.12vw; }
+  .mwside { display:flex; flex-direction:column; justify-content:center; gap:.48vw; }
+  .mwtitle { text-align:center; color:var(--muted); font-size:.76vw; font-weight:800; letter-spacing:.04em; }
+  .mwcomponents { display:flex; flex-direction:column; gap:.3vw; }
+  .mwcomponent { border-radius:.35vw; padding:.36vw .45vw; font-size:.86vw; font-weight:800; text-align:center; }
+  .mwcomponent.sink { background:#e6f2e4; color:#477d42; }
+  .mwcomponent.local { background:#e7eefb; color:#416cb0; }
+  .mwcomponent.route { background:#eee8f6; color:#72539f; }
+  .mwsoft { text-align:center; font-size:.84vw; font-weight:800; color:#404651; }
+  .mwcausal { text-align:center; color:var(--muted); font-size:.72vw; }
+  .mwoutputs { border-top:1px solid #e1e5ec; padding-top:.4vw; text-align:center; color:#414853; font-size:.78vw; line-height:1.25; font-weight:700; }
+  .mwexception { grid-column:1 / -1; width:92%; margin:.35vw auto 0; color:#a34a4a; text-align:center; font-size:.78vw; font-weight:700; }
+
+  .rankflow { width:96%; display:grid; grid-template-columns:11vw minmax(0,1fr) 14vw 15vw; gap:.8vw; align-items:stretch; text-align:center; }
+  .rfcard { min-width:0; min-height:24vw; padding:.72vw; border:1px solid #e1e5ec; border-radius:.75vw; background:#fbfcfe; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.62vw; }
+  .rflabel { text-align:center; color:var(--muted); font-size:.74vw; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+  .rfquerygrid { display:grid; grid-template-columns:repeat(8,1fr); gap:2px; width:5.2vw; }
+  .rfquerygrid i { aspect-ratio:1; border-radius:2px; background:#e99b9b; animation:rfqueryin .24s ease-out both; animation-delay:calc(var(--n) * 3ms); }
+  @keyframes rfqueryin { from { opacity:.12; transform:scale(.45); } }
+  .rfqcount { color:#c75050; font-size:1.5vw; font-weight:800; line-height:1; }
+  .rfsmall { color:#59616d; font-size:.74vw; line-height:1.25; }
+  .rfmatrixcard { gap:.38vw; }
+  .rfmatrixhead { display:flex; flex-direction:column; gap:.16vw; }
+  .rfmatrixhead b { color:#414853; font-size:.88vw; }
+  .rfmatrixhead span { color:var(--muted); font-size:.69vw; }
+  .rfkeylabels { width:100%; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:2px; color:#59616d; font-size:.61vw; font-weight:700; }
+  .rfmatrix { width:100%; height:27vh; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(64,minmax(2px,1fr)); gap:1.5px; }
+  .rfheat { min-height:2px; border-radius:1px; background:#edf0f4; animation:rfheatrow .16s ease-out both; animation-delay:calc(var(--r) * 5ms); }
+  .rfheat.h1 { background:#e6ddf1; } .rfheat.h2 { background:#c8b3e2; } .rfheat.h3 { background:#8b6fbd; }
+  @keyframes rfheatrow { from { opacity:.15; transform:scaleX(.3); transform-origin:left; } }
+  .rfmatrixfoot { color:var(--muted); font-size:.65vw; line-height:1.2; }
+  .rfavgcard { gap:.72vw; }
+  .rfavgtitle { color:#414853; font-size:.82vw; line-height:1.25; font-weight:800; }
+  .rfmeanbars { width:100%; height:12vh; display:flex; align-items:flex-end; justify-content:center; gap:.28vw; padding:.4vw .2vw 0; border-bottom:2px solid #bfc5d0; }
+  .rfmeanbar { flex:1; max-width:1.12vw; height:var(--h); border-radius:3px 3px 0 0; background:#b9a6dc; transform-origin:bottom; animation:rfbarup .42s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(.45s + var(--n) * 35ms); }
+  .rfmeanbar.best { background:#7657a7; }
+  @keyframes rfbarup { from { transform:scaleY(.04); opacity:.2; } }
+  .rfkeys { width:100%; display:flex; justify-content:space-around; color:var(--muted); font-size:.58vw; }
+  .rfranknote { color:#7657a7; font-size:.71vw; font-weight:800; line-height:1.2; }
+  .rftopgrid { display:grid; grid-template-columns:repeat(16,1fr); gap:2px; width:9.7vw; }
+  .rftopgrid i { aspect-ratio:1; border-radius:2px; background:#b59bd2; animation:rftopin .16s ease-out both; animation-delay:calc(.8s + var(--n) * .32ms); }
+  @keyframes rftopin { from { opacity:.08; transform:scale(.35); } }
+  .rfoutcount { color:#7657a7; font-size:2.1vw; line-height:1; font-weight:800; }
+  .rfoutnote { max-width:12vw; color:#4c525c; font-size:.75vw; line-height:1.25; }
+  .rffoot { grid-column:1 / -1; width:96%; margin:.1vw auto 0; text-align:center; color:var(--muted); font-size:.74vw; line-height:1.25; }
+  @media (prefers-reduced-motion: reduce) {
+    .q64grid i, .mini64 i, .meanbars i, .routegrid512 i, .headstrip i, .tile64 i, .tile512 i,
+    .rfquerygrid i, .rfheat, .rfmeanbar, .rftopgrid i,
+    .windowgroups i, .fusionbar, .softbox, .tailtimeline i, .tailmatrix i, .tailray, .boundbar i,
+    .docline i, .sheat i, .rltailgrid i, .mhbar i, .abbar i, .wttrack i, .mwfan { animation-duration:.01ms !important; animation-delay:0ms !important; }
+  }
+
+  /* Fixed window vs document length */
+  .scwrap { display:flex; flex-direction:column; gap:1.5vw; width:96%; }
+  .scrow { display:flex; align-items:center; gap:1.2vw; transition:opacity .25s; }
+  .scrow.off { opacity:.12; }
+  .sclab { width:7.5vw; text-align:right; font-size:1.25vw; font-weight:600; color:var(--muted); }
+  .scbar { height:1.9vw; background:#eef0f3; border-radius:.45vw; position:relative; }
+  .scwin { position:absolute; right:0; top:0; bottom:0; width:1.28vw; background:var(--b); border-radius:0 .45vw .45vw 0;
+           font-style:normal; font-size:.85vw; font-weight:800; color:#fff; display:flex; align-items:center; justify-content:center; }
+  .scnote { font-family:ui-monospace, Menlo, monospace; font-size:1.15vw; color:var(--muted); margin-top:.6vw; }
+
+  /* Quadratic vs linear growth chart */
+  .expl svg { width:min(82vw, 1000px); }
+  .expl .cur { transition:opacity .25s; } .expl .cur.off { opacity:.15; }
+
+  /* Struggle wall */
+  .wall { display:grid; grid-template-columns:repeat(5, 1fr); gap:.7vw; width:100%; }
+  .wt { border:2px solid #e1e4ea; border-radius:.8vw; padding:.55em .5em; text-align:left; background:#fff; transition:opacity .25s, background .25s, border-color .25s; }
+  .wt b { display:block; font-size:.95vw; color:var(--muted); font-weight:700; }
+  .wt span { display:block; font-size:1.15vw; font-weight:600; line-height:1.25; margin-top:.15em; }
+  .wt.dim { opacity:.3; }
+  .wt.hi { background:#eef3ff; border-color:var(--accent); } .wt.hi b { color:var(--accent); }
+  .wt.last { background:var(--accent); border-color:var(--accent); color:#fff; } .wt.last b { color:#cfdcff; }
+
+  /* Stats */
+  .stats { display:flex; gap:3.5vw; justify-content:center; }
+  .stat { text-align:center; transition:opacity .25s; }
+  .stat.off { opacity:.12; }
+  .stat .sn { font-size:7vw; font-weight:800; color:var(--accent); line-height:1; letter-spacing:-.03em; }
+  .stat .sl { font-size:1.4vw; color:var(--muted); font-weight:600; margin-top:.4em; max-width:14vw; }
+
+  /* Scoreboard */
+  .board { border-collapse:collapse; font-size:1.55vw; }
+  .board th { font-size:1.1vw; color:var(--muted); font-weight:600; text-align:left; padding:.4em 1.2em; }
+  .board td { padding:.55em 1.2em; border-top:1px solid #eef0f3; text-align:left; font-weight:600; }
+  .board td.n { text-align:center; font-weight:800; }
+  .board .bad { color:var(--bad); } .board .good { color:var(--good); }
+  .board small { font-weight:500; color:var(--muted); font-size:.75em; }
+  .board tr.off { opacity:.12; }
+
+  /* Test examples */
+  .exbox .prompt { font-size:1.25vw; max-width:100%; }
+  .exbox.big .extag { font-size:1.6vw; } .exbox.big .exrule { font-size:1.25vw; margin-bottom:1.3em; }
+  .exbox.big .prompt { font-size:1.85vw; padding:1.3em 1.5em; }
+  .exgrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.4vw 1.6vw; width:97%; }
+  .exgrid .extag { font-size:1vw; margin-bottom:.15em; }
+  .exgrid .exrule { font-size:.75vw; margin-bottom:.6em; }
+  .exgrid .prompt { font-size:.85vw; line-height:1.45; padding:.7em .9em; }
+  .extag { font-size:1.2vw; font-weight:700; color:var(--accent); margin-bottom:.25em; text-transform:uppercase; letter-spacing:.07em; }
+  .exrule { font-size:.95vw; color:var(--muted); font-family:ui-monospace,monospace; margin-bottom:1.1em; }
+  .ruletag { position:absolute; top:4%; left:4%; font-size:.95vw; color:var(--muted); font-family:ui-monospace,monospace; font-weight:600; }
+
+  /* Prompt boxes */
+  .prompt { font-family: ui-monospace, Menlo, monospace; font-size:1.35vw; line-height:1.6; text-align:left;
+            background:#f7f8fa; border:1px solid #d8dde3; border-radius:12px; padding:1em 1.3em; max-width:92%;
+            white-space:pre-wrap; }
+  .needle { background:#fff3b0; font-weight:700; } .q { background:#dbe7ff; font-weight:700; }
+  .dim { color:var(--muted); }
+
+  /* Timeline */
+  .timeline { display:flex; position:absolute; top:14%; left:8%; right:8%; }
+  .hastl { justify-content:flex-start !important; padding-top:30vh; }
+  .hastl .say { margin-bottom:.7em; font-size:2.8vw; }
+  .hastl .readlist div { font-size:1.45vw; padding:.32em 0; }
+  .hastl .readlist span { font-size:.95vw; }
+  .k-timeline > img { max-height:36vh; margin-top:20vh; border-radius:10px; }
+  .tl { flex:1; border-top:5px solid var(--accent); padding:.7em .6em 0 0; text-align:left; }
+  .tl b { display:block; font-size:1.35vw; } .tl span { font-size:1.15vw; color:var(--muted); line-height:1.35; display:block; }
+  .tl.off { border-top-color:#dfe3ea; } .tl.off b, .tl.off span { opacity:.3; }
+  .tl.on b { color:var(--accent); }
+  .tltag { position:absolute; top:6%; left:8%; font-size:1.05vw; font-weight:800; letter-spacing:.18em;
+           color:#fff; background:var(--accent); padding:.45em .9em; border-radius:999px; }
+
+  /* Reading list */
+  .readlist { column-count:2; column-gap:4vw; text-align:left; width:94%; }
+  .readlist div { break-inside:avoid; font-size:1.45vw; font-weight:600; padding:.4em 0; border-bottom:1px solid #eef0f3; }
+  .readlist span { display:block; font-size:1.05vw; font-weight:400; color:var(--muted); margin-top:.15em; }
+  .ctable { width:94%; border-collapse:collapse; font-size:1.3vw; text-align:left; }
+  .ctable th { font-size:1.05vw; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; padding:.5em .6em; border-bottom:2px solid #d5dbe8; }
+  .ctable td { padding:.55em .6em; border-bottom:1px solid #e8ecf3; vertical-align:top; line-height:1.35; }
+  .ctable td:first-child { font-weight:700; }
+  .ctable tr.ours td { background:#eef3fd; }
+
+  /* Matched real-benchmark results */
+  .k-results, .k-pilot, .k-benchguide { align-items:stretch; justify-content:center; text-align:left; padding:4.5% 5%; }
+  .bench-title { font-size:clamp(30px, 2.15vw, 42px); font-weight:800; letter-spacing:-.025em; margin:0; }
+  .bench-meta { font-size:clamp(14px, 1.02vw, 20px); color:var(--muted); margin:.45em 0 1em; }
+  .bench-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:clamp(14px, .91vw, 17.5px); text-align:left; }
+  .bench-table th { font-size:clamp(12px, .77vw, 15px); text-transform:uppercase; letter-spacing:.045em; color:var(--muted);
+                    font-weight:700; padding:.5em .4em; border-bottom:2px solid #d5dbe8; vertical-align:bottom; }
+  .bench-table td { padding:.56em .4em; border-bottom:1px solid #e8ecf3; vertical-align:middle;
+                    line-height:1.25; font-variant-numeric:tabular-nums; }
+  .bench-table td:first-child { font-weight:700; }
+  .bench-table td strong { display:block; font-size:1.08em; font-weight:800; }
+  .bench-table td small { display:block; color:var(--muted); font-size:.82em; margin-top:.2em; line-height:1.25; }
+  .bench-table .method-bb { background:#f2f6ff; border-left:2px solid #c9d8ff; border-right:2px solid #c9d8ff; }
+  .bench-table th.method-bb { color:var(--accent); background:#eaf0ff; border-top:3px solid var(--accent); border-bottom-color:#c9d8ff; }
+  .bench-table .metric { white-space:nowrap; text-align:center; font-weight:750; }
+  .bench-table .score { text-align:center; }
+  .bench-table .metric-state { border-radius:.35em; box-shadow:inset 0 0 0 1.5px currentColor; }
+  .bench-table .better { color:#176b37; background:#edf8ef; }
+  .bench-table .worse { color:#9a3f2b; background:#fff3ed; }
+  .bench-table .tie { color:#535d6b; background:#f3f5f7; }
+  .bench-table td:first-child .sample { display:block; color:var(--muted); font-size:.88em; font-weight:500; margin-top:.2em; }
+  .bench-foot { margin:.6em 0 0; color:var(--muted); font-size:clamp(12px, .76vw, 14px); line-height:1.25; }
+  /* Real-benchmark slide: flat leaderboard, with the method column outlined. */
+  .results-table { border-collapse:separate; border-spacing:0; font-size:clamp(14px, .9vw, 18px); }
+  .results-table th { padding:.7em .45em; border-bottom:1px solid #c9c9c3; color:#252525; letter-spacing:.025em; }
+  .results-table td { padding:.88em .45em; border-bottom:1px solid #d8d8d2; line-height:1.15; }
+  .results-table th:not(:first-child), .results-table td:not(:first-child) { text-align:center; }
+  .results-table td:first-child { width:22%; }
+  .results-table td:first-child strong { font-size:1.02em; }
+  .results-table td:first-child .sample { font-size:.84em; margin-top:.25em; }
+  .results-table .method-bb { background:transparent; border-left:2px solid var(--accent); border-right:2px solid var(--accent); }
+  .results-table th.method-bb { color:#242424; background:transparent; border-top:2px solid var(--accent); border-bottom:1px solid #c9c9c3; border-top-left-radius:9px; border-top-right-radius:9px; }
+  .results-table tbody tr:last-child td { border-bottom:1px solid #d8d8d2; }
+  .results-table tbody tr:last-child td.method-bb { border-bottom:2px solid var(--accent); }
+  .results-table tbody tr:last-child td.method-bb { border-bottom-left-radius:9px; border-bottom-right-radius:9px; }
+  .results-table .metric { font-weight:650; }
+  .results-table .metric-state { border-radius:0; box-shadow:none; }
+  .results-table .better { color:#16804b; background:transparent; }
+  .results-table .worse { color:#a84832; background:transparent; }
+  .results-table .tie { color:#444b53; background:transparent; }
+  .results-table .score strong { font-size:1.05em; }
+  .results-foot { margin:.75em 0 0; color:#5c6167; font-size:clamp(13px, .82vw, 16px); line-height:1.25; }
+.oneM-table { border-collapse:separate; border-spacing:0; font-size:clamp(14px, .9vw, 18px); }
+.oneM-table th { text-align:left; padding:.7em .45em; border-bottom:1px solid #c9c9c3; color:#252525; letter-spacing:.025em; }
+.oneM-table td { padding:.88em .45em; border-bottom:1px solid #d8d8d2; vertical-align:middle; line-height:1.15; }
+.oneM-table td:first-child strong { font-size:1.04em; }
+.oneM-table .oneM-value { font-weight:750; font-variant-numeric:tabular-nums; }
+.oneM-table .method-quality { border-left:2px solid var(--accent); border-right:2px solid var(--accent); background:transparent; }
+.oneM-table th.method-quality { border-top:2px solid var(--accent); border-bottom:1px solid #c9c9c3; border-top-left-radius:9px; border-top-right-radius:9px; }
+.oneM-table tbody tr:last-child td { border-bottom:1px solid #d8d8d2; }
+.oneM-table tbody tr:last-child td.method-quality { border-bottom:2px solid var(--accent); border-bottom-left-radius:9px; border-bottom-right-radius:9px; }
+  .oneM-table .oneM-win { color:#16804b; }
+  .oneM-table .oneM-loss { color:#a84832; }
+.oneM-table .oneM-note { color:#48515e; }
+.oneM-foot { margin:.65em 0 0; color:#5c6167; font-size:clamp(12px, .77vw, 15px); line-height:1.28; }
+  .bench-guide { width:100%; border-collapse:collapse; table-layout:fixed; font-size:clamp(15px, 1.02vw, 20px); text-align:left; }
+  .bench-guide th { padding:.6em .65em; text-transform:uppercase; letter-spacing:.05em; font-size:.76em; color:var(--muted);
+                    border-bottom:2px solid #d5dbe8; vertical-align:bottom; }
+  .bench-guide td { padding:.72em .65em; border-bottom:1px solid #e8ecf3; line-height:1.35; vertical-align:middle; }
+  .bench-guide td:first-child { font-weight:800; color:var(--fg); }
+  /* Tail "reads everything" animation */
+  .tailwrap { width:88%; }
+  .tailwrap svg { width:100%; height:auto; display:block; overflow:visible; }
+  .tailwrap .arc { fill:none; stroke:var(--b); stroke-width:5; stroke-linecap:round; opacity:.55;
+                   animation:arcin .7s ease both; }
+  .tailwrap .cellr { fill:#eef0f3; stroke:#dfe3ea; }
+  .tailwrap .cellr.cur { fill:var(--r); stroke:#b0413e; stroke-width:3; }
+  @keyframes arcin { from { opacity:0; } to { opacity:.55; } }
+  .cmp2 { display:flex; gap:6vw; justify-content:center; align-items:flex-start; }
+  .cmpp { display:flex; flex-direction:column; align-items:center; }
+  .cmph { font-size:1.7vw; font-weight:800; margin-bottom:.5em; }
+  .cmpcv { height:38vh; aspect-ratio:1; display:block; }
+  .cvw { position:relative; }
+  .tailnote { position:absolute; left:100%; bottom:-.4vh; display:flex; align-items:center; gap:.4vw;
+              white-space:nowrap; font-size:1.1vw; color:var(--muted); text-align:left; line-height:1.25; }
+  .tailnote b { color:var(--r); }
+  .tailnote .br { font-size:3.4vh; color:var(--r); font-weight:300; }
+  .cnt { font-size:1.35vw; color:var(--muted); margin-top:.6em; font-variant-numeric:tabular-nums; }
+  .cnt b { color:var(--ink, #111); font-size:1.25em; }
+  .paircv { width:86%; height:auto; display:block; }
+  .cmpwrap { width:88%; }
+  .cmpwrap svg { width:100%; height:auto; display:block; overflow:visible; }
+  .cmpwrap .arc { fill:none; stroke-width:3.4; stroke-linecap:round; opacity:.5;
+                  animation:arcin .55s ease both; }
+  .cmpwrap .cellr { fill:#eef0f3; stroke:#dfe3ea; }
+  .cmpwrap .cellr.cur { fill:var(--r); stroke:#b0413e; stroke-width:3; }
+  .cmpwrap .lab { font-size:21px; font-weight:700; fill:#3a3f4a; }
+  .cmpwrap .slab { font-size:15px; fill:#8a93a3; }
+  .readlist.todo { column-count:1; width:78%; }
+  .readlist.todo div { font-size:2.2vw; padding:.55em 0; } .readlist.todo span { font-size:1.45vw; }
+
+  /* People / partners */
+  .ptitle { font-size:3.4vw; font-weight:800; color:var(--accent); margin:0 0 1em; letter-spacing:-.015em; }
+  .pgrid { display:flex; gap:3vw; align-items:stretch; justify-content:center; width:100%; }
+  .pgrid .p { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; }
+  .pgrid .pimg { height:17vh; display:flex; align-items:center; justify-content:center; }
+  .pgrid .plogo { max-height:17vh; max-width:100%; }
+  .slide img.face, .face { width:14vh; height:14vh; border-radius:0; object-fit:cover; object-position:center 30%; max-height:none !important; max-width:14vh; }
+  .initial { width:14vh; height:14vh; border-radius:0; background:#e8edfb; color:var(--accent);
+             font-size:8vh; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .pgrid .pname { font-size:1.7vw; font-weight:800; margin:.7em 0 0; }
+  .pgrid .prole { font-size:1.2vw; font-weight:700; color:var(--accent); margin:.25em 0 0; text-transform:uppercase; letter-spacing:.06em; }
+  .pgrid .ptag { margin-top:.9em; display:flex; flex-direction:column; align-items:center; color:var(--muted); font-size:1.1vw; font-weight:600; }
+  .pgrid .ptag .curl { font-size:2.4vw; line-height:.5; display:inline-block; transform:rotate(90deg); color:var(--accent); }
+  .pgrid .pcap { font-size:1.2vw; color:var(--muted); margin:.4em 0 0; line-height:1.35; }
+  .pgrid ul { list-style:none; padding:0; margin:.6em 0 0; }
+  .pgrid li { font-size:1.15vw; color:var(--muted); line-height:1.4; margin:.3em 0; }
+
+  /* Bento: everything in one view */
+  .bento { position:absolute; inset:5% 3.5%; display:grid; grid-template-columns:repeat(5, 1fr);
+           grid-template-rows:repeat(3, 1fr); gap:1vw; }
+  .tile { background:#f5f5f7; border-radius:1.4vw; padding:1vw; display:flex; flex-direction:column;
+          justify-content:center; align-items:center; text-align:center; overflow:hidden; }
+  .tile .tn { font-size:3.4vw; font-weight:800; letter-spacing:-.03em; line-height:1; }
+  .tile .tt { font-size:1.1vw; font-weight:600; margin-top:.55em; line-height:1.3; }
+  .tile .ts { font-size:.95vw; color:var(--muted); margin-top:.3em; }
+  .tile.blue { background:var(--accent); color:#fff; } .tile.blue .ts { color:#d6e0ff; }
+  .tile.dark { background:#111418; color:#fff; } .tile.dark .ts { color:#9aa3b2; }
+  .tile.center { grid-column:2 / 5; grid-row:1 / 3; background:#fff; border:1px solid #e6e8ec; }
+  .tile.center img { max-height:22vh; }
+  .tile.center .cn { font-size:4.6vw; font-weight:800; letter-spacing:-.02em; margin-top:.2em; }
+  .tile.center .cs { font-size:1.6vw; color:var(--muted); margin-top:.2em; }
+  .tile.chart { grid-column:2 / 4; padding:.6vw; background:#fff; border:1px solid #e6e8ec; }
+  .tile.chart img { max-height:100%; max-width:100%; }
+  .kernelchecks { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:2.5vw;
+                  width:90%; align-items:stretch; }
+  .kernelcheck { display:flex; flex-direction:column; align-items:center; justify-content:center;
+                 gap:1.2vw; padding:2vw 1.5vw; min-height:18vw; background:#f5f7fb;
+                 border:2px solid #dfe4ec; border-radius:1vw; text-align:center; }
+  .kctitle { font-size:2vw; font-weight:800; color:var(--accent); }
+  .kcdesc { font-size:1.3vw; color:var(--muted); line-height:1.4; }
+  .kcarrow { font-size:2.5vw; color:var(--accent); line-height:1; }
+  .kccompare { display:flex; align-items:center; justify-content:center; gap:.8vw; width:100%; }
+  .kccompare span { font-size:1.15vw; font-weight:700; white-space:nowrap; padding:.8vw 1vw;
+                    background:#fff; border:2px solid #dfe4ec; border-radius:.5vw; }
+  .kccompare b { font-size:2vw; font-weight:800; color:var(--accent); }
+  .kcfooter { font-size:1.1vw; color:var(--muted); line-height:1.4; }
+
+  /* Triton introduction: connect the sparse-attention rule to GPU execution. */
+  .tritonintro { width:88%; display:grid; grid-template-columns:1fr auto 1.15fr auto 1fr;
+                 align-items:center; gap:1.5vw; }
+  .tritonstage { min-height:18vw; display:flex; flex-direction:column; align-items:center;
+                 justify-content:center; gap:1vw; text-align:center; }
+  .tritonstage h3 { margin:0; font-size:1.8vw; font-weight:800; }
+  .tritonstage p { margin:0; color:var(--muted); font-size:1.25vw; line-height:1.3; }
+  .tritonmatrix { display:grid; grid-template-columns:repeat(8,1fr); gap:.22vw; width:11vw; }
+  .tritonmatrix i { aspect-ratio:1; border:1px solid #d8dde3; border-radius:2px; background:#fff; }
+  .tritonmatrix i:nth-child(8n+1), .tritonmatrix i:nth-child(8n+2) { background:var(--g); border-color:#86c07f; }
+  .tritonmatrix i:nth-child(8n+4), .tritonmatrix i:nth-child(8n+7) { background:var(--p); border-color:#9a83c8; }
+  .tritonstage.compiler { border-left:2px solid #e3e6ec; border-right:2px solid #e3e6ec; }
+  .tritonword { color:var(--accent); font-size:3.8vw; line-height:1; font-weight:800; letter-spacing:-.04em; }
+  .tritoncode { font-family:ui-monospace, Menlo, monospace; font-size:1.15vw; color:#414957;
+                background:#f5f7fb; border-radius:.35vw; padding:.6vw .8vw; }
+  .tritongrid { display:grid; grid-template-columns:repeat(3,1fr); gap:.45vw; width:12vw; }
+  .tritongrid i { height:3.2vw; display:flex; align-items:center; justify-content:center;
+                  border:1.5px solid #9bb5ef; border-radius:.35vw; color:#294da7; background:#eaf0ff;
+                  font:700 .8vw ui-monospace,Menlo,monospace; animation:tritonpulse 2.7s ease-in-out infinite; }
+  .tritongrid i:nth-child(3n+2) { animation-delay:.25s; }
+  .tritongrid i:nth-child(3n) { animation-delay:.5s; }
+  .tritonarrow { color:#9aa3b2; font-size:2.7vw; font-weight:500; }
+  @keyframes tritonpulse { 0%,12%,100% { transform:translateY(0); background:#eaf0ff; }
+                           5% { transform:translateY(-.35vw); background:#d5e2ff; } }
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<div class="timer" id="timer"></div>
+<div class="pvw" id="pvw"><div class="in" id="pvwin"></div></div>
+<div class="footer"><span id="num"></span></div>
+<script>
+// Each entry is one slide.
+//   kind: hero | section | num | photo | img | timeline | readlist | team | partners | bento | results | pilot | (default: one sentence)
+//   vis:  a visual that stays fixed in the middle while `say` changes at the bottom (see VIS below)
+//   say = the one sentence on screen; sub = optional small line under it.
+const F = "../../experiments/prefill/figures/", A = "assets/";
+const S = [
+  {kind: "hero", corner: true},
+  {kind: "hero", say: "An LLM that can scale efficiently to longer context windows.", corner: true},
+  {img: A + "utmist_logo.png", kind: "img", say: "A UTMIST research project"},
+
+  {kind: "section", say: '<span class="secnum">PART 1 · Han</span>The problem'},
+  {vis: "tokens", step: 0, say: "AI language models read text as small pieces called tokens."},
+  {vis: "tokens", step: 1, say: "To understand each token, the model looks back at every token before it."},
+  {vis: "attn", say: "This looking-back step is called attention.", sub: "every token's query (Q) is compared with every earlier token's key (K)"},
+  {vis: "quad", say: "Watch what happens as the context window grows."},
+  {vis: "quad", say: "Double the context window, and attention does four times the work."},
+  {kind: "num", num: "8 billion", say: "comparisons for one 128,000-token document", sub: "per attention head, and the model has 1,024 of them"},
+  {vis: "expl", say: "That's why long documents are slow and expensive.", sub: "a sparse design should grow subquadratically instead"},
+
+  {kind: "section", say: '<span class="secnum">PART 2 · Derek</span>The idea'},
+  {say: "What if each token only looked at what matters?"},
+  {vis: "models", say: "That's the idea behind sparse attention.", sub: "only a few tokens matter for understanding any one token"},
+  {vis: "models", hl: true, say: "Many faster-attention designs exist. We started from Big Bird."},
+  {vis: "bb", step: 1, say: "Big Bird mixes three fixed patterns. First: a few global tokens everyone sees."},
+  {vis: "bb", step: 2, say: "Second: the nearby text."},
+  {vis: "bb", step: 3, say: "Third: a few random spots."},
+  {vis: "bb", step: 4, say: "Together: the same fixed shape, whatever the text says."},
+  {vis: "win", step: 1, say: "Big Bird's window takes everything nearby."},
+  {vis: "win", step: 2, say: "Bigger Bird chooses where to look, based on what it needs to answer."},
+
+  {kind: "section", say: '<span class="secnum">PART 3 · Jerry</span>Evaluation method'},
+
+  {vis: "prompt", say: ""},
+  {say: "We also time how long each model takes to read the document.", sub: "same GPU, same settings, one H100"},
+
+  {kind: "section", say: "<span class='secnum'>PART 4 · Thomas</span>What didn't work"},
+  {vis: "wall", step: 0, say: "We tried 19 different architectures."},
+  {vis: "wall", step: 1, say: "The first fifteen ran on small models, on small tests."},
+  {vis: "wall", step: 2, say: "Then we moved to a modern model and a much harder test."},
+  {vis: "stats", step: 1, say: "19 architectures."},
+  {vis: "stats", step: 2, say: "Our results folder holds about 1,700 saved runs.", sub: "each file is one benchmark run, timestamped"},
+  {vis: "stats", step: 3, say: "And over 400 code commits along the way."},
+  {say: "For months, every fully sparse version failed on long documents."},
+  {say: "They worked at 65,000 tokens.", sub: "about a 200-page book"},
+  {say: "They broke at 128,000 tokens.", sub: "about 400 pages: the most this model can read"},
+  {vis: "board", step: 1, say: "Every fully sparse version scored 0 or 1 out of 6 at 128,000 tokens."},
+
+  {kind: "section", say: '<span class="secnum">PART 5 · Thomas</span>Our fix'},
+  {vis: "docmap", say: "Start with a long prompt.", sub: "Text becomes a sequence of token positions."},
+  {vis: "query64", say: "Step 1 · Take the final 64 query positions.", sub: "One 8 × 8 group · used separately in each layer and attention head."},
+  {vis: "scoremap", say: "Step 2 · Each query scores keys in its causal past.", sub: "Q·K → softmax over prior keys · heatmap shows 16 sample keys, not the whole context."},
+  {vis: "mean64", say: "Step 3 · Average each key's score across the 64 queries.", sub: "This gives one salience score per earlier key, for this head and layer."},
+  {vis: "rankflow", say: "One head turns those 64 query rows into one ranked key list.", sub: "Average each key's softmax probability across the 64 rows, then keep the top 512 eligible positions."},
+  {vis: "top512", say: "Step 4 · Each attention head keeps up to 512 ranked tokens.", sub: "Each head has its own selected-position list in every layer."},
+  {vis: "heads", say: "Each attention head can focus on different positions.", sub: "Each head gets its own ranked list; the sketches are schematic."},
+  {vis: "multiroute", say: "The same 64 query positions create a route list for every head in every layer.", sub: "Each layer/head scores with its own Q/K vectors; heads run in parallel, then their outputs combine before the next layer."},
+  {vis: "budget", say: "Now assemble the support for an ordinary query row.", sub: "Three fixed components: 64 sink · 16,384 local · up to 512 routed keys."},
+  {vis: "sink64", say: "Sink · keep the first 64 positions available globally.", sub: "An 8 × 8 tile group · fixed at the start of the prompt."},
+  {vis: "window16k", say: "Local · keep up to 16,384 recent causal positions.", sub: "Each small tile groups 16 token positions · the window ends at the current query."},
+  {vis: "union3", say: "The kernel joins the three sets, then runs one softmax.", sub: "At long context, support is at most 16,960 keys per head · overlaps can make it smaller."},
+  {vis: "tail256", say: "Exact tail · the final 256 query rows read their full causal past.", sub: "A 16 × 16 group of query rows · earlier-layer K/V states still reflect sparse attention."},
+  {vis: "prefixroute", say: "The route uses the prompt's final 64 queries.", sub: "It can change when more tokens arrive, so this is not prefix-invariant streaming attention."},
+  {vis: "bound", say: "With fixed budgets, attention-score work is linear in context length.", sub: "At 131,072 tokens: dense ≈8.59B pairs · Bigger Bird ≤2.26B per head/layer; not an accuracy guarantee."},
+  // GPU kernel slides: skeleton only, content TODO. Code: bigger_bird/kernels/bigger_bird_flash.py (called from bigger_bird/attention/attention.py).
+  {kind: "section", say: '<span class="secnum">PART 6 · TBD</span>The GPU kernel'},
+  {vis: "kgrid", step: 0, say: "FlashAttention: Computes exact attention without writing the full matrix to memory.", sub: "for causal attention, each query attends to itself and earlier keys. FlashAttention avoids materializing the full attention matrix, but still has quadratic arithmetic complexity."},
+  {vis: "kgrid", step: 1, say: "Bigger Bird attends to nearby and selected distant keys.", sub: "Each query attends to the first 64 tokens, up to 16K recent tokens, and 512 routed positions. The final 256 queries instead use full causal attention."},
+  {vis: "tritonintro", say: "Triton turns our attention rule into a GPU kernel.", sub: "One launch runs many query tiles in parallel."},
+  {vis: "kgrid", step: 2, say: "Why not just apply a mask to dense attention?", sub: "A naive masked implementation still computes the full score matrix. Bigger Bird's kernel skips unselected key positions entirely, avoiding unnecessary computation and large intermediate tensors."},
+  {vis: "gather", say: "Gathering copies the keys each token reads,<br>so the same keys get stored again and again.", sub: "if every token gets its own copy, at 127K: 0.26 GB of K becomes ~530 GB"},
+  {vis: "inplace", say: "The kernel reads keys where they already are,<br>so nothing gets copied.", sub: "32 query heads also share 8 sets of K/V, again without copies"},
+  {vis: "softmax", say: "One kernel reads all three kinds of keys,<br>and compares them in a single softmax.", sub: "drawn small, scores are an example · in one softmax, high-scoring keys win over the rest"},                   // _attention: front loop, window loop, routed loop
+  {vis: "tiles", say: "Triton kernels divides attention into tiles that execute in parallel on the GPU.", sub: "one Triton program = 64 queries in one head · at 127K: about 63,500 programs"},           // grid = (cdiv(T, block_m), BH), BM = BN = 64
+  {vis: "online", say: "Online softmax: add each batch to a running total,<br>then throw its scores away.", sub: "only these three values are kept per token · scores are an example"},               // _step: running max / denom / acc, exp2
+  {vis: "tail2", say: "The last 256 tokens use the same kernel:<br>just stretch the window over the whole document.", sub: "same code, three settings changed · at 131K: 11.7 ms vs 100 ms for masked SDPA"},                              // attention.py: window=n, front=0 for the last r queries
+  {vis: "recompile", say: "New prompt lengths don't trigger a recompile:<br>the kernel takes the length at run time.", sub: "output stayed bit-identical, speed within ±5% · changing the budget still compiles"},                       // N, T, WINDOW, strides are runtime args (exp 20)
+  
+  {
+    vis: "kernelcheck",
+    say: "Our Triton kernel matches exact attention over the same keys.",
+    sub: "Full causal coverage vs dense SDPA; sparse coverage vs an independent masked reference. BF16 maximum-error tolerance: 0.02."
+  },
+  {
+    vis: "img",
+    img: F + "attn_bench.png",
+    say: "Sparse attention gets faster as context grows.",
+    sub: "H100 · BF16 · per-layer attention including routing and exact tail · 1.88× at 131K, 17.76× at 1M · synthetic Q/K/V"
+  },
+                                                     // e.g. figures/attn_bench.png
+
+  {kind: "section", say: '<span class="secnum">PART 7 · Jerry</span>Results'},
+  {kind: "num", num: "30 / 30", rule: "RULER · niah_single_1 · 30 docs @128K", say: "correct on 128,000-token documents"},
+  {kind: "num", num: "28 / 30", rule: "RULER · niah_single_1 · 30 docs @128K", say: "for the normal model", sub: "same documents; that 2-question gap is too small to count as a win"},
+  {kind: "num", num: "1.9×", rule: "prefill benchmark · one H100", say: "faster to read the document"},
+  {vis: "img", img: F + "scaling.png", say: "The longer the document, the bigger the speed gap.", rule: "benchmark · prefill, one H100", sub: "normal model: double the length → ~3× the time · Bigger Bird: double → ~2×"},
+  {vis: "img", img: F + "loglog.png", say: "That's linear growth, not quadratic.", rule: "benchmark · prefill, one H100", sub: "measured slope 1.01 for Bigger Bird vs 1.65 for the normal model"},
+  {vis: "img", img: F + "depth.png", say: "It works wherever the fact is hidden.", rule: "RULER · niah_single_1 · needle-depth sweep"},
+  {kind: "benchguide", say: "What each benchmark tests"},
+  {kind: "results", say: "Matched R1 benchmark results"},
+  {kind: "pilot", say: "~1M-token results · Nemotron 8B"},
+
+  {kind: "section", say: '<span class="secnum">PART 8 · Jerry</span>Harder tests'},
+  {vis: "exgrid", say: "So we run six kinds of test."},
+
+  {vis: "img", img: F + "tasks.png", say: "Up to 65,000 tokens, Bigger Bird matches or beats the normal model.", sub: "a possible reason: with most of the noise never read, the answer has less to compete with"},
+  {vis: "img", img: F + "tasks.png", say: "At 128,000 tokens, most of these stump both models.", sub: "12 prompts per test, so small differences aren't significant yet"},
+  {kind: "num", num: "Huge success!", say: ""},
+
+
+  {kind: "section", say: "<span class='secnum'>PART 9 · Thomas</span>Limits, and what's next"},
+  {vis: "img", img: F + "attn_bench.png", say: "At a million tokens, our attention is 18 times faster."},
+  {vis: "img", img: F + "attn_bench.png", say: "That's speed only. This model can't read that far yet."},
+  {vis: "ex", ex: 6, say: "On essay-like text at 128,000 tokens, it's behind: 11 of 24 vs 17. When it misses, it doesn't guess wrong; it keeps writing the essay.", sub: "context rot: it drifts instead of answering · but the baseline suffers too; its 7 misses look the same"},
+  {say: "Two more limits: it saves time, not memory, and these are test puzzles."},
+  {kind: "todo", say: "Conclusion: so what's next?"},
+
+  {kind: "section", say: '<span class="secnum">PART 10 · Derek</span>How we got here'},
+  {kind: "team", say: "The team"},
+  {kind: "timeline", say: "Ten months, from hiring to results."},
+  {kind: "timeline", tl: 0, say: "January to February: we hired the team.", sub: "first round of hiring"},
+  {kind: "timeline", tl: 1, img: A + "devcon_team.jpg", say: "February 7: our first public talk, at UTMIST DevCon."},
+  {kind: "timeline", tl: 2, say: "February to March: we read the research.", sub: "literature review sessions"},
+
+  {kind: "readlist", tl: 2, say: "Some of what shaped the project:"},
+  {kind: "timeline", tl: [3, 8], say: "Research period: seven months.", sub: "April to October"},
+  {kind: "partners", say: "Thank you to our compute partners"},
+
+  {kind: "bento"},
+  {kind: "num", num: "We're hiring!", say: "looking for developers for the next stage of the project"},
+  {kind: "hero", say: "Thank you", corner: true},
+
+  {kind: "section", say: "Appendix"},
+  {vis: "cmp", say: "Each row is one token. Dense reads the whole triangle; we read a few stripes.", sub: "at 128,000 tokens: ~8.6 billion vs ~2.3 billion comparisons per head"},
+  {say: "The normal model uses FlashAttention, the fast standard version."},
+  {say: "We run 30 different documents at 128,000 tokens."},
+  {say: "Six were used to tune our method. The other 24 were never touched."},
+  {say: "So we tried cheating: we forced the fact into view at every layer."},
+  {say: "It still failed. The model could see the fact but not use it."},
+  {vis: "img", img: F + "recall_layers.png", say: "To see why, we checked what each layer shows a token in the middle of the document.", sub: "for each of the 32 layers: how similar the token's view is to the normal model's"},
+  {vis: "img", img: F + "recall_layers.png", say: "Higher means closer to the normal model; 1.0 would be identical."},
+  {vis: "img", img: F + "recall_layers.png", say: "The earlier shortcuts (blue, orange) lose 10 to 25 percent of the view in most layers.", sub: "and every layer feeds the next, so small losses pile up across all 32"},
+  {vis: "img", img: F + "recall_layers.png", say: "Red is the best any shortcut could do: it cheats and picks the true best spots."},
+  {vis: "img", img: F + "recall_layers.png", say: "An early version of Bigger Bird (green) stays close to that ceiling in all 32 layers."},
+  {kind: "num", num: "1 in 4", say: "heads put the hidden number on their list", sub: "a random selector would find it in almost none"},
+  {say: "Does the question have to be at the end?", sub: "every test so far put it there"},
+  {kind: "num", num: "6 / 6", say: "with the question moved near the start", sub: "5 of 6 when it is the very first line · same 6 documents, still about 2× faster · a quick check, not a full test yet"},
+  {say: "It still works because the end reads the whole document, question included.", sub: "wherever the question sits, the tokens about to predict have seen it"},
+  {vis: "img", img: F + "ablations.png", say: "Two dials decided everything. Left: how many spots each head keeps."},
+  {vis: "img", img: F + "ablations.png", say: "Too few, and the fact gets skipped: 0 of 6 at 64 spots."},
+  {vis: "img", img: F + "ablations.png", say: "But more is not better. Thousands of spots dilute the signal.", sub: "best at a few hundred; only 3 of 6 with 4,000"},
+  {vis: "img", img: F + "ablations.png", say: "Right: how many positions about to predict read everything.", sub: "none → 2 of 6 · a little → 4 of 6 · 256 tokens → 6 of 6"},
+  {vis: "img", img: F + "ablations.png", say: "No retraining. Same model, same weights."},
+  {kind: "ctable", say: "Everything we tried, side by side:"},
+];
+
+// Restore the high-level fix overview immediately after the PART 5 divider.
+// The concrete, current routing steps follow it in the main sequence.
+const FIX_OVERVIEW = [
+  {say: "The solution: let the tokens near the prediction score which far-away spots matter.", sub: "we call this routing: attention picks where attention looks"},
+  {vis: "route", step: 1, say: "First, the last 64 tokens score every earlier spot.", sub: "one score per spot: the softmax attention prob the end gives it"},
+  {vis: "route", step: 2, say: "Each attention head keeps its top 512 spots.", sub: "32 heads in each of 32 layers, each with its own list"},
+  {vis: "route", step: 3, say: "Then every token reads from that list.", sub: "the quick look touches each spot once, so it stays cheap"},
+  {vis: "fix", step: 0, say: "Every token looks at three things, with one exception."},
+  {vis: "fix", step: 1, say: "One: the very beginning of the document."},
+  {vis: "fix", step: 2, say: "Two: the nearby text, in full detail."},
+  {vis: "fix", step: 3, say: "Three: the routed spots, the ones the scan chose."},
+  {vis: "tail", say: "The exception: the last 256 tokens, the ones about to predict, read everything.", sub: "full detail for their own view, no skipping"},
+  {say: "Why use the final positions? They summarize the completed prompt and directly precede prediction.", sub: "the final 64 select routes; the final 256 read the full causal past · broader scorers: 3 of 6 · no exact tail: 2 of 6 · this setup: 6 of 6 in the six-prompt screen"},
+  {vis: "pair", say: "Dense is pairwise: every token reads every earlier token. Bigger Bird reads a chosen few.", sub: "the counters add up every comparison made so far"},
+];
+const FIX_RATIONALE = [
+  {vis: "rolelogic", say: "Each path protects a different kind of context signal.", sub: "Start anchors · recent continuity · content-selected distant keys · full causal reads for the final 256 query rows."},
+  {vis: "methodhistory", say: "Earlier retrieval tests favored token-level content selection over fixed patterns.", sub: "These historical runs motivated the design; their settings were not a matched comparison with final v3."},
+  {vis: "ablationviz", say: "The tuning screen set two practical budgets: routed keys and exact-tail rows.", sub: "At ~127K, six prompts: 256 and 512 routed keys tied; 512 was carried forward, not proven better. Larger budgets were not reliably better."},
+  {vis: "windowtrade", say: "The 16K local window traded some prefill speed for the best 128K score in this confirmation.", sub: "Standard single-needle RULER · depth 0.5 · 30 prompts · a narrow result, not a guarantee on harder tasks."},
+];
+const fixSectionIndex = S.findIndex(s => s.kind === "section" && s.say.includes("PART 5") && s.say.endsWith("Our fix"));
+if (fixSectionIndex < 0) throw new Error("Could not locate the PART 5 'Our fix' divider");
+S.splice(fixSectionIndex + 1, 0, ...FIX_OVERVIEW, ...FIX_RATIONALE);
+
+const PROMPT = `The grass is green. The sky is blue. The sun is yellow. Here we go. …
+<span class="dim">( 60,000 tokens of filler )</span>
+… <span class="needle">The special magic golden-falcon is: 7606921.</span> …
+<span class="dim">( 60,000 more tokens of filler )</span>
+… <span class="q">What is the special magic golden-falcon?</span>`;
+const PROMPT2 = `… <span class="needle">The special magic violet-thistle is: 3201885.</span> …
+… <span class="needle">The special magic violet-thistle is: 7474932.</span> … <span class="dim">(two more)</span>
+<span class="q">What are all values for the special magic violet-thistle?</span>
+
+Bigger Bird:  3201885, 7474932, 1236801, 3579629
+Normal model: 3201885.`;
+
+const WALL = [
+  ["", "DeepSeek-style top-K"], ["", "Sliding window + linear"], ["", "Dynamic global tokens"], ["", "Permuted block-sparse"], ["", "Bigger Bird, first version"],
+  ["", "DeepSeek + blocks"], ["", "Sparsity that varies by layer"], ["", "Drop unimportant tokens"], ["", "Attention speculation"], ["", "Grouped queries + sparse"],
+  ["", "Native sparse attention"], ["", "S2-HHST"], ["", "Dynamic context window"], ["", "Token drop + top-K"], ["", "Bigger Bird on BigBird"],
+  ["", "NSA free-rider"], ["", "Coarse-to-fine"], ["", "Confidence-gated"], ["", "Bigger Bird, fast kernel"],
+];
+const STATS = [["19", "architectures"], ["~1,700", "saved runs"], ["400+", "code commits"]];
+const BOARD = [
+  ["Normal (dense) attention", "6/6", "6/6", "good"],
+  ["Previous Bigger Bird", "6/6", "0/6", "bad"],
+
+
+  ["4× bigger budget", "—", "2/6", "bad"],
+  ["Only 64 routed spots", "—", "0/6", "bad"],
+  ["Routed, but no full read at the end", "—", "2/6", "bad"],
+  ["<span class='dim'>&middot; &middot; &middot; (and 15 more variants)</span>", "", "<span class='dim'>&middot; &middot; &middot;</span>", ""],
+];
+const EX = [
+  ["One hidden fact", "niah_single_1", `<span class="dim">The grass is green. The sky is blue. …</span>
+<span class="dim">( 60,000 tokens of filler )</span>
+… <span class="needle">The special magic golden-falcon is: 7606921.</span> …
+<span class="dim">( 60,000 more tokens )</span>
+<span class="q">What is the special magic golden-falcon?</span>`],
+  ["Lookalike facts", "niah_multikey_1", `… <span class="needle">The special magic golden-falcon is: 7606921.</span> …
+… <span class="needle">The special magic violet-thistle is: 3201885.</span> …  <span class="dim">(two more)</span>
+<span class="q">What is the special magic golden-falcon?</span>
+
+Answer: 7606921`],
+  ["Many answers", "niah_multivalue", `… <span class="needle">The special magic violet-thistle is: 3201885.</span> …
+… <span class="needle">The special magic violet-thistle is: 7474932.</span> …  <span class="dim">(two more)</span>
+<span class="q">What are all values for the special magic violet-thistle?</span>
+
+Answer: all four numbers`],
+  ["Many questions", "niah_multiquery", `… <span class="needle">The special magic golden-falcon is: 7606921.</span> …
+… <span class="needle">The special magic violet-thistle is: 3201885.</span> …  <span class="dim">(two more)</span>
+<span class="q">What are the special magics for: golden-falcon, violet-thistle, amber-lantern, silver-reef?</span>
+
+Answer: all four numbers`],
+  ["Long random IDs", "niah_multikey_3", `… <span class="needle">The special magic 6f1c2a9e-41b7-4d0a-9c3e-b27a5d81e0f4 is: 3d84a1c0-7be2-49f1-a6d5-0c93e7b1f258.</span> …
+<span class="q">What is the special magic 6f1c2a9e-41b7-4d0a-9c3e-b27a5d81e0f4?</span>
+
+Answer: 3d84a1c0-7be2-49f1-a6d5-0c93e7b1f258`],
+  ["Real text", "niah_single_2", `<span class="dim">Cities are machines for serendipity. Density creates collisions between people who
+would never otherwise meet, and those collisions are the raw material of new companies.
+Writing is thinking. When you force yourself to explain an idea clearly, you often find
+that the idea was not as solid as it seemed.</span> … <span class="needle">The special magic golden-falcon is: 7606921.</span> …
+<span class="dim">… (tens of thousands of tokens of essays) …</span>
+<span class="q">What is the special magic golden-falcon?</span>`],
+  ["What a miss looks like", "niah_single_2 · document 3 · 128K", `<span class="dim">… (127,000 tokens of essays, with the fact hidden in the middle) …</span>
+<span class="q">What is the special magic …? The answer is:</span>
+
+Correct answer:  <span class="needle">7203641</span>
+Normal model:    <span class="needle">7203641.</span> The best way…
+Bigger Bird:     <span class="dim">The best way to get s… (keeps writing the essay)</span>`],
+];
+
+const TODO = [
+  ["Bigger models", "R1's context window is only 128K tokens, and quality rots near the end · find a bigger-context model to scale to"],
+  ["Training support", "write the backward pass, then fine-tune with the pattern on so the model adapts to it"],
+  ["More optimization", "fold the scoring scan and the end's full read into the kernel; today they run as separate steps"],
+  ["Real-world tests", "natural documents and real questions, not test puzzles"],
+];
+
+const CTABLE = [
+  ["Approach", "What each token reads", "Pros", "Cons", "@128K"],
+  ["Dense attention", "every previous token", "the full picture — best quality", "quadratic prefill", "28/30"],
+  ["Sink + local window", "the start + nearby text", "fast, simple", "loses distant content — the blur", "misses the fact"],
+  ["Last-query top-k", "…plus top keys for the last token", "sometimes catches the fact", "one query's view is too narrow — mid-document stays blurry", "low fidelity"],
+  ["Routed, no dense tail", "…plus shared routes, but nothing extra", "high fidelity mid-document", "the question itself loses its full read", "2 of 6"],
+  ["Bigger Bird (ours)", "start + 16K window + 512 routes per head, and the last 256 read everything", "30/30 · ~1.9× faster · subquadratic", "extra routing step · behind on essay text · no memory savings", "30/30"],
+  ["Oracle per-query top-k", "the true top keys for every token", "best achievable at the budget", "needs dense attention first — not deployable", "upper bound"],
+];
+
+const BENCH_GUIDE = [
+  ["LongCodeQA", "Questions about real repositories: behavior, issues, and APIs", "Exact A–D choice"],
+  ["Code.Debug", "Choose the function with a planted bug in a real Python repository", "Exact A–D choice"],
+  ["LongBench v2", "Long documents, conversations, code, and structured data", "Exact A–D choice"],
+  ["RULER · NIAH", "Find a fact planted at a controlled position in synthetic text", "Exact match"],
+];
+
+const MATCHED_RESULTS = [
+  ["LongCodeQA", "32K bucket · n=113 · 19.8K mean tokens", "67.3%", "76/113 · 0.79 s", "67.3%", "76/113 · 1.17 s", "+0.0 pp", "0.67×", "10.42 → 10.41", "21.2 → 20.9"],
+  ["LongCodeQA", "64K bucket · n=76 · 49.5K mean tokens", "63.2%", "48/76 · 2.55 s", "63.2%", "48/76 · 3.17 s", "+0.0 pp", "0.80×", "12.08 → 12.08", "26.7 → 25.7"],
+  ["LongCodeQA", "128K bucket · n=92 · 88.1K mean tokens", "52.2%", "48/92 · 6.07 s", "51.1%", "47/92 · 5.59 s", "−1.1 pp", "1.09×", "14.06 → 14.08", "33.4 → 32.3"],
+  ["InfiniteBench Code.Debug", "n=394 · 107.6K mean tokens", "27.7%", "109/394 · 8.75 s", "26.6%", "105/394 · 6.89 s", "−1.0 pp", "1.27×", "15.33 → 15.34", "37.0 → 35.7"],
+  ["LongBench v2", "n=503 · 84.9K mean tokens", "26.8%", "135/503 · 6.70 s", "26.0%", "131/503 · 5.31 s", "−0.8 pp", "1.26×", "13.76 → 13.77", "34.3 → 31.9"],
+];
+
+const ONE_M_EVIDENCE = [
+  ["LongCodeQA", "542K–878K · 9 of 50 · p=.625", "11.1%", "33.3%", "10.64×", "≈1.12×", "worse", "better"],
+  ["RULER NIAH", "971K–980K · n=18", "55.6%", "50.0%", "—¹", "—¹", "better", "worse"],
+  ["Exp 21 · 16K eviction", "~979K · 25 prompts · 4 facts each", "—", "62%", "—", "—", "tie", "tie"],
+  ["Exp 21 · 64K eviction", "~979K · 25 prompts · 4 facts each", "—", "85%", "—", "—", "tie", "tie"],
+  ["Exp 21 · 4-bit full cache", "~979K · 25 prompts · 4 facts each", "—", "91%", "—", "—", "tie", "tie"],
+];
+
+const TEAM = [
+  {img: "thomas.jpg", initial: "T", name: "Thomas Lee", role: "Project Manager",
+   pts: ["Started on the team as a developer"]},
+  {img: "derek.png", initial: "D", name: "Derek Chen", role: "Co-Lead", pos: "center 0%",
+   pts: ["3rd-year Engineering Physics", "Founder of Bigger Bird"]},
+  {img: "han.png", initial: "H", name: "Han Fang", role: "Co-Lead",
+   pts: ["3rd-year EngSci, ECE major", "Joined as co-lead"]},
+  {img: "jerry.png", initial: "J", name: "Jerry", role: "Developer", pos: "center 8%",
+   pts: ["Developer on the team", "Also lent us his A100 GPU until July"]},
+  {img: "ryan.jpg", initial: "R", name: "Ryan", role: "Developer", pos: "center 20%",
+   pts: ["Developer on the team"]},
+  {img: "albert.png", initial: "A", name: "Albert", role: "Developer", tag: "new hire",
+   pts: ["Developer on the team"]},
+  {img: "david.png", initial: "D", name: "David", role: "Developer", pos: "center 0%", tag: "new hire",
+   pts: ["Developer on the team"]},
+];
+
+const PARTNERS = [
+  {img: "utmist_logo.png", cap: "Support and community from day one."},
+  {img: "jerry.png", initial: "J", name: "Jerry", cap: "Lent us his A100 GPU until July."},
+  {img: "drac.png", cap: "National research computing, July to September."},
+  {img: "prof_guerzhoy.png", round: true, name: "Prof. Michael Guerzhoy", cap: "Our DRA advisor."},
+];
+
+const READLIST = [
+  ["BigBird", "the paper we build on · arxiv.org"],
+  ["Longformer", "arxiv.org"],
+  ["FlashAttention", "arxiv.org"],
+  ["Transformers, from first principles", "3Blue1Brown · YouTube"],
+  ["Attention and transformers", "StatQuest · YouTube"],
+  ["DeepSeek sparse attention, explained", "YouTube"],
+  ["Mamba", "arxiv.org"],
+  ["Longer context windows via positional interpolation", "arxiv.org"],
+  ["Lightning Attention 2", "alphaxiv.org"],
+  ["Permuted block-sparse attention", "arxiv.org"],
+  ["Attention-level speculation", "U of T Scholaris"],
+  ["How GPUs really spend their time", "horace.io"],
+  ["CSC401 NLP course notes", "U of T"],
+  ["and more …", ""],
+];
+
+const TIMELINE = [
+  ["Jan–Feb", "Hiring the team"], ["Feb 7", "DevCon talk"], ["Feb–Mar", "Reading the research"],
+  ["Apr", "First experiments on BERT-style models"], ["Until Jul", "Jerry's A100 GPU, with UTMIST"],
+  ["Jul", "Prof. Guerzhoy's support"], ["Jul–Sep", "Digital Research Alliance of Canada"],
+  ["Late Jul", "Switch to a chat-style model (R1-Llama-8B)"], ["Sep–Oct", "Modal GPUs, best results"]];
+
+const BENTO = [
+  {cls: "blue", n: "30/30", t: "correct at 128K tokens", s: "normal model: 28/30"},
+  {cls: "center"},
+  {n: "1.9×", t: "faster to read 128K tokens"},
+  {n: "1.01", t: "growth slope: linear", s: "normal model: 1.65"},
+  {cls: "dark", n: "17.8×", t: "faster attention at 1M tokens"},
+  {n: "32/32", t: "layers sparse"},
+  {cls: "chart", img: F + "scaling.png"},
+  {n: "11/12", t: "multi-key test at 65K", s: "normal model: 9/12"},
+  {cls: "blue", n: "0", t: "retraining", s: "same model, same weights"},
+];
+
+// ---- Stage visuals ----
+const face = (p, cls) => `<img class="${cls}" src="${A}${p.img}" alt="${p.name || ""}"` +
+  (p.pos ? ` style="object-position:${p.pos}"` : "") +
+  (p.initial ? ` onerror="this.outerHTML='<div class=&quot;initial&quot;>${p.initial}</div>'"` : "") + `>`;
+const cells = (n, f) => Array.from({length: n}, (_, j) => `<i class="${f(j)}"></i>`).join("");
+const RAND = new Set(["0,4", "1,7", "2,2", "3,5", "4,0", "4,6", "4,8", "5,3", "6,5", "7,1", "7,7", "8,4", "9,2", "9,6"]);
+const bbCell = (kind) => (j) => {
+  const r = Math.floor(j / 10), c = j % 10;
+  const g = r < 2 || c < 2, b = Math.abs(r - c) <= 1, o = RAND.has(r + "," + c);
+  if (kind === "g") return g ? "g" : "";
+  if (kind === "b") return b ? "b" : "";
+  if (kind === "o") return o ? "o" : "";
+  return g ? "g" : b ? "b" : o ? "o" : "";
+};
+const TOKS = ["The", "grass", "is", "green", ".", "The", "sky", "is", "blue", "."];
+const FIX_SPOTS = new Set([7, 12, 15]);
+
+
+const VIS = {
+  tritonintro: () => `<div class="tritonintro">
+    <div class="tritonstage"><div class="tritonmatrix">${Array.from({length:48},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div>
+      <h3>Attention rule</h3><p>which keys each query reads</p></div>
+    <div class="tritonarrow">→</div>
+    <div class="tritonstage compiler"><div class="tritonword">Triton</div><div class="tritoncode">@triton.jit</div>
+      <h3>GPU kernel</h3><p>custom attention code</p></div>
+    <div class="tritonarrow">→</div>
+    <div class="tritonstage"><div class="tritongrid">${Array.from({length:6},(_,j)=>`<i>tile ${j+1}</i>`).join("")}</div>
+      <h3>Parallel programs</h3><p>query tiles run across the GPU</p></div>
+    </div>`,
+  rolelogic: () => {
+    const rows = [
+      {count:"64", name:"PREFIX", cls:"prefix", kind:"prefix", why:"Keeps opening instructions and context reachable at a small fixed cost."},
+      {count:"16,384", name:"NEARBY", cls:"local", kind:"local", why:"Preserves contiguous recent detail and local order."},
+      {count:"≤512 / head", name:"ROUTED", cls:"route", kind:"route", why:"Adds content-ranked links to distant token positions."},
+      {count:"256", name:"EXACT TAIL", cls:"tail", kind:"tail", why:"Final query rows read their full causal past."},
+    ];
+    const strip = kind => `<div class="rlstrip">${Array.from({length:42},(_,j)=>{
+      const cls = kind === "prefix" ? (j < 4 ? "prefix" : "")
+        : kind === "local" ? (j >= 31 && j < 41 ? "local" : j === 41 ? "query" : "")
+        : kind === "route" ? ([7,14,21,27,35].includes(j) ? "route" : j === 41 ? "query" : "") : "";
+      return `<i class="${cls}"></i>`;
+    }).join("")}</div>`;
+    return `<div class="rolelogic"><div class="rlhead"><span>Path · budget</span><span>Where it acts</span><span>Reason for the path</span></div>` +
+      rows.map((r,j)=>`<div class="rlrow" style="--n:${j}"><div class="rlname ${r.cls}"><b>${r.count}</b><span>${r.name}</span></div>`+
+        `${r.kind === "tail" ? `<div class="rltail"><div class="rltailgrid">${Array.from({length:256},(_,k)=>`<i style="--n:${k}"></i>`).join("")}</div><span class="rltailtext">last query rows<br>← full causal past</span></div>` : strip(r.kind)}`+
+        `<div class="rlwhy">${r.why}</div></div>`).join("")+
+      `<div class="rlfoot">Illustration only · the first 64 are a design anchor; this sweep did not isolate the prefix budget.</div></div>`;
+  },
+  methodhistory: () => {
+    const rows = [
+      ["Dense reference",100,"#1f4fd8"],
+      ["Token Top-K · exp 1 · k=512",90,"#8b6fbd"],
+      ["Coarse-to-fine · exp 17 · k=512",93,"#6f8fc8"],
+      ["PBS block selection · exp 4",0,"#cf7777"],
+      ["S2-HHST strided · exp 12",0,"#cf7777"],
+    ];
+    return `<div class="methodhistory"><div class="mh-kicker">RULER NIAH exact retrieval · 64K · historical experiment summary</div>`+
+      rows.map(([name,pct,color],j)=>`<div class="mhrow"><div class="mhname">${name}</div><div class="mhbar"><i style="width:${pct}%;--color:${color};--delay:${j*.12}s"></i></div><div class="mhscore">${pct}%</div></div>`).join("")+
+      `<div class="mhlesson">Token-level content scores carried forward: they choose specific distant positions instead of relying only on fixed blocks or regular spacing.</div>`+
+      `<div class="mhsource">Source: AGENTS.md and benchmarks/exp_1, exp_4, exp_12, exp_17. Samples vary (n=15 for exp 17; n=30 for the other rows). Configurations and code revisions differ, so this is design history, not a matched leaderboard; coarse-to-fine was also promising.</div></div>`;
+  },
+  ablationviz: () => {
+    const routes = [["64",0],["256",6],["512",6],["1,024",5],["2,048",4],["3,072",3]];
+    const tails = [["0",2],["64",4],["256",6]];
+    const panel = (title, data, color, max) => `<div class="abpanel"><div class="abtitle">${title}</div>`+
+      data.map(([name,score],j)=>`<div class="abrow"><div class="abname">${name}</div><div class="abbar"><i style="width:${score/max*100}%;--color:${color};--delay:${j*.08}s"></i></div><div class="abscore">${score}/6</div></div>`).join("")+`</div>`;
+    return `<div class="ablationviz">${panel("Routed tokens / head",routes,"#8b6fbd",6)}${panel("Final query rows with full attention",tails,"#e06666",6)}`+
+      `<div class="abnote">Six tuning prompts at ~127K · depth 0.5 · 256 and 512 routes both scored 6/6; 512 was retained for the broader run. Small screen, not a general accuracy law.</div></div>`;
+  },
+  windowtrade: () => {
+    const rows = [
+      ["Dense FlashAttention",28,16.25,"#1f4fd8"],
+      ["Bigger Bird · 4K window",28,6.10,"#8b6fbd"],
+      ["Bigger Bird · 16K window",30,8.61,"#1a7f37"],
+    ];
+    return `<div class="windowtrade"><div class="wthead"><span>Configuration</span><span>Exact score</span><b>/30</b><span>Prefill</span><b>seconds</b></div>`+
+      rows.map(([name,exact,secs,color],j)=>`<div class="wtrow" style="--n:${j}"><div class="wtname">${name}</div>`+
+        `<div class="wttrack"><i style="width:${exact/30*100}%;--color:${color};--delay:${j*.15}s"></i></div><div class="wtval">${exact}/30</div>`+
+        `<div class="wttrack"><i style="width:${secs/16.25*100}%;--color:${color};--delay:${j*.15+.12}s"></i></div><div class="wtval">${secs.toFixed(2)} s</div></div>`).join("")+
+      `<div class="wtfoot">RULER standard single-needle confirmation at ~128K, depth 0.5. Prefill bars share one scale; shorter is faster. Harder RULER tasks remain a separate limitation.</div></div>`;
+  },
+  img: s => `<img src="${s.img}" alt="">`,
+
+  kernelcheck: () => `
+    <div class="kernelchecks">
+      <div class="kernelcheck">
+        <div class="kctitle">Full causal attention</div>
+        <div class="kcdesc">Select every causally valid key</div>
+        <div class="kcarrow">↓</div>
+        <div class="kccompare">
+          <span>Triton kernel</span>
+          <b>≈</b>
+          <span>Dense SDPA</span>
+        </div>
+        <div class="kcfooter">
+          Verifies dense-attention equivalence
+        </div>
+      </div>
+
+      <div class="kernelcheck">
+        <div class="kctitle">Sparse attention</div>
+        <div class="kcdesc">Sink + local + routed keys</div>
+        <div class="kcarrow">↓</div>
+        <div class="kccompare">
+          <span>Triton kernel</span>
+          <b>≈</b>
+          <span>Masked PyTorch</span>
+        </div>
+        <div class="kcfooter">
+          Verifies sparse-mask equivalence
+        </div>
+      </div>
+    </div>
+  `,
+  tokens: s => `<div class="toks">${TOKS.map((t, j) =>
+    `<span class="tok${s.step && j === TOKS.length - 2 ? " cur" : s.step && j < TOKS.length - 2 ? " back" : ""}">${t}</span>`).join("")}</div>` +
+    `<div class="toknote">${s.step ? "“blue” looks back at every token before it" : "a word, part of a word, or punctuation"}</div>`,
+  attn: () => `<div class="formula">Attention(<span class="qc">Q</span>, <span class="kc">K</span>, <i>V</i>) = softmax(<span class="qc">Q</span><span class="kc">K</span><sup>T</sup> / √<i>d</i><sub><i>k</i></sub>) <i>V</i></div>
+    <div class="vecs"><div class="vec vq">Q<sub>1</sub> Q<sub>2</sub> Q<sub>3</sub> … Q<sub>n</sub></div>
+    <div class="vec vk">K<sub>1</sub> K<sub>2</sub> K<sub>3</sub> … K<sub>n</sub></div></div>`,
+  quad: () => `<canvas class="quadcv" width="660" height="480"></canvas><div class="quadlab"></div>`,
+  models: s => `<div class="chips">${["BigBird", "Longformer", "Linformer", "Reformer", "Performer", "Mamba"].map(m =>
+    `<span class="chip${s.hl && m === "BigBird" ? " hl" : ""}">${m}</span>`).join("")}</div>`,
+  bb: s => `<div class="bbrow">` + [["g", "Globals"], ["b", "Locals"], ["o", "Randoms"], ["all", "Big Bird"]].map(([k, lab], j) =>
+    (j ? `<span class="op${s.step > j ? "" : " off"}">${j === 3 ? "=" : "+"}</span>` : "") +
+    `<div class="bbp${s.step > j ? "" : " off"}"><div class="grid">${cells(100, bbCell(k))}</div><b>${lab}</b></div>`).join("") + `</div>`,
+  win: s => `<div class="wrow${s.step === 1 ? "" : " off"}"><div class="strip">${cells(25, j => j === 12 ? "r" : j >= 6 && j <= 18 ? "y" : "")}</div><b>Big Bird window · everything nearby</b></div>
+    <div class="wrow${s.step === 2 ? "" : " off"}"><div class="strip">${cells(25, j => j === 12 ? "r" : [2, 5, 9, 10, 15, 19, 23].includes(j) ? "p" : "")}</div><b>Bigger Bird window · chosen by content</b></div>`,
+  fix: s => {
+    const END = j => j >= 27, last = s.step >= 4;
+    const f = j => last ? (j === 29 ? "r cur" : END(j) ? "q" : "all")
+      : j === 25 ? "r cur" : s.step >= 1 && j < 3 ? "g" : s.step >= 2 && j >= 19 && j < 25 ? "b"
+      : s.step >= 3 && FIX_SPOTS.has(j) ? "p" : s.step >= 3 && END(j) ? "e" : "";
+    const L = [["var(--g)", "beginning"], ["var(--b)", "nearby text"], ["var(--p)", "spots that matter for the answer"]];
+    const legend = last
+      ? `<span><i style="background:var(--r)"></i>a token about to predict</span><span><i style="background:#e3e6ec"></i>it can see everything before it</span>`
+      : `<span><i style="background:var(--r)"></i>current token</span>${L.map(([c, t], j) =>
+          `<span class="${s.step > j ? "" : "off"}"><i style="background:${c}"></i>${t}</span>`).join("")}` +
+        `<span class="${s.step >= 3 ? "" : "off"}"><i style="background:#fff;border:2.5px solid #3a3f4a"></i>about to predict</span>`;
+    return `<div class="strip">${cells(30, f)}</div><div class="legend">${legend}</div>`;
+  },
+  tail: () => {
+    const N = 20, W = 1200, H = 330, y0 = 245, pad = 8, cw = (W - pad * 2) / N;
+    const cx = i => pad + i * cw + cw / 2;
+    let arcs = "", rects = "";
+    for (let i = 0; i < N; i++) {
+      const last = i === N - 1;
+      if (!last) {
+        const d = Math.min(190, (cx(N - 1) - cx(i)) * .22 + 26);
+        arcs += `<path class="arc" style="animation-delay:${.15 + i * .05}s"
+          d="M ${cx(N - 1)} ${y0 - 8} Q ${(cx(i) + cx(N - 1)) / 2} ${y0 - d * 2} ${cx(i)} ${y0 - 8}"/>`;
+      }
+      rects += `<rect class="cellr${last ? " cur" : ""}" x="${pad + i * cw + 3}" y="${y0}" width="${cw - 6}" height="46" rx="8"/>`;
+    }
+    return `<div class="tailwrap"><svg viewBox="0 0 ${W} ${H}">${arcs}${rects}
+      <text x="${cx(N - 1)}" y="${y0 + 78}" font-size="19" font-weight="700" fill="#3a3f4a" text-anchor="middle">one of the last 256</text>
+      <text x="${cx(0)}" y="${y0 + 78}" font-size="17" fill="#8a93a3" text-anchor="start">start of document</text></svg>
+      <div class="legend"><span><i style="background:var(--r)"></i>a token about to predict</span><span><i style="background:var(--b);width:2.2vw;border-radius:2px;height:.45vw"></i>it reads every earlier position</span></div></div>`;
+  },
+  cmp: () => `<div class="cmp2">
+    <div class="cmpp"><div class="cmph">Dense</div><canvas class="cmpcv" data-k="dense" width="440" height="440"></canvas>
+      <div class="cnt"><b class="cn">0</b> comparisons</div></div>
+    <div class="cmpp"><div class="cmph">Bigger Bird</div><div class="cvw"><canvas class="cmpcv" data-k="bb" width="440" height="440"></canvas>
+      <div class="tailnote"><span class="br">}</span><span>the last 256 tokens<br><b>read everything</b></span></div></div>
+      <div class="cnt"><b class="cn">0</b> comparisons</div></div></div>
+    <div class="legend"><span><i style="background:var(--g)"></i>the beginning</span><span><i style="background:var(--b)"></i>nearby text</span>
+      <span><i style="background:var(--p)"></i>routed spots</span><span><i style="background:#f7c9c9"></i>last tokens read everything</span></div>`,
+  kgrid: s => {
+    const N = 20, ROUTED = [4, 7, 10], f = j => {
+      const r = Math.floor(j / N), c = j % N;
+      if (!s.step) return c <= r ? "d" : "";
+      const off = s.step === 2 ? "m" : "";
+      if (c > r) return off;
+      if (r >= N - 3) return s.step === 2 ? "b" : "t";
+      if (s.step === 2) return c < 2 || r - c < 4 || ROUTED.includes(c) ? "b" : off;
+      return c < 2 ? "g" : r - c < 4 ? "b" : ROUTED.includes(c) ? "p" : "";
+    };
+    const legend = s.step === 2
+      ? `<span><i style="background:var(--r)"></i>being computed</span><span><i style="background:var(--b)"></i>computed and kept</span>
+         <span><i style="background:#e3e6ec"></i>computed, then thrown away</span>`
+      : s.step
+      ? `<span><i style="background:var(--g)"></i>first 64</span><span><i style="background:var(--p)"></i>512 important spots</span>
+         <span><i style="background:var(--b)"></i>16K nearby</span><span><i style="background:#f7c9c9"></i>last 256 read everything</span>`
+      : `<span><i style="background:var(--accent)"></i>Query-key score</span>`;
+    return `<div class="kgw"><div class="kax top">Key positions (K)<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M1 9 C1 4 4 5 20 5 L44 5 C48 5 50 3 50 1 C50 3 52 5 56 5 L80 5 C96 5 99 4 99 9"/></svg></div>
+      <div class="kgw"><div class="kax left">Query positions (Q)<svg viewBox="0 0 10 100" preserveAspectRatio="none"><path d="M9 1 C4 1 5 4 5 20 L5 44 C5 48 3 50 1 50 C3 50 5 52 5 56 L5 80 C5 96 4 99 9 99"/></svg></div>
+      <div class="grid kg${s.step === 2 ? " scan" : ""}">${Array.from({length: N * N}, (_, j) => `<i class="${f(j)}" style="--d:${j}"></i>`).join("")}</div></div></div><div class="legend">${legend}</div>`;
+  },
+  tiles: () => {
+    const R = 16, C = 19, ROUTED = [3, 5, 7];
+    const keysOf = r => { const w = 8 + (r >> 1); return [0, 1, ...ROUTED, w, w + 1, w + 2, w + 3]; };
+    const kind = (r, c) => { const i = keysOf(r).indexOf(c); return i < 0 ? "" : i < 2 ? "g" : i < 5 ? "p" : "b"; };
+    const src = Array.from({length: R * C}, (_, j) => `<i class="${kind(Math.floor(j / C), j % C)}"></i>`).join("");
+    const slots = [0, 1, 2, 3].map(k => {
+      const cellsK = [0, 1, 2, 3].map(rr => keysOf(k * 4 + rr).map((c, i) =>
+        `<i class="${kind(k * 4 + rr, c)}" style="--k:${k};--dr:${k * 4};--dc:${c - i - 5}"></i>`).join("")).join("");
+      return `<div class="tgslot"><div class="grid tg2">${cellsK}</div><div class="tglab2">program ${k + 1}</div></div>`;
+    }).join("");
+    return `<div class="tgw2"><div class="grid tg2 tgsrc">${src}</div><div class="tgslots">${slots}</div></div>`;
+  },
+  online: () => {
+    const BATCH = [[1, 2], [0, 3], [5, 1], [2, 4]], COL = ["g", "b", "p", "o"], T = b => .4 + b * 1.7, LAND = .5;
+    // Real online softmax over the example scores; every number on the slide comes from here.
+    let max = -Infinity, denom = 0, acc = [];
+    const states = BATCH.map((scores, b) => {
+      const nm = Math.max(max, ...scores), a = Math.exp(max - nm) || 0;
+      denom *= a; acc = acc.map(w => [w[0] * a, w[1]]);
+      scores.forEach(s => { const p = Math.exp(s - nm); denom += p; acc.push([p, COL[b]]); });
+      max = nm;
+      return {max, denom, bar: acc.map(w => [w[0] / denom, w[1]])};
+    });
+    const stack = (vals, cls) => `<div class="osv ${cls}"><b style="--on:0s;--to:${T(0) + LAND}s" class="off">${cls ? "" : "–"}</b>` + vals.map((v, k) =>
+      `<b style="--on:${T(k) + LAND}s;--to:${T(k + 1) + LAND}s" class="${k === vals.length - 1 ? "last" : "mid"}">${v}</b>`).join("") + `</div>`;
+    // One bar: each key's segment eases to its new share, so older segments slide left as new ones enter from the right.
+    const END = T(BATCH.length) + 1, SLIDE = .6, last = states[states.length - 1].bar, pct = s => (s / END * 100).toFixed(2);
+    const frames = last.map((_, j) => {
+      let w = 0, kf = "0% { width:0%; } ";
+      states.forEach((s, k) => {
+        const on = T(k) + LAND, nw = (s.bar[j] ? s.bar[j][0] : 0) * 100;
+        kf += `${pct(on)}% { width:${w}%; } ${pct(on + SLIDE)}% { width:${nw}%; } `;
+        w = nw;
+      });
+      return `@keyframes osseg${j} { ${kf}100% { width:${w}%; } }`;
+    }).join(" ");
+    const segs = last.map(([, c], j) => {
+      const labels = states.map((s, k) => {
+        const f = s.bar[j] ? s.bar[j][0] : 0;
+        if (f < .07) return "";
+        const off = k + 1 < states.length;
+        return `<b class="${off ? "mid" : "last"}" style="--on:${T(k) + LAND + SLIDE / 2}s;--to:${T(k + 1) + LAND}s">${(f * 100).toFixed(0)}%</b>`;
+      }).join("");
+      return `<i style="background:var(--${c});animation:osseg${j} ${END}s ease-in-out both">${labels}</i>`;
+    }).join("");
+    const key = (c, n, x, t) => `<i class="osk" style="background:var(--${c});--x:${x}vw;--t:${t}s">${n}</i>`;
+    const batches = BATCH.map((scores, b) => `<div class="osb"><span class="osl" style="--t:${T(b)}s">batch ${b + 1}</span><div>${scores.map((n, j) =>
+      key(COL[b], n, -((b - 1.5) * 9 + (j ? 1.8 : -1.8)), T(b))).join("")}</div></div>`).join("");
+    return `<div class="os"><div class="osbatches">${batches}</div>
+      <div class="osbox"><div class="osf"><span>biggest score</span>${stack(states.map(s => s.max), "")}</div>
+        <div class="osf"><span>running total</span>${stack(states.map(s => s.denom.toFixed(2)), "")}</div>
+        <div class="osf"><span>running mix ÷ total</span><div class="osv wide"><style>${frames}</style><div class="osbar">${segs}</div></div></div></div>
+      <div class="osout">same answer as one big softmax, and no score table</div></div>`;
+  },
+  tail2: () => {
+    const N = 24, cur = 22, G = [0, 1, 2], P = [6, 11], B = [16, 17, 18, 19, 20, 21];
+    const row = stretch => Array.from({length: N}, (_, j) => {
+      if (j === cur) return `<i class="r cur"></i>`;
+      if (j > cur) return `<i class=""></i>`;
+      const c = G.includes(j) ? "g" : P.includes(j) ? "p" : B.includes(j) ? "b" : "";
+      return `<i class="${stretch ? "b" : c}"></i>`;
+    }).join("");
+    const block = (stretch, lab, set) => `<div class="xtrow"><div class="strip smsrc xt">${row(stretch)}<div class="smarrow" style="--c:${cur}">${lab}<b>↓</b></div></div><div class="xtset">${set}</div></div>`;
+    return block(false, "a normal token", "first <b>64</b> · nearby <b>16,384</b> · important spots <b>512</b>") +
+      block(true, "one of the last 256", "first <b>0</b> · nearby <b>whole document</b> · important spots <b>none</b>");
+  },
+  recompile: () => {
+    const LEN = [65000, 127000, 98000, 110000], TAIL = 256, STEP = 1.1, START = .3, fmt = n => n.toLocaleString("en-US");
+    const row = (lab, comp) => `<div class="rcrow"><span class="rclab">${lab}</span>${LEN.map((l, i) =>
+      `<div class="rccard" style="--n:${i}"><span class="rclen">${fmt(l)} tokens</span><span class="rcst ${comp(i) ? "c" : "u"}">${comp(i) ? "compile ~2 s" : "reuse"}</span></div>`).join("")}</div>`;
+    const swap = f => `<div class="osv">${LEN.map((l, i) => {
+      const last = i === LEN.length - 1;
+      return `<b class="${last ? "last" : "mid"}" style="--on:${i * STEP + START}s;--to:${(i + 1) * STEP + START}s">${fmt(f(l))}</b>`;
+    }).join("")}</div>`;
+    const field = (lab, v) => `<div class="osf"><span>${lab}</span>${v}</div>`;
+    return `<div class="rcw">${row("Before", () => true)}${row("Now", i => i === 0)}
+      <div class="rcbox"><div class="rctitle">one compiled kernel, new values on each exact-tail call</div>
+        <div class="osbox">${field("T, queries", `<div class="osv"><b>${TAIL}</b></div>`)}${field("OFFSET", swap(l => l - TAIL))}${field("WINDOW", swap(l => l))}</div></div></div>`;
+  },
+  softmax: () => {
+    const N = 24, cur = 22, G = [0, 1, 2], B = [16, 17, 18, 19, 20, 21], P = [6, 11];
+    const keys = [...G.map(j => [j, "g", 1]), ...P.map(j => [j, "p", 5]), ...B.map(j => [j, "b", 1])];
+    const row = cells(N, j => j === cur ? "r cur" : G.includes(j) ? "g" : B.includes(j) ? "b" : P.includes(j) ? "p" : "");
+    const slots = keys.map(([j, c, x], i) => `<i class="${c}" style="--i:${i};--sx:${j - (N - 1) / 2 - (i - (keys.length - 1) / 2)}"><span class="smx${x > 1 ? " hi" : ""}">×${x}</span></i>`).join("");
+    return `<div class="strip smsrc">${row}<div class="smarrow" style="--c:${cur}">current token<b>↓</b></div></div>
+      <div class="smwrap"><div class="smscore">
+          <div><i style="background:var(--g)"></i><b>×1</b>first 64</div><div><i style="background:var(--b)"></i><b>×1</b>16K nearby</div><div><i style="background:var(--p)"></i><b>×5</b>512 important</div></div>
+        <div class="smbox"><div class="strip">${slots}</div><div class="smlab">one softmax</div></div></div>`;
+  },
+  inplace: () => {
+    const src = [3, 9, 15], tokens = [100, 101, 102, 103, 104];
+    return `<div class="gw">
+      <div class="grow"><span class="glab">K, already in memory</span><div class="strip gread">${cells(20, j => src.includes(j) ? "p" : "")}</div></div>
+      ${tokens.map((t, r) => `<div class="grow gpos" style="--n:${r}"><span class="glab">token ${t} reads</span><div class="gchips">${src.map(x => `<span class="gchip">${x}</span>`).join("")}</div></div>`).join("")}
+      <div class="gmore" style="--n:7">… only position numbers: each key is read, used, then dropped</div>
+      <div class="grow"><span class="glab">K itself</span><div class="gbar" style="--n:8;width:3px;background:var(--p)"></div><span class="gval" style="--n:8">0.26 GB</span></div>
+      <div class="grow"><span class="glab">copied keys</span><div class="gbar" style="--n:9;width:0"></div><span class="gval" style="--n:9">0 GB</span></div>
+    </div>`;
+  },
+  gather: () => {
+    const src = [3, 9, 15], tokens = [100, 101, 102, 103, 104];
+    return `<div class="gw">
+      <div class="grow"><span class="glab">K, already in memory</span><div class="strip">${cells(20, j => src.includes(j) ? "p" : "")}</div></div>
+      ${tokens.map((t, r) => `<div class="grow gcopy" style="--n:${r}"><span class="glab">copy for token ${t}</span><div class="strip">${src.map((x, i) => `<i class="p" style="--i:${i};--sx:${x - i};--sy:${r + 1}"></i>`).join("")}</div></div>`).join("")}
+      <div class="gmore" style="--n:8">… one copy for every token, in every head</div>
+      <div class="grow"><span class="glab">K itself</span><div class="gbar" style="--n:9;width:3px;background:var(--p)"></div><span class="gval" style="--n:9">0.26 GB</span></div>
+      <div class="grow"><span class="glab">all the copies</span><div class="gbar" style="--n:10;width:34vw;background:var(--r)"></div><span class="gval" style="--n:10">~530 GB</span></div>
+    </div>`;
+  },
+  pair: () => `<canvas class="paircv" width="1200" height="460"></canvas>
+    <div class="legend"><span><i style="background:var(--g)"></i>the beginning</span><span><i style="background:var(--b)"></i>nearby text</span>
+      <span><i style="background:var(--p)"></i>routed spots</span><span><i style="background:var(--r)"></i>about to predict</span></div>`,
+  route: s => {
+    const SC = [14, 6, 22, 9, 18, 4, 11, 34, 8, 16, 26, 10, 7, 38, 13, 20, 9, 31, 12, 17, 8];
+    const TOP = new Set([7, 13, 17]);
+    const cols = SC.map((h, j) => {
+      const cls = s.step >= 3 && j === 19 ? "r cur" : s.step >= 2 && TOP.has(j) ? "p" : "";
+      return `<div class="rtcol"><i class="bar${s.step < 1 ? " off2" : ""}${s.step >= 2 && TOP.has(j) ? " win" : ""}" style="height:${h * 0.19}vw"></i><i class="cell ${cls}"></i></div>`;
+    }).join("") + [0, 1, 2].map(() =>
+      `<div class="rtcol"><i class="bar off2" style="height:2vw"></i><i class="cell e"></i></div>`).join("");
+    const L = [
+      ["#fff;border:2.5px solid #3a3f4a", "about to predict (last 64 tokens)", 0],
+      ["#c9ced6;height:.55vw", "a score per earlier spot", 1],
+      ["var(--p)", "top 512, kept", 2],
+      ["var(--r)", "any token", 3]];
+    const legend = L.map(([c, t, k]) =>
+      `<span class="${s.step >= k ? "" : "off"}"><i style="background:${c}"></i>${t}</span>`).join("");
+    return `<div class="rtrow">${cols}</div><div class="legend">${legend}</div>`;
+  },
+  scale: s => {
+    const ROWS = [["32K tokens", 2.56], ["65K tokens", 5.2], ["128K tokens", 10.24], ["1M tokens", 80]];
+    return `<div class="scwrap">` + ROWS.map(([lab, w]) =>
+      `<div class="scrow"><span class="sclab">${lab}</span><div class="scbar" style="width:${w}vw"><i class="scwin">${s.step >= 1 ? "16K" : ""}</i></div></div>`).join("") +
+      (s.step >= 2 ? `<div class="scnote">64 at the start &nbsp;·&nbsp; 16,000 nearby &nbsp;·&nbsp; 512 chosen spots &nbsp;·&nbsp; 256 for the question. None of these grow</div>` : "") +
+      `</div>`;
+  },
+  expl: s => {
+    const W = 900, H = 400, pad = 70, N = 1048576;
+    const x = n => pad + (n / N) * (W - pad - 20), y = v => H - pad - (v / 550e9) * (H - pad - 30);
+    const quad = [], lin = [];
+    for (let n = 8192; n <= N; n *= Math.SQRT2) { quad.push(`${x(n)},${y(n * n / 2)}`); lin.push(`${x(n)},${y(n * 16960)}`); }
+    quad.push(`${x(N)},${y(N * N / 2)}`); lin.push(`${x(N)},${y(N * 16960)}`);
+    const ticks = [32768, 131072, 262144, 524288, 1048576].map(n =>
+      `<text x="${x(n)}" y="${H - pad + 26}" font-size="17" fill="#8a93a3" text-anchor="middle">${n >= 1e6 ? "1M" : n / 1024 + "K"}</text>` +
+      `<line x1="${x(n)}" y1="${H - pad + 4}" x2="${x(n)}" y2="${H - pad}" stroke="#c9ced6"/>`).join("");
+    const here = `<line x1="${x(131072)}" y1="${y(8.6e9)}" x2="${x(131072)}" y2="${H - pad}" stroke="#c9ced6" stroke-dasharray="4"/>` +
+      `<circle cx="${x(131072)}" cy="${y(8.6e9)}" r="6" fill="#e4572e"/>` +
+      `<text x="${x(131072)}" y="${y(8.6e9) - 14}" font-size="19" font-weight="700" fill="#e4572e" text-anchor="middle">8 billion (128K)</text>` +
+      `<circle cx="${x(N)}" cy="${y(N * N / 2)}" r="6" fill="#1f4fd8"/>` +
+      `<text x="${x(N) - 14}" y="${y(N * N / 2) - 14}" font-size="19" font-weight="700" fill="#1f4fd8" text-anchor="end">550 billion (1M)</text>`;
+    const linlab = `<text x="${x(524288)}" y="${y(524288 * 16960) - 14}" font-size="19" font-weight="700" fill="#57a04e" text-anchor="middle">Bigger Bird, linear in theory</text>`;
+    return `<div class="expl"><svg viewBox="0 0 ${W} ${H + 40}">
+      <line x1="${pad}" y1="${H - pad}" x2="${W - 20}" y2="${H - pad}" stroke="#8a93a3" stroke-width="2"/>
+      <line x1="${pad}" y1="${H - pad}" x2="${pad}" y2="20" stroke="#8a93a3" stroke-width="2"/>
+      <text x="18" y="${(H - pad) / 2}" font-size="17" fill="#8a93a3" transform="rotate(-90 18 ${(H - pad) / 2})" text-anchor="middle">comparisons</text>${ticks}${here}
+      <polyline points="${quad.join(" ")}" fill="none" stroke="#1f4fd8" stroke-width="4"/>
+      <polyline points="${lin.join(" ")}" fill="none" stroke="#57a04e" stroke-width="4" stroke-dasharray="9 6"/>${linlab}
+    </svg></div>`;
+  },
+  wall: s => `<div class="wall">${WALL.map(([n, t], j) => {
+      const k = j + 1, era2 = k >= 16;
+      const cls = s.step === 0 ? "" : s.step === 1 ? (era2 ? "dim" : "hi") : (era2 ? (k === 19 ? "last" : "hi") : "dim");
+      return `<div class="wt ${cls}"><b>#${k}</b><span>${t}</span></div>`;
+    }).join("")}</div>`,
+  stats: s => `<div class="stats">${STATS.map(([n, l], j) =>
+      `<div class="stat${s.step > j ? "" : " off"}"><div class="sn">${n}</div><div class="sl">${l}</div></div>`).join("")}</div>`,
+  board: s => `<table class="board"><tr><th>Approach</th><th>~65K tokens</th><th>~128K tokens</th></tr>` + BOARD.map(([a, x, y, cls, note], j) =>
+      `<tr><td>${a}${note ? ` <small>${note}</small>` : ""}</td><td class="n">${x}</td><td class="n ${cls}">${y}</td></tr>`).join("") + `</table>`,
+  tests: () => `<div class="chips">${["One hidden fact", "Lookalike facts", "Many answers", "Many questions", "Long random IDs", "Real text"].map((m, j) =>
+      `<span class="chip${j === 0 ? " hl" : ""}">${m}</span>`).join("")}</div>`,
+  ex: s => `<div class="exbox"><div class="extag">${EX[s.ex][0]}</div><div class="exrule">RULER &middot; ${EX[s.ex][1]}</div><div class="prompt">${EX[s.ex][2]}</div></div>`,
+  exgrid: s => `<div class="exgrid">` + EX.slice(0, 6).map(e =>
+    `<div class="exbox"><div class="extag">${e[0]}</div><div class="exrule">RULER &middot; ${e[1]}</div><div class="prompt">${e[2]}</div></div>`).join("") + `</div>`,
+  prompt: () => `<div class="exbox big"><div class="extag">One hidden fact</div><div class="exrule">RULER &middot; niah_single_1</div><div class="prompt">${PROMPT}</div></div>`,
+  prompt2: () => `<div class="exbox"><div class="extag">Many answers</div><div class="exrule">RULER &middot; niah_multivalue</div><div class="prompt">${PROMPT2}</div></div>`,
+  docmap: () => {
+    const strip = Array.from({length: 56}, () => "<i></i>").join("");
+    return `<div class="flowviz"><div class="flowtitle">One long prompt</div><div class="docline">${strip}</div>
+      <div class="doclabels"><span>start</span><span>…</span><span>middle</span><span>…</span><span>end</span></div>
+      <div class="qsmall">Schematic only · actual token sequence can be hundreds of thousands of positions.</div></div>`;
+  },
+  query64: () => {
+    const strip = Array.from({length: 48}, (_, j) => `<i class="${j >= 42 ? "query" : j === 19 ? "needle" : ""}"></i>`).join("");
+    return `<div class="querylayout"><div class="querydoc"><div class="flowtitle">Prompt ends here</div><div class="docline">${strip}</div><div class="doclabels"><span>document</span><span>last query positions</span></div></div>
+      <div class="flowarrow">→</div><div class="scorepanel"><div class="q64grid">${Array.from({length:64},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div>
+        <div class="qcount">64 queries</div><div class="qsmall">8 × 8 · exact count</div></div></div>`;
+  },
+  scoremap: () => {
+    const heat = Array.from({length:64*16},(_,j)=>{
+      const r=Math.floor(j/16), c=j%16, v=(r*13+c*7+(r%5)*c)%19;
+      return `<i class="${v>15?"h3":v>11?"h2":v>7?"h1":""}" style="--r:${r}"></i>`;
+    }).join("");
+    return `<div class="scoreviz"><div class="scorepanel"><div class="scorehead">64 query rows</div><div class="mini64">${Array.from({length:64},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div>
+      <div class="scorehint">one row per query</div></div><div class="flowarrow">→</div>
+      <div class="scorepanel"><div class="scorehead">causal Q·K → softmax · schematic</div><div class="sheat">${heat}</div><div class="scorehint">64 queries × 16 example keys</div></div></div>`;
+  },
+  mean64: () => {
+    const heights=[30,46,40,68,38,52,83,43,61,34,75,49,92,40,58,72];
+    return `<div class="meanviz"><div class="meanleft"><div class="mini64">${Array.from({length:64},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div><div class="scorehint">64 query rows</div></div>
+      <div class="meanarrow">→ &nbsp; mean</div><div class="scorepanel"><div class="scorehead">one score per key</div><div class="meanbars">${heights.map((h,j)=>`<i class="${[6,12,15].includes(j)?"best":""}" style="--h:${h}%;--n:${j}"></i>`).join("")}</div>
+        <div class="meanlegend"><span>16 example key positions</span><b style="color:#6e50a7">highest scores → route</b></div><div class="scorehint">Illustrative profile · real scores come from the model.</div></div></div>`;
+  },
+  rankflow: () => {
+    // A toy 32-key softmax makes the aggregation legible; only 8 key columns are drawn.
+    // The deck labels every value as schematic, so this is not mistaken for a model trace.
+    const shown = [0, 1, 2, 3, 4, 5, 10, 31];
+    const labels = ["K₁", "K₂", "K₃", "K₄", "K₅", "K₆", "…", "Kₙ"];
+    const bias = [1.05, .55, 1.45, .38, .72, .24, .15, .31, .1, .18, .9, .2, .12, .3, .08, .22,
+      .16, .28, .11, .2, .34, .07, .13, .25, .19, .09, .21, .14, .3, .1, .18, .4];
+    const rows = Array.from({length:64}, (_, q) => {
+      const logits = bias.map((b, k) => b + (k === ((q * 7) % 32) ? 1.35 : 0) + .16 * Math.sin((q + 1) * (k + 3)));
+      const exps = logits.map(x => Math.exp(x - Math.max(...logits)));
+      const denom = exps.reduce((a, b) => a + b, 0);
+      return exps.map(x => x / denom);
+    });
+    const means = shown.map(k => rows.reduce((sum, row) => sum + row[k], 0) / rows.length);
+    const peak = Math.max(...means);
+    const topShown = new Set(means.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => x[1]));
+    const heat = rows.map((row, r) => {
+      const values = shown.map(k => row[k]);
+      const max = Math.max(...values);
+      return values.map((v, c) => `<i class="rfheat ${v >= max * .82 ? "h3" : v >= max * .58 ? "h2" : v >= max * .34 ? "h1" : ""}" style="--r:${r}"></i>`).join("");
+    }).join("");
+    const bars = means.map((m, i) => `<i class="rfmeanbar ${topShown.has(i) ? "best" : ""}" style="--h:${Math.max(13, m / peak * 96)}%;--n:${i}" title="${labels[i]}"></i>`).join("");
+    const keyLabels = labels.map(k => `<span>${k}</span>`).join("");
+    return `<div class="rankflow">
+      <div class="rfcard"><div class="rflabel">Probe queries</div><div class="rfquerygrid">${Array.from({length:64},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div>
+        <div class="rfqcount">64</div><div class="rfsmall">final query positions<br>one probe per row</div></div>
+      <div class="rfcard rfmatrixcard"><div class="rfmatrixhead"><b>One layer · one head</b><span>Each row is that query’s softmax over earlier keys</span></div>
+        <div class="rfkeylabels">${labels.map(k=>`<span>${k}</span>`).join("")}</div><div class="rfmatrix">${heat}</div>
+        <div class="rfmatrixfoot">Illustrative pattern · sample columns shown · real run scores every eligible key</div></div>
+      <div class="rfcard rfavgcard"><div class="rflabel">Pool each key</div><div class="rfavgtitle">Average down<br>the 64 query rows</div>
+        <div class="rfmeanbars">${bars}</div><div class="rfkeys">${keyLabels}</div><div class="rfranknote">Rank by mean score</div></div>
+      <div class="rfcard"><div class="rflabel">Keep highest-ranked keys</div><div class="rftopgrid">${Array.from({length:512},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div>
+        <div class="rfoutcount">up to 512</div><div class="rfoutnote">eligible key positions<br>for this head + layer</div></div>
+      <div class="rffoot">The 64 are probes, not candidate keys. Each head's query vectors produce its own scores; the same pooling repeats independently at every layer.</div>
+    </div>`;
+  },
+  top512: () => {
+    const picks=new Set([2,5,8,12,17,21,26,31,36,42,47]);
+    const src=Array.from({length:48},(_,j)=>`<i class="${picks.has(j)?"routed":""}" style="--n:${j}"></i>`).join("");
+    return `<div class="routepanel"><div class="scorepanel"><div class="flowtitle">Scattered positions across the text</div><div class="docline">${src}</div><div class="doclabels"><span>start</span><span>middle</span><span>end</span></div></div>
+      <div class="flowarrow">→</div><div class="scorepanel"><div class="routegrid512">${Array.from({length:512},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div>
+        <div class="routecount">512<small>individual token positions · one head</small></div><div class="qsmall">Source strip is schematic; tray shows all 512.</div></div></div>`;
+  },
+  heads: () => {
+    const picks=[[2,7,16,27,34],[4,11,18,24,39],[1,13,20,31,42]];
+    return `<div class="headrow">${picks.map((ps,j)=>`<div class="headcard"><div class="headlabel">Attention head ${j+1}</div><div class="headstrip">${Array.from({length:48},(_,k)=>`<i class="${ps.includes(k)?"pick":""}" style="--n:${k%7}"></i>`).join("")}</div>
+      <div class="headsmall">own ranked list · up to 512 positions</div></div>`).join("")}</div><div class="qsmall">Three schematic heads · not measured route traces.</div>`;
+  },
+  multiroute: () => {
+    const heads = [
+      {label:"Head 1", color:"#8b6fbd", offset:1},
+      {label:"Head 2", color:"#4f8fc8", offset:5},
+      {label:"Head 32", color:"#36a27b", offset:9},
+    ];
+    const layers = [
+      {label:"L1", offset:0},
+      {label:"L2", offset:3},
+      {gap:true},
+      {label:"L32", offset:11},
+    ];
+    const routeStrip = (layer, head) => {
+      const marks = new Set(Array.from({length:6}, (_,i) => (i*3 + head.offset + layer.offset*2) % 20));
+      return `<div class="mwcell" style="--head-color:${head.color}"><div class="mwstrip">${Array.from({length:20},(_,i)=>`<i class="${marks.has(i)?"pick":""}"></i>`).join("")}</div></div>`;
+    };
+    const table = `<div class="mwtable"><div></div>${heads.map(h=>`<div class="mwtablehead">${h.label}<small>own ≤512 route keys</small></div>`).join("")}`+
+      layers.map(layer=>layer.gap
+        ? `<div class="mwlayer">…</div><div class="mwgap">more layers; each makes fresh lists</div>`
+        : `<div class="mwlayer">${layer.label}</div>${heads.map(h=>routeStrip(layer,h)).join("")}`
+      ).join("") + `</div>`;
+    return `<div class="multiwork">
+      <div class="mwsource"><div class="mwtag">Shared query positions</div><div class="mwqgrid">${Array.from({length:64},()=>`<i></i>`).join("")}</div>
+        <div class="mwqcount">64 rows</div><div class="mwqnote">The final 64 prompt positions, reused as query positions at every layer.</div><div class="mwfan">fan out →</div></div>
+      <div class="mwcenter"><div class="mwalg">For each layer × head: mean each key's softmax probability across 64 query rows → keep up to 512 keys.</div>${table}
+        <div class="mwroutefoot">Example routes are schematic. Each head and layer gets a different ranked list.</div></div>
+      <div class="mwside"><div class="mwtitle">ONE ORDINARY QUERY ROW</div><div class="mwcomponents">
+        <div class="mwcomponent sink">Shared prefix · 64</div><div class="mwcomponent local">Recent window · 16,384</div><div class="mwcomponent route">This head's route · ≤512</div></div>
+        <div class="mwsoft">Unique union → one softmax</div><div class="mwcausal">Causal mask hides later keys from this row.</div>
+        <div class="mwoutputs">Head outputs concatenate → next layer repeats with new Q/K scores.</div></div>
+      <div class="mwexception">Tail exception: the final 256 query rows use full causal attention.</div>
+    </div>`;
+  },
+  budget: () => `<div class="budgetcards">
+    <div class="budgetcard sink"><div class="budgetnum">64</div><div class="tile64">${Array.from({length:64},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div><div class="budgetname">global sink positions</div></div>
+    <div class="budgetcard local"><div class="budgetnum">16,384</div><div class="windowgroups">${Array.from({length:1024},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div><div class="wincaption">1,024 tiles × 16 positions each</div><div class="budgetname">recent local positions</div></div>
+    <div class="budgetcard route"><div class="budgetnum">≤ 512</div><div class="tile512">${Array.from({length:512},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div><div class="budgetname">routed middle positions · per head</div></div>
+    </div>`,
+  sink64: () => `<div class="routepanel"><div class="scorepanel"><div class="tile64">${Array.from({length:64},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div><div class="routecount" style="color:#508c48">64<small>prefix positions</small></div></div>
+    <div class="flowarrow">→</div><div class="scorepanel"><div class="flowtitle">Visible to later query rows</div><div class="docline">${Array.from({length:56},(_,j)=>`<i class="${j<5?"sink":""}"></i>`).join("")}</div>
+      <div class="doclabels"><span>shared beginning</span><span>… long document …</span><span>current query</span></div></div></div>`,
+  window16k: () => `<div class="flowviz"><div class="windowgroups">${Array.from({length:1024},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div>
+    <div class="routecount" style="color:#4779c7">16,384<small>local token positions · 1,024 groups × 16 tokens</small></div>
+    <div class="docline">${Array.from({length:48},(_,j)=>`<i class="${j>=34&&j<47?"window":""}${j===47?" query":""}"></i>`).join("")}</div>
+    <div class="doclabels"><span>older context</span><span>exact recent window</span><span>query</span></div></div>`,
+  union3: () => `<div class="fusion"><div class="fusionin">
+    <div class="fusionrow"><b>64</b><i class="fusionbar g" style="--w:7vw;--delay:.1s"></i><span>sink</span></div>
+    <div class="fusionrow"><b>16,384</b><i class="fusionbar b" style="--w:18vw;--delay:.25s"></i><span>local</span></div>
+    <div class="fusionrow"><b>≤ 512</b><i class="fusionbar p" style="--w:10vw;--delay:.4s"></i><span>routed</span></div>
+    <div class="scorehint">Set sizes are shown as labels; bars are not to scale.</div></div>
+    <div class="flowarrow">→</div><div class="softbox"><div class="softlabel">key union</div><strong>one softmax</strong><div class="scorehint">duplicates removed · future keys masked</div></div></div>`,
+  tail256: () => `<div class="tail256viz"><div class="flowtitle">Schematic prompt tail · not to scale</div>
+    <div class="tailtimeline">${Array.from({length:56},(_,j)=>`<i class="${j>=48?"full":""}" style="--n:${j}"></i>`).join("")}</div>
+    <div class="tailray"></div><div class="tailmatrix">${Array.from({length:256},(_,j)=>`<i style="--n:${j}"></i>`).join("")}</div>
+    <div class="routecount" style="color:var(--r)">256<small>query rows in the exact dense tail · 16 × 16</small></div></div>`,
+  prefixroute: () => {
+    const strip=(n,q,marks)=>Array.from({length:n},(_,j)=>`<i class="${j>=n-q?"query":marks.includes(j)?"routed":""}" style="--n:${j}"></i>`).join("");
+    return `<div class="flowviz"><div class="headcard" style="width:100%"><div class="headlabel">Shorter prompt prefix</div><div class="docline">${strip(40,6,[8,15,25])}</div><div class="doclabels"><span>same beginning</span><span>last 64 queries sit here</span></div></div>
+      <div class="flowarrow">↓ more tokens arrive</div><div class="headcard" style="width:100%"><div class="headlabel">Completed prompt</div><div class="docline">${strip(52,7,[8,15,25,35,43])}</div><div class="doclabels"><span>same beginning</span><span>new end → new routing queries</span></div></div>
+      <div class="qsmall">Schematic: changing the prompt end can change the globally selected routes.</div></div>`;
+  },
+  bound: () => `<div class="boundviz"><div class="boundrow"><label>Dense · N(N+1)/2</label><div class="boundbar"><i style="--w:100%;--delay:.1s"></i></div><b>8.59B</b></div>
+    <div class="boundrow"><label>BB · fixed support + scans</label><div class="boundbar"><i class="sparse" style="--w:26.3%;--delay:.35s"></i></div><b>≤2.26B</b></div>
+    <div class="boundformula">N × (64 + 16,384 + 512 + 64 + 256)</div>
+    <div class="boundnote">N = 131,072 → ≤2.26B score pairs/head/layer.</div>
+    <div class="boundnote">Attention-score pair upper bound · excludes top-k, MLP, memory traffic, and other runtime.</div></div>`,
+};
+
+const deck = document.getElementById("deck");
+S.forEach(s => {
+  const el = document.createElement("section");
+  const kind = s.vis ? "stage" : s.kind === "photo" ? "k-img k-photo" : s.kind ? "k-" + s.kind : "";
+  el.className = "slide " + kind + (s.tl !== undefined && s.kind !== "timeline" ? " hastl" : "");
+  let html = "";
+  if (s.corner) html += `<img class="corner" src="${A}utmist_logo.png" alt="UTMIST">`;
+  if (s.vis) {
+    html += `<div class="vis">${VIS[s.vis](s)}</div><div class="cap"><p class="say">${s.say}</p>${s.sub ? `<p class="sub">${s.sub}</p>` : ""}</div>`;
+  } else if (s.kind === "bento") {
+    html += `<div class="bento">` + BENTO.map(b => b.cls === "center"
+      ? `<div class="tile center"><img src="${A}bigger_bird_logo.png" alt=""><div class="cn">Bigger Bird</div><div class="cs">Content-aware sparse attention for long documents</div></div>`
+      : b.cls === "chart" ? `<div class="tile chart"><img src="${b.img}" alt=""></div>`
+      : `<div class="tile ${b.cls || ""}"><div class="tn">${b.n}</div><div class="tt">${b.t}</div>${b.s ? `<div class="ts">${b.s}</div>` : ""}</div>`).join("") + `</div>`;
+  } else if (s.kind === "benchguide") {
+    html += `<h2 class="bench-title">${s.say}</h2>` +
+      `<table class="bench-guide"><colgroup><col style="width:25%"><col style="width:48%"><col style="width:27%"></colgroup>` +
+      `<thead><tr><th>Benchmark</th><th>Task</th><th>Score</th></tr></thead><tbody>` +
+      BENCH_GUIDE.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("") +
+      `</tbody></table>`;
+  } else if (s.kind === "results") {
+    html += `<h2 class="bench-title">${s.say}</h2>` +
+      `<table class="bench-table results-table"><colgroup><col style="width:30%"><col style="width:17%"><col style="width:18%"><col style="width:17.5%"><col style="width:17.5%"></colgroup>` +
+      `<thead><tr><th>Benchmark · n</th><th>Dense<br>accuracy</th><th class="method-bb">Bigger Bird<br>accuracy</th><th>Prefill ratio<br>dense ÷ BB</th><th>Memory ratio<br>dense ÷ BB</th></tr></thead><tbody>` +
+      MATCHED_RESULTS.map(r => {
+        const denseAccuracy = Number.parseFloat(r[2]);
+        const bbAccuracy = Number.parseFloat(r[4]);
+        const prefillRatio = Number(r[7].replace("×", ""));
+        const memory = r[9].split("→").map(v => Number(v.trim()));
+        const sample = r[1].match(/(?:32K|64K|128K) bucket · n=\d+/)?.[0].replace(" bucket", "") ?? r[1].split(" · ")[0];
+        const denseState = denseAccuracy > bbAccuracy ? "better" : denseAccuracy < bbAccuracy ? "worse" : "tie";
+        const bbState = bbAccuracy > denseAccuracy ? "better" : bbAccuracy < denseAccuracy ? "worse" : "tie";
+        const prefillRatioState = prefillRatio > 1 ? "better" : prefillRatio < 1 ? "worse" : "tie";
+        const memoryRatio = memory[0] / memory[1];
+        const memoryRatioState = memoryRatio > 1 ? "better" : memoryRatio < 1 ? "worse" : "tie";
+        return `<tr><td><strong>${r[0]}</strong><span class="sample">${sample}</span></td>` +
+          `<td class="score ${denseState}"><strong>${r[2]}</strong></td>` +
+          `<td class="score method-bb ${bbState}"><strong>${r[4]}</strong></td>` +
+          `<td class="metric ${prefillRatioState}">${prefillRatio.toFixed(2)}×</td>` +
+          `<td class="metric ${memoryRatioState}">≈${memoryRatio.toFixed(2)}×</td></tr>`;
+      }).join("") +
+      `</tbody></table>` +
+      `<p class="bench-meta">R1-Distill-Llama-8B · BF16 · H100 80 GB · 1,178 paired prompts</p>`;
+  } else if (s.kind === "pilot") {
+    html += `<h2 class="bench-title">${s.say}</h2>` +
+      `<table class="bench-table results-table"><colgroup><col style="width:30%"><col style="width:17%"><col style="width:18%"><col style="width:17.5%"><col style="width:17.5%"></colgroup>` +
+      `<thead><tr><th>Benchmark · tokens</th><th>Dense<br>score</th><th class="method-bb">Bigger Bird<br>score</th><th>Prefill ratio<br>dense ÷ BB</th><th>Memory ratio<br>dense ÷ BB</th></tr></thead><tbody>` +
+      ONE_M_EVIDENCE.map(r => `<tr><td><strong>${r[0]}</strong><span class="sample">${r[1]}</span></td>` +
+        `<td class="score ${r[6]}"><strong>${r[2]}</strong></td><td class="score method-bb ${r[7]}"><strong>${r[3]}</strong></td>` +
+        `<td class="metric ${r[4] === "10.64×" ? "better" : "tie"}">${r[4]}</td><td class="metric ${r[5] === "≈1.12×" ? "better" : "tie"}">${r[5]}</td></tr>`).join("") +
+      `</tbody></table>` +
+      `<p class="bench-meta">Nemotron 8B · LongCodeQA: H100, no KV · ¹RULER: GPU/cache differ · Exp 21: no dense baseline · 64K / 4-bit: 63 / 72s prefill, 65 / 54.6GB peak</p>`;
+  } else {
+    if (s.rule) html += `<div class="ruletag">${s.rule}</div>`;
+    if (s.kind === "timeline" || s.tl !== undefined)
+      html += (s.tag ? `<div class="tltag">${s.tag}</div>` : "") +
+        `<div class="timeline">${TIMELINE.map(([d, t], j) =>
+        `<div class="tl${s.tl === undefined ? "" : (Array.isArray(s.tl) ? j >= s.tl[0] && j <= s.tl[1] : j === s.tl) ? " on" : " off"}"><b>${d}</b><span>${t}</span></div>`).join("")}</div>`;
+    if (s.kind === "hero")
+      html += `<div class="row"><img src="${A}bigger_bird_logo.png" alt="Bigger Bird"><div><div class="big">Bigger Bird</div><div class="small">Content-Aware Sparse Transformer Attention</div></div></div>`;
+    if (s.kind === "ctable")
+      html += `<p class="say" style="margin:0 0 .7em">${s.say}</p><table class="ctable"><tr>` +
+              CTABLE[0].map(h => `<th>${h}</th>`).join("") + `</tr>` +
+              CTABLE.slice(1).map((r, ri) => `<tr${ri === 4 ? ' class="ours"' : ""}>` + r.map(c => `<td>${c}</td>`).join("") + `</tr>`).join("") + `</table>`;
+    if (s.kind === "todo")
+      html += `<p class="say" style="margin:0 0 .9em">${s.say}</p><div class="readlist todo">` +
+              TODO.map(([t, tag]) => `<div>${t}<span>${tag}</span></div>`).join("") + `</div>`;
+    if (s.kind === "readlist")
+      html += `<p class="say" style="margin:0 0 .9em">${s.say}</p><div class="readlist">` +
+              READLIST.map(([t, tag]) => `<div>${t}<span>${tag}</span></div>`).join("") + `</div>`;
+    if (s.kind === "team")
+      html += `<p class="ptitle">${s.say}</p><div class="pgrid">` + TEAM.map(p =>
+        `<div class="p"><div class="pimg">${face(p, "face")}</div><p class="pname">${p.name}</p><p class="prole">${p.role}</p>` +
+        `<ul>${p.pts.map(t => `<li>${t}</li>`).join("")}</ul>` +
+        `${p.tag ? `<div class="ptag"><span class="curl">}</span>${p.tag}</div>` : ""}</div>`).join("") + `</div>`;
+    if (s.kind === "partners")
+      html += `<p class="ptitle">${s.say}</p><div class="pgrid">` + PARTNERS.map(p =>
+        `<div class="p"><div class="pimg">${face(p, p.round || p.initial ? "face" : "plogo")}</div>` +
+        `${p.name ? `<p class="pname">${p.name}</p>` : ""}<p class="pcap">${p.cap}</p></div>`).join("") + `</div>`;
+    if (s.img && !["partners", "team"].includes(s.kind)) html += `<img src="${s.img}" alt="">`;
+    if (s.kind === "num") html += `<div class="num">${s.num}</div>`;
+    if (s.say && !["readlist", "todo", "ctable", "team", "partners", "results"].includes(s.kind)) html += `<p class="say">${s.say}</p>`;
+    if (s.sub) html += `<p class="sub">${s.sub}</p>`;
+  }
+  el.innerHTML = html;
+  deck.appendChild(el);
+});
+
+// Growth animation: n tokens double each cycle; the triangle of comparisons fills in.
+document.querySelectorAll(".quadcv").forEach(cv => {
+  const lab = cv.parentElement.querySelector(".quadlab"), ctx = cv.getContext("2d");
+  const seq = [8, 16, 32, 64, 128];
+  function draw() {
+    const t = performance.now() / 2400;
+    const n = seq[Math.floor(t) % seq.length];
+    const lim = Math.ceil(Math.min(1, (t % 1) * 2.2) * n * (n + 1) / 2);
+    const size = 430, mx = (660 - size) / 2, my = 18, cs = size / n;
+    ctx.clearRect(0, 0, 660, 480);
+    ctx.fillStyle = "#1f4fd8";
+    let drawn = 0;
+    for (let r = 0; r < n && drawn < lim; r++)
+      for (let c = 0; c <= r && drawn < lim; c++, drawn++)
+        ctx.fillRect(mx + c * cs, my + r * cs, Math.max(1, cs - 0.6), Math.max(1, cs - 0.6));
+    lab.innerHTML = `<b>${n}</b> tokens → <b>${(n * (n + 1) / 2).toLocaleString()}</b> comparisons`;
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+
+// Dense vs Bigger Bird: attention grids fill row by row (one row = one token's reads), with live counters.
+const CMP_N = 48, CMP_ROUTED = [7, 14, 21, 28, 35], CMP_TAIL = 4, CMP_WIN = 8;
+const cmpCell = (k, r, c) => {
+  if (c > r) return null;
+  if (k === "dense") return "#1f4fd8";
+  if (r >= CMP_N - CMP_TAIL) return c === r ? "#e06666" : "#f7c9c9";
+  if (c < 2) return "#a8d5a2";
+  if (r - c < CMP_WIN) return "#a9c4f5";
+  if (CMP_ROUTED.includes(c)) return "#b9a6dc";
+  return null;
+};
+const cmpRowOps = (k, r) => { let n = 0; for (let c = 0; c <= r; c++) if (cmpCell(k, r, c)) n++; return n; };
+document.querySelectorAll(".cmpcv").forEach(cv => {
+  const k = cv.dataset.k, ctx = cv.getContext("2d"), cn = cv.closest(".cmpp").querySelector(".cn");
+  const slide = cv.closest(".slide"), S0 = 440, cs = S0 / CMP_N, DUR = 3600, HOLD = 2600;
+  function draw() {
+    requestAnimationFrame(draw);
+    if (!slide.classList.contains("active")) return;
+    const t = (performance.now() - (slide._t0 || 0)) % (DUR + HOLD);
+    const rows = Math.min(CMP_N, Math.floor(t / DUR * CMP_N) + 1);
+    ctx.clearRect(0, 0, S0, S0);
+    ctx.fillStyle = "#f1f3f7";
+    for (let r = 0; r < CMP_N; r++) for (let c = 0; c <= r; c++) ctx.fillRect(c * cs, r * cs, cs - .8, cs - .8);
+    let ops = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c <= r; c++) {
+      const col = cmpCell(k, r, c);
+      if (col) { ctx.fillStyle = col; ctx.fillRect(c * cs, r * cs, cs - .8, cs - .8); ops++; }
+    }
+    if (rows < CMP_N) { ctx.fillStyle = "#e06666"; ctx.fillRect(0, (rows - 1) * cs, 3, cs - .8); }
+    cn.textContent = ops.toLocaleString();
+  }
+  draw();
+});
+
+// Pairwise view: step through tokens one at a time; the current token draws arcs to everything it reads.
+const PR_N = 24, PR_ROUTED = [6, 12, 17], PR_TAIL = 2, PR_WIN = 3;
+const prTargets = (k, j) => {
+  const out = [];
+  for (let i = 0; i < j; i++) {
+    if (k === "dense") { out.push([i, "#1f4fd8"]); continue; }
+    if (j >= PR_N - PR_TAIL) out.push([i, "#e06666"]);
+    else if (i < 2) out.push([i, "#7cc174"]);
+    else if (j - i <= PR_WIN) out.push([i, "#6f9cf0"]);
+    else if (PR_ROUTED.includes(i)) out.push([i, "#9b82d0"]);
+  }
+  return out;
+};
+document.querySelectorAll(".paircv").forEach(cv => {
+  const ctx = cv.getContext("2d"), slide = cv.closest(".slide"), W = 1200, pad = 230, cw = (W - pad - 30) / PR_N;
+  const STEP = 200, HOLD = 1800, cx = i => pad + i * cw + cw / 2;
+  const cumT = [0];
+  for (let j = 0; j < PR_N; j++) cumT.push(cumT[j] + STEP * (j >= PR_N - 3 ? 3.5 : 1));
+  const TOTAL = cumT[PR_N];
+  const arc = (y, j, i, col, a, lw) => {
+    const h = Math.min(120, (cx(j) - cx(i)) * .32 + 14);
+    ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(cx(j), y - 4); ctx.quadraticCurveTo((cx(i) + cx(j)) / 2, y - h, cx(i), y - 4); ctx.stroke();
+  };
+  const row = (y, k, name, cur) => {
+    let ops = 0;
+    for (let j = 1; j < cur; j++) { const t = prTargets(k, j); ops += t.length; t.forEach(([i, col]) => arc(y, j, i, col, .07, 2)); }
+    const tg = cur < PR_N ? prTargets(k, cur) : [];
+    tg.forEach(([i, col]) => arc(y, cur, i, col, .9, 3.2));
+    ops += tg.length;
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < PR_N; i++) {
+      const hit = tg.find(t => t[0] === i);
+      ctx.fillStyle = i === cur ? "#e06666" : hit ? hit[1] : i < cur ? "#dfe3ea" : "#f1f3f7";
+      ctx.beginPath(); ctx.roundRect(cx(i) - cw / 2 + 3, y, cw - 6, 34, 6); ctx.fill();
+    }
+    ctx.fillStyle = "#14171f"; ctx.font = "800 26px Inter, Helvetica, sans-serif"; ctx.fillText(name, 10, y - 8);
+    ctx.font = "800 30px Inter, Helvetica, sans-serif"; ctx.fillText(ops.toLocaleString(), 10, y + 30);
+    const w = ctx.measureText(ops.toLocaleString()).width;
+    ctx.fillStyle = "#8a93a3"; ctx.font = "500 18px Inter, Helvetica, sans-serif"; ctx.fillText("comparisons", 18 + w, y + 30);
+  };
+  function draw() {
+    requestAnimationFrame(draw);
+    if (!slide.classList.contains("active")) return;
+    const t = (performance.now() - (slide._t0 || 0)) % (TOTAL + HOLD);
+    let cur = PR_N; while (cur > 0 && t < cumT[cur - 1]) cur--;
+    cur = Math.max(1, Math.min(PR_N, cur));
+    ctx.clearRect(0, 0, W, 460);
+    row(185, "dense", "Dense", cur);
+    row(415, "bb", "Bigger Bird", cur);
+  }
+  draw();
+});
+
+const mainCount = S.findIndex(s => s.kind === "section" && s.say === "Appendix");
+const slides = [...document.querySelectorAll(".slide")];
+let i = Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1) || "1") - 1));
+const pvw = document.getElementById("pvw"), pvwin = document.getElementById("pvwin"), timerEl = document.getElementById("timer");
+let t0 = null;
+setInterval(() => {
+  if (t0 === null) return;
+  const s = Math.floor((Date.now() - t0) / 1000);
+  timerEl.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}, 500);
+const show = () => {
+  slides.forEach((s, j) => { if (j === i && !s.classList.contains("active")) s._t0 = performance.now(); s.classList.toggle("active", j === i); });
+  document.getElementById("num").textContent = i < mainCount ? `${i + 1} / ${mainCount}` : `appendix ${i - mainCount}`; location.hash = i + 1;
+  if (i === 0) { t0 = null; timerEl.textContent = ""; } else if (t0 === null) t0 = Date.now();
+  pvwin.innerHTML = "";
+  if (i + 1 < slides.length) {
+    pvw.style.display = "";
+    pvwin.style.transform = `scale(${pvwin.parentElement.clientWidth / innerWidth})`;
+    const c = slides[i + 1].cloneNode(true); c.classList.add("active"); c.removeAttribute("id");
+    pvwin.appendChild(c);
+  } else pvw.style.display = "none";
+};
+document.addEventListener("keydown", e => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) i = Math.min(slides.length - 1, i + 1);
+  if (["ArrowLeft", "PageUp"].includes(e.key)) i = Math.max(0, i - 1);
+  show();
+});
+addEventListener("resize", () => show());
+document.addEventListener("click", e => { i = e.clientX > innerWidth / 2 ? Math.min(slides.length - 1, i + 1) : Math.max(0, i - 1); show(); });
+show();
+</script>
+</body>
+</html>

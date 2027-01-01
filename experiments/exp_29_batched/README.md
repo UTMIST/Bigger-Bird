@@ -70,7 +70,7 @@ tree verification is not implemented here.
 step. ms/step = fixed + L x per_layer is fitted and evaluated at 32 layers. Each sequence holds n tokens. Min over 5x20
 replays.
 
-n = 4,096 tokens per sequence (`benchmarks/exp_29_batched/bench_4k.json`):
+n = 4,096 tokens per sequence (`experiments/exp_29_batched/results/bench_4k.json`):
 
 | KV | B | ms/layer | ms/step (32 L) | tok/s | x vs B=1 | bytes model |
 |---|---|---|---|---|---|---|
@@ -89,7 +89,7 @@ n = 4,096 tokens per sequence (`benchmarks/exp_29_batched/bench_4k.json`):
 "bytes model" = measured / predicted per-layer time, with weights and BF16 KV at 92% of 760 GB/s and 4-bit KV at 60%
 (`planner.py --bench`). The fixed part (1.47 ms) is mostly lm_head (1.05 GB in BF16, 1.53 ms at B=1 and B=16 alike).
 
-n = 16,384 tokens per sequence (`benchmarks/exp_29_batched/bench_16k.json`):
+n = 16,384 tokens per sequence (`experiments/exp_29_batched/results/bench_16k.json`):
 
 | KV | B | ms/layer | ms/step (32 L) | tok/s | x vs B=1 | bytes model |
 |---|---|---|---|---|---|---|
@@ -147,14 +147,14 @@ Only the direct encode-vs-`TurboQuantizer` test did. `Quantizer.rot` is now made
 | `planner.py` | H100 memory planner and bytes/FLOPs model; `--bench` checks it against `bench.py` output |
 | `bench.py` | tok/s vs B on layer slices; `--tune` sweeps GEMM block sizes inside CUDA graphs |
 | `tests/test_exp29_batched.py` | 7 CPU tests + 6 CUDA tests |
-| `benchmarks/exp_29_batched/` | `bench_4k.json` / `bench_16k.json` (+ `.log`), `tune2.log`, `planner.json` |
+| `experiments/exp_29_batched/results/` | `bench_4k.json` / `bench_16k.json` (+ `.log`), `tune2.log`, `planner.json` |
 
 ```
 python3 -m pytest tests/test_exp29_batched.py -q                     # CPU: torch backend, planner; CUDA: all 13
 python -m experiments.exp_29_batched.bench --kv fused1,bf16,turbo4 --n 4096 --batches 1,2,4,8,16 --out x.json
 python -m experiments.exp_29_batched.bench --tune
-python3 -m experiments.exp_29_batched.planner --out benchmarks/exp_29_batched/planner.json
-python3 -m experiments.exp_29_batched.planner --bench benchmarks/exp_29_batched/bench_4k.json
+python3 -m experiments.exp_29_batched.planner --out experiments/exp_29_batched/results/planner.json
+python3 -m experiments.exp_29_batched.planner --bench experiments/exp_29_batched/results/bench_4k.json
 ```
 
 ## Not done / open

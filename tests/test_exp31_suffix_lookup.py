@@ -212,7 +212,7 @@ def test_commit_kernel_matches_reference_cuda(seed):
 # --------------------------------------------------------------------------------------- end to end (H100 only)
 def _tiny_sfx_decoder(seed=0, max_new=160):
     from transformers import LlamaConfig, LlamaForCausalLM
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
     torch.manual_seed(0)
     cfg = LlamaConfig(vocab_size=256, hidden_size=1024, intermediate_size=1024, num_hidden_layers=2,

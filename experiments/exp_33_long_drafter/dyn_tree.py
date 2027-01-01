@@ -31,7 +31,7 @@ Usage:
   # Stage 2 (CPU, < 2s): tune on dev half, score on held-out half with cost.py
   python -m experiments.exp_33_long_drafter.dyn_tree eval \
       --traces /scratch/dwjj/results/exp_33/dyn_tree/traces.pt \
-      --bench benchmarks/exp_33_long_drafter/v2/bench_zs.json,benchmarks/exp_33_long_drafter/v3/bench_fused.json \
+      --bench experiments/exp_33_long_drafter/results/v2/bench_zs.json,experiments/exp_33_long_drafter/results/v3/bench_fused.json \
       --out /scratch/dwjj/results/exp_33/dyn_tree/summary.json
 """
 import argparse

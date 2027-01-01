@@ -6,8 +6,8 @@ import argparse
 
 import torch
 
-from kernels.turbo_decode import landmark_summarize, turbo_decode_landmark
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.kernels.turbo_decode import landmark_summarize, turbo_decode_landmark
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 
 
 def main():

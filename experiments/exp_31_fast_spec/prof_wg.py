@@ -3,7 +3,7 @@ import sys
 
 import torch
 
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 
 n = int(sys.argv[1]) if len(sys.argv) > 1 else 1048576
 t = int(sys.argv[2]) if len(sys.argv) > 2 else 16

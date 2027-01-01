@@ -18,16 +18,16 @@ ENV=engineering_team_bigger_bird
 export MODAL_ENVIRONMENT=$ENV   # also covers lookups inside the app (bb-vol)
 export BB_MODEL=nemotron
 P0=ul_p0_16k_tail0_pool   # local UltraLong 16K Phase 0; byte-identical checkpoint to Nemotron
-mkdir -p modal_rd/logs    # excluded from the Modal image, so logging here does not abort the build
+mkdir -p .local/logs    # excluded from the Modal image, so logging here does not abort the build
 run() {  # run <log name> <args>
-  modal run --env $ENV --detach modal_rd/app.py --module experiments.exp_21_kascade.h100_plan --args "$2" \
-    2>&1 | tee "modal_rd/logs/exp21_$1.log"
+  modal run --env $ENV --detach bigger_bird/runtime/app.py --module experiments.exp_21_kascade.h100_plan --args "$2" \
+    2>&1 | tee ".local/logs/exp21_$1.log"
 }
 case $STAGE in
   billing)  modal environment billing summary --for "this month" $ENV ;;
-  download) BB_GPU=none modal run --env $ENV modal_rd/app.py::download ;;
+  download) BB_GPU=none modal run --env $ENV bigger_bird/runtime/app.py::download ;;
   upload)
-    modal volume put --env $ENV bb-vol benchmarks/exp_21_kascade/phase0/$P0 results/exp_21_kascade/phase0/$P0
+    modal volume put --env $ENV bb-vol experiments/exp_21_kascade/results/phase0/$P0 results/exp_21_kascade/phase0/$P0
     modal volume ls --env $ENV bb-vol results/exp_21_kascade/phase0/$P0 ;;   # expect analysis.json, matrices.npz
   smoke)    run smoke "--smoke --map-tag $P0 --max-minutes 20" ;;
   plan)     run plan "--stages ${2:-accuracy,long,followup} --map-tag $P0 --max-minutes 90" ;;

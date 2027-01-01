@@ -32,8 +32,8 @@ layers `(9, 23, 30)` in the existing training shards.
 
 **Disjointness (`disjoint.py`):**
 - Enforces and verifies zero overlap between training docs and `evalv2` (different dataset splits, wiki rows `i%20!=0`,
-  disjoint `CODE_TRAIN` vs `CODE_EVAL`, zero colliding doc names against `benchmarks/exp_33_long_drafter/v2/evalv2_log.json`).
-- Blocks all 14 RULER/NIAH haystack fillers (`eval/ruler/ruler_dataset.py`) and all 4 fact + question templates from
+  disjoint `CODE_TRAIN` vs `CODE_EVAL`, zero colliding doc names against `experiments/exp_33_long_drafter/results/v2/evalv2_log.json`).
+- Blocks all 14 RULER/NIAH haystack fillers (`bigger_bird/eval/ruler/ruler_dataset.py`) and all 4 fact + question templates from
   `experiments/exp_21_kascade/eval_facts.py`.
 
 ## 2. Training & Evaluation Pipeline
@@ -74,15 +74,15 @@ python -m pytest -q tests/test_exp35_dflash_ft.py
 Submit on Fir (when approved — DO NOT submit automatically):
 ```bash
 cd $SCRATCH/utmist-bigger-bird
-D0=$(sbatch --parsable --job-name=exp35-data0 --export=ALL,PART=0 scripts/fir/exp35_data.sbatch)
-D1=$(sbatch --parsable --job-name=exp35-data1 --export=ALL,PART=1 scripts/fir/exp35_data.sbatch)
-sbatch --dependency=afterok:${D0}:${D1} --job-name=exp35-train scripts/fir/exp35_train.sbatch
+D0=$(sbatch --parsable --job-name=exp35-data0 --export=ALL,PART=0 experiments/exp_35_dflash_ft/scripts/exp35_data.sbatch)
+D1=$(sbatch --parsable --job-name=exp35-data1 --export=ALL,PART=1 experiments/exp_35_dflash_ft/scripts/exp35_data.sbatch)
+sbatch --dependency=afterok:${D0}:${D1} --job-name=exp35-train experiments/exp_35_dflash_ft/scripts/exp35_train.sbatch
 ```
 
 ## 5. Modal run (Dec 2026): replay, fine-tune, eval
 
 The full pipeline ran on Modal (`modal_app.py`, one H100 per function) because Fir queue waits were long. Results and
-logs: `benchmarks/exp_35_dflash_ft/`. Total metered spend: about $20.
+logs: `experiments/exp_35_dflash_ft/results/`. Total metered spend: about $20.
 
 ### Bit-exact replay: what it needed
 
@@ -98,7 +98,7 @@ matches the recording run (exp 33 on Fir: torch 2.13.0 + CUDA 13.2, triton 3.9.0
    skipped the −32 candidate for trajectories that ran into their budget. Every first-pass drop had −32 skipped this way.
 2. **cuBLAS / cuDNN.** Prefill GEMMs (M > 1) pick an algorithm by cuBLAS version. The pip wheel (13.4.0.1) differs
    from Fir's 13.3.0.5, so the image symlinks the system 13.3.0.5 and pins cuDNN 9.21.1.3.
-3. **Triton autotune.** The choice is timing-based, per process. For `kernels.fp8_gemv._gemv` at (14336, 4096), the
+3. **Triton autotune.** The choice is timing-based, per process. For `bigger_bird.kernels.fp8_gemv._gemv` at (14336, 4096), the
    pick between BK 512 and BK 1024 decides whether chats (a 1-token BOS prefill) replay exactly; a process that picks
    the wrong one fails every chat at every budget. Replay pins the choices from a process that passed
    (`--pin-autotune`; the choices are in `replay/autotune_pinned_choices.json`).

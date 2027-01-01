@@ -1,6 +1,6 @@
-"""Dashboard ingestion of scripts/bench_exp1_flash.py (and dense) result files.
+"""Dashboard ingestion of archive/scripts/bench_exp1_flash.py (and dense) result files.
 
-Runs under pytest or `python scripts/run_tests_plain.py tests/test_dashboard_exp1_flash.py`.
+Runs under pytest or `python bigger_bird/runtime/run_tests_plain.py tests/test_dashboard_exp1_flash.py`.
 """
 import importlib.util
 import json
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _mod():
-    spec = importlib.util.spec_from_file_location("build_dashboard", ROOT / "scripts" / "build_dashboard.py")
+    spec = importlib.util.spec_from_file_location("build_dashboard", ROOT / "archive/scripts/build_dashboard.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

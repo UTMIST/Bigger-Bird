@@ -1,12 +1,12 @@
-"""In-place residual adds (modal_rd/inplace_residual.py) are bit-identical and lower the prefill peak."""
+"""In-place residual adds (bigger_bird/runtime/inplace_residual.py) are bit-identical and lower the prefill peak."""
 import pytest
 import torch
 from transformers import DynamicCache, LlamaConfig, LlamaForCausalLM
 
-from modal_rd import attention as rd
-from modal_rd.cpu_embed import install_cpu_embedding
-from modal_rd.inplace_residual import install_inplace_residual
-from modal_rd.mlp_chunk import install_chunked_mlp
+from bigger_bird.attention import attention as rd
+from bigger_bird.runtime.cpu_embed import install_cpu_embedding
+from bigger_bird.runtime.inplace_residual import install_inplace_residual
+from bigger_bird.runtime.mlp_chunk import install_chunked_mlp
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
 

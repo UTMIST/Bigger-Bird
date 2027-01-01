@@ -15,7 +15,7 @@ import pytest
 import torch
 
 from experiments.exp_25_self_spec.turbo_self_spec import PLAIN_TREE, TurboSelfSpec
-from modal_rd.turbo_kv import TurboKVCache
+from bigger_bird.attention.turbo_kv import TurboKVCache
 from tests.test_exp25_turbo_self_spec import (BACKENDS, LM, CUDA, assert_same_cache, fresh_summaries, prompt,
                                               stub_pair, tiny)
 
@@ -140,7 +140,7 @@ def test_selfspec_chat_equals_plain_and_drafts_cpu():
 def test_eval_facts_specchat_cpu():
     """eval_facts.SpecChat (the eval's driver) on the tiny model: same tokens for gamma 2 and the plain step, and
     per-answer timing / tokens-per-verify records."""
-    pytest.importorskip("omegaconf")                 # eval_facts -> modal_rd.niah -> eval.lra_llama
+    pytest.importorskip("omegaconf")                 # eval_facts -> bigger_bird.eval.niah -> bigger_bird.eval.lra_llama
     from experiments.exp_21_kascade.eval_facts import SpecChat, decode_summary
     model = tiny()
     ids = prompt(203)

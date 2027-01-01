@@ -7,7 +7,7 @@ residual stream) lives in GPU tensors with fixed shapes, so the step is captured
 
 Caches (per layer, one row per sequence, capacity slots each):
   kv="bf16"   K / V [B, Hkv, cap, D] in the model dtype (the BF16 eviction cache: fill it with the kept keys)
-  kv="turbo4" 4-bit TurboKV codes [B, Hkv, cap, D/2] uint8 + FP16 norms [B, Hkv, cap] (modal_rd/turbo_kv.py format,
+  kv="turbo4" 4-bit TurboKV codes [B, Hkv, cap, D/2] uint8 + FP16 norms [B, Hkv, cap] (bigger_bird/attention/turbo_kv.py format,
               evenly spaced codebook); each new token is quantized in the step
 
 Backends:
@@ -29,7 +29,7 @@ from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
 # --------------------------------------------------------------------------------------------- 4-bit quantizer
 @functools.lru_cache(maxsize=None)
 def _uniform_levels(bits, grid=200001):
-    """Same levels as modal_rd.turbo_kv.uniform_gaussian (evenly spaced, MSE-optimal step for N(0, 1))."""
+    """Same levels as bigger_bird.attention.turbo_kv.uniform_gaussian (evenly spaced, MSE-optimal step for N(0, 1))."""
     x = torch.linspace(-8, 8, grid, dtype=torch.float64)
     w = torch.exp(-x * x / 2)
     w = w / w.sum()
@@ -45,7 +45,7 @@ def _uniform_levels(bits, grid=200001):
 
 
 class Quantizer:
-    """modal_rd.turbo_kv.TurboQuantizer (uniform=True) without its Triton import: same rotation, levels and packing."""
+    """bigger_bird.attention.turbo_kv.TurboQuantizer (uniform=True) without its Triton import: same rotation, levels and packing."""
 
     def __init__(self, d, bits=4, device="cpu", seed=0):
         g = torch.Generator().manual_seed(seed)

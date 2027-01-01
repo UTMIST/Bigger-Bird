@@ -53,7 +53,7 @@ def test_w4_linear_modes_and_row_invariance(n, k, mat):
 
 @cuda
 def test_ws_attend_fused_matches_unfused():
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     from experiments.exp_31_fast_spec.verify_kernel import combine_residual_tail, ws_attend, ws_attend_fused
     dev = "cuda"
     L0, hk, h, d = 3000, 4, 16, 128
@@ -86,7 +86,7 @@ def test_ws_attend_fused_matches_unfused():
 @cuda
 @pytest.mark.parametrize("blk", [128, 32])
 def test_ws_tail_refresh_fused_matches_unfused(blk):
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     from experiments.exp_31_fast_spec.verify_kernel import compute_residual_tail, ws_attend, ws_tail_refresh_fused
     dev = "cuda"
     L0, hk, h, d = 5000, 4, 16, 128
@@ -125,7 +125,7 @@ def test_ws_tail_refresh_fused_matches_unfused(blk):
 def test_fast_spec_lossless_with_cheap_drafts(draft_int4):
     """Spec == the decoder's own plain step with INT4 / fused-glue drafts (draft changes only acceptance)."""
     from transformers import LlamaConfig, LlamaForCausalLM
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
     torch.manual_seed(0)
     cfg = LlamaConfig(vocab_size=256, hidden_size=1024, intermediate_size=1024, num_hidden_layers=2,

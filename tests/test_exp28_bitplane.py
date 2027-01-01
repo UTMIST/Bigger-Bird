@@ -1,6 +1,6 @@
 """Exp 28: bit-plane (hi 2 bits / lo 2 bits) TurboKV codes.
 
-CPU: plane split / merge round-trips exactly; the encoder matches modal_rd.turbo_kv's 4-bit codes; the hi plane of an
+CPU: plane split / merge round-trips exactly; the encoder matches bigger_bird.attention.turbo_kv's 4-bit codes; the hi plane of an
 evenly spaced 4-bit code is the evenly spaced 2-bit quantizer with step 4 s (edges -4s, 0, 4s) and its midpoint
 reconstruction is 4 s (hi - 1.5); coarse views and residual codebooks are nested. CUDA: the 2-bit field unpack and
 the Triton kernel (hi plane only, and both planes) match dequantize-then-attend."""

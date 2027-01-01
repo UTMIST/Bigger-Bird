@@ -31,8 +31,8 @@ as dense.
 - Paired: every example is tokenised once and run through every arm in the same process.
 - Arms:
   - `dense`: unmodified HF SDPA (exp 0 equivalent).
-  - `bb_v3`: `modal_rd.attention.RDAttention` with `{"sink":64,"window":16384,"vertical":512,"exact_tail":256}`,
-    the best all-sparse config from the modal_rd NIAH work. Sparse prefill, exact decode on the full KV cache.
+  - `bb_v3`: `bigger_bird.attention.attention.RDAttention` with `{"sink":64,"window":16384,"vertical":512,"exact_tail":256}`,
+    the best all-sparse config from the NIAH study. Sparse prefill, exact decode on the full KV cache.
   - `bb_v3_evict`: the same prefill (so the same answer letter), then KV eviction (PR #19 T1:
     `evict_pool=8, evict_keep=8192, evict_window=16384`). This arm measures the memory and decode savings that
     sparsity can actually deliver. Without eviction the full KV cache dominates memory and both arms peak
@@ -43,7 +43,7 @@ as dense.
   - decode ms/token (16 greedy tokens from the cache);
   - peak allocated GB.
 - Every arm uses the exact sequence-chunked MLP (`--mlp-chunk 8192`), so that 120K prompts fit in 40 GB.
-- `kernels/bigger_bird_flash.py`: sequence lengths, strides and `WINDOW` are now runtime arguments, no longer `tl.constexpr`
+- `bigger_bird/kernels/bigger_bird_flash.py`: sequence lengths, strides and `WINDOW` are now runtime arguments, no longer `tl.constexpr`
   (the exact tail passes `window=n`).
   - Before: every new prompt length triggered a ~2 s JIT recompile. Real benchmarks have a new length on almost
     every item, so the sparse arm's timings would have been charged for compiles.

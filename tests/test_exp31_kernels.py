@@ -4,7 +4,7 @@ import math
 import pytest
 import torch
 
-from modal_rd.turbo_kv import TurboQuantizer, rotated
+from bigger_bird.attention.turbo_kv import TurboQuantizer, rotated
 from experiments.exp_31_fast_spec.verify_kernel import (
     HARVEST_BLK,
     harvest_topk_blocks,

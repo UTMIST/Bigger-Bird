@@ -91,8 +91,8 @@ def main(argv=None):
     from experiments.exp_33_long_drafter.drafter import LongDrafter
     from experiments.exp_33_long_drafter.far import FarCollector, FarScorer
     from experiments.exp_33_long_drafter.taps import TapSession, tap_layers_for
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
     tok = load_tok()
     model = load_model()
     install_fp8(model)

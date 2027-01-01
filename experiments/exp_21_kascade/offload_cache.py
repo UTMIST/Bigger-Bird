@@ -4,9 +4,9 @@ Every layer's K/V lives in preallocated CPU buffers; only the anchor layers' key
 after prefill (~10 GB for 5 anchors at 1M tokens), because anchors score every cached key each step. Each
 decode step then, per layer:
   1. writes the new token's K/V to the CPU buffers (and the anchor's GPU keys),
-  2. anchors pick routes on the GPU (`kernels/bigger_bird_route.py`), other layers reuse them as usual,
+  2. anchors pick routes on the GPU (`bigger_bird/kernels/bigger_bird_route.py`), other layers reuse them as usual,
   3. gathers sink + window + routed keys/values from CPU memory and copies them to the GPU,
-  4. attends over that compact set (sink | routed | window) with `kernels/bigger_bird_decode.py`, which visits
+  4. attends over that compact set (sink | routed | window) with `bigger_bird/kernels/bigger_bird_decode.py`, which visits
      the keys in the same order as the on-GPU sparse decode, so the result matches it.
 Prefill is plain v3 (use exp 21 with `decodeonly`); each layer's K/V goes to the CPU as soon as it is computed,
 so the full cache never sits on the GPU. Pooled routes only, batch 1, one token per decode step.
@@ -15,8 +15,8 @@ import torch
 from transformers import DynamicCache
 from transformers.cache_utils import DynamicLayer
 
-from kernels.bigger_bird_decode import bigger_bird_decode
-from kernels.bigger_bird_route import bigger_bird_route
+from bigger_bird.kernels.bigger_bird_decode import bigger_bird_decode
+from bigger_bird.kernels.bigger_bird_route import bigger_bird_route
 
 
 class OffloadLayer(DynamicLayer):

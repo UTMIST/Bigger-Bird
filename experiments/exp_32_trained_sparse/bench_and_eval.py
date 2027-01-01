@@ -5,7 +5,7 @@ Modes:
                  (dense_direct, duo_direct, duo_chain, duo_tree16, lossless_tree16, lossless_hier)
                  on disjoint prompts (never touching test set start=5..29!).
   --mode facts : runs the exact 25-prompt 1M follow-up facts + 10-prompt long-answer benchmark
-                 (prompts_mk1_4848732_5_25_10.pt, identical to scripts/fir/facts_1m.sbatch!)
+                 (prompts_mk1_4848732_5_25_10.pt, identical to bigger_bird/runtime/fir/facts_1m.sbatch!)
                  recording needle/facts/long scores AND real ms/token + tokens/verify per arm!
 """
 import argparse
@@ -24,9 +24,9 @@ from experiments.exp_32_trained_sparse.decoder import Exp32Decoder
 from experiments.exp_32_trained_sparse.drafter import load_drafter_from_packed
 from experiments.exp_32_trained_sparse.synth_data import build_synthetic_prompt
 from experiments.exp_32_trained_sparse.train_gates import make_head_dense_mask
-from modal_rd import attention as rd
-from modal_rd.fp8 import install_fp8
-from modal_rd.model_config import model_metadata
+from bigger_bird.attention import attention as rd
+from bigger_bird.runtime.fp8 import install_fp8
+from bigger_bird.runtime.model_config import model_metadata
 
 ATTN = {"sink": 64, "window": 16384, "vertical": 512, "exact_tail": 256}
 
@@ -202,7 +202,7 @@ def run_speed_bench(model, tok, head_dense, drafter, shortlist, args):
 
 @torch.inference_mode()
 def run_facts_eval(model, tok, head_dense, drafter, shortlist, args):
-    """Exact 25-prompt 1M facts + 10-prompt long eval matching scripts/fir/facts_1m.sbatch."""
+    """Exact 25-prompt 1M facts + 10-prompt long eval matching bigger_bird/runtime/fir/facts_1m.sbatch."""
     eos = {tok.eos_token_id}
     if isinstance(model.generation_config.eos_token_id, int):
         eos.add(model.generation_config.eos_token_id)

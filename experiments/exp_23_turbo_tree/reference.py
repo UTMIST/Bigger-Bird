@@ -1,4 +1,4 @@
-"""Pure-PyTorch tree / multi-query attention over a TurboKV 4-bit cache (format of modal_rd/turbo_kv.py).
+"""Pure-PyTorch tree / multi-query attention over a TurboKV 4-bit cache (format of bigger_bird/attention/turbo_kv.py).
 
 Setting (one layer, batch 1): T query tokens (a draft tree, or T = 1 for plain decode), each with H query heads, attend to
   - the cached prefix [0, n): K/V stored as TurboKV codes (kc / vc [Hkv, cap, d/2] uint8, 2 codes per byte: coordinate i
@@ -13,7 +13,7 @@ Two implementations:
     folded into per-key scalars, split-K partials with a log-sum-exp merge, un-rotate once). It must equal
     `dequant_sdpa` to FP32 rounding; the Triton kernel (kernel.py) is checked against it.
 
-Also a dependency-free quantizer (`make_quantizer`): modal_rd.turbo_kv imports the Triton decode kernel, so on a CPU-only
+Also a dependency-free quantizer (`make_quantizer`): bigger_bird.attention.turbo_kv imports the Triton decode kernel, so on a CPU-only
 host without Triton the same encode / decode is reproduced here (identical codebook and bit layout).
 """
 import functools
@@ -25,7 +25,7 @@ import torch
 # ----------------------------------------------------------------------------------------------- quantizer helpers
 @functools.lru_cache(maxsize=None)
 def _uniform_gaussian(bits, grid=200001):
-    """Same as modal_rd.turbo_kv.uniform_gaussian: evenly spaced 2^b levels with the MSE-optimal step for N(0, 1)."""
+    """Same as bigger_bird.attention.turbo_kv.uniform_gaussian: evenly spaced 2^b levels with the MSE-optimal step for N(0, 1)."""
     x = torch.linspace(-8, 8, grid, dtype=torch.float64)
     w = torch.exp(-x * x / 2)
     w = w / w.sum()
@@ -41,7 +41,7 @@ def _uniform_gaussian(bits, grid=200001):
 
 
 class _Quantizer:
-    """Minimal TurboQuantizer (uniform levels only): same rotation, codebook and packing as modal_rd.turbo_kv."""
+    """Minimal TurboQuantizer (uniform levels only): same rotation, codebook and packing as bigger_bird.attention.turbo_kv."""
 
     def __init__(self, d, bits, device, seed=0):
         g = torch.Generator().manual_seed(seed)
@@ -65,9 +65,9 @@ class _Quantizer:
 
 
 def make_quantizer(d, bits=4, device="cpu", seed=0, uniform=True):
-    """modal_rd.turbo_kv.TurboQuantizer when importable (needs Triton), else the identical local copy (uniform only)."""
+    """bigger_bird.attention.turbo_kv.TurboQuantizer when importable (needs Triton), else the identical local copy (uniform only)."""
     try:
-        from modal_rd.turbo_kv import TurboQuantizer
+        from bigger_bird.attention.turbo_kv import TurboQuantizer
     except ImportError:
         if not uniform:
             raise

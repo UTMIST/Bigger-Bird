@@ -31,7 +31,7 @@ def parity(a):
     order). Also reports how far the free-running greedy streams agree."""
     model = load_slice(int(a.layers))
     if a.fp8:
-        from modal_rd.fp8 import install_fp8
+        from bigger_bird.runtime.fp8 import install_fp8
         install_fp8(model)
     torch.manual_seed(0)
     ref = make_decoder(model, a.n, FusedDecoder)
@@ -84,7 +84,7 @@ def speed(a):
     for L in map(int, a.layers.split(",")):
         model = load_slice(L, random=True)
         if a.fp8:
-            from modal_rd.fp8 import install_fp8
+            from bigger_bird.runtime.fp8 import install_fp8
             install_fp8(model)
         for n in map(int, a.n_list.split(",")):
             dec = make_decoder(model, n, FusedDecoder)

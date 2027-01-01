@@ -1,13 +1,13 @@
-"""FP8 linear layers (modal_rd/fp8.py): quantization error, chunking, install on a tiny Llama, CUDA-graph decode.
+"""FP8 linear layers (bigger_bird/runtime/fp8.py): quantization error, chunking, install on a tiny Llama, CUDA-graph decode.
 
 On GPUs without FP8 tensor cores the emulated path runs (same quantized numbers, FP32 matmul)."""
 import pytest
 import torch
 from transformers import DynamicCache, LlamaConfig, LlamaForCausalLM
 
-from modal_rd import attention as rd
-from kernels.fp8_gemv import fp8_gemv
-from modal_rd.fp8 import FP8Linear, install_fp8, quantize_rows
+from bigger_bird.attention import attention as rd
+from bigger_bird.kernels.fp8_gemv import fp8_gemv
+from bigger_bird.runtime.fp8 import FP8Linear, install_fp8, quantize_rows
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
 
@@ -24,7 +24,7 @@ def test_gemv_matches_dequantized(n, k):
 
 
 def test_dequant_matches_reference():
-    from kernels.fp8_gemv import fp8_dequant
+    from bigger_bird.kernels.fp8_gemv import fp8_dequant
     torch.manual_seed(2)
     w = torch.randn(300, 700, device="cuda", dtype=torch.bfloat16)
     q, s = quantize_rows(w)
@@ -75,7 +75,7 @@ def test_install_on_llama_with_rd_wrappers():
 
 @torch.inference_mode()
 def test_graph_decode_matches_static_step():
-    from modal_rd.graph_decode import StaticDecoder
+    from bigger_bird.attention.graph_decode import StaticDecoder
 
     model = _tiny()
     install_fp8(model)

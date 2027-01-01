@@ -16,8 +16,8 @@ import torch
 
 from experiments.exp_21_kascade import sparse_decode as sd
 from experiments.exp_21_kascade.common import MODEL, load_model, load_tok, model_type
-from modal_rd import attention as rd
-from modal_rd.niah import prepare
+from bigger_bird.attention import attention as rd
+from bigger_bird.eval.niah import prepare
 
 
 class FullDecode(sd.SparseDecodeAttention):

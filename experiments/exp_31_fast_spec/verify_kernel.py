@@ -721,7 +721,7 @@ def head_selective_attend(q, kc, kn, vc, vn, ws_blocks, head_dense, codebook, ro
 def ws_attend_ref(quant, q, kc, kn, vc, vn, ws_blocks, length, scale, *, sink=128, window=256,
                   blk_size=HARVEST_BLK, anc=None):
     """Exact PyTorch FP32 reference for working-set attention (CPU or CUDA, used by unit tests)."""
-    from modal_rd.turbo_kv import rotated
+    from bigger_bird.attention.turbo_kv import rotated
     squeeze = q.dim() == 2
     if squeeze:
         q = q[None]

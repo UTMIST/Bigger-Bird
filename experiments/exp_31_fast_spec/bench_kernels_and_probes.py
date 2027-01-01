@@ -26,7 +26,7 @@ from experiments.exp_31_fast_spec.verify_kernel import (
     multi_row_verify,
     ws_attend,
 )
-from modal_rd.turbo_kv import TurboKVCache, TurboQuantizer
+from bigger_bird.attention.turbo_kv import TurboKVCache, TurboQuantizer
 
 
 def _bench_graph(fn, warmup=3, iters=15):
@@ -269,9 +269,9 @@ def run_acceptance_and_sensitivity_probe(model, tok, target_len=131072, n_gen=96
       2) Training-free MLP-skip and full-layer-skip sensitivity & acceptance
     """
     from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN, build_prompts
-    from modal_rd import attention as rd
+    from bigger_bird.attention import attention as rd
 
-    prompts = build_prompts(tok, target_len, 1, 4.0, prompt_cache_dir or "benchmarks/exp_25_self_spec/prompts")
+    prompts = build_prompts(tok, target_len, 1, 4.0, prompt_cache_dir or "experiments/exp_25_self_spec/results/prompts")
     ids = prompts[0].to(torch.long).to(model.lm_head.weight.device)[None]
     n = ids.shape[1]
     if n > 140000 and not getattr(model, "_exp31_vs_installed", False):
@@ -410,7 +410,7 @@ def run_retrieval_head_probe(model, tok, target_bytes=4848732, n_cal=1, n_eval=3
     """
     from experiments.exp_21_kascade.eval_facts import ATTN, OUT as FACTS_OUT, hit
     from experiments.exp_21_kascade.eval_decode import turn_suffix
-    from modal_rd import attention as rd
+    from bigger_bird.attention import attention as rd
 
     if not getattr(model, "_exp31_vs_installed", False):
         rd.install(model, "vs", **ATTN)
@@ -561,7 +561,7 @@ def main():
 
     if not a.skip_model:
         from experiments.exp_21_kascade.common import load_model, load_tok
-        from modal_rd.fp8 import install_fp8
+        from bigger_bird.runtime.fp8 import install_fp8
         tok = load_tok()
         model = load_model()
         install_fp8(model)

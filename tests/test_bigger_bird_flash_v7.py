@@ -1,4 +1,4 @@
-"""kernels/bigger_bird_flash_v7.py == v6 bit for bit (CUDA only), and RDAttention with kernel_impl="v7" == "v6"."""
+"""bigger_bird/kernels/bigger_bird_flash_v7.py == v6 bit for bit (CUDA only), and RDAttention with kernel_impl="v7" == "v6"."""
 import pytest
 import torch
 
@@ -6,9 +6,9 @@ pytest.importorskip("triton")
 if not torch.cuda.is_available():
     pytest.skip("Triton kernels need CUDA", allow_module_level=True)
 
-from kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6  # noqa: E402
-from kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7  # noqa: E402
-from modal_rd import attention as rd  # noqa: E402
+from bigger_bird.kernels.bigger_bird_flash_v6 import bigger_bird_flash_v6  # noqa: E402
+from bigger_bird.kernels.bigger_bird_flash_v7 import bigger_bird_flash_v7  # noqa: E402
+from bigger_bird.attention import attention as rd  # noqa: E402
 from tests.test_exact_memory_savers import tiny  # noqa: E402
 
 H, HK, D = 8, 2, 64

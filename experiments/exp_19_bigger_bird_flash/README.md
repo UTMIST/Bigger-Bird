@@ -39,7 +39,7 @@ are not implemented. The model's position limit remains 128K.
 
 ## Execution
 
-`kernels/bigger_bird_flash.py` implements tiled tensor-core attention and
+`bigger_bird/kernels/bigger_bird_flash.py` implements tiled tensor-core attention and
 FlashAttention-style online softmax in Triton. It reads selected keys directly,
 without materializing `[heads, queries, budget, head_dim]` gathered K/V tensors.
 Local/global/long links share one softmax; overlaps with the exact recent
@@ -47,7 +47,7 @@ window are removed. Causality uses original positions, including cached decode.
 The default query tile is 64, selected from measured 32/64 comparisons.
 Q is already scaled by the Llama projections, so the kernel uses `scale=1.0`.
 
-`kernels/bigger_bird_routing.py` fuses relevance/salience scoring and shortlist
+`bigger_bird/kernels/bigger_bird_routing.py` fuses relevance/salience scoring and shortlist
 MMR reranking in Triton. Top-k and sorting still use PyTorch GPU operations.
 This is a custom sparse FlashAttention-style kernel, not a call to the stock
 Dao-AILab FlashAttention API on a packed sequence.
@@ -89,7 +89,7 @@ reproducibility. They need a tokenizer audit before comparing fresh quality runs
 from this environment with earlier results.
 
 The first smoke attempt using the incorrect tokenizer is preserved under
-`benchmarks/bigger_bird_flash/invalid_tokenizer/` and is invalid for quality.
+`archive/benchmarks/bigger_bird_flash/invalid_tokenizer/` and is invalid for quality.
 Results in `smoke_correct_tokenizer.json`, `smoke_cached.json`, and the final
 fused run use the checkpoint's saved BPE tokenizer. The first corrected run
 stopped during a 16K cached dense OOM; completed examples are retained.
@@ -108,16 +108,16 @@ Triton 3.6.0 wheel. GPU checks must run inside a Slurm allocation.
 
 ```bash
 cd /home/thomas7/projects/def-guerzhoy/thomas7/utmist-bigger-bird
-sbatch scripts/run_bigger_bird_smoke.sbatch
+sbatch archive/scripts/run_bigger_bird_smoke.sbatch
 ```
 
 The batch runs numerical/selection checks, cache equivalence, attention timing
 (including routing), and paired full-model retrieval. It selects a query tile
 size using measured complete sparse-attention time. It also tests a context
 length off the exact routing-chunk boundary. Outputs are stored in
-`benchmarks/bigger_bird_flash/`; Slurm output is in `/scratch/thomas7/`.
+`archive/benchmarks/bigger_bird_flash/`; Slurm output is in `/scratch/thomas7/`.
 
-Experiment 19 is also registered in `eval/ruler_llama/run_generative.py`. That
+Experiment 19 is also registered in `bigger_bird/eval/ruler_llama/run_generative.py`. That
 legacy runner still uses uncached generation and its existing reduced-label
 RULER-style dataset; use the new paired smoke runner for exact-number/cache
 comparisons. Historical experiment results have not been overwritten.
@@ -130,9 +130,9 @@ comparisons. Historical experiment results have not been overwritten.
   formula.
 - `tests/test_bigger_bird_cache.py`: cached vs full recomputation on a tiny real
   Llama, before/at/after a routing-chunk boundary.
-- `scripts/benchmark_bigger_bird_flash.py`: native forced dense FlashAttention
+- `experiments/exp_19_bigger_bird_flash/benchmark_bigger_bird_flash.py`: native forced dense FlashAttention
   vs kernel-only and routing-plus-attention time, with GQA and BF16.
-- `scripts/smoke_bigger_bird_flash.py`: paired frozen 8B-model retrieval and
+- `experiments/exp_19_bigger_bird_flash/smoke_bigger_bird_flash.py`: paired frozen 8B-model retrieval and
   complete generation timings. Small sample counts are smoke evidence, not
   established long-context accuracy.
 
@@ -150,7 +150,7 @@ speed or long-context accuracy. Full-model accuracy beyond 16K is untested.
 The prefix-invariant 4,096-token causal-chunk ablation retrieved 4/6 answers:
 both off-boundary 16,521-token examples failed. It remains experimental.
 Detailed timings, caveats, and reproduction are in
-`benchmarks/bigger_bird_flash/summary.md`; raw results are retained alongside it.
+`archive/benchmarks/bigger_bird_flash/summary.md`; raw results are retained alongside it.
 
 Final GPU checks (job 4056041) passed with both 32/64-query tiles, additive
 mask/short-context checks, and BF16 cache-equivalence max logit error 0.003906.

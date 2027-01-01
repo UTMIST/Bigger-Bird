@@ -2,7 +2,7 @@
 import torch
 from transformers import LlamaConfig, LlamaForCausalLM
 
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 from experiments.exp_32_trained_sparse.decoder import Exp32Decoder
 from experiments.exp_32_trained_sparse.drafter import CompactEagleDrafter
 

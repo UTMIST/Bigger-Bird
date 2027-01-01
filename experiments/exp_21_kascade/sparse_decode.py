@@ -14,8 +14,8 @@ set the decode window and routed budget separately from prefill (default: the sa
 Appending t > 1 tokens to a cache (t < n) uses unmasked attention, as in v3, so feed
 multi-token turns one token at a time (see eval_decode.py).
 
-The attention itself runs in `kernels/bigger_bird_decode.py` (split-K, keys read in place) and pooled
-anchor routing in `kernels/bigger_bird_route.py` (scores read each key once) on CUDA FP16/BF16;
+The attention itself runs in `bigger_bird/kernels/bigger_bird_decode.py` (split-K, keys read in place) and pooled
+anchor routing in `bigger_bird/kernels/bigger_bird_route.py` (scores read each key once) on CUDA FP16/BF16;
 BB_DECODE_KERNEL=0 selects the original gather + fp32 PyTorch path.
 
 With `pool=True` (Kascade's GQA pooling) the anchor averages the softmax
@@ -33,9 +33,9 @@ import torch
 import torch.nn.functional as F
 from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
 
-from kernels.bigger_bird_decode import bigger_bird_decode
-from kernels.bigger_bird_route import bigger_bird_route
-from modal_rd import attention as rd
+from bigger_bird.kernels.bigger_bird_decode import bigger_bird_decode
+from bigger_bird.kernels.bigger_bird_route import bigger_bird_route
+from bigger_bird.attention import attention as rd
 
 KERNEL = os.environ.get("BB_DECODE_KERNEL", "1") != "0"
 

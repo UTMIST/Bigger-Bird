@@ -12,9 +12,22 @@ venv
 nolima_data/
 
 # Netlify build artifact: figures copied into deck/ at deploy time
-modal_rd/deck/figures/
+docs/deck/figures/
 # Agent tooling (superpowers skill docs/ledgers, local Claude config)
 docs/superpowers/
 .superpowers/
 .claude/
 CLAUDE.local.md
+
+# Local job logs, prompt exports, source tarballs and render outputs.
+# Compact paired scores and the Atlas / Stage U validation records stay versioned.
+/.local/
+/experiments/search/results/longmemeval_h2_20261210/
+/experiments/search/results/longmemeval_h3_20261211/
+/experiments/search/results/longmemeval_pilot_20261210/
+/experiments/search/results/ruler_20261211/
+/experiments/search/results/ruler_next_20261221/
+/experiments/search/results/attn_hop_20261228/
+/experiments/search/results/hybrid_20261229/
+/docs/figures/bigger-bird-replay.mp4
+/docs/figures/bigger-bird-benchmarks.png

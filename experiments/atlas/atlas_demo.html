@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bigger Bird · Follow the name</title>
+<style>
+* {box-sizing:border-box}
+:root {color-scheme:dark; --ink:#eef6f0; --shot:#c0fc72}
+body {margin:0; background:#080d10; color:var(--ink); font:16px/1.45 system-ui,sans-serif}
+main {width:min(100%, 1120px, calc((100svh - 98px) * 4/3)); min-width:min(100%,340px); margin:auto}
+canvas {display:block;width:100%;height:auto;aspect-ratio:4/3}
+nav {display:flex;align-items:center;gap:14px;padding:6px 16px;background:#10181a}
+button {appearance:none;color:inherit;background:none;border:0;font:inherit;min-height:44px;cursor:pointer;padding:0 4px}
+#play {color:var(--shot);min-width:62px;text-align:left;font-weight:600}
+input {accent-color:var(--shot);min-width:35px;flex:1;min-height:34px;cursor:pointer}
+output {font:13px ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+details {font-size:14px;color:#acbfc1;padding:10px 16px 32px}
+summary {cursor:pointer;color:#d0dfdc}
+a {color:var(--shot)}
+p {max-width:72ch}
+:focus-visible {outline:2px solid var(--shot);outline-offset:2px}
+@media(max-width:520px) {main{width:100%} nav{gap:4px;padding-inline:10px} output {font-size:11px} #play {min-width:54px}}
+</style>
+</head>
+<body>
+<main>
+<canvas width="1440" height="1080" aria-label="A replay of one recorded HotpotQA search. Euromarché led to Carrefour outside the top 32. The model followed an experimental one-digit edit to the second page." role="img"></canvas>
+<nav aria-label="Recorded example">
+<button id="play" type="button">Play</button>
+<input id="time" aria-label="Position in replay" type="range" value="0" min="0" max="22" step=".01">
+<output for="time"></output><button type="button" id="restart" aria-label="Start over">↺</button>
+</nav>
+<details>
+<summary>Inspect the recorded search and the edit</summary>
+<p>This is a selected development example from UTMIST’s Bigger Bird experiment. The replay compresses time and paraphrases the question. The dial runs clockwise from zero to the full external archive size. Each blue mark shows the actual starting token of a search result. The dotted background is decorative.</p>
+<p id="q"></p><p id="origin"></p><p id="ranking"></p><p id="answer"></p>
+<p>We changed only a private copy of the Carrefour article after retrieval. The altered number is fictional. The reference answer was used only to design that edit and score the run. No edit enters the benchmark. <a href="https://huggingface.co/datasets/BeIR/hotpotqa">Archive</a> · <a href="https://hotpotqa.github.io/">Questions</a></p>
+<details><summary>All 32 initial results in order</summary><ol id="list"></ol></details>
+</details>
+</main>
+<script id="trace" type="application/json">{"indexTokens":371331537,"docCount":5233329,"id":"5ab84bf555429916710eb01f","question":"In 1991 Euromarché was bought by a chain that operated how any hypermarkets at the end of 2016?","probe":2212,"hits":[["Euromarché",286559805,286559871],["Jumbo (hypermarkets)",232569510,232569540],["Tottus",232440565,232440601],["Tesco Extra",43549960,43549992],["Tazweed Center",326641170,326641209],["Selver",86735505,86735646],["Bilka (disambiguation)",269554093,269554113],["Bilka",113421611,113421664],["Uno-X",137815498,137815598],["Big C (disambiguation)",149888221,149888242],["SM Hypermarket",210237675,210237704],["Interhome (hypermarket)",132165166,132165199],["Bompreço",62256162,62256212],["TownePlace Suites",91165092,91165159],["Lewis's",50482338,50482486],["Hipercor",16734537,16734590],["Circus World (store)",90483521,90483578],["Schuster's",98465497,98465569],["Coop Obs!",138855174,138855218],["List of hypermarkets",83765798,83765850],["Globus (hypermarket)",292771279,292771326],["Home (nightclub chain)",253298944,253299070],["SavaCentre",175759909,175760060],["Meier &amp; Frank",46743963,46744015],["Li &amp; Fung",41639293,41639335],["Fulton Chain Railway",134699725,134699881],["Companhia Zaffari",197521225,197521295],["Your Independent Grocer",12537672,12537780],["Big Bazaar",364682917,364683041],["Financial News Network",76135272,76135315],["Bought &amp; Sold (book)",342362277,342362307],["Great End",27493140,27493177]],"choices":[{"title":"Carrefour","offset":7314903,"score":1.0606744289398193,"lexical":6.0},{"title":"Saint-Michel-sur-Orge","offset":56826041,"score":0.013011686503887177,"lexical":6.0}],"experiment":{"i":51,"id":"5ab84bf555429916710eb01f","original":"1,462","edited":"1,467","src":3968245,"dst":90538,"source_only":{"response":"1,500","n":149,"hit":0},"both":{"response":"1,462","n":270,"hit":1},"changed":{"response":"1,467","n":270,"hit":1}}}</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), d=JSON.parse($('#trace').textContent), e=d.experiment;
+const canvas=$('canvas'), c=canvas.getContext('2d'), play=$('#play'), time=$('#time');
+const fmt=n=>n.toLocaleString('en-US'), [winner,rival]=d.choices, src=d.hits[0];
+const cyan='#62d8f9', white='#f5fbf8', lime='#c0fc72', gray='#a3b9c0', amber='#ffbc82', dim='#31454e';
+const sans='"Helvetica Neue",Arial,sans-serif', mono='Menlo,Consolas,monospace';
+const tau=2*Math.PI, duration=Number(time.max), clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>.5-.5*Math.cos(Math.PI*clamp(x));
+const ramp=(t,a,b)=>ease((t-a)/(b-a)), mix=(a,b,t)=>a+(b-a)*t;
+const pos=(r,a)=>[r*Math.cos(a),r*Math.sin(a)], angle=x=>tau*(x/d.indexTokens-.25);
+const ink=(v,f)=>{c.save(); c.globalAlpha*=clamp(v); if(v>0)f(); c.restore()};
+function text(str,x,y,size,color=white,bold=600,align='left',face=sans,space=-.04) {
+  c.font=bold+' '+size+'px '+face; c.textAlign=align; c.fillStyle=color;
+  c.letterSpacing=space*size+'px'; c.fillText(str,x,y);
+}
+function label(str,x,y,color=gray,size=24,align='left'){text(str,x,y,size,color,500,align,mono,.035)}
+function line(x,y,X,Y,color=dim,w=1){c.beginPath(); c.moveTo(x,y); c.lineTo(X,Y); c.lineWidth=w; c.strokeStyle=color; c.stroke()}
+function dot(x,y,r,color){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=color;c.fill()}
+function circle(x,y,r,color,w=1,u=0,v=tau){c.beginPath();c.arc(x,y,r,u,v);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function glow(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+function plate(t,start,end,fn) {
+  let u=ramp(t,start,start+.46), v=ramp(t,end-.28,end);
+  ink(u*(1-v),()=>{c.translate(0,38*(1-u)-18*v);fn(t-start)});
+}
+// Decorative engraving behind the measured hit positions. Rasterize once at double resolution.
+const grill=document.createElement('canvas'); grill.width=grill.height=1600;
+const g=grill.getContext('2d'); g.translate(800,800);
+for(let a=0;a<720;a++){
+  let theta=tau*a/720;
+  let amp=.5+.25*Math.cos(theta*6)+.16*Math.sin(theta*14)+.08*Math.sin(theta*40);
+  for(let i=0;i<52;i++){
+    const p=i/52, r=248+413*p, [x,y]=pos(r,theta+.18*(1-p)**2);
+    g.fillStyle='rgba(115,214,235,'+(.08+(.4+.38*amp)*p**1.7)+')';
+    g.beginPath();g.arc(x,y,.84+1.38*p**2,0,tau);g.fill()
+  }
+}
+function pin(r,a,col,t){
+  const [x,y]=pos(r,a);glow(x,y,65,col+'82');circle(x,y,14,col,2.5);
+  dot(x,y,7,col);const f=t-Math.floor(t);ink(1-f,()=>circle(x,y,16+26*f,col,2));
+}
+function dial(t){
+  const zoom=ramp(t,2.64,3.55), shift=ramp(t,6.65,7.45);
+  const x=mix(1120,1046,zoom), y=mix(516,532,shift), r=mix(465,300,zoom)-shift*9;
+  c.save();c.translate(x,y);
+  glow(0,0,r*1.5,'#17779b4b');
+  c.save();c.rotate(t*.016);c.drawImage(grill,-1.2*r,-1.2*r,2.4*r,2.4*r);c.restore();
+  for(let f of [.35,.52,.78,1,1.1])circle(0,0,r*f,'#35515b',1.4);
+  for(let i=0;i<240;i++){
+    const a=tau*i/240;
+    line(...pos(r*1.029,a),...pos(r*1.029+(i%10===0?15:4),a),i%10===0?'#98b9c1':'#57737b',i%10===0?2:1);
+  }
+  ink(1-shift,()=>{
+    const head=-Math.PI/2+tau*ramp(t,-1,2.55);
+    for(let j=0;j<70;j++)ink(.52*(1-j/70)*(1-zoom),()=>circle(0,0,r*.997,cyan,3,head-.014*(j+1),head-.014*j));
+    text('32',0,26,108,white,600,'center');label('HITS',0,67,cyan,22,'center');
+  });
+  for(const [i,hit] of d.hits.entries()){
+    let a=angle(hit[1]), v=.34+.66*ramp(t,-.12+i*.049,.17+i*.049);
+    ink(v,()=>{line(...pos(r*.78,a),...pos(r*1.025,a),cyan,3);dot(...pos(r,a),4,cyan)});
+  }
+  const from=angle(src[1]), to=angle(winner.offset), alt=angle(rival.offset);
+  ink(ramp(t,3.65,4.5),()=>pin(r,from,cyan,t*.8));
+  ink(shift,()=>{
+    for(const [dest,col,alpha] of [[alt,gray,.48],[to,lime,1]]){
+      const [a,b]=pos(r,from),[z,w]=pos(r,dest), v=ramp(t,7.32,8.55);
+      const point=h=>[(1-h)**2*a+2*h*(1-h)*90+h*h*z,(1-h)**2*b+2*h*(1-h)*95+h*h*w];
+      ink(alpha,()=>{c.beginPath();c.moveTo(a,b);
+        for(let j=1;j<=120;j++)c.lineTo(...point(v*j/120));
+        c.lineWidth=col===lime?5:2;c.strokeStyle=col;c.stroke();
+        if(col===lime){let p=point(v);glow(...p,40,'#c0fc7280');dot(...p,7,white)}
+      });
+    }
+    ink(ramp(t,8.2,8.64),()=>{
+      pin(r,to,lime,t*.75);dot(...pos(r,alt),6,gray);
+      text(winner.title,38,-355,47,lime,600,'center');
+      label('OUTSIDE TOP 32',38,-325,white,19,'center');
+    })
+  });
+  ink(zoom,()=>{label('TOKEN OFFSET',0,r*1.12+50,gray,21,'center');
+    label(fmt(t>8.4?winner.offset:src[1]),0,r*1.12+92,t>8.4?lime:cyan,34,'center')});
+  c.restore()
+}
+function frame(t) {
+  const change=ramp(t,17.22,17.63), reply=ramp(t,18.4,18.83);
+  c.fillStyle='#080f13';c.fillRect(0,0,1440,1080);
+  glow(1160,530,900,'#14628028');
+  ink(1-ramp(t,10.83,11.56),()=>dial(t));
+  const fade=c.createLinearGradient(560,0,800,0);
+  fade.addColorStop(0,'#080f13');fade.addColorStop(1,'#080f1300');
+  c.fillStyle=fade;c.fillRect(0,0,800,1080);
+  c.fillStyle='#080f13';c.fillRect(0,0,1440,117);c.fillRect(0,985,1440,100);
+  line(70,115,1370,115);line(70,985,1370,985);
+  for(let i=0;i<3;i++)line(77+i*14,76,88+i*14,50,lime,8);
+  text('Bigger Bird',141,75,35,white,650);
+  label('UTMIST   /   RESEARCH REPLAY',1369,73,gray,23,'right');
+  label('NEMOTRON 8B',72,1042,white,23);
+  label('HOTPOTQA    /    PILOT  '+String(e.i).padStart(3,'0'),1369,1042,gray,22,'right');
+  line(351,1034,889,1034,dim,3);line(351,1034,351+538*t/duration,1034,lime,3);
+  plate(t,-.6,3.08,()=>{
+    label('01    /    ARCHIVE SEARCH',76,242,cyan);
+    text('The answer',72,398,104);
+    text('was outside',72,510,104);
+    text('the top 32.',72,622,104,lime);
+    text(fmt(d.indexTokens),73,809,68,white,500);
+    text('indexed tokens across',76,865,41,gray,400);
+    text('5.23M Wikipedia abstracts',76,918,41,gray,400);
+  });
+  plate(t,3.03,6.94,()=>{
+    label('02    /    THE QUESTION',76,226,cyan);
+    ['How many','hypermarkets did','Euromarché’s buyer','run at the end','of 2016?'].forEach((s,i)=>
+      text(s,72,339+i*84,71,i===2?cyan:white,550));
+    ink(ramp(t,4.23,4.75),()=>{
+      line(76,762,595,762,dim,2);label('FIRST RESULT',75,818,gray);
+      text(src[0],73,906,68,white);
+      line(499,875,575,875,cyan,3);line(560,861,575,875,cyan,3);line(560,889,575,875,cyan,3);
+    });
+  });
+  plate(t,6.88,11.36,u=>{
+    label('03    /    ONE LOOKUP',76,213,cyan);
+    text('Two names in',71,320,79);
+    text('the first article.',71,408,79);
+    label('ATTENTION SCORE',76,519,gray);
+    [rival,winner].forEach((a,i)=>{
+      let y=591+126*i, k=i?lime:gray;
+      text(a.title,74,y,42,k,550);label(a.score.toFixed(3),644,y,k,30,'right');
+      line(77,y+36,644,y+36,dim,9);
+      line(77,y+36,77+567*a.score/winner.score*ramp(u,.35,1.5),y+36,k,9);
+    });
+    ink(ramp(u,1.6,2.02),()=>{
+      text('Attention picked Carrefour.',75,865,46,lime);
+      text(fmt(d.probe)+' tokens in the first read',76,926,35,gray,400)
+    })
+  });
+  plate(t,11.33,15.68,u=>{
+    label('04    /    SAME QUESTION',76,218,cyan);
+    text('How many hypermarkets?',72,350,100);
+    line(78,459,1360,459);line(704,510,704,840);
+    label('EUROMARCHÉ ALONE',76,558,gray,25);
+    text(e.source_only.response,67,763,176,gray,550);
+    text('First article only',76,853,42,gray,400);
+    ink(ramp(u,.85,1.58),()=>{
+      label('EUROMARCHÉ + CARREFOUR',770,558,lime,25);
+      text(e.both.response,760,763,176,lime,550);
+      text('Matches the archive',770,853,42,white,400);
+      label(e.both.n+' TOKENS IN THE FINAL PROMPT',770,926,gray,22);
+    });
+  });
+  plate(t,15.62,23,u=>{
+    glow(1130,650,560,'#43a58018');
+    label('05    /    CONTROLLED EDIT  ·  PRIVATE COPY',76,218,amber);
+    text('We changed one digit.',71,350,103);
+    line(78,459,1360,459);line(704,510,704,840);
+    label('CARREFOUR ARTICLE',76,558,amber,25);
+    label('MODEL ANSWER',770,558,lime,25);
+    const flip=(x,f,before,after,col)=>{
+      const base=before.slice(0,-1);
+      text(base,x,763,176,white,550);
+      const w=c.measureText(base).width;
+      c.save();c.beginPath();c.rect(x+w-3,601,150,197);c.clip();
+      text(before.slice(-1),x+w,763-202*f,176,(f>.02?col:white),550);
+      text(after.slice(-1),x+w,965-202*f,176,col,550);
+      c.restore();line(x+w+4,792,x+w+93,792,col,5);
+    };
+    flip(70,change,e.original,e.edited,amber);
+    flip(762,reply,e.both.response,e.changed.response,lime);
+    ink(ramp(u,3.36,3.86),()=>text('The answer followed the edit.',73,923,58,lime));
+  });
+}
+$('#q').textContent='Original question from HotpotQA, including the typo — “'+d.question+'”';
+$('#origin').textContent='The index holds '+fmt(d.docCount)+' Wikipedia abstracts. The first search used BM25. The '+fmt(d.probe)+'-token probe included all '+d.hits.length+' hits. '+src[0]+' begins at token '+fmt(src[1])+' and mentions '+winner.title+', whose article begins at '+fmt(winner.offset)+'.';
+$('#ranking').textContent='The two displayed names tied at '+winner.lexical.toFixed(1)+' under the word-based rule. The attention score sums head maxima over layers 8–23 and takes the peak within each name. The result is a ranking score and can exceed one.';
+$('#answer').textContent='The same reader answered '+e.source_only.response+' with one page, '+e.both.response+' with both and '+e.changed.response+' after the edit. Both two-article prompts used '+e.both.n+' tokens. These are three separately recorded answers.';
+for(const [s] of d.hits){let li=document.createElement('li');li.textContent=s;$('#list').append(li)}
+let playing=false, current=0, start=0, raf;
+function seek(v){
+  current=Math.max(0,Math.min(duration,v));
+  time.value=String(current); frame(current);
+  $('output').textContent='0:'+String(Math.floor(current)).padStart(2,'0')+' / 0:'+duration;
+  play.textContent=playing?'Pause':current===duration?'Replay':'Play';
+}
+function step(now){
+  seek((now-start)/1000);
+  if(current<duration && playing)raf=requestAnimationFrame(step);else pause()
+}
+function pause(){playing=false;cancelAnimationFrame(raf);seek(current)}
+function run(){cancelAnimationFrame(raf);playing=true;if(current===duration)current=0;start=performance.now()-current*1000;raf=requestAnimationFrame(step)}
+play.onclick=()=>playing?pause():run();
+$('#restart').onclick=()=>{seek(0);run()};
+time.oninput=()=>{let v=Number(time.value);pause();seek(v)};
+document.addEventListener('keydown',event=>{
+  if(event.target.closest('input,button,summary,a'))return;
+  if(event.code==='Space'){event.preventDefault();play.click()}
+  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){pause();seek(current+(event.key==='ArrowRight'?1:-1))}
+});
+window.replayAt=v=>{pause();seek(v)};
+seek(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)run();
+</script>
+</body>
+</html>

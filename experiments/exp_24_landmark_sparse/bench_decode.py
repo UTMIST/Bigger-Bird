@@ -1,7 +1,7 @@
-"""Per-layer decode attention time: dense TurboKV (kernels/turbo_decode.turbo_decode) vs landmark sparse decode
+"""Per-layer decode attention time: dense TurboKV (bigger_bird/kernels/turbo_decode.turbo_decode) vs landmark sparse decode
 (turbo_decode_landmark), one layer of Llama-8B shapes (32 query / 8 KV heads, d = 128), 4-bit evenly spaced codes.
 
-Every arm is timed as a captured CUDA graph (as in modal_rd/graph_decode.py; n read from a GPU tensor), so launch
+Every arm is timed as a captured CUDA graph (as in bigger_bird/attention/graph_decode.py; n read from a GPU tensor), so launch
 overhead is what a graphed decode step pays. The landmark arm includes the per-step summary refresh. Also times its
 pieces in isolation (eager, so they include launch latency) to show where the time goes.
 
@@ -16,10 +16,10 @@ from pathlib import Path
 import torch
 from triton.testing import do_bench
 
-from kernels.turbo_decode import landmark_summarize, turbo_decode, turbo_decode_landmark
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.kernels.turbo_decode import landmark_summarize, turbo_decode, turbo_decode_landmark
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 
-OUT = Path(__file__).parents[2] / "benchmarks" / "exp_24_landmark_sparse"
+OUT = Path(__file__).parent / "results"
 
 
 def graphed(fn):

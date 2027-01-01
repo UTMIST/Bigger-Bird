@@ -1,6 +1,6 @@
 """1M follow-up-facts eval (exp 21 test set) for several DuoAttention dense fractions, one prefill per prompt.
 
-Same 25 facts prompts + 10 long prompts as scripts/fir/facts_1m.sbatch (bytes 4848732, start 5, n 25, long-n 10;
+Same 25 facts prompts + 10 long prompts as bigger_bird/runtime/fir/facts_1m.sbatch (bytes 4848732, start 5, n 25, long-n 10;
 the cached prompts_mk1_4848732_5_25_10.pt). Each prompt is prefilled once into the 4-bit TurboKV cache; every arm
 then restarts from the prefilled length and runs the whole conversation on Exp32Decoder (CUDA graph, FP8 weights):
 
@@ -325,9 +325,9 @@ def main(argv=None):
     ap.add_argument("--tag", default="facts_1m_exp32_multi")
     a = ap.parse_args(argv)
 
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
-    from modal_rd.model_config import model_metadata
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
+    from bigger_bird.runtime.model_config import model_metadata
 
     alpha = torch.load(a.gates, map_location="cpu")["alpha"]
     tok = load_tok(MODEL)

@@ -7,7 +7,7 @@ gen_traces.doc_prompts, sized to each --tokens target): one prefill into a Turbo
             (causal_kernel.causal_decode, row-invariant linears / norms), --max-new tokens, with the top1 - top2
             logit margin of every token, and the numeric noise floor: max |logit difference| between the plain step
             and row 0 of a verify forward at a few positions (0.0 with the default causal kernel);
-  turbo_decode  the same one-token step through kernels/turbo_decode.py (modal_rd.graph_decode.StaticDecoder's
+  turbo_decode  the same one-token step through bigger_bird/kernels/turbo_decode.py (bigger_bird.attention.graph_decode.StaticDecoder's
             step; slower than exp 23's kernel at long context on an H100). Speedups are reported vs the faster of
             the two plain decoders ("speedup") and vs each;
   spec g=G  for each --gamma: rewind to the first generated token and decode again with CUDA-graph rounds of G
@@ -19,8 +19,8 @@ gen_traces.doc_prompts, sized to each --tokens target): one prefill into a Turbo
 All graphs are captured before timing. ms/token = decode seconds / tokens kept (EOS stops both arms the same way).
 
   # RTX 3080: BB_MODEL=nemotron SCRATCH=~/scratch python -m experiments.exp_25_self_spec.bench_turbo_self_spec \
-  #     --tokens 32768 --n-prompts 1 --gamma 2 3 4 --out benchmarks/exp_25_self_spec/turbo_selfspec_3080.json
-  # H100 (Fir): scripts/fir/turbo_self_spec.sbatch (BB_QUANT=bf16 --fp8, --tokens 131072 524288 1048576)
+  #     --tokens 32768 --n-prompts 1 --gamma 2 3 4 --out experiments/exp_25_self_spec/results/turbo_selfspec_3080.json
+  # H100 (Fir): experiments/exp_25_self_spec/scripts/turbo_self_spec.sbatch (BB_QUANT=bf16 --fp8, --tokens 131072 524288 1048576)
 """
 import argparse
 import gc
@@ -32,7 +32,7 @@ from pathlib import Path
 import torch
 
 from experiments.exp_25_self_spec.turbo_self_spec import PLAIN_TREE, TurboSelfSpec
-from modal_rd.turbo_kv import LANDMARK, landmark_config
+from bigger_bird.attention.turbo_kv import LANDMARK, landmark_config
 
 DRAFT = {**LANDMARK, "budget": 1024, "window": 256, "sink": 64}      # exp 25's "landmark B=1024" view
 PREFILL_ATTN = {"sink": 64, "window": 16384, "vertical": 512, "exact_tail": 256}   # eval_facts.py ATTN (v3 "vs")
@@ -43,8 +43,8 @@ ASK = (" First summarize the essay excerpts above in about 200 words, quoting ke
 def build_prompts(tok, target, n, bytes_per_token, cache_dir):
     """n prompt id lists of about `target` tokens (cached as .pt; building a 1M prompt takes ~1 min of CPU)."""
     from experiments.exp_21_kascade.common import MODEL
-    from modal_rd.model_config import PROMPT_FORMAT, tokenize_prompt
-    from modal_rd.niah import prepare_task
+    from bigger_bird.runtime.model_config import PROMPT_FORMAT, tokenize_prompt
+    from bigger_bird.eval.niah import prepare_task
     path = Path(cache_dir) / f"doc_{Path(MODEL).name}_{PROMPT_FORMAT}_{target}_{n}_{bytes_per_token}.pt"
     if path.exists():
         return torch.load(path)
@@ -110,12 +110,12 @@ def main(argv=None):
     ap.add_argument("--n-prompts", type=int, default=2)
     ap.add_argument("--max-new", type=int, default=256)
     ap.add_argument("--gamma", type=int, nargs="+", default=[2, 3, 4, 6])
-    ap.add_argument("--landmark", default=json.dumps(DRAFT), help="draft view (modal_rd.turbo_kv.LANDMARK keys)")
+    ap.add_argument("--landmark", default=json.dumps(DRAFT), help="draft view (bigger_bird.attention.turbo_kv.LANDMARK keys)")
     ap.add_argument("--prefill", choices=["auto", "dense", "vs"], default="auto",
                     help="prefill attention: HF SDPA or eval_facts' v3 'vs' (auto: vs above 140K tokens)")
-    ap.add_argument("--fp8", action="store_true", help="FP8 weights (modal_rd.fp8, H100)")
+    ap.add_argument("--fp8", action="store_true", help="FP8 weights (bigger_bird.runtime.fp8, H100)")
     ap.add_argument("--bytes-per-token", type=float, default=4.0)
-    ap.add_argument("--prompt-cache", default=str(Path(__file__).parents[2] / "benchmarks" / "exp_25_self_spec" / "prompts"))
+    ap.add_argument("--prompt-cache", default=str(Path(__file__).parent / "results" / "prompts"))
     ap.add_argument("--no-time-parts", dest="time_parts", action="store_false",
                     help="skip the per-part CUDA-graph timings (plain step, draft step, verify)")
     ap.add_argument("--noise-points", type=int, default=6, help="positions for the plain-vs-verify noise floor")
@@ -134,7 +134,7 @@ def main(argv=None):
     prompts = {t: build_prompts(tok, t, a.n_prompts, a.bytes_per_token, a.prompt_cache) for t in a.tokens}
     model = load_model()
     if a.fp8:
-        from modal_rd.fp8 import install_fp8
+        from bigger_bird.runtime.fp8 import install_fp8
         install_fp8(model)
     gc_eos = model.generation_config.eos_token_id
     eos = {tok.eos_token_id, *([gc_eos] if isinstance(gc_eos, int) else (gc_eos or []))}
@@ -150,7 +150,7 @@ def main(argv=None):
             n = ids.numel()
             use_vs = a.prefill == "vs" or (a.prefill == "auto" and n > 140000)
             if use_vs and not rd_installed:
-                from modal_rd import attention as rd
+                from bigger_bird.attention import attention as rd
                 rd.install(model, "vs", **PREFILL_ATTN)
                 rd_installed = True
             if not use_vs and rd_installed:

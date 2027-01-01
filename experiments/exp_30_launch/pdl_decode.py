@@ -7,7 +7,7 @@ back to plain launches (same kernels as exp 22, bit for bit). fuse_attn merges t
 kernel (5 kernels per layer instead of 6); fuse_head does lm_head + argmax + step bookkeeping in one kernel. Both are
 exact but measured slower on an RTX 3080 (the serial last-program tail costs more than the ~1-3 us kernel it
 removes; see README), so they are off by default.
-Same interface and state as FusedDecoder / StaticDecoder, so `modal_rd.graph_decode.set_decoder_class(LaunchDecoder)`
+Same interface and state as FusedDecoder / StaticDecoder, so `bigger_bird.attention.graph_decode.set_decoder_class(LaunchDecoder)`
 works unchanged.
 """
 import torch

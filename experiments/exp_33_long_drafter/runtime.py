@@ -11,7 +11,7 @@ class DraftRuntime:
     def __init__(self, m, window, fp8=False, max_rows=16):
         from experiments.exp_25_self_spec.fp8_rows import rms_rows
         from experiments.exp_31_fast_spec.fused_rows import fused_gate_up_silu, fused_linear
-        from modal_rd.fp8 import quantize_rows
+        from bigger_bird.runtime.fp8 import quantize_rows
         self.m, self.W, self.fp8 = m, window, fp8
         self.rms, self.lin_fp8, self.gu_fp8 = rms_rows, fused_linear, fused_gate_up_silu
         ml = m.midlayer

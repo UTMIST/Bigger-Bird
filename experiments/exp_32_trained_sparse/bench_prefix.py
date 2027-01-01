@@ -155,7 +155,7 @@ def attn_micro(lens=(131072, 1048576), nds=(0, 1, 2, 8), ts=(1, 4)):
     from experiments.exp_25_self_spec.fast_read import fast_causal_decode
     from experiments.exp_32_trained_sparse.cuda_head_selective import fast_head_selective_attend
     from experiments.exp_32_trained_sparse.prefix_attend import prefix_attend
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
 
     dev = torch.device("cuda")
     hk, h, d = 8, 32, 128
@@ -261,8 +261,8 @@ def main(argv=None):
     ap.add_argument("--tag", default="bench_prefix")
     a = ap.parse_args(argv)
 
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
 
     micro = attn_micro() if a.micro else None
     alpha = torch.load(a.gates, map_location="cpu")["alpha"]

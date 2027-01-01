@@ -4,7 +4,7 @@
 no view is swept on them (bench_honest.py's 1024-token held-out generations cover long answers with one fixed config).
 
 python -m experiments.exp_31_fast_spec.bench_long --tokens 131072 1048576 --max-new 2048 \
-    --out benchmarks/exp_31_fast_spec/exp31_long.json
+    --out experiments/exp_31_fast_spec/results/exp31_long.json
 """
 import argparse
 import gc
@@ -35,8 +35,8 @@ WIN = 256
 def build_long_prompts(tok, target, n, cache_dir, bytes_per_token=4.0):
     """bench_turbo_self_spec.build_prompts' documents with a long-summary ask (cached)."""
     from experiments.exp_21_kascade.common import MODEL
-    from modal_rd.model_config import PROMPT_FORMAT, tokenize_prompt
-    from modal_rd.niah import prepare_task
+    from bigger_bird.runtime.model_config import PROMPT_FORMAT, tokenize_prompt
+    from bigger_bird.eval.niah import prepare_task
     path = Path(cache_dir) / f"long_{Path(MODEL).name}_{PROMPT_FORMAT}_{target}_{n}_{bytes_per_token}.pt"
     if path.exists():
         return torch.load(path)
@@ -124,8 +124,8 @@ def main():
     a = ap.parse_args()
     from experiments.exp_21_kascade.common import load_model, load_tok
     from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
     tok = load_tok()
     model = load_model()
     install_fp8(model)
@@ -142,7 +142,7 @@ def main():
             rd_installed = True
 
     for target in a.tokens:
-        for pi, ids in enumerate(build_long_prompts(tok, target, a.n_prompts, "benchmarks/exp_31_fast_spec/prompts")):
+        for pi, ids in enumerate(build_long_prompts(tok, target, a.n_prompts, "experiments/exp_31_fast_spec/results/prompts")):
             install_if(ids.numel())
             report["rows"].append(run_prompt(model, tok, eos, ids, f"summary{target}_p{pi}", a))
             Path(a.out).write_text(json.dumps(report, indent=1))

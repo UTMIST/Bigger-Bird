@@ -237,7 +237,7 @@ def compute_distill_loss(s_logits, s_hidden, t_logits, t_hidden, weights, *, tem
 @torch.inference_mode()
 def prepare_cached_example(model, tok, item, *, kv_bits=4, include_summary=True, max_sum_toks=64):
     """Prefill `item['prompt_ids'][:-1]` into 4-bit TurboKV (stored on CPU) and record exact teacher targets."""
-    from modal_rd.turbo_kv import TurboKVCache
+    from bigger_bird.attention.turbo_kv import TurboKVCache
 
     dev = model.lm_head.weight.device
     p_ids = item["prompt_ids"]
@@ -401,7 +401,7 @@ def make_head_dense_mask(alpha, frac):
 def evaluate_val_sweep(model, tok, val_items, alpha, fracs, *, kv_bits=4, sink=128, window=512):
     """Evaluate exact greedy multi-turn accuracy on disjoint validation prompts across dense-head fractions."""
     import re
-    from modal_rd.turbo_kv import TurboKVCache
+    from bigger_bird.attention.turbo_kv import TurboKVCache
     from experiments.exp_31_fast_spec.verify_kernel import head_selective_attend, multi_row_verify, split_head_ids
     from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
 
@@ -480,13 +480,13 @@ def main(argv=None):
     ap.add_argument("--val-len", type=int, default=131072)
     ap.add_argument("--val-n", type=int, default=4)
     ap.add_argument("--val-1m-n", type=int, default=2)
-    ap.add_argument("--out-dir", default="benchmarks/exp_32_trained_sparse")
+    ap.add_argument("--out-dir", default="experiments/exp_32_trained_sparse/results")
     ap.add_argument("--tag", default="gates_nemotron")
     a = ap.parse_args(argv)
 
     from experiments.exp_21_kascade.common import load_model, load_tok
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
 
     tok = load_tok()
     model = load_model()

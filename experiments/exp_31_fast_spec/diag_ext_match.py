@@ -28,10 +28,10 @@ def main():
     from experiments.exp_31_fast_spec.bench_honest import exp33_prompts
     from experiments.exp_31_fast_spec.drafter_glue import load_drafter, prefill_with_drafter
     from experiments.exp_31_fast_spec.fast_spec import default_view
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
     tok = load_tok()
-    ex = exp33_prompts(tok, [a.tokens], "benchmarks/exp_31_fast_spec/prompts")[a.tokens]
+    ex = exp33_prompts(tok, [a.tokens], "experiments/exp_31_fast_spec/results/prompts")[a.tokens]
     p = next(x for i, x in enumerate(ex) if f"{x['source']}{i}" == a.label)
     model = load_model()
     install_fp8(model)

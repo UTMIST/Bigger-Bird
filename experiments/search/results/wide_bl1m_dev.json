@@ -1,0 +1,2281 @@
+{
+  "model": {
+    "model_id": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct",
+    "model_path": "/vol/models/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct",
+    "requested_revision": "02ae0431f885eb8f4994112a7f132a38451abe52",
+    "resolved_revision": "02ae0431f885eb8f4994112a7f132a38451abe52",
+    "prompt_format": "chat",
+    "max_context": 4292608,
+    "source_sha256": {
+      "bigger_bird/runtime/model_config.py": "69657d57fbae199706cec82f89efcb2aba94dcacd3657a7f9fb945a394543d28",
+      "bigger_bird/runtime/model_preflight.py": "53034a0e7ceaffe92e5f344c5bbae38eeb2ce4274cd69620f4458a543cbc9ef4",
+      "bigger_bird/eval/niah.py": "689ef4d5c0895b3d99ec342f3eeb20904a53f6c486bbc36144fa524e91b61631",
+      "bigger_bird/attention/attention.py": "b2eb8ffa0e148eb99a6d2216837b2bd6497b219badd0d6e03298367f8ea13cba",
+      "bigger_bird/eval/eval_niah.py": "74dbb35ef11106672b8e278a8ec1d2a88d437be9fce0c75138138deb5a85d0b4",
+      "experiments/prefill/selfcheck.py": "b9fec62ebd477b2a3905f1f80a92ee91f4bb89d3b69622c2790773cb07c3b2a3",
+      "experiments/prefill/nemotron_bringup.py": "b92aba7e59f46d58a6e49dd54453a1701572cfc84da89f80524b53526587b50e",
+      "bigger_bird/kernels/bigger_bird_flash.py": "e2a31fe91c2bd3d4e15a52cdb80ad4325c68be186a1eeb9c142b718551a237a3"
+    }
+  },
+  "rows": [
+    {
+      "name": "1048576_babilong_qa1_48",
+      "n": 1076868,
+      "facts": 62,
+      "retrieved": {
+        "16": {
+          "hits": 30,
+          "tokens": 16483,
+          "search_s": 2.435925475000005
+        },
+        "64": {
+          "hits": 30,
+          "tokens": 65613,
+          "search_s": 2.437112340000006
+        },
+        "128": {
+          "hits": 30,
+          "tokens": 131137,
+          "search_s": 2.4389000769999996
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 6,
+          "tokens": 2155,
+          "score": 1,
+          "response": "office",
+          "select_s": 1.5805638610000017,
+          "answer_s": 0.2078518380000105,
+          "capture_included": true,
+          "seconds": 4.225528039000018
+        },
+        "dense16": {
+          "hits": 6,
+          "tokens": 2155,
+          "score": 1,
+          "response": "Office.",
+          "select_s": 0.3053994150000108,
+          "answer_s": 0.14683577700000683,
+          "capture_included": true,
+          "seconds": 2.8881606670000224
+        },
+        "dense64": {
+          "hits": 6,
+          "tokens": 2155,
+          "score": 1,
+          "response": "office",
+          "select_s": 2.1528169739999896,
+          "answer_s": 0.19827330500001494,
+          "capture_included": true,
+          "seconds": 4.78820261900001
+        }
+      },
+      "sha256": "3c62c0b7d0a4b86daf1eecfecd7612434f0af066d7cf1a1d1078992c36ae6801"
+    },
+    {
+      "name": "1048576_babilong_qa2_48",
+      "n": 1063722,
+      "facts": 98,
+      "retrieved": {
+        "16": {
+          "hits": 42,
+          "tokens": 16464,
+          "search_s": 1.921707602000005
+        },
+        "64": {
+          "hits": 42,
+          "tokens": 65658,
+          "search_s": 1.9228849470000071
+        },
+        "128": {
+          "hits": 42,
+          "tokens": 131185,
+          "search_s": 1.9246506250000053
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 11,
+          "tokens": 2187,
+          "score": 0,
+          "response": "Gone.",
+          "select_s": 1.5237464139999872,
+          "answer_s": 0.21392521399999964,
+          "capture_included": true,
+          "seconds": 3.660556574999994
+        },
+        "dense64": {
+          "hits": 24,
+          "tokens": 2175,
+          "score": 0,
+          "response": "discarded",
+          "select_s": 1.5446848830000022,
+          "answer_s": 0.1932768709999948,
+          "capture_included": true,
+          "seconds": 3.660846701000004
+        },
+        "dense16": {
+          "hits": 33,
+          "tokens": 2188,
+          "score": 0,
+          "response": "Lost.",
+          "select_s": 0.3047483470000145,
+          "answer_s": 0.189789176000005,
+          "capture_included": true,
+          "seconds": 2.4162451250000245
+        }
+      },
+      "sha256": "ac09b19e06cd2948bfad85e9b5463c5a656d6fd08c379b9e609059ffca984f2c"
+    },
+    {
+      "name": "1048576_babilong_qa3_48",
+      "n": 1048259,
+      "facts": 649,
+      "retrieved": {
+        "16": {
+          "hits": 550,
+          "tokens": 16513,
+          "search_s": 2.3805351659999943
+        },
+        "64": {
+          "hits": 561,
+          "tokens": 65654,
+          "search_s": 2.381844498999996
+        },
+        "128": {
+          "hits": 566,
+          "tokens": 131183,
+          "search_s": 2.383754815000003
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 66,
+          "tokens": 2193,
+          "score": 0,
+          "response": "Bedroom.",
+          "select_s": 1.5724871200000052,
+          "answer_s": 0.20162765700001728,
+          "capture_included": true,
+          "seconds": 4.155959276000019
+        },
+        "dense64": {
+          "hits": 41,
+          "tokens": 2192,
+          "score": 0,
+          "response": "Mary.",
+          "select_s": 1.5367816119999986,
+          "answer_s": 0.45524120999999695,
+          "capture_included": true,
+          "seconds": 4.373867320999992
+        },
+        "dense16": {
+          "hits": 187,
+          "tokens": 2186,
+          "score": 0,
+          "response": "Bedroom.",
+          "select_s": 0.302573945000006,
+          "answer_s": 0.2347993479999957,
+          "capture_included": true,
+          "seconds": 2.917908458999996
+        }
+      },
+      "sha256": "273b754e10622b7be6c72bd22998cd0b1e401ae3368ad27434649cb18fda49c4"
+    },
+    {
+      "name": "1048576_babilong_qa4_48",
+      "n": 1051914,
+      "facts": 16,
+      "retrieved": {
+        "16": {
+          "hits": 8,
+          "tokens": 16440,
+          "search_s": 2.3128146830000063
+        },
+        "64": {
+          "hits": 8,
+          "tokens": 65609,
+          "search_s": 2.3140833470000075
+        },
+        "128": {
+          "hits": 16,
+          "tokens": 131145,
+          "search_s": 2.3159111940000088
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 8,
+          "tokens": 2123,
+          "score": 1,
+          "response": "office.",
+          "select_s": 1.5520278410000117,
+          "answer_s": 0.43444320999998354,
+          "capture_included": true,
+          "seconds": 4.300554398000003
+        },
+        "v364": {
+          "hits": 8,
+          "tokens": 2137,
+          "score": 1,
+          "response": "office",
+          "select_s": 1.5108053079999877,
+          "answer_s": 0.22944052500000112,
+          "capture_included": true,
+          "seconds": 4.054329179999996
+        },
+        "dense16": {
+          "hits": 8,
+          "tokens": 2142,
+          "score": 0,
+          "response": "The kitchen is east of the office.",
+          "select_s": 0.32624146099999507,
+          "answer_s": 0.22225165699998684,
+          "capture_included": true,
+          "seconds": 2.861307800999988
+        }
+      },
+      "sha256": "a58a6b7aa89314042a487e442ac2ea58ee699aa4af50789b07b031485b400c7c"
+    },
+    {
+      "name": "1048576_babilong_qa5_48",
+      "n": 1056512,
+      "facts": 153,
+      "retrieved": {
+        "16": {
+          "hits": 84,
+          "tokens": 16447,
+          "search_s": 1.9984400089999994
+        },
+        "64": {
+          "hits": 110,
+          "tokens": 65621,
+          "search_s": 2.0001900259999985
+        },
+        "128": {
+          "hits": 115,
+          "tokens": 131151,
+          "search_s": 2.002318578999997
+        }
+      },
+      "arms": {
+        "dense16": {
+          "hits": 52,
+          "tokens": 2135,
+          "score": 0,
+          "response": "Fred",
+          "select_s": 0.3025019640000153,
+          "answer_s": 0.2072196780000013,
+          "capture_included": true,
+          "seconds": 2.508161651000016
+        },
+        "v364": {
+          "hits": 66,
+          "tokens": 2140,
+          "score": 0,
+          "response": "Fred.",
+          "select_s": 1.5156072480000091,
+          "answer_s": 0.20013522900001135,
+          "capture_included": true,
+          "seconds": 3.715932503000019
+        },
+        "dense64": {
+          "hits": 60,
+          "tokens": 2136,
+          "score": 0,
+          "response": "Fred.",
+          "select_s": 1.5745966270000054,
+          "answer_s": 0.2774751530000117,
+          "capture_included": true,
+          "seconds": 3.8522618060000156
+        }
+      },
+      "sha256": "ea315d54cf8e6807291e8d79f4f90d5c7c551ab61c45412cc717f6facb892c1c"
+    },
+    {
+      "name": "1048576_babilong_qa1_49",
+      "n": 1049667,
+      "facts": 13,
+      "retrieved": {
+        "16": {
+          "hits": 7,
+          "tokens": 16482,
+          "search_s": 2.7935087910000007
+        },
+        "64": {
+          "hits": 13,
+          "tokens": 65629,
+          "search_s": 2.7949403519999976
+        },
+        "128": {
+          "hits": 13,
+          "tokens": 131172,
+          "search_s": 2.796728300000005
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 13,
+          "tokens": 2152,
+          "score": 1,
+          "response": "Bedroom.",
+          "select_s": 1.5615485049999904,
+          "answer_s": 0.2418834289999836,
+          "capture_included": true,
+          "seconds": 4.598372285999972
+        },
+        "dense16": {
+          "hits": 7,
+          "tokens": 2139,
+          "score": 1,
+          "response": "Bedroom.",
+          "select_s": 0.3071434479999766,
+          "answer_s": 0.1861492499999997,
+          "capture_included": true,
+          "seconds": 3.286801488999977
+        },
+        "v364": {
+          "hits": 13,
+          "tokens": 2155,
+          "score": 1,
+          "response": "bedroom",
+          "select_s": 1.5479791539999894,
+          "answer_s": 0.1699546560000158,
+          "capture_included": true,
+          "seconds": 4.512874162000003
+        }
+      },
+      "sha256": "f6c95f1b39796afa5ad15e16ee3c647968c89f067844dc54d46ac077115348d3"
+    },
+    {
+      "name": "1048576_babilong_qa2_49",
+      "n": 1048162,
+      "facts": 97,
+      "retrieved": {
+        "16": {
+          "hits": 66,
+          "tokens": 16499,
+          "search_s": 2.648537301999994
+        },
+        "64": {
+          "hits": 66,
+          "tokens": 65678,
+          "search_s": 2.6496970259999983
+        },
+        "128": {
+          "hits": 66,
+          "tokens": 131206,
+          "search_s": 2.6514876239999907
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 42,
+          "tokens": 2169,
+          "score": 0,
+          "response": "Headquarters.",
+          "select_s": 1.5459795710000037,
+          "answer_s": 0.22390401600000587,
+          "capture_included": true,
+          "seconds": 4.419580613000008
+        },
+        "v364": {
+          "hits": 36,
+          "tokens": 2161,
+          "score": 0,
+          "response": "Headquarters.",
+          "select_s": 1.5032261039999923,
+          "answer_s": 0.2222275770000124,
+          "capture_included": true,
+          "seconds": 4.375150707000003
+        },
+        "dense16": {
+          "hits": 66,
+          "tokens": 2182,
+          "score": 1,
+          "response": "bathroom",
+          "select_s": 0.30469398000002457,
+          "answer_s": 0.17942503599999782,
+          "capture_included": true,
+          "seconds": 3.1326563180000164
+        }
+      },
+      "sha256": "18785afbf9bf63e87d4090565bca2cc173d1ddae3dafee27f26f47676c41c8c2"
+    },
+    {
+      "name": "1048576_babilong_qa3_49",
+      "n": 1050276,
+      "facts": 67,
+      "retrieved": {
+        "16": {
+          "hits": 55,
+          "tokens": 16486,
+          "search_s": 1.9240664390000006
+        },
+        "64": {
+          "hits": 55,
+          "tokens": 65629,
+          "search_s": 1.925495909999995
+        },
+        "128": {
+          "hits": 55,
+          "tokens": 131170,
+          "search_s": 1.9272981979999955
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 15,
+          "tokens": 2186,
+          "score": 0,
+          "response": "Mary.",
+          "select_s": 1.523898723000002,
+          "answer_s": 0.19852341800000772,
+          "capture_included": true,
+          "seconds": 3.647918051000005
+        },
+        "dense64": {
+          "hits": 22,
+          "tokens": 2186,
+          "score": 0,
+          "response": "Mary.",
+          "select_s": 1.5332277150000095,
+          "answer_s": 0.22775391799999056,
+          "capture_included": true,
+          "seconds": 3.686477542999995
+        },
+        "dense16": {
+          "hits": 38,
+          "tokens": 2187,
+          "score": 0,
+          "response": "Futtehpore.",
+          "select_s": 0.29946916399998713,
+          "answer_s": 0.1557198160000155,
+          "capture_included": true,
+          "seconds": 2.3792554190000033
+        }
+      },
+      "sha256": "171d1bd8ef1c2a857518cfba699d6bf494b0502b526f63727ae6044507addd36"
+    },
+    {
+      "name": "1048576_babilong_qa4_49",
+      "n": 1066639,
+      "facts": 16,
+      "retrieved": {
+        "16": {
+          "hits": 16,
+          "tokens": 16479,
+          "search_s": 2.1612640620000008
+        },
+        "64": {
+          "hits": 16,
+          "tokens": 65593,
+          "search_s": 2.162422817999982
+        },
+        "128": {
+          "hits": 16,
+          "tokens": 131112,
+          "search_s": 2.164198534999983
+        }
+      },
+      "arms": {
+        "dense16": {
+          "hits": 16,
+          "tokens": 2133,
+          "score": 1,
+          "response": "The hallway.",
+          "select_s": 0.3008970460000171,
+          "answer_s": 0.18059509899998716,
+          "capture_included": true,
+          "seconds": 2.642756207000005
+        },
+        "v364": {
+          "hits": 16,
+          "tokens": 2130,
+          "score": 1,
+          "response": "The hallway.",
+          "select_s": 1.586043429,
+          "answer_s": 0.2367763640000078,
+          "capture_included": true,
+          "seconds": 3.9852426109999897
+        },
+        "dense64": {
+          "hits": 16,
+          "tokens": 2124,
+          "score": 1,
+          "response": "The hallway.",
+          "select_s": 1.539574846999983,
+          "answer_s": 0.17053554899999313,
+          "capture_included": true,
+          "seconds": 3.872533213999958
+        }
+      },
+      "sha256": "06ccb95b571d769a0644420f84b442c4b2c0d0a6f0dfa3f4d246e2ba78823c41"
+    },
+    {
+      "name": "1048576_babilong_qa5_49",
+      "n": 1065496,
+      "facts": 92,
+      "retrieved": {
+        "16": {
+          "hits": 72,
+          "tokens": 16469,
+          "search_s": 1.8636128790000015
+        },
+        "64": {
+          "hits": 72,
+          "tokens": 65611,
+          "search_s": 1.8648224829999975
+        },
+        "128": {
+          "hits": 79,
+          "tokens": 131153,
+          "search_s": 1.8666757200000035
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 21,
+          "tokens": 2150,
+          "score": 1,
+          "response": "apple",
+          "select_s": 1.5447253140000043,
+          "answer_s": 0.19395980100000543,
+          "capture_included": true,
+          "seconds": 3.6035075980000073
+        },
+        "v364": {
+          "hits": 14,
+          "tokens": 2138,
+          "score": 1,
+          "response": "apple",
+          "select_s": 1.5535646969999846,
+          "answer_s": 0.2263637340000173,
+          "capture_included": true,
+          "seconds": 3.6447509139999994
+        },
+        "dense16": {
+          "hits": 28,
+          "tokens": 2138,
+          "score": 1,
+          "response": "apple",
+          "select_s": 0.3056081089999907,
+          "answer_s": 0.15101271800000404,
+          "capture_included": true,
+          "seconds": 2.3202337059999962
+        }
+      },
+      "sha256": "487e191153943e9e67b5d74392d459de57d6fa698ccaf0130e87448dc03014c1"
+    },
+    {
+      "name": "1048576_babilong_qa1_50",
+      "n": 1044771,
+      "facts": 26,
+      "retrieved": {
+        "16": {
+          "hits": 7,
+          "tokens": 16429,
+          "search_s": 2.1770162760000034
+        },
+        "64": {
+          "hits": 7,
+          "tokens": 65595,
+          "search_s": 2.1789264320000115
+        },
+        "128": {
+          "hits": 7,
+          "tokens": 131170,
+          "search_s": 2.181087894000001
+        }
+      },
+      "arms": {
+        "dense16": {
+          "hits": 7,
+          "tokens": 2140,
+          "score": 1,
+          "response": "Hallway.",
+          "select_s": 0.30572410900001046,
+          "answer_s": 0.1444443910000075,
+          "capture_included": true,
+          "seconds": 2.6271847760000213
+        },
+        "v364": {
+          "hits": 0,
+          "tokens": 2149,
+          "score": 0,
+          "response": "Nerac.",
+          "select_s": 1.5151115449999963,
+          "answer_s": 0.198248953000018,
+          "capture_included": true,
+          "seconds": 3.892286930000026
+        },
+        "dense64": {
+          "hits": 0,
+          "tokens": 2153,
+          "score": 0,
+          "response": "Nerac.",
+          "select_s": 1.5403756960000123,
+          "answer_s": 0.25668173999997634,
+          "capture_included": true,
+          "seconds": 3.975983868
+        }
+      },
+      "sha256": "b0f0fe91562ad7200845268819e5d2a88b94f4587b3a5be12a4710b608f2250e"
+    },
+    {
+      "name": "1048576_babilong_qa2_50",
+      "n": 1078189,
+      "facts": 63,
+      "retrieved": {
+        "16": {
+          "hits": 6,
+          "tokens": 16520,
+          "search_s": 1.9656251270000098
+        },
+        "64": {
+          "hits": 6,
+          "tokens": 65663,
+          "search_s": 1.9668152720000052
+        },
+        "128": {
+          "hits": 13,
+          "tokens": 131192,
+          "search_s": 1.9686111280000063
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 0,
+          "tokens": 2171,
+          "score": 0,
+          "response": "cupboard",
+          "select_s": 1.5259476420000055,
+          "answer_s": 0.2999020369999812,
+          "capture_included": true,
+          "seconds": 3.792664950999992
+        },
+        "dense64": {
+          "hits": 0,
+          "tokens": 2168,
+          "score": 0,
+          "response": "Gone.",
+          "select_s": 1.5590896730000168,
+          "answer_s": 0.23456634299998314,
+          "capture_included": true,
+          "seconds": 3.760471288000005
+        },
+        "dense16": {
+          "hits": 0,
+          "tokens": 2189,
+          "score": 0,
+          "response": "Cows.",
+          "select_s": 0.29885990400001106,
+          "answer_s": 0.17093508299998916,
+          "capture_included": true,
+          "seconds": 2.43542011400001
+        }
+      },
+      "sha256": "ade1f48f02ff17707e04a6cf976429683abb46a9f4aa1ca9906c214c1cc90bf3"
+    },
+    {
+      "name": "1048576_babilong_qa3_50",
+      "n": 1072588,
+      "facts": 403,
+      "retrieved": {
+        "16": {
+          "hits": 207,
+          "tokens": 16512,
+          "search_s": 2.250223766000005
+        },
+        "64": {
+          "hits": 292,
+          "tokens": 65629,
+          "search_s": 2.2515846900000014
+        },
+        "128": {
+          "hits": 324,
+          "tokens": 131180,
+          "search_s": 2.2533833560000005
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 78,
+          "tokens": 2190,
+          "score": 1,
+          "response": "Bedroom.",
+          "select_s": 1.5467709620000107,
+          "answer_s": 0.23651118099999735,
+          "capture_included": true,
+          "seconds": 4.0348668330000095
+        },
+        "dense16": {
+          "hits": 133,
+          "tokens": 2192,
+          "score": 1,
+          "response": "bedroom",
+          "select_s": 0.30306133299998805,
+          "answer_s": 0.14608977099999265,
+          "capture_included": true,
+          "seconds": 2.6993748699999855
+        },
+        "v364": {
+          "hits": 81,
+          "tokens": 2187,
+          "score": 1,
+          "response": "bedroom",
+          "select_s": 1.5222264100000018,
+          "answer_s": 0.18502066199999945,
+          "capture_included": true,
+          "seconds": 3.9588317620000026
+        }
+      },
+      "sha256": "dcd317183786c7ce06389a005e8553160c73cb410900c1438337583872a7a2fb"
+    },
+    {
+      "name": "1048576_babilong_qa4_50",
+      "n": 1059748,
+      "facts": 16,
+      "retrieved": {
+        "16": {
+          "hits": 16,
+          "tokens": 16433,
+          "search_s": 1.8851915409999975
+        },
+        "64": {
+          "hits": 16,
+          "tokens": 65591,
+          "search_s": 1.8865977830000134
+        },
+        "128": {
+          "hits": 16,
+          "tokens": 131122,
+          "search_s": 1.88839277000001
+        }
+      },
+      "arms": {
+        "dense16": {
+          "hits": 16,
+          "tokens": 2125,
+          "score": 1,
+          "response": "hallway",
+          "select_s": 0.29936236500000746,
+          "answer_s": 0.1706065459999877,
+          "capture_included": true,
+          "seconds": 2.3551604519999927
+        },
+        "v364": {
+          "hits": 16,
+          "tokens": 2117,
+          "score": 1,
+          "response": "hallway",
+          "select_s": 1.5150749459999986,
+          "answer_s": 0.21027470199999243,
+          "capture_included": true,
+          "seconds": 3.6119474310000044
+        },
+        "dense64": {
+          "hits": 16,
+          "tokens": 2129,
+          "score": 1,
+          "response": "Hallway.",
+          "select_s": 1.5515525170000046,
+          "answer_s": 0.19260551900001133,
+          "capture_included": true,
+          "seconds": 3.6307558190000293
+        }
+      },
+      "sha256": "ab401003ec1d455a9fcfd5880d1a7b78a9023fdac00699f6765c97cdb8e2f49e"
+    },
+    {
+      "name": "1048576_babilong_qa5_50",
+      "n": 1047484,
+      "facts": 92,
+      "retrieved": {
+        "16": {
+          "hits": 60,
+          "tokens": 16480,
+          "search_s": 2.1439272500000044
+        },
+        "64": {
+          "hits": 60,
+          "tokens": 65615,
+          "search_s": 2.1459273239999987
+        },
+        "128": {
+          "hits": 66,
+          "tokens": 131156,
+          "search_s": 2.1473262560000137
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 20,
+          "tokens": 2149,
+          "score": 1,
+          "response": "apple",
+          "select_s": 1.5430454270000098,
+          "answer_s": 0.16583062999998788,
+          "capture_included": true,
+          "seconds": 3.8548033809999964
+        },
+        "dense16": {
+          "hits": 39,
+          "tokens": 2136,
+          "score": 1,
+          "response": "apple",
+          "select_s": 0.38935733600001754,
+          "answer_s": 0.17231812699998272,
+          "capture_included": true,
+          "seconds": 2.7056027130000047
+        },
+        "v364": {
+          "hits": 20,
+          "tokens": 2130,
+          "score": 1,
+          "response": "apple",
+          "select_s": 1.5158214209999983,
+          "answer_s": 0.1767195800000252,
+          "capture_included": true,
+          "seconds": 3.838468325000022
+        }
+      },
+      "sha256": "8b87023dba38a8294cc4f3f3cf4ea33a47fc04bde0c916aba8142ca6f1945ac7"
+    },
+    {
+      "name": "1048576_babilong_qa1_51",
+      "n": 1060646,
+      "facts": 26,
+      "retrieved": {
+        "16": {
+          "hits": 14,
+          "tokens": 16463,
+          "search_s": 1.9265221890000106
+        },
+        "64": {
+          "hits": 14,
+          "tokens": 65589,
+          "search_s": 1.927680144000007
+        },
+        "128": {
+          "hits": 20,
+          "tokens": 131151,
+          "search_s": 1.9294666509999985
+        }
+      },
+      "arms": {
+        "dense16": {
+          "hits": 7,
+          "tokens": 2150,
+          "score": 1,
+          "response": "Bedroom.",
+          "select_s": 0.29864221700000826,
+          "answer_s": 0.14868926700000884,
+          "capture_included": true,
+          "seconds": 2.3738536730000277
+        },
+        "v364": {
+          "hits": 7,
+          "tokens": 2147,
+          "score": 0,
+          "response": "Outside.",
+          "select_s": 1.5069644199999743,
+          "answer_s": 0.20790401100001077,
+          "capture_included": true,
+          "seconds": 3.642548574999992
+        },
+        "dense64": {
+          "hits": 7,
+          "tokens": 2144,
+          "score": 1,
+          "response": "Bedroom.",
+          "select_s": 1.5501467830000024,
+          "answer_s": 0.23035565999998653,
+          "capture_included": true,
+          "seconds": 3.708182586999996
+        }
+      },
+      "sha256": "b7d1735646db8bc5f5fda9ed6d505132e2be2cbf283bca8f0580ef1cb562dc14"
+    },
+    {
+      "name": "1048576_babilong_qa2_51",
+      "n": 1035911,
+      "facts": 127,
+      "retrieved": {
+        "16": {
+          "hits": 69,
+          "tokens": 16507,
+          "search_s": 2.5093265929999973
+        },
+        "64": {
+          "hits": 76,
+          "tokens": 65673,
+          "search_s": 2.5105176870000037
+        },
+        "128": {
+          "hits": 82,
+          "tokens": 131209,
+          "search_s": 2.5123404640000047
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 57,
+          "tokens": 2163,
+          "score": 0,
+          "response": "There.",
+          "select_s": 1.558015030000007,
+          "answer_s": 0.2147121569999797,
+          "capture_included": true,
+          "seconds": 4.28324487399999
+        },
+        "dense16": {
+          "hits": 51,
+          "tokens": 2187,
+          "score": 0,
+          "response": "There.",
+          "select_s": 0.3290126619999967,
+          "answer_s": 0.16208496699999841,
+          "capture_included": true,
+          "seconds": 3.0004242219999924
+        },
+        "v364": {
+          "hits": 51,
+          "tokens": 2176,
+          "score": 0,
+          "response": "There.",
+          "select_s": 1.5064170079999997,
+          "answer_s": 0.28791666799997984,
+          "capture_included": true,
+          "seconds": 4.304851362999983
+        }
+      },
+      "sha256": "121cf7281ab05502110a4b524daf7b7bc26e3e4c24dbf58305484e08f3b7e3bb"
+    },
+    {
+      "name": "1048576_babilong_qa3_51",
+      "n": 1068632,
+      "facts": 429,
+      "retrieved": {
+        "16": {
+          "hits": 226,
+          "tokens": 16486,
+          "search_s": 2.138326639000013
+        },
+        "64": {
+          "hits": 305,
+          "tokens": 65662,
+          "search_s": 2.139819459000009
+        },
+        "128": {
+          "hits": 316,
+          "tokens": 131195,
+          "search_s": 2.1416520960000014
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 104,
+          "tokens": 2180,
+          "score": 1,
+          "response": "bedroom",
+          "select_s": 1.523339883999995,
+          "answer_s": 0.27648421000000667,
+          "capture_included": true,
+          "seconds": 3.9396435530000105
+        },
+        "dense16": {
+          "hits": 145,
+          "tokens": 2182,
+          "score": 1,
+          "response": "bedroom",
+          "select_s": 0.2781267700000001,
+          "answer_s": 0.18440672200000563,
+          "capture_included": true,
+          "seconds": 2.600860131000019
+        },
+        "dense64": {
+          "hits": 87,
+          "tokens": 2162,
+          "score": 1,
+          "response": "bedroom",
+          "select_s": 1.5385838190000243,
+          "answer_s": 0.22014024799997856,
+          "capture_included": true,
+          "seconds": 3.8985435260000116
+        }
+      },
+      "sha256": "1f581b9f16f5f57ef1fcbfb7aed9328717af65ae56286bdae527681f2c1d2e5b"
+    },
+    {
+      "name": "1048576_babilong_qa4_51",
+      "n": 1057990,
+      "facts": 16,
+      "retrieved": {
+        "16": {
+          "hits": 16,
+          "tokens": 16479,
+          "search_s": 1.993169557999991
+        },
+        "64": {
+          "hits": 16,
+          "tokens": 65599,
+          "search_s": 1.994365003999988
+        },
+        "128": {
+          "hits": 16,
+          "tokens": 131166,
+          "search_s": 1.9961973699999902
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 0,
+          "tokens": 2121,
+          "score": 0,
+          "response": "The office is south of the Post Office.",
+          "select_s": 1.569314855999977,
+          "answer_s": 0.2957978780000019,
+          "capture_included": true,
+          "seconds": 3.859477737999967
+        },
+        "v364": {
+          "hits": 0,
+          "tokens": 2144,
+          "score": 0,
+          "response": "The office is south of the Post Office.",
+          "select_s": 1.5229723629999796,
+          "answer_s": 0.2344465879999973,
+          "capture_included": true,
+          "seconds": 3.751783954999965
+        },
+        "dense16": {
+          "hits": 16,
+          "tokens": 2141,
+          "score": 0,
+          "response": "kitchen",
+          "select_s": 0.2770200869999826,
+          "answer_s": 0.19808540100001437,
+          "capture_included": true,
+          "seconds": 2.468275045999988
+        }
+      },
+      "sha256": "4bf5587dc5209a730f57cd5ec0454f4ab783ffc6a067dc165cde241ac1b21722"
+    },
+    {
+      "name": "1048576_babilong_qa5_51",
+      "n": 1068566,
+      "facts": 105,
+      "retrieved": {
+        "16": {
+          "hits": 79,
+          "tokens": 16434,
+          "search_s": 2.32230875099998
+        },
+        "64": {
+          "hits": 79,
+          "tokens": 65630,
+          "search_s": 2.3238363809999782
+        },
+        "128": {
+          "hits": 79,
+          "tokens": 131149,
+          "search_s": 2.325792856999982
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 20,
+          "tokens": 2145,
+          "score": 1,
+          "response": "apple",
+          "select_s": 1.574865831000011,
+          "answer_s": 0.2746331150000003,
+          "capture_included": true,
+          "seconds": 4.1733353269999895
+        },
+        "dense64": {
+          "hits": 20,
+          "tokens": 2128,
+          "score": 1,
+          "response": "apple",
+          "select_s": 1.5455052529999875,
+          "answer_s": 0.203680678000012,
+          "capture_included": true,
+          "seconds": 4.073022311999978
+        },
+        "dense16": {
+          "hits": 46,
+          "tokens": 2152,
+          "score": 1,
+          "response": "apple",
+          "select_s": 0.3288191750000067,
+          "answer_s": 0.1687585429999956,
+          "capture_included": true,
+          "seconds": 2.8198864689999823
+        }
+      },
+      "sha256": "07819da4b639cef706a91f9406c83201f1b9294a87b272ddd38aef1b94619a03"
+    },
+    {
+      "name": "1048576_babilong_qa1_52",
+      "n": 1070347,
+      "facts": 63,
+      "retrieved": {
+        "16": {
+          "hits": 7,
+          "tokens": 16465,
+          "search_s": 1.9149361309999904
+        },
+        "64": {
+          "hits": 13,
+          "tokens": 65611,
+          "search_s": 1.916938995999999
+        },
+        "128": {
+          "hits": 13,
+          "tokens": 131159,
+          "search_s": 1.9198275189999947
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 0,
+          "tokens": 2147,
+          "score": 0,
+          "response": "Alone.",
+          "select_s": 1.5062840479999977,
+          "answer_s": 0.2179021729999988,
+          "capture_included": true,
+          "seconds": 3.6411252169999955
+        },
+        "dense16": {
+          "hits": 0,
+          "tokens": 2148,
+          "score": 0,
+          "response": "Home.",
+          "select_s": 0.2989464300000009,
+          "answer_s": 0.1799299170000097,
+          "capture_included": true,
+          "seconds": 2.393812478000001
+        },
+        "dense64": {
+          "hits": 0,
+          "tokens": 2144,
+          "score": 0,
+          "response": "South.",
+          "select_s": 1.5190308399999992,
+          "answer_s": 0.17398867599999335,
+          "capture_included": true,
+          "seconds": 3.6099585119999915
+        }
+      },
+      "sha256": "1f4abfc6589a23bab1e5586b5bc614389b294b84b7d35238c39a3ed1eb88be62"
+    },
+    {
+      "name": "1048576_babilong_qa2_52",
+      "n": 1056202,
+      "facts": 99,
+      "retrieved": {
+        "16": {
+          "hits": 43,
+          "tokens": 16495,
+          "search_s": 1.850633584999997
+        },
+        "64": {
+          "hits": 55,
+          "tokens": 65641,
+          "search_s": 1.8517803899999876
+        },
+        "128": {
+          "hits": 61,
+          "tokens": 131192,
+          "search_s": 1.853615946000005
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 18,
+          "tokens": 2190,
+          "score": 0,
+          "response": "Mary.",
+          "select_s": 1.5562830410000004,
+          "answer_s": 0.251416952999989,
+          "capture_included": true,
+          "seconds": 3.659480383999977
+        },
+        "v364": {
+          "hits": 18,
+          "tokens": 2186,
+          "score": 0,
+          "response": "There.",
+          "select_s": 1.5243676210000103,
+          "answer_s": 0.18049505599998383,
+          "capture_included": true,
+          "seconds": 3.556643066999982
+        },
+        "dense16": {
+          "hits": 18,
+          "tokens": 2177,
+          "score": 0,
+          "response": "Back.",
+          "select_s": 0.3922630239999876,
+          "answer_s": 0.1840690209999991,
+          "capture_included": true,
+          "seconds": 2.4269656299999838
+        }
+      },
+      "sha256": "69bd23564611c48140036cca50a91dcbbd77893286beaf0c04ec587b06caad33"
+    },
+    {
+      "name": "1048576_babilong_qa3_52",
+      "n": 1046549,
+      "facts": 172,
+      "retrieved": {
+        "16": {
+          "hits": 154,
+          "tokens": 16524,
+          "search_s": 2.2190492669999884
+        },
+        "64": {
+          "hits": 154,
+          "tokens": 65663,
+          "search_s": 2.220211112000001
+        },
+        "128": {
+          "hits": 154,
+          "tokens": 131194,
+          "search_s": 2.221979179999991
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 113,
+          "tokens": 2191,
+          "score": 0,
+          "response": "kitchen",
+          "select_s": 1.5321400220000214,
+          "answer_s": 0.20080411799997933,
+          "capture_included": true,
+          "seconds": 3.953155252000002
+        },
+        "dense16": {
+          "hits": 142,
+          "tokens": 2192,
+          "score": 0,
+          "response": "kitchen",
+          "select_s": 0.3027323919999958,
+          "answer_s": 0.15334733000000256,
+          "capture_included": true,
+          "seconds": 2.6751289889999867
+        },
+        "v364": {
+          "hits": 107,
+          "tokens": 2169,
+          "score": 0,
+          "response": "kitchen",
+          "select_s": 1.5316207259999999,
+          "answer_s": 0.19515875799999094,
+          "capture_included": true,
+          "seconds": 3.946990595999992
+        }
+      },
+      "sha256": "acb71a2ff1e629351899dac84355a14693aad131e3006229d453968ae94e8ca0"
+    },
+    {
+      "name": "1048576_babilong_qa4_52",
+      "n": 1055360,
+      "facts": 16,
+      "retrieved": {
+        "16": {
+          "hits": 16,
+          "tokens": 16480,
+          "search_s": 1.959188851999997
+        },
+        "64": {
+          "hits": 16,
+          "tokens": 65622,
+          "search_s": 1.9605971339999968
+        },
+        "128": {
+          "hits": 16,
+          "tokens": 131136,
+          "search_s": 1.9624869490000094
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 0,
+          "tokens": 2124,
+          "score": 0,
+          "response": "The house.",
+          "select_s": 1.54741897400001,
+          "answer_s": 0.2274682240000061,
+          "capture_included": true,
+          "seconds": 3.735484332000013
+        },
+        "v364": {
+          "hits": 16,
+          "tokens": 2132,
+          "score": 0,
+          "response": "bathroom",
+          "select_s": 1.5179601250000019,
+          "answer_s": 0.2396188749999908,
+          "capture_included": true,
+          "seconds": 3.7181761339999895
+        },
+        "dense16": {
+          "hits": 16,
+          "tokens": 2145,
+          "score": 0,
+          "response": "bathroom",
+          "select_s": 0.291384757000003,
+          "answer_s": 0.18474934200000348,
+          "capture_included": true,
+          "seconds": 2.4353229510000034
+        }
+      },
+      "sha256": "596d32ce9c692bc54a9cc1587680d8fab57ee81da8379705601829a2d00d38c9"
+    },
+    {
+      "name": "1048576_babilong_qa5_52",
+      "n": 1068413,
+      "facts": 41,
+      "retrieved": {
+        "16": {
+          "hits": 28,
+          "tokens": 16478,
+          "search_s": 2.1769145229999936
+        },
+        "64": {
+          "hits": 28,
+          "tokens": 65603,
+          "search_s": 2.1782764259999965
+        },
+        "128": {
+          "hits": 28,
+          "tokens": 131122,
+          "search_s": 2.180112992000005
+        }
+      },
+      "arms": {
+        "dense16": {
+          "hits": 21,
+          "tokens": 2151,
+          "score": 1,
+          "response": "apple",
+          "select_s": 0.30664623299998084,
+          "answer_s": 0.1769846490000191,
+          "capture_included": true,
+          "seconds": 2.6605454049999935
+        },
+        "dense64": {
+          "hits": 21,
+          "tokens": 2152,
+          "score": 1,
+          "response": "apple",
+          "select_s": 1.552436126999993,
+          "answer_s": 0.16746631800000955,
+          "capture_included": true,
+          "seconds": 3.898178870999999
+        },
+        "v364": {
+          "hits": 21,
+          "tokens": 2148,
+          "score": 1,
+          "response": "apple",
+          "select_s": 1.525933502000015,
+          "answer_s": 0.2058048220000046,
+          "capture_included": true,
+          "seconds": 3.910014750000016
+        }
+      },
+      "sha256": "7d0b8ac21b02dfbf9666395cb2d386f12a8d50f55e73aa7536a17fdac8422900"
+    },
+    {
+      "name": "1048576_babilong_qa1_53",
+      "n": 1065191,
+      "facts": 63,
+      "retrieved": {
+        "16": {
+          "hits": 13,
+          "tokens": 16464,
+          "search_s": 1.96650974100001
+        },
+        "64": {
+          "hits": 13,
+          "tokens": 65637,
+          "search_s": 1.9676853659999978
+        },
+        "128": {
+          "hits": 19,
+          "tokens": 131169,
+          "search_s": 1.9694797540000053
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 0,
+          "tokens": 2140,
+          "score": 0,
+          "response": "Dead.",
+          "select_s": 1.5506459590000077,
+          "answer_s": 0.22498481899998524,
+          "capture_included": true,
+          "seconds": 3.7433161439999907
+        },
+        "v364": {
+          "hits": 0,
+          "tokens": 2146,
+          "score": 0,
+          "response": "Bed.",
+          "select_s": 1.5232359579999866,
+          "answer_s": 0.22689057400000934,
+          "capture_included": true,
+          "seconds": 3.7178118979999937
+        },
+        "dense16": {
+          "hits": 0,
+          "tokens": 2152,
+          "score": 0,
+          "response": "India.",
+          "select_s": 0.31719718699997657,
+          "answer_s": 0.14849627200001692,
+          "capture_included": true,
+          "seconds": 2.4322032000000036
+        }
+      },
+      "sha256": "dfe98a31297d016c22e37be304f249bef79f4d158aede7891d6ab1005ac8c54b"
+    },
+    {
+      "name": "1048576_babilong_qa2_53",
+      "n": 1077021,
+      "facts": 65,
+      "retrieved": {
+        "16": {
+          "hits": 58,
+          "tokens": 16521,
+          "search_s": 2.2483330919999958
+        },
+        "64": {
+          "hits": 58,
+          "tokens": 65651,
+          "search_s": 2.2493809890000165
+        },
+        "128": {
+          "hits": 58,
+          "tokens": 131211,
+          "search_s": 2.2511434070000007
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 33,
+          "tokens": 2180,
+          "score": 0,
+          "response": "discarded",
+          "select_s": 1.5386643619999916,
+          "answer_s": 0.24600134100001014,
+          "capture_included": true,
+          "seconds": 4.034046692000018
+        },
+        "dense16": {
+          "hits": 39,
+          "tokens": 2190,
+          "score": 1,
+          "response": "hallway",
+          "select_s": 0.2996638699999892,
+          "answer_s": 0.151444994000002,
+          "capture_included": true,
+          "seconds": 2.699441955999987
+        },
+        "dense64": {
+          "hits": 33,
+          "tokens": 2185,
+          "score": 0,
+          "response": "discarded",
+          "select_s": 1.557663797999993,
+          "answer_s": 0.19901343700001917,
+          "capture_included": true,
+          "seconds": 4.006058224000029
+        }
+      },
+      "sha256": "e4e782559d8091622c3533cc302eac243a07b63dafcab3879b36d5e9e3593458"
+    },
+    {
+      "name": "1048576_babilong_qa3_53",
+      "n": 1053519,
+      "facts": 49,
+      "retrieved": {
+        "16": {
+          "hits": 37,
+          "tokens": 16512,
+          "search_s": 2.1462171330000075
+        },
+        "64": {
+          "hits": 37,
+          "tokens": 65656,
+          "search_s": 2.147389498999999
+        },
+        "128": {
+          "hits": 43,
+          "tokens": 131211,
+          "search_s": 2.1492115149999904
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 13,
+          "tokens": 2182,
+          "score": 0,
+          "response": "Daniel.",
+          "select_s": 1.5045435259999635,
+          "answer_s": 0.2441567550000059,
+          "capture_included": true,
+          "seconds": 3.8960897799999685
+        },
+        "dense64": {
+          "hits": 19,
+          "tokens": 2173,
+          "score": 1,
+          "response": "Bathroom.",
+          "select_s": 1.5579941499999563,
+          "answer_s": 0.20436214900001914,
+          "capture_included": true,
+          "seconds": 3.9097457979999746
+        },
+        "dense16": {
+          "hits": 25,
+          "tokens": 2176,
+          "score": 0,
+          "response": "barn.",
+          "select_s": 0.33874121000002333,
+          "answer_s": 0.18520516399996723,
+          "capture_included": true,
+          "seconds": 2.670163506999998
+        }
+      },
+      "sha256": "b9db5aad5d45db785d30fcd2f6c36298c80a7d5d29201f67ac20fcd4be298d2b"
+    },
+    {
+      "name": "1048576_babilong_qa4_53",
+      "n": 1072529,
+      "facts": 16,
+      "retrieved": {
+        "16": {
+          "hits": 16,
+          "tokens": 16446,
+          "search_s": 1.9504188600000134
+        },
+        "64": {
+          "hits": 16,
+          "tokens": 65603,
+          "search_s": 1.9516541650000079
+        },
+        "128": {
+          "hits": 16,
+          "tokens": 131151,
+          "search_s": 1.953410242000004
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 16,
+          "tokens": 2122,
+          "score": 1,
+          "response": "kitchen",
+          "select_s": 1.5225988290000032,
+          "answer_s": 0.21418176699995684,
+          "capture_included": true,
+          "seconds": 3.688434760999968
+        },
+        "dense16": {
+          "hits": 16,
+          "tokens": 2136,
+          "score": 1,
+          "response": "kitchen",
+          "select_s": 0.2978612119999866,
+          "answer_s": 0.15328263200001402,
+          "capture_included": true,
+          "seconds": 2.401562704000014
+        },
+        "v364": {
+          "hits": 16,
+          "tokens": 2141,
+          "score": 1,
+          "response": "kitchen",
+          "select_s": 1.5222225519999597,
+          "answer_s": 0.21133612599999196,
+          "capture_included": true,
+          "seconds": 3.6852128429999595
+        }
+      },
+      "sha256": "22eb294a70b95f2584c897a519049bf30f81018ec2bb2392d784a51b4af11da8"
+    },
+    {
+      "name": "1048576_babilong_qa5_53",
+      "n": 1079895,
+      "facts": 90,
+      "retrieved": {
+        "16": {
+          "hits": 56,
+          "tokens": 16463,
+          "search_s": 1.9810120030000036
+        },
+        "64": {
+          "hits": 56,
+          "tokens": 65598,
+          "search_s": 1.9821952380000027
+        },
+        "128": {
+          "hits": 56,
+          "tokens": 131144,
+          "search_s": 1.9840315950000047
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 19,
+          "tokens": 2148,
+          "score": 1,
+          "response": "Milk.",
+          "select_s": 1.5192399059999957,
+          "answer_s": 0.27757656899996164,
+          "capture_included": true,
+          "seconds": 3.77901171299996
+        },
+        "dense64": {
+          "hits": 13,
+          "tokens": 2147,
+          "score": 1,
+          "response": "Milk.",
+          "select_s": 1.541813444000013,
+          "answer_s": 0.17201886300000524,
+          "capture_included": true,
+          "seconds": 3.696027545000021
+        },
+        "dense16": {
+          "hits": 38,
+          "tokens": 2151,
+          "score": 1,
+          "response": "milk",
+          "select_s": 0.2866910459999872,
+          "answer_s": 0.16659277200000133,
+          "capture_included": true,
+          "seconds": 2.434295820999992
+        }
+      },
+      "sha256": "78d7534c307bb92910d4b7965eeda9508be524ca3c6103cff2f319d64d4b9a4f"
+    },
+    {
+      "name": "1048576_babilong_qa1_54",
+      "n": 1029502,
+      "facts": 12,
+      "retrieved": {
+        "16": {
+          "hits": 12,
+          "tokens": 16477,
+          "search_s": 2.1514251589999986
+        },
+        "64": {
+          "hits": 12,
+          "tokens": 65615,
+          "search_s": 2.1526303929999955
+        },
+        "128": {
+          "hits": 12,
+          "tokens": 131167,
+          "search_s": 2.1544240509999923
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 6,
+          "tokens": 2127,
+          "score": 1,
+          "response": "kitchen.",
+          "select_s": 1.50431520799998,
+          "answer_s": 0.21905149600002005,
+          "capture_included": true,
+          "seconds": 3.8759970969999955
+        },
+        "dense16": {
+          "hits": 6,
+          "tokens": 2155,
+          "score": 1,
+          "response": "kitchen",
+          "select_s": 0.30322302600001194,
+          "answer_s": 0.1543621779999853,
+          "capture_included": true,
+          "seconds": 2.609010362999996
+        },
+        "v364": {
+          "hits": 6,
+          "tokens": 2149,
+          "score": 1,
+          "response": "kitchen",
+          "select_s": 1.5494967049999673,
+          "answer_s": 0.18629460200003223,
+          "capture_included": true,
+          "seconds": 3.888421699999995
+        }
+      },
+      "sha256": "d3e4000fce656b64b0c66c24177804e488aab3a4230ff9d031a1b471e4232a57"
+    },
+    {
+      "name": "1048576_babilong_qa2_54",
+      "n": 1057488,
+      "facts": 75,
+      "retrieved": {
+        "16": {
+          "hits": 55,
+          "tokens": 16485,
+          "search_s": 1.898897667
+        },
+        "64": {
+          "hits": 55,
+          "tokens": 65666,
+          "search_s": 1.9004730369999834
+        },
+        "128": {
+          "hits": 55,
+          "tokens": 131196,
+          "search_s": 1.9021909859999937
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 11,
+          "tokens": 2173,
+          "score": 0,
+          "response": "John.",
+          "select_s": 1.5726004290000333,
+          "answer_s": 0.19059030599999005,
+          "capture_included": true,
+          "seconds": 3.6636637720000067
+        },
+        "dense16": {
+          "hits": 37,
+          "tokens": 2164,
+          "score": 0,
+          "response": "Daniel.",
+          "select_s": 0.303930385000001,
+          "answer_s": 0.17668798200003266,
+          "capture_included": true,
+          "seconds": 2.3795160340000336
+        },
+        "v364": {
+          "hits": 17,
+          "tokens": 2172,
+          "score": 0,
+          "response": "There.",
+          "select_s": 1.516561663999994,
+          "answer_s": 0.21763760400000365,
+          "capture_included": true,
+          "seconds": 3.634672304999981
+        }
+      },
+      "sha256": "5bfe9505686327721a71bdc53c80d3ed6686657938e6db4e666d1c80160c36b2"
+    },
+    {
+      "name": "1048576_babilong_qa3_54",
+      "n": 1070184,
+      "facts": 145,
+      "retrieved": {
+        "16": {
+          "hits": 87,
+          "tokens": 16524,
+          "search_s": 2.2823757219999976
+        },
+        "64": {
+          "hits": 93,
+          "tokens": 65651,
+          "search_s": 2.283522038000001
+        },
+        "128": {
+          "hits": 104,
+          "tokens": 131183,
+          "search_s": 2.285342005000004
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 44,
+          "tokens": 2175,
+          "score": 1,
+          "response": "Garden.",
+          "select_s": 1.5458073650000301,
+          "answer_s": 0.23160628599998745,
+          "capture_included": true,
+          "seconds": 4.0609356890000186
+        },
+        "dense16": {
+          "hits": 44,
+          "tokens": 2182,
+          "score": 1,
+          "response": "Garden.",
+          "select_s": 0.27303111000003355,
+          "answer_s": 0.1717469569999821,
+          "capture_included": true,
+          "seconds": 2.7271537890000133
+        },
+        "v364": {
+          "hits": 44,
+          "tokens": 2193,
+          "score": 1,
+          "response": "Garden.",
+          "select_s": 1.5238887090000048,
+          "answer_s": 0.17920389500000056,
+          "capture_included": true,
+          "seconds": 3.9866146420000064
+        }
+      },
+      "sha256": "c3299cbdd87c4adb53a3644fc8fef56670be62cbde79ddbfb0a6a290bd7aa796"
+    },
+    {
+      "name": "1048576_babilong_qa4_54",
+      "n": 1055816,
+      "facts": 16,
+      "retrieved": {
+        "16": {
+          "hits": 16,
+          "tokens": 16459,
+          "search_s": 1.9732852719999983
+        },
+        "64": {
+          "hits": 16,
+          "tokens": 65613,
+          "search_s": 1.9744362259999946
+        },
+        "128": {
+          "hits": 16,
+          "tokens": 131143,
+          "search_s": 1.9763015329999973
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 16,
+          "tokens": 2124,
+          "score": 0,
+          "response": "bedroom",
+          "select_s": 1.5306138820000115,
+          "answer_s": 0.18532110300003524,
+          "capture_included": true,
+          "seconds": 3.6903712110000413
+        },
+        "dense64": {
+          "hits": 16,
+          "tokens": 2144,
+          "score": 0,
+          "response": "bedroom",
+          "select_s": 1.565042601000016,
+          "answer_s": 0.18913723899999013,
+          "capture_included": true,
+          "seconds": 3.7286160660000007
+        },
+        "dense16": {
+          "hits": 16,
+          "tokens": 2139,
+          "score": 0,
+          "response": "bedroom",
+          "select_s": 0.3032089910000195,
+          "answer_s": 0.15419122200000857,
+          "capture_included": true,
+          "seconds": 2.4306854850000263
+        }
+      },
+      "sha256": "807b825efdc5c2a0d25aca5034d3465a7e0ad819a23fee705509aa961d944991"
+    },
+    {
+      "name": "1048576_babilong_qa5_54",
+      "n": 1042975,
+      "facts": 204,
+      "retrieved": {
+        "16": {
+          "hits": 49,
+          "tokens": 16441,
+          "search_s": 1.9028689469999875
+        },
+        "64": {
+          "hits": 82,
+          "tokens": 65591,
+          "search_s": 1.9042373799999979
+        },
+        "128": {
+          "hits": 99,
+          "tokens": 131121,
+          "search_s": 1.9059990669999962
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 21,
+          "tokens": 2150,
+          "score": 1,
+          "response": "Mary.",
+          "select_s": 1.5272927689999847,
+          "answer_s": 0.1834194889999594,
+          "capture_included": true,
+          "seconds": 3.614949637999942
+        },
+        "dense16": {
+          "hits": 49,
+          "tokens": 2123,
+          "score": 0,
+          "response": "Jeff.",
+          "select_s": 0.3718607960000213,
+          "answer_s": 0.18167172199997594,
+          "capture_included": true,
+          "seconds": 2.456401464999985
+        },
+        "dense64": {
+          "hits": 40,
+          "tokens": 2135,
+          "score": 0,
+          "response": "Bill.",
+          "select_s": 1.5218830630000184,
+          "answer_s": 0.18136754599998994,
+          "capture_included": true,
+          "seconds": 3.6074879890000062
+        }
+      },
+      "sha256": "753b6466c9940b1dc74b4e9fbcd3efe63f045d8777e863f7d8056ce2b8b6b7f1"
+    },
+    {
+      "name": "1048576_babilong_qa1_55",
+      "n": 1067509,
+      "facts": 64,
+      "retrieved": {
+        "16": {
+          "hits": 24,
+          "tokens": 16456,
+          "search_s": 1.8487264429999897
+        },
+        "64": {
+          "hits": 51,
+          "tokens": 65600,
+          "search_s": 1.8503995310000079
+        },
+        "128": {
+          "hits": 58,
+          "tokens": 131179,
+          "search_s": 1.8522477170000116
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 6,
+          "tokens": 2155,
+          "score": 0,
+          "response": "Falkland.",
+          "select_s": 5.978178800000023,
+          "answer_s": 0.24088918000001058,
+          "capture_included": true,
+          "seconds": 8.069467511000042
+        },
+        "dense64": {
+          "hits": 0,
+          "tokens": 2133,
+          "score": 0,
+          "response": "Falkland.",
+          "select_s": 1.5561967909999908,
+          "answer_s": 0.2520836379999878,
+          "capture_included": true,
+          "seconds": 3.6586799599999864
+        },
+        "dense16": {
+          "hits": 6,
+          "tokens": 2155,
+          "score": 0,
+          "response": "Wotton.",
+          "select_s": 0.3021776709999813,
+          "answer_s": 0.1643657820000044,
+          "capture_included": true,
+          "seconds": 2.3152698959999753
+        }
+      },
+      "sha256": "5e9484160a5ae5e43f7dea378316e630ae3a2a6a5238b01be56c71f1dd9c0f69"
+    },
+    {
+      "name": "1048576_babilong_qa2_55",
+      "n": 1072821,
+      "facts": 100,
+      "retrieved": {
+        "16": {
+          "hits": 44,
+          "tokens": 16500,
+          "search_s": 2.1247025419999943
+        },
+        "64": {
+          "hits": 57,
+          "tokens": 65633,
+          "search_s": 2.125897216999988
+        },
+        "128": {
+          "hits": 63,
+          "tokens": 131164,
+          "search_s": 2.127746163000012
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 12,
+          "tokens": 2181,
+          "score": 0,
+          "response": "There.",
+          "select_s": 1.562353588999997,
+          "answer_s": 0.21929063800001813,
+          "capture_included": true,
+          "seconds": 3.907541444000003
+        },
+        "v364": {
+          "hits": 6,
+          "tokens": 2185,
+          "score": 0,
+          "response": "cellar.",
+          "select_s": 1.522922704999985,
+          "answer_s": 0.18008789100002787,
+          "capture_included": true,
+          "seconds": 3.8289078130000007
+        },
+        "dense16": {
+          "hits": 38,
+          "tokens": 2187,
+          "score": 1,
+          "response": "kitchen",
+          "select_s": 0.32075262299997576,
+          "answer_s": 0.1490508150000096,
+          "capture_included": true,
+          "seconds": 2.5945059799999797
+        }
+      },
+      "sha256": "8cdb49445f671e18be6f4d36c2d7aa4ae23f205a2f3f3603eeea97a5631e96a5"
+    },
+    {
+      "name": "1048576_babilong_qa3_55",
+      "n": 1043133,
+      "facts": 297,
+      "retrieved": {
+        "16": {
+          "hits": 148,
+          "tokens": 16502,
+          "search_s": 1.8912059399999919
+        },
+        "64": {
+          "hits": 160,
+          "tokens": 65676,
+          "search_s": 1.8922531669999785
+        },
+        "128": {
+          "hits": 197,
+          "tokens": 131180,
+          "search_s": 1.8940289939999957
+        }
+      },
+      "arms": {
+        "dense16": {
+          "hits": 110,
+          "tokens": 2181,
+          "score": 1,
+          "response": "Garden.",
+          "select_s": 0.30595373699998163,
+          "answer_s": 0.15540448699999843,
+          "capture_included": true,
+          "seconds": 2.352564163999972
+        },
+        "v364": {
+          "hits": 78,
+          "tokens": 2189,
+          "score": 1,
+          "response": "Garden.",
+          "select_s": 1.5052814260000105,
+          "answer_s": 0.1813070160000052,
+          "capture_included": true,
+          "seconds": 3.578841608999994
+        },
+        "dense64": {
+          "hits": 90,
+          "tokens": 2193,
+          "score": 1,
+          "response": "Garden.",
+          "select_s": 1.5533945379999636,
+          "answer_s": 0.18796409500004074,
+          "capture_included": true,
+          "seconds": 3.633611799999983
+        }
+      },
+      "sha256": "e103a70677a907bdcfbde02299328adf7f75507d56927320040b414e0e66be7e"
+    },
+    {
+      "name": "1048576_babilong_qa4_55",
+      "n": 1062229,
+      "facts": 16,
+      "retrieved": {
+        "16": {
+          "hits": 16,
+          "tokens": 16480,
+          "search_s": 1.9321155749999832
+        },
+        "64": {
+          "hits": 16,
+          "tokens": 65606,
+          "search_s": 1.9333450289999803
+        },
+        "128": {
+          "hits": 16,
+          "tokens": 131138,
+          "search_s": 1.9352058349999766
+        }
+      },
+      "arms": {
+        "v364": {
+          "hits": 16,
+          "tokens": 2145,
+          "score": 1,
+          "response": "bathroom",
+          "select_s": 1.511840737,
+          "answer_s": 0.19365296799998077,
+          "capture_included": true,
+          "seconds": 3.638838733999961
+        },
+        "dense64": {
+          "hits": 16,
+          "tokens": 2114,
+          "score": 1,
+          "response": "bathroom",
+          "select_s": 1.5612328079999997,
+          "answer_s": 0.2624964760000239,
+          "capture_included": true,
+          "seconds": 3.757074313000004
+        },
+        "dense16": {
+          "hits": 16,
+          "tokens": 2134,
+          "score": 0,
+          "response": "library",
+          "select_s": 0.27309518200002003,
+          "answer_s": 0.1908007260000204,
+          "capture_included": true,
+          "seconds": 2.3960114830000236
+        }
+      },
+      "sha256": "0bf539bbac8044f6c70de507ef3e8b05304b04edf79b4d1ef3bedad27b903908"
+    },
+    {
+      "name": "1048576_babilong_qa5_55",
+      "n": 1068565,
+      "facts": 25,
+      "retrieved": {
+        "16": {
+          "hits": 19,
+          "tokens": 16471,
+          "search_s": 2.150265900999983
+        },
+        "64": {
+          "hits": 19,
+          "tokens": 65635,
+          "search_s": 2.151451025
+        },
+        "128": {
+          "hits": 19,
+          "tokens": 131127,
+          "search_s": 2.1532452820000003
+        }
+      },
+      "arms": {
+        "dense64": {
+          "hits": 0,
+          "tokens": 2123,
+          "score": 0,
+          "response": "The football was given by the cadets.",
+          "select_s": 1.5636986239999828,
+          "answer_s": 0.22235149600004434,
+          "capture_included": true,
+          "seconds": 3.9375011450000272
+        },
+        "dense16": {
+          "hits": 19,
+          "tokens": 2148,
+          "score": 1,
+          "response": "Jeff.",
+          "select_s": 0.30760876400000825,
+          "answer_s": 0.14764189499999247,
+          "capture_included": true,
+          "seconds": 2.605516559999984
+        },
+        "v364": {
+          "hits": 0,
+          "tokens": 2149,
+          "score": 0,
+          "response": "Tom.",
+          "select_s": 1.5360709020000058,
+          "answer_s": 0.1783896769999842,
+          "capture_included": true,
+          "seconds": 3.86591160399999
+        }
+      },
+      "sha256": "ab028947aae49025433694c256350e42c3f86d9181d4eee0b407413beeb09731"
+    }
+  ],
+  "gpu": "NVIDIA B200",
+  "torch": "2.13.0+cu130",
+  "embed": [
+    "BAAI/bge-base-en-v1.5",
+    "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+  ],
+  "v3": {
+    "dense": false,
+    "sink": 64,
+    "window": 16384,
+    "vertical": 512,
+    "vertical_sqrt": 0.0,
+    "n_route": 64,
+    "route_pool": "mean",
+    "route_queries": "last",
+    "exact_tail": 256,
+    "vertical_scope": 0,
+    "route_mode": "shared",
+    "kv_evict": true,
+    "evict_pool": 8,
+    "evict_keep": 16384
+  },
+  "runner_sha256": "8b3f40d2c30f96de05494bfaf032b7e9a536682a59e6bbb176dad4813a86e6f8",
+  "kernel": {
+    "block_m": 128,
+    "block_n": 64,
+    "num_warps": 4,
+    "num_stages": 2,
+    "kernel_impl": "v6",
+    "kernel_tma": true
+  },
+  "seconds": 309.00994058000003,
+  "arms": [
+    [
+      "dense",
+      16
+    ],
+    [
+      "v3",
+      64
+    ],
+    [
+      "dense",
+      64
+    ]
+  ],
+  "gate": {
+    "tokens": 1907,
+    "steps": 32,
+    "agree": 31,
+    "logp_diff_max": 0.08096456527709961,
+    "logp_diff_mean": 0.009220787324011326,
+    "entropy_diff_mean": 0.012959547340869904,
+    "ok": true
+  },
+  "cosine": [
+    0.9999999403953552,
+    1.0
+  ]
+}

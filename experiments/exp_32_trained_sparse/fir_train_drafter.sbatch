@@ -22,7 +22,7 @@ python -m pytest -q tests/test_exp32_cuda_kernel.py tests/test_exp32_drafter.py
 # 2) Microbenchmark fast_head_selective_attend on H100 at 128K / 512K / 1M
 python - <<'PY'
 import json, math, torch
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 from experiments.exp_32_trained_sparse.cuda_head_selective import fast_head_selective_attend, split_head_ids
 
 dev = torch.device("cuda")

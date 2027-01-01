@@ -22,7 +22,7 @@ from typing import Iterable, Optional
 from experiments.exp_33_long_drafter import data as D
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_EVALV2_LOG = REPO_ROOT / "benchmarks/exp_33_long_drafter/v2/evalv2_log.json"
+DEFAULT_EVALV2_LOG = REPO_ROOT / "experiments/exp_33_long_drafter/results/v2/evalv2_log.json"
 
 # Superset of exp33's FORBIDDEN list: adds eval_facts.py question prefixes and NIAH needle prefixes.
 FACTS_QUESTION_PREFIXES = (
@@ -59,8 +59,8 @@ def load_facts_templates() -> list[tuple[str, str]]:
 
 
 def load_ruler_fillers() -> list[str]:
-    """Parse _NOISE_FILLER and _ESSAY_FILLER strings from eval/ruler/ruler_dataset.py."""
-    path = REPO_ROOT / "eval/ruler/ruler_dataset.py"
+    """Parse _NOISE_FILLER and _ESSAY_FILLER strings from bigger_bird/eval/ruler/ruler_dataset.py."""
+    path = REPO_ROOT / "bigger_bird/eval/ruler/ruler_dataset.py"
     tree = ast.parse(path.read_text())
     fillers: list[str] = []
     for node in tree.body:

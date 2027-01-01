@@ -9,14 +9,14 @@ Arms (all share TurboKV's rotation and per-vector FP16 norm):
   2.5-bit nested            3 bits for half the rotated coordinates, 2 for the rest
   2-bit nested (recon)      hi plane only; recon = affine (kernel), centroid, mid (mean of the 4 levels = 4 s (hi-1.5)),
                             or K unbiased (keys scaled so logits are not shrunk; bitplane.py)
-  2/3-bit standalone        modal_rd.turbo_kv's own best evenly spaced 2- / 3-bit quantizer (not nested): the cost of nesting
+  2/3-bit standalone        bigger_bird.attention.turbo_kv's own best evenly spaced 2- / 3-bit quantizer (not nested): the cost of nesting
   lloyd / residual          Lloyd-Max 4-bit and its nested 2-bit; residual c4 = a (hi-1.5) + b (lo-1.5)
   +W                        the last W positions before the query exact (FP16), KIVI-style
 Metrics per (layer, query, head): output rel-L2 and cosine vs FP16 attention; per (layer, KV head) relative vector
 MSE |x_hat - x|^2 / |x|^2 for K and V; needle mass ratio = quantized / FP16 attention mass on the needle digits, over
 heads that put >= 5% of their FP16 mass there; and rel-L2 of the 2-bit output vs the 4-bit output (draft vs target).
 
-  python -m experiments.exp_28_kv_bitplane.eval_quality --caps <dir> [--out benchmarks/exp_28_kv_bitplane/quality.json]
+  python -m experiments.exp_28_kv_bitplane.eval_quality --caps <dir> [--out experiments/exp_28_kv_bitplane/results/quality.json]
 """
 import argparse
 import glob
@@ -74,7 +74,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--caps", required=True)
     ap.add_argument("--layers", default=None, help="comma list (default all)")
-    ap.add_argument("--out", default="benchmarks/exp_28_kv_bitplane/quality.json")
+    ap.add_argument("--out", default="experiments/exp_28_kv_bitplane/results/quality.json")
     a = ap.parse_args()
     cfg = arms()
     alone = {"2-bit standalone uniform": standalone(2), "3-bit standalone uniform": standalone(3)}

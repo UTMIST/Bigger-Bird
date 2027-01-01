@@ -18,11 +18,11 @@ Per layer (8 launches):
 Head: rmsnorm, head_argmax (per program and row: max / first argmax over its vocabulary rows), finish (global argmax per
 row, out / token / position / length / step bookkeeping, next embedding into H[b]).
 
-4-bit TurboKV cache (modal_rd/turbo_kv.py format, evenly spaced codebook): `turbo_partial` is exp 23's prefix kernel with
+4-bit TurboKV cache (bigger_bird/attention/turbo_kv.py format, evenly spaced codebook): `turbo_partial` is exp 23's prefix kernel with
 a batch dimension and a per-sequence length; q is rotated once, partials merge with the same merge kernel, and the
 output is un-rotated once (in PyTorch, see batched_decode.py).
 
-Weights: BF16, or FP8 E4M3 with one FP32 scale per output row (modal_rd.fp8). FP8 tiles are converted to BF16 exactly
+Weights: BF16, or FP8 E4M3 with one FP32 scale per output row (bigger_bird.runtime.fp8). FP8 tiles are converted to BF16 exactly
 (E4M3 has 3 mantissa bits) before the dot; on GPUs without FP8 hardware this uses exp 22's bit trick (value / 256).
 """
 import torch
@@ -283,7 +283,7 @@ def _turbo_prep(Q, KNEW, VNEW, ROT, EDGES, SLOT, QR, KC, KN, VC, VN, skb, skh, s
                 NKV: tl.constexpr, G: tl.constexpr, RP: tl.constexpr, D: tl.constexpr, NE: tl.constexpr,
                 SQRT_D: tl.constexpr, KB: tl.constexpr):
     """Program (sequence b, KV head): rotate the G query heads into QR (FP16) and quantize this step's k and v into the
-    4-bit cache at slot[b] (modal_rd.turbo_kv.TurboQuantizer.encode: y = x @ rot, norm = |y|, code = #edges below
+    4-bit cache at slot[b] (bigger_bird.attention.turbo_kv.TurboQuantizer.encode: y = x @ rot, norm = |y|, code = #edges below
     y / norm * sqrt(d), byte i = code[i] | code[i + d/2] << 4). Rows 0..G-1 are q, row G is k, row G + 1 is v.
     ROT must be row-major [D, D]."""
     pid = tl.program_id(0)

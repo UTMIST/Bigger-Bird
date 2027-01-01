@@ -136,7 +136,7 @@ def main(argv=None):
     for L in map(int, a.layers.split(",")):
         model = load_slice(L, random=not a.real)
         if a.quant == "fp8":
-            from modal_rd.fp8 import install_fp8
+            from bigger_bird.runtime.fp8 import install_fp8
             install_fp8(model)
         for kv in a.kv.split(","):
             for n in map(int, a.n.split(",")):

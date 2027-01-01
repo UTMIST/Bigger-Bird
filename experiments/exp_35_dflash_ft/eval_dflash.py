@@ -36,12 +36,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 TARGET = "/scratch/dwjj/models/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct"
 DEFAULT_BENCHES = ",".join(
     [
-        str(REPO_ROOT / "benchmarks/exp_33_long_drafter/v2/bench_zs.json"),
-        str(REPO_ROOT / "benchmarks/exp_33_long_drafter/v2/bench_dflash.json"),
-        str(REPO_ROOT / "benchmarks/exp_33_long_drafter/v3/bench_fused.json"),
+        str(REPO_ROOT / "experiments/exp_33_long_drafter/results/v2/bench_zs.json"),
+        str(REPO_ROOT / "experiments/exp_33_long_drafter/results/v2/bench_dflash.json"),
+        str(REPO_ROOT / "experiments/exp_33_long_drafter/results/v3/bench_fused.json"),
     ]
 )
-DEFAULT_EAGLE_REF = str(REPO_ROOT / "benchmarks/exp_33_long_drafter/v3/adaptive_sim_test.json")
+DEFAULT_EAGLE_REF = str(REPO_ROOT / "experiments/exp_33_long_drafter/results/v3/adaptive_sim_test.json")
 REPORT_LENGTHS = (131072, 524288, 1048576)
 
 

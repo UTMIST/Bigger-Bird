@@ -65,8 +65,8 @@ def main(argv=None):
     from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN
     from experiments.exp_33_long_drafter import data as D
     from experiments.exp_33_long_drafter.gen_data import TAIL, ShardWriter, ids_of, run_doc
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
     t0 = time.time()
     tok = load_tok()
     model = load_model()

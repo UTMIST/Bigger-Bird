@@ -24,7 +24,7 @@ def _time_fn(fn, warmup=5, iters=20):
 
 @torch.inference_mode()
 def run_micro(ns=(131072, 524288, 1048576), ts=(1, 4, 5, 8, 12, 13, 16)):
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     from experiments.exp_25_self_spec.fast_read import BS, fast_causal_decode
     from experiments.exp_31_fast_spec.verify_kernel import combine_residual_tail, multi_row_verify
 
@@ -114,8 +114,8 @@ def run_e2e(a, tile_mode):
     from experiments.exp_25_self_spec.bench_turbo_self_spec import PREFILL_ATTN, build_prompts
     from experiments.exp_31_fast_spec.bench_e2e import STOCK_MS, _summarize_spec, ref_ms
     from experiments.exp_31_fast_spec.fast_spec import FastSpecDecoder
-    from modal_rd import attention as rd
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.attention import attention as rd
+    from bigger_bird.runtime.fp8 import install_fp8
 
     tok = load_tok()
     model = load_model()
@@ -123,7 +123,7 @@ def run_e2e(a, tile_mode):
 
     gc_eos = model.generation_config.eos_token_id
     eos = {tok.eos_token_id, *([gc_eos] if isinstance(gc_eos, int) else (gc_eos or []))}
-    prompts = {t: build_prompts(tok, t, a.n_prompts, 4.0, "benchmarks/exp_25_self_spec/prompts") for t in a.tokens}
+    prompts = {t: build_prompts(tok, t, a.n_prompts, 4.0, "experiments/exp_25_self_spec/results/prompts") for t in a.tokens}
     rd_installed = False
 
     views = []                      # (draft_view, ev_keep, residual_tail); spec "ws", "evict:16384", "evict:16384:notail"

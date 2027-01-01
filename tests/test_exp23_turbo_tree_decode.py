@@ -15,7 +15,7 @@ N = 600
 def turbo_filled(model, **kw):
     """TreeDecoder over a turbo cache holding N encoded random k/v per layer, next input token 7."""
     from experiments.exp_22_decode_speed.tree_decode import TreeDecoder
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     cfg = model.config
     d = cfg.hidden_size // cfg.num_attention_heads
     tq = TurboQuantizer(d, 4, DEV)
@@ -38,7 +38,7 @@ def turbo_filled(model, **kw):
 
 def test_quant_tree_matches_turbo_quantizer():
     from experiments.exp_23_turbo_tree.kernel import quant_tree
-    from modal_rd.turbo_kv import TurboQuantizer
+    from bigger_bird.attention.turbo_kv import TurboQuantizer
     hk, t, d = 8, 24, 128
     tq = TurboQuantizer(d, 4, DEV)
     k = torch.randn(hk, t, d, device=DEV, dtype=torch.bfloat16) * 3
@@ -105,9 +105,9 @@ def test_turbo_tree_graph_replay_matches_eager():
 
 
 def hf_turbo_greedy(model, ids, steps):
-    """Reference: eager HF over a modal_rd.turbo_kv.TurboKVCache with fused=False (exact prefill, then every new
+    """Reference: eager HF over a bigger_bird.attention.turbo_kv.TurboKVCache with fused=False (exact prefill, then every new
     token is quantized and attention runs over the dequantized cache: quantize-then-attend)."""
-    from modal_rd.turbo_kv import TurboKVCache
+    from bigger_bird.attention.turbo_kv import TurboKVCache
     n = ids.shape[1]
     with torch.inference_mode():
         cache = TurboKVCache(model, n + steps + 8, 4, fused=False)
@@ -125,7 +125,7 @@ def hf_turbo_greedy(model, ids, steps):
 @pytest.mark.parametrize("tree_kw", [dict(tree=[], pld=0), dict(pld=4)])
 def test_turbo_tree_generate_matches_hf_turbo_cache(tree_kw):
     """HF prefill into a TurboKVCache + (tree) decode over the codes = eager HF greedy decode over the same cache.
-    (modal_rd.graph_decode's stock StaticDecoder turbo path does NOT match this reference on the tiny model as of
+    (bigger_bird.attention.graph_decode's stock StaticDecoder turbo path does NOT match this reference on the tiny model as of
     this change: it diverges at the first decode token; see the exp 23 notes.)"""
     from experiments.exp_22_decode_speed.tree_decode import default_template, turbo_tree_generate
     model = tiny_llama()

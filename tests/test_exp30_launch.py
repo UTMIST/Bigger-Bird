@@ -85,7 +85,7 @@ def test_launch_decoder_bit_identical_to_fused(kw, fp8):
     from experiments.exp_30_launch.pdl_decode import LaunchDecoder
     model = tiny_llama()
     if fp8:
-        from modal_rd.fp8 import install_fp8
+        from bigger_bird.runtime.fp8 import install_fp8
         install_fp8(model)
     ref = _filled(model, FusedDecoder)
     want = _run(ref)
@@ -177,7 +177,7 @@ def test_fused_attention_kernel_bit_identical(n):
 
 @cuda
 def test_graph_generate_hook_matches_hf_generate():
-    from modal_rd import graph_decode as gd
+    from bigger_bird.attention import graph_decode as gd
     from experiments.exp_30_launch.pdl_decode import LaunchDecoder
     model = tiny_llama()
     torch.manual_seed(5)

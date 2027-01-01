@@ -14,7 +14,7 @@ Sources (all public, permissive; downloaded on the Fir login node into $DATA = /
   chat       HuggingFaceH4/ultrachat_200k (MIT): user turns only, the answers are Nemotron's
              train: train_sft shard 00000                eval: test_sft
 Excluded: anything under eval/ (RULER, LongBench-v2, NoLiMa, LRA, IMDB), the RULER noise / essay haystack text used
-by modal_rd/niah.py and eval_facts.py, and the exp 21 facts templates. Documents containing any of FORBIDDEN are
+by bigger_bird/eval/niah.py and eval_facts.py, and the exp 21 facts templates. Documents containing any of FORBIDDEN are
 dropped (`clean()`), and no seed / template of the exp 21 facts generator is used.
 """
 import glob
@@ -29,7 +29,7 @@ DATA = os.environ.get("EXP33_DATA", "/scratch/dwjj/data/exp33")
 CODE_TRAIN = ("torch", "transformers", "datasets", "huggingface_hub", "accelerate", "aiohttp", "jinja2", "numpy")
 CODE_EVAL = ("networkx", "sympy")
 
-# RULER haystack fillers (eval/ruler/ruler_dataset.py), NIAH / facts needles (modal_rd/niah.py, eval_facts.py).
+# RULER haystack fillers (bigger_bird/eval/ruler/ruler_dataset.py), NIAH / facts needles (bigger_bird/eval/niah.py, eval_facts.py).
 FORBIDDEN = (
     "The grass is green. The sky is blue.", "Here we go. There and back again.",
     "Pack my box with five dozen liquor jugs", "How vexingly quick daft zebras jump",

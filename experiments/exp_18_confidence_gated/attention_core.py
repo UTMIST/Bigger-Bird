@@ -197,7 +197,7 @@ def _reference_linear_attention(
     The causal version keeps only a running ``F x D`` state and materializes
     one chunk of outer products at a time.  It is intentionally a reference
     path for training/CPU tests; the inference path dispatches to the fused
-    kernel in ``kernels.causal_linear`` when available.
+    kernel in ``bigger_bird.kernels.causal_linear`` when available.
     """
     qf = q_features.float()
     kf = k_features.float()
@@ -462,7 +462,7 @@ class ConfidenceGatedAttentionCore:
     ) -> tuple[torch.Tensor, bool, int]:
         if self.use_triton and training and Q.is_cuda:
             try:
-                from kernels import routed_window_attention_autograd, triton_available
+                from bigger_bird.kernels import routed_window_attention_autograd, triton_available
 
                 if triton_available():
                     empty_route = torch.empty(
@@ -487,7 +487,7 @@ class ConfidenceGatedAttentionCore:
 
         if self.use_triton and not training and Q.is_cuda:
             try:
-                from kernels import band_attention, sliding_window_attention
+                from bigger_bird.kernels import band_attention, sliding_window_attention
 
                 if is_causal:
                     out = sliding_window_attention(
@@ -525,7 +525,7 @@ class ConfidenceGatedAttentionCore:
     ) -> tuple[torch.Tensor, bool, int]:
         if self.use_triton and not training and is_causal and V.is_cuda:
             try:
-                from kernels import causal_linear_attention
+                from bigger_bird.kernels import causal_linear_attention
 
                 return (
                     causal_linear_attention(q_features, k_features, V, key_mask),
@@ -570,7 +570,7 @@ class ConfidenceGatedAttentionCore:
 
         if self.use_triton and training and Q.is_cuda:
             try:
-                from kernels import routed_window_attention_autograd, triton_available
+                from bigger_bird.kernels import routed_window_attention_autograd, triton_available
 
                 if triton_available():
                     return (
@@ -592,7 +592,7 @@ class ConfidenceGatedAttentionCore:
 
         if self.use_triton and not training and is_causal and Q.is_cuda:
             try:
-                from kernels import routed_window_attention
+                from bigger_bird.kernels import routed_window_attention
 
                 out = routed_window_attention(
                     q_active,
@@ -607,11 +607,11 @@ class ConfidenceGatedAttentionCore:
             except Exception:
                 pass
 
-        # Use the proven causal_sparse_attention from sparse_attn_utils (same as exp_1).
+        # Use the proven causal_sparse_attention from bigger_bird.attention.sparse_attn_utils (same as exp_1).
         # This uses chunked torch.matmul + F.softmax which is much faster than the
         # Python-loop reference path, and is the battle-tested implementation.
         if is_causal:
-            from sparse_attn_utils import causal_sparse_attention
+            from bigger_bird.attention.sparse_attn_utils import causal_sparse_attention
 
             n_active = active_idx.numel()
             # causal_sparse_attention expects [BH, T, d] and [BH, k] indices
@@ -678,7 +678,7 @@ class ConfidenceGatedAttentionCore:
         # window on top.  This is the battle-tested path that achieves 100%
         # at 4K-16K.  The confidence gate remains as a diagnostic wrapper
         # that can skip the global branch for confident heads in future work.
-        from sparse_attn_utils import (
+        from bigger_bird.attention.sparse_attn_utils import (
             effective_top_k,
             last_query_topk_indices,
             multi_query_topk_indices,
@@ -730,7 +730,7 @@ class ConfidenceGatedAttentionCore:
             out = None
             if self.use_triton and not training and Q.is_cuda:
                 try:
-                    from kernels import routed_window_attention_fast, triton_available
+                    from bigger_bird.kernels import routed_window_attention_fast, triton_available
                     if triton_available():
                         out = routed_window_attention_fast(
                             Q, K, V, routed_indices,
@@ -745,7 +745,7 @@ class ConfidenceGatedAttentionCore:
                     token_mask=token_mask, bsz=bsz, num_heads=num_heads,
                 )
         else:
-            from sparse_attn_utils import (
+            from bigger_bird.attention.sparse_attn_utils import (
                 head_shared_topk_indices,
                 sdpa_head_shared_or_none,
                 sparse_attention_head_shared,

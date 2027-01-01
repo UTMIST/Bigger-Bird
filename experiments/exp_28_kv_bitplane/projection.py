@@ -40,9 +40,9 @@ def main():
     ap.add_argument("--landmark4-ms", type=float, default=2.7)
     ap.add_argument("--weights-ms", type=float, default=4.0)
     ap.add_argument("--verify-x", type=float, default=1.72)
-    ap.add_argument("--bench", default="benchmarks/exp_28_kv_bitplane/bench_3080.json")
-    ap.add_argument("--e2e", default="benchmarks/exp_28_kv_bitplane/e2e.json")
-    ap.add_argument("--out", default="benchmarks/exp_28_kv_bitplane/projection.json")
+    ap.add_argument("--bench", default="experiments/exp_28_kv_bitplane/results/bench_3080.json")
+    ap.add_argument("--e2e", default="experiments/exp_28_kv_bitplane/results/e2e.json")
+    ap.add_argument("--out", default="experiments/exp_28_kv_bitplane/results/projection.json")
     a = ap.parse_args()
     ratio_bytes = TB2 / TB4
     ratio_meas, kt = measured_ratio(a.bench) if os.path.exists(a.bench) else (None, None)

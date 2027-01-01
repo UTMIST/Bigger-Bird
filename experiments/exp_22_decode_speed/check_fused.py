@@ -15,7 +15,7 @@ import torch
 from experiments.exp_22_decode_speed.bench_step import make_decoder
 from experiments.exp_22_decode_speed.fused_decode import FusedDecoder
 from experiments.exp_22_decode_speed.model_slice import load_slice
-from modal_rd.graph_decode import StaticDecoder
+from bigger_bird.attention.graph_decode import StaticDecoder
 
 
 def fp32_step(model, dec, token, n):
@@ -85,7 +85,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     model = load_slice(a.layers)
     if a.fp8:
-        from modal_rd.fp8 import install_fp8
+        from bigger_bird.runtime.fp8 import install_fp8
         install_fp8(model)
     torch.manual_seed(0)
     ref = make_decoder(model, a.n, StaticDecoder)

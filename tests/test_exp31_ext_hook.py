@@ -115,7 +115,7 @@ def test_kv_move_seq_applies_moves_in_order():
 
 def _tiny_wg_decoder(seed=0, max_new=96):
     from transformers import LlamaConfig, LlamaForCausalLM
-    from modal_rd.fp8 import install_fp8
+    from bigger_bird.runtime.fp8 import install_fp8
     torch.manual_seed(0)
     cfg = LlamaConfig(vocab_size=256, hidden_size=1024, intermediate_size=1024, num_hidden_layers=2,
                       num_attention_heads=8, num_key_value_heads=2, max_position_embeddings=4096, rms_norm_eps=1e-5)

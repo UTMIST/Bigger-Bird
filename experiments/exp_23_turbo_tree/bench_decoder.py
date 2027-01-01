@@ -6,7 +6,7 @@ the checkpoint), t = fixed + L * per_layer is fitted and evaluated at 32 layers.
 (1 for one-token decoders; the acceptance measured with the real model for trees, exp 22 README section 3:
 16 nodes (Token Recycling 15) 1.87, 24 nodes (TR 15 + prompt lookup 8) 2.16 -- measured on the BF16 cache).
 
-  stock    modal_rd.graph_decode.StaticDecoder(turbo=...): HF modules + kernels/turbo_decode (today's turbo decode)
+  stock    bigger_bird.attention.graph_decode.StaticDecoder(turbo=...): HF modules + bigger_bird/kernels/turbo_decode (today's turbo decode)
   fused1   TreeDecoder(turbo=..., tree=[], pld=0): exp 22 fused kernels + exp 23 attention, one token per step
   treeT    TreeDecoder(turbo=..., default_template(T - 1 - pld), pld): verify T nodes per step
 
@@ -20,8 +20,8 @@ import torch
 from experiments.exp_22_decode_speed.bench_step import time_replay
 from experiments.exp_22_decode_speed.model_slice import load_slice
 from experiments.exp_22_decode_speed.tree_decode import TreeDecoder, default_template
-from modal_rd.graph_decode import StaticDecoder
-from modal_rd.turbo_kv import TurboQuantizer
+from bigger_bird.attention.graph_decode import StaticDecoder
+from bigger_bird.attention.turbo_kv import TurboQuantizer
 
 ACCEPT = {16: 1.87, 24: 2.16, 40: 2.45}         # tokens / verify step, exp 22 README (real model, greedy)
 

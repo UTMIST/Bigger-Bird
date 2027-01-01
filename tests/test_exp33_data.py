@@ -48,10 +48,10 @@ def test_forbidden_haystack_text_is_dropped(fake_data):
 
 
 def test_ruler_fillers_are_in_forbidden_list():
-    """Every RULER noise / essay haystack filler (eval/ruler/ruler_dataset.py) is caught by clean()."""
+    """Every RULER noise / essay haystack filler (bigger_bird/eval/ruler/ruler_dataset.py) is caught by clean()."""
     import ast
     from pathlib import Path
-    tree = ast.parse(Path(__file__).parents[1].joinpath("eval/ruler/ruler_dataset.py").read_text())
+    tree = ast.parse(Path(__file__).parents[1].joinpath("bigger_bird/eval/ruler/ruler_dataset.py").read_text())
     fillers = []
     for node in tree.body:
         if isinstance(node, ast.Assign) and node.targets[0].id in ("_NOISE_FILLER", "_ESSAY_FILLER"):
