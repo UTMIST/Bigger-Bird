@@ -1,4 +1,4 @@
-# Search + Re-read, our main method (stages H to R, and V)
+# Search + Re-read, our main method (stages H to R, V and W)
 
 **Question:** can the model find the right passages in a huge document, read only those, and answer better than when it reads everything?
 
@@ -15,23 +15,36 @@ The model is a frozen Nemotron 8B. The whole document is indexed, but the model 
 
 ## Results
 
-| Test (fresh prompts) | Search + Re-read | Embedding search + check | Full attention |
+**Final benchmarks,** with each benchmark's own prompts and scorer:
+
+| Test | Search + Re-read | Full attention |
+|---|---:|---|
+| BABILong 128K, 500 questions, percent right | **56.8** | 43.0, same model family, published |
+| BABILong 1M, 500 questions, percent right | **57.6** | 22.8, same model family, published |
+| LongMemEval, 100 questions, percent right | **64.0** | 48.0, same model |
+| LongMemEval, all 500 questions, percent right | 56.8 | not run |
+| RULER 128K to 2M, 104 prompts per length, score out of 100 | 85.4 to 86.6 | not run |
+| RULER 4M, [104 prompts](../dual_memory/README.md), score out of 100 | 83.7 | not run |
+| LongBench v2, all 503 questions, percent right | 29.4 | 30.0, Llama 3.1 8B, published |
+
+Charts, other models and how the answers were marked are in the [team report](../../docs/RESEARCH_STATUS.md#final-benchmarks).
+
+**Earlier tests, which chose the method.** They use our own BABILong prompts, so do not compare them with published scores:
+
+| Right answers | Search + Re-read | Embedding search + check | Full attention |
 |---|---:|---:|---:|
 | BABILong 128K, 80 prompts | **40** | 28 | 28 |
 | BABILong 1M, 80 prompts | **38** | 22 | not run |
 | BABILong 4M, 40 prompts | 13 | 10 | not run |
-| LongMemEval, 90 questions | 61 | **68** | 44 |
+| LongMemEval, 90 questions, graded by hand | 61 | **68** | 44 |
 | RULER 4M, 37 prompts, score out of 100 | 86.3 | 85.5 | not run |
-| RULER 4M, 104 newer prompts, score out of 100 | 83.7 | not run | not run |
-| LongBench v2, all 503 questions, percent right | 29.4 | not run | 30.0 published for Llama 3.1 8B |
 
 - The lead over full attention is clear on BABILong 128K (p = 0.02) and LongMemEval (p < 0.001).
 - The second search is what helps at 1M: 38 right against 27 without it (p = 0.007).
 - The lead at 4M on BABILong is not clear. On LongMemEval the simpler check did better.
 - Against [GemFilter](https://arxiv.org/abs/2409.17422), a published method, on 40 prompts at 1M: 45% right against 17.5–25%, in 2.8 s against 117 s a prompt.
-- The 104-prompt test is described in [`dual_memory/`](../dual_memory/README.md).
 
-**Before we publish:** our BABILong prompts leave out the official examples and reword two tasks, so do not compare them with published scores. Some LongMemEval answers were graded by someone who knew which method wrote them.
+**Still missing:** our own baselines on the official BABILong prompts, and a second model.
 
 ## Which file is which stage
 
@@ -50,6 +63,9 @@ The model is a frozen Nemotron 8B. The whole document is indexed, but the model 
 | **R** | **`hybrid.py`**, `keyword.py`, `longmem_hybrid.py` | Search twice, then re-read | **Best so far** |
 | R | `gemfilter.py` | Published baseline | Lower scores, 40 times slower at 1M |
 | V | `reason_loop.py`, `reason_run.py`, `reason_report.py` | The model writes what is missing, then searches and re-reads again | +2.9 points on a 136-question pilot, then -0.9 and +1.5 on 469 new ones. Not used |
+| **W** | `final_build.py`, `final_run.py`, `longmem_judge.py`, `final_report.py` | The final benchmarks, once, with the method of Stage R | Ahead of full attention on BABILong and LongMemEval. The score does not fall with length |
+| X | `v3_middle.py` | Bigger Bird v3 between the two reads, 128K to 16K to 2K | 36 and 43 of 80 against 48, at twice the time. Closed |
+| **Y** | `sparse_read.py` | Sparse attention in the first read: a passage sees itself and the four best search hits | On 760 new questions 444 right against 424, with 29% of the token pairs. Replaces full attention there |
 
 The full protocol and every result are in the [research log](../../docs/BUDGET_RD.md).
 
@@ -89,6 +105,26 @@ modal volume get bb-vol /results/wide_read/$TAG/pilot.json .local/$TAG.json
 python -m experiments.search.wide_report .local/$TAG.json
 ```
 
+### Narrowing in two steps, with v3 in the middle
+
+[Stage X](../../docs/BUDGET_RD.md#stage-x-v3-between-the-two-reads-narrowing-in-two-steps-declared-2027-01-01-before-any-of-it-ran) let v3 read 128K tokens
+after the search and keep 16K, before the usual 2K re-read. With the passages that Search + Re-read had already found shown to v3, it got 43 of 80
+against 48. Recompute it without a GPU:
+
+```bash
+python -m experiments.search.v3_middle --report experiments/search/results/v3_middle.jsonl
+```
+
+### Sparse attention in the first read
+
+[Stage Y](../../docs/BUDGET_RD.md#stage-y-passage-sparse-attention-in-the-first-read-declared-2027-01-02-before-any-of-it-ran) changes only the attention of
+the 16K read. Each 512-token passage attends to itself, the header and the passages of the best search hits, and the question attends to everything.
+
+```bash
+python -m experiments.search.sparse_read --report experiments/search/results/sparse_read.jsonl             # 240 questions, all versions
+python -m experiments.search.sparse_read --fresh --report experiments/search/results/sparse_fresh.jsonl    # 760 new ones, the chosen version
+```
+
 ## Searching again for what is missing
 
 The [Stage V pilot](../../docs/BUDGET_RD.md#stage-v-the-model-asks-for-what-is-missing-2027-01-01) adds a loop to the main method:
@@ -122,3 +158,32 @@ python -m experiments.search.reason_report --merge .local/$TAG --set pilot --out
 
 `lbv2_build.py` prepares the LongBench v2 prompts on a CPU machine, and `--check` loads every prompt of a set without a GPU.
 Tests: `python -m pytest -q tests/test_reason_loop.py tests/test_reason_report.py tests/test_babi_key_facts.py`.
+
+## The final benchmark runs
+
+[Stage W](../../docs/BUDGET_RD.md#stage-w-the-final-benchmark-runs-of-the-main-method-declared-2027-01-01-before-any-of-it-ran) ran official BABILong at
+128K and 1M, RULER from 128K to 2M, and LongMemEval. Recompute every table from the stored answers without a GPU:
+
+```bash
+python -m experiments.search.final_report
+```
+
+To rerun on the team's Modal volume, choose an unused tag. The prompts are already there. Each of the four parts takes about 20 minutes, and the same
+command continues a part that stopped. `--merge` replaces the stored answers.
+
+```bash
+export MODAL_ENVIRONMENT=bigger-bird BB_MODEL=nemotron4m BB_GPU=B200 BB_MEMORY_MB=65536
+TAG=final_repeat
+for k in 0 1 2 3; do
+  BB_SPAWN=1 modal run --detach bigger_bird/runtime/app.py --module experiments.search.final_run --args "--part $k/4 --tag $TAG"
+done
+# when all four part_<k>of4.json are in /results/final/$TAG
+mkdir -p .local/$TAG
+for k in 0 1 2 3; do for e in json jsonl; do modal volume get bb-vol /results/final/$TAG/part_${k}of4.$e .local/$TAG/; done; done
+python -m experiments.search.final_report --merge .local/$TAG
+```
+
+- **New LongMemEval answers need new marks.** [`longmem_judge.py`](longmem_judge.py) lists the three commands. The judge is Llama 3.1 70B on one B200, or GPT-4o with an OpenAI key.
+- **Prompts:** `final_build.py` builds BABILong and LongMemEval, [`ruler_data.py`](../../bigger_bird/eval/ruler_data.py) builds RULER. `final_run.py --check` loads every prompt without a GPU.
+- **Published scores:** [`results/babilong_published.json`](results/babilong_published.json) holds the scores of the answers that the BABILong authors released, marked with their scorer, and four rows of their printed table.
+- **Tests:** `python -m pytest -q tests/test_final_run.py tests/test_final_report.py tests/test_longmem_judge.py tests/test_babilong_official.py`.

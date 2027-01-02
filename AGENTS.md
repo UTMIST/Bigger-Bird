@@ -13,6 +13,14 @@ how its cost grows with the prompt and by its accuracy. Current methods: Search 
 ~128K on needles, LongMemEval and the exp 20 pilot, but worse on BABILong (41 vs 58 of 160, p = 0.002). A re-read of the
 2K tokens it attends to most makes up the loss (77 of 160).
 
+Final benchmarks of the main method (Stage W, Jan 1 2027, official prompts and scorers): BABILong 56.8% at 128K and 57.6% at 1M (published full
+attention of the sister model UltraLong 8B 1M: 43.0 and 22.8), LongMemEval 64 against 48 of 100 for full attention, RULER 83.7 to 86.6 from 128K to 4M,
+LongBench v2 29.4%. Recompute with `python -m experiments.search.final_report`.
+
+Sparse attention in the main method (Stage Y, Jan 2 2027, `experiments/search/sparse_read.py`, arm `sparse4`): in the 16K first read each 512-token
+passage attends to itself and the four best search hits. Not worse on 760 new BABILong questions (444 right against 424) with 29% of the token pairs.
+RULER, LongMemEval and LongBench v2 have not run with it.
+
 The notes below started with sparse attention on R1-Distill-Llama-8B, on RULER (retrieval) and LRA (classification).
 
 ## Key Findings
@@ -252,6 +260,8 @@ cat archive/benchmarks/dashboard_build.log
   set in every layer and KV head, so a cache slot means a different token in each, and route indices shared across
   layers / remapped heads read the wrong tokens (H100, 128K: 0/6). Any layer-sharing idea needs every layer's
   cache to hold the same tokens at the same slots (e.g. one kept set chosen once for all layers).
+- The first read of a file on `bb-vol` can take 2 to 3 s. In Stage W that was half the wall time of a GPU run over 2,000 small prompt
+  files. Read the next prompts ahead in a second thread or process, so that the GPU does not wait.
 - Do not write logs inside the repo tree while `modal run` builds (mount changes abort the build); `.local/logs` is excluded from the image.
 - Default kernel (Dec 13 2026): `kernel_impl="v8"` (`bigger_bird/kernels/bigger_bird_flash_v8.py`): FlashAttention-3 runs the window
   band (causal, window_size=(W-1,0), query chunks of 256K so 4M fits), a Triton kernel runs sink + routed keys (v7's

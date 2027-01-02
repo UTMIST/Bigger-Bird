@@ -8,7 +8,7 @@ A standard transformer compares every token with every earlier token, so twice t
 
 We have two methods. Both use a frozen model, with no training.
 
-- **Search + Re-read, the main method we are pursuing.** Search picks 16,384 tokens, the model's own attention narrows them to 2,048, and the model answers from those. It reads the same number of tokens at any length.
+- **Search + Re-read, the main method we are pursuing.** Search picks 16,384 tokens, the model's own attention narrows them to 2,048, and the model answers from those. It reads the same number of tokens at any length. On the official BABILong test it gets 57.6% right at 1M tokens, where the same model family with full attention gets 22.8%.
 - **Bigger Bird v3, our sparse attention.** The model still reads the whole prompt, but each token is compared with 16,960 others instead of all earlier ones. Whether it goes in the paper is still open.
 
 **Catching up? Read the [team report](docs/RESEARCH_STATUS.md).** It compares our methods with the baselines, and says how sure we are, what failed and what comes next.

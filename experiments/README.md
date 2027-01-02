@@ -4,12 +4,12 @@ One folder per study. Each has its scripts, notes and results. Click a name to r
 
 The goal behind all of them is to remove the quadratic cost of self-attention. The [team report](../docs/RESEARCH_STATUS.md) explains how they fit together, and labels what we are pursuing.
 
-## Reading very long inputs (stages A to V)
+## Reading very long inputs (stages A to W)
 
 | Study | Question | What we found |
 |---|---|---|
 | [`prefill/`](prefill/README.md) (A–G) | Can sparse attention read up to 4M tokens on one GPU? | **Bigger Bird v3.** Yes, in linear time: 123 s against 3,630 s for full attention. Alone it is less accurate on BABILong at 128K. A re-read more than makes up for that |
-| [`search/`](search/README.md) (H–R, V) | Is it better to search first, then re-read? | **Search + Re-read, our main method.** Yes on most tests |
+| [`search/`](search/README.md) (H–R, V, W) | Is it better to search first, then re-read? | **Search + Re-read, our main method.** Yes on most tests. On official BABILong at 1M tokens it gets 57.6% right, full attention 22.8% |
 | [`atlas/`](atlas/README.md) (S, T) | Can attention find a second article that the answer needs? | It finds more pairs. Better answers not shown |
 | [`dual_memory/`](dual_memory/README.md) (U) | Does Search + Re-read hold on fresh 4M prompts? | 83.7 out of 100, with no task-specific tools |
 | [Exp 20](exp_20_sota_long_context/README.md) | Does sparse prefill hold up on real questions? | Pilot of 481: 46.4% against 47.4%, no clear difference. Full run not done |

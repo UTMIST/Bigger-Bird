@@ -1,6 +1,6 @@
 # Team report: where Bigger Bird stands
 
-January 1, 2027. Everything above [Details](#details) is enough to catch up.
+January 2, 2027. Everything above [Details](#details) is enough to catch up.
 
 ## The goal
 
@@ -28,9 +28,9 @@ In every chart, blue is what we pursue or use by default, orange uses Bigger Bir
 
 **The biggest time saving comes from limiting how much text the 8B model reads.** With v3, all 4M tokens still pass through every layer before the model chooses what to re-read. With search, BM25 and an embedding model find the first 16K. The trade-off is that the 8B model cannot recover a passage the search missed.
 
-On the [same 24 RULER prompts at 4M](#accuracy-against-time), Search + Re-read averaged **10.0 seconds per answer** including indexing, versus **128.8 seconds** for v3 + Re-read on a B200. The scores were 90.3 and 85.6 out of 100. That sample is too small to establish an accuracy advantage. On LongMemEval, Search + Re-read answered 61 of 90 questions correctly versus 53 for v3 + Re-read (paired p = 0.021). Some graders knew which method produced the answers, so we plan to repeat the grading blind.
+On the [same 24 RULER prompts at 4M](#accuracy-against-time), Search + Re-read averaged **10.0 seconds per answer** including indexing, versus **128.8 seconds** for v3 + Re-read on a B200. The scores were 90.3 and 85.6 out of 100. That sample is too small to establish an accuracy advantage. On LongMemEval, Search + Re-read answered 64 of 100 questions correctly versus 55 for v3 + Re-read (paired p = 0.02), marked by a [judge that could not see the method](#how-the-answers-were-marked).
 
-**Why not combine them?** V3’s 16K window already covers the entire 2K answer prompt. We therefore tested v3 on a wider first read in a [40-question BABILong pilot](#does-a-wider-first-read-help). With 64K tokens after search, v3 took 3.96 seconds per question and got 18 right. Our 16K method took 2.59 seconds and got 21 right. Full attention at 64K got 19 right. Both wider reads found more story text initially but kept less of it in the final 2K. The next question is how to preserve useful evidence when narrowing the selection.
+**Why not combine them?** V3’s 16K window already covers the entire 2K answer prompt. We therefore tested v3 on a wider first read in a [40-question BABILong pilot](#does-a-wider-first-read-help). With 64K tokens after search, v3 took 3.96 seconds per question and got 18 right. Our 16K method took 2.59 seconds and got 21 right. Full attention at 64K got 19 right. Both wider reads found more story text initially but kept less of it in the final 2K. Narrowing in two steps (128K, 16K, 2K) and showing v3 what Search + Re-read had already found [did not help either](#does-a-wider-first-read-help): 43 of 80 right against 48. A different kind of sparse attention, one passage at a time, [works in the first read](#can-the-first-read-use-sparse-attention): 444 of 760 new questions right against 424.
 
 **Where v3 still matters.** V3 directly addresses our original goal of linear-cost self-attention over the entire prompt. It can select evidence without an external search index. On [BABILong at 128K](#does-linear-cost-keep-the-accuracy), v3 alone fell behind full attention, but adding a re-read brought it ahead. We still need to [decide its role in the paper](#what-comes-next).
 
@@ -48,14 +48,15 @@ The 8B model reads the whole text in one pass, with the pattern on the right in 
 
 ## Where we are
 
-1. **Reading cost is linear up to 4M tokens.** On one B200, Bigger Bird v3 reads 4M tokens in 123 s. Full attention takes 3,630 s, 29.6 times as long.
-2. **On its own, sparse attention keeps the accuracy on some tests but not all.** At about 128K tokens, Bigger Bird v3 is level with full attention on a single planted fact, on chat history and on real questions. On BABILong, where the facts are scattered through books, it gets 41 of 160 prompts right and full attention 58 (p = 0.002).
-3. **Re-reading a short selection more than makes up for it.** Bigger Bird v3 reads everything, its attention picks 2,048 tokens, and the model answers from those. That gets 77 of the same 160 right, more than one pass of full attention (p = 0.009).
-4. **Full attention itself loses accuracy at 4M tokens.** With four planted facts it answers 8 of 8 prompts at 1M tokens and 3 of 16 at 4M. Our [attention dilution experiment](#2-attention-dilution-why-full-attention-fails) suggests one reason reducing irrelevant text could help. We have tested that mechanism on one model and eight prompts.
-5. **Generation is 2.2 to 2.5 times faster with speculative decoding.** A small trained model, the *drafter*, proposes the next several tokens. The 8B model verifies them all in one forward pass and keeps only the tokens it would have generated itself. The output is therefore identical, token for token, to the same decoder with the drafter switched off.
-6. **No model has been trained with a sparse attention mask yet.** Exp 36 is the plan for that.
+1. **Our main method does not lose accuracy from 128K to 1M tokens.** On the official BABILong test, Search + Re-read gets 56.8% right at 128K and 57.6% at 1M. The same model family with full attention gets 43.0% and 22.8%. [All final benchmarks](#final-benchmarks)
+2. **Reading cost is linear up to 4M tokens.** On one B200, Bigger Bird v3 reads 4M tokens in 123 s. Full attention takes 3,630 s, 29.6 times as long.
+3. **On its own, sparse attention keeps the accuracy on some tests but not all.** At about 128K tokens, Bigger Bird v3 is level with full attention on a single planted fact, on chat history and on real questions. On BABILong, where the facts are scattered through books, it gets 41 of 160 prompts right and full attention 58 (p = 0.002).
+4. **Re-reading a short selection more than makes up for it.** Bigger Bird v3 reads everything, its attention picks 2,048 tokens, and the model answers from those. That gets 77 of the same 160 right, more than one pass of full attention (p = 0.009).
+5. **Full attention itself loses accuracy at 4M tokens.** With four planted facts it answers 8 of 8 prompts at 1M tokens and 3 of 16 at 4M. Our [attention dilution experiment](#2-attention-dilution-why-full-attention-fails) suggests one reason reducing irrelevant text could help. We have tested that mechanism on one model and eight prompts.
+6. **Generation is 2.2 to 2.5 times faster with speculative decoding.** A small trained model, the *drafter*, proposes the next several tokens. The 8B model verifies them all in one forward pass and keeps only the tokens it would have generated itself. The output is therefore identical, token for token, to the same decoder with the drafter switched off.
+7. **No model has been trained with a sparse attention mask yet.** Exp 36 is the plan for that.
 
-**Not ready to publish.** We still need a second model, the official BABILong prompts, and LongMemEval grading that hides which method wrote each answer.
+**Not ready to publish.** We still need a second model, a check of prior work, and our own baselines on the official BABILong prompts.
 
 ## How the methods compare
 
@@ -69,6 +70,47 @@ What the tests ask:
 - **LongBench v2:** 503 multiple-choice questions about long real documents, code and tables.
 
 *p* is the chance of a gap at least this large if the two methods were equally good (exact sign test on the prompts where they differ). We call a gap clear when *p* is below 0.05.
+
+### Final benchmarks
+
+The main method on four public benchmarks, each with its own prompts and scorer. The settings were fixed before the runs. They are the same for all four, except that LongMemEval is searched by chat message.
+
+| Percent right | Length in tokens | Questions | Search + Re-read | Full attention |
+|---|---|---:|---:|---|
+| **BABILong** | 128K | 500 | **56.8** | 43.0, same model family, published |
+| | 1M | 500 | **57.6** | 22.8, same model family, published |
+| **LongMemEval** | 115K | 100 | **64.0** | 48.0, same model, our run |
+| | 115K | all 500 | 56.8 | not run |
+| **RULER,** out of 100 | 128K to 2M | 520 | 85.4 to 86.6 | about 62 at 1M, same model, [our estimate](#how-the-answers-were-marked) |
+| | 4M | 104 | 83.7 | not run |
+| **LongBench v2** | up to 3.3M | 503 | 29.4 | 30.0, Llama 3.1 8B, published |
+
+![Score against length. BABILong: Search + Re-read 56.8 at 128K and 57.6 at 1M, full attention 43.0, 30.0 and 22.8 at 128K, 512K and 1M. RULER: 86.5 at 128K to 83.7 at 4M. Seconds per question on RULER: 1.0 at 128K to 9.4 at 4M.](figures/report/length.png)
+
+- **The score stays level as the text grows.** On BABILong the gap to full attention widens from 14 points at 128K to 35 at 1M (p < 0.001 at both).
+- **Time grows linearly and memory does not grow.** Nearly all the added time is the search index, 2.2 s per million tokens. Peak GPU memory is 17.5 to 17.7 GB from 115K to 2M tokens.
+
+![BABILong scores. At 128K tokens: Search + Re-read 56.8, the authors' search baseline 45, five 7B to 9B models with full attention 20.4 to 45.0, Gemini 1.5 Pro 59.1, Qwen 2.5 72B 57.8. At 1M: Search + Re-read 57.6, the search baseline 39, UltraLong 8B 22.8, Gemini 1.5 Pro 42.5, Gemini 2.0 Flash 18.0. Trained on these tasks: ARMT 97 and 93, RMT 59 and 43.](figures/report/babilong_official.png)
+
+- **At 128K it is ahead of every full-attention model of our size** (p < 0.001 for each), and level with Gemini 1.5 Pro and Qwen 2.5 72B.
+- **At 1M it is ahead of Gemini 1.5 Pro,** 57.6 against 42.5 (p < 0.001).
+- **It is ahead of the benchmark authors' own search baseline,** 45 at 128K and 39 at 1M. In the chart that is *RAG*, retrieval-augmented generation. It uses another 8B model, so part of the gap may come from the model.
+- **Small models trained on these five tasks can score far higher.** ARMT, a 137M model with a recurrent memory, gets 97 and 93. Ours was never trained on them.
+
+Where it still fails:
+
+- **Reading.** On BABILong at 128K, 148 of the 216 wrong answers had every needed sentence in front of the model.
+- **Questions about the whole text.** RULER asks for the ten most common words. The method reads 2,048 tokens, so it scores almost zero.
+- **Questions without an answer.** When a LongMemEval chat history does not hold the answer, the model answers anyway 28 times out of 30.
+- **Dates, and facts spread over several chats.** About 40% right on LongMemEval. The cut to 2,048 tokens also loses evidence there, from 97% to 83%.
+
+#### How the answers were marked
+
+- **BABILong:** the authors' scorer, on the same 500 questions per length as the [published answers](https://huggingface.co/datasets/RMT-team/babilong_evals). Scores in whole percents come from the [authors' table](https://github.com/booydar/babilong/blob/main/images/babilong_evals_all.png). Questions that Gemini 1.5 Pro's service refused are left out, as the authors do. "Same model family" is the 1M version of Nemotron UltraLong 8B. We use the 4M version, so this compares model and method together. On the stories the method had never seen, the gaps are 10.6 and 35.0 points.
+- **LongMemEval:** Llama 3.1 70B with the authors' prompts. It could not see which method wrote an answer. It agrees with our own grades by hand on 96.9% of 1,088 earlier answers. The authors' first choice, GPT-4o, needs an OpenAI key that we do not have, and OpenAI retires that version on January 14, 2027.
+- **RULER:** eight questions per task and length. The 95% interval is about 4 points either way. Full attention at 1M is worked out from the averages in the [model's paper](https://arxiv.org/abs/2504.06214), not measured.
+
+Every table: `python -m experiments.search.final_report` · [Stage W log](BUDGET_RD.md#w1-result-four-b200s-volresultsfinalfinal-2028-answers-none-missing-none-failed)
 
 ### Does linear cost keep the accuracy?
 
@@ -90,6 +132,8 @@ One needle and real questions used R1-Distill-Llama 8B. The other tests used Nem
 
 So the second search and the re-read help on BABILong. On LongMemEval and RULER they add nothing we can measure.
 
+These are the earlier tests that chose the method. They use our own BABILong prompts, so compare them with each other, not with published scores. The LongMemEval answers here were graded by hand. The blind judge gives the same order, 65.6 for Search + Re-read, 73.3 for embedding search + check and 46.7 for full attention.
+
 ### Accuracy against time
 
 ![Score and seconds per question for each method, on BABILong at 1M tokens and RULER at 4M tokens](figures/report/accuracy_and_time.png)
@@ -100,7 +144,7 @@ So the second search and the re-read help on BABILong. On LongMemEval and RULER 
 
 ### LongBench v2
 
-Search + Re-read gets **29.4%** of the 503 questions right, in 1.3 s each. This is the first of the [final benchmark runs](#what-comes-next).
+Search + Re-read gets **29.4%** of the 503 questions right, in 1.3 s each.
 
 | Percent right | Search + Re-read | Llama 3.1 8B, full attention (published) | Guessing |
 |---|---:|---:|---:|
@@ -129,6 +173,7 @@ Search + Re-read gets **29.4%** of the 503 questions right, in 1.3 s each. This 
 | BASELINE | Full attention | Compares every token with every earlier token | `dense` |
 | BASELINE | Embedding search + check | Embeddings rank the chunks. The model says Yes or No to each of the top 96, then answers from the best 2,048 tokens | Stages H, I, `ec2k` |
 | BASELINE | GemFilter | Published. Full attention through 14 of 32 layers picks the tokens, then the model answers from those | `gem2k_f` |
+| **PASSED,** other benchmarks to run | Search + Sparse Re-read | The main method with sparse attention in the first read. Each passage sees itself and the four best search hits. [Result](#can-the-first-read-use-sparse-attention) | Stage Y, `sparse4` |
 | ABLATION | Search + Re-read, no second search | Shows what the second search adds | `ke16k_u2k` |
 | ABLATION | Search only, no re-read | BM25 and embeddings pick the 2,048 tokens directly | `ke2k` |
 | ABLATION | Search + Re-read, attention picks search 2 | The model's attention chooses the words for the second search | `att16k_u2k` |
@@ -146,9 +191,11 @@ Search + Re-read gets **29.4%** of the 503 questions right, in 1.3 s each. This 
 | Bigger Bird v3 reads 4M tokens 29.6 times faster than full attention, in linear time | 123 s against 3,630 s, same 16 prompts, one B200 | **High** |
 | Alone, it is level with full attention at about 128K on one needle, chat history and real questions | 30 against 28 of 30. 44 against 44 of 90. 46.4% against 47.4%, with 481 of 1,178 questions done | Medium |
 | Alone, it is less accurate on BABILong at 128K | 41 against 58 of 160 (p = 0.002) | Medium. One benchmark, and full attention itself gets only 36% right |
-| With a re-read, it is more accurate than one pass of full attention | BABILong 77 against 58 of 160 (p = 0.009). LongMemEval 53 against 44 of 90 (p = 0.04). Four needles at 4M 16 against 3 of 16 (p < 0.001) | Medium. The gain comes from the re-read |
-| Search + Re-read is more accurate than full attention at 115K to 128K | BABILong 40 against 28 of 80 (p = 0.02). LongMemEval 61 against 44 of 90 (p < 0.001) | Medium |
-| Search + Re-read still works at 4M | 83.7 out of 100 on 104 new RULER prompts. BABILong only 13 of 40 | **High** on RULER, low on BABILong |
+| With a re-read, it is more accurate than one pass of full attention | BABILong 77 against 58 of 160 (p = 0.009). LongMemEval 53 against 44 of 90 (p = 0.04), or 52 against 42 by the blind judge (p = 0.01). Four needles at 4M 16 against 3 of 16 (p < 0.001) | Medium. The gain comes from the re-read |
+| Search + Re-read is more accurate than full attention at 115K to 128K | Same model: LongMemEval 64 against 48 of 100 (p = 0.003), BABILong with our prompts 40 against 28 of 80 (p = 0.02). Same family: official BABILong 56.8% against 43.0% of 500 (p < 0.001) | **High** |
+| At 1M the lead is larger | Official BABILong 57.6% against 22.8% of 500 (p < 0.001) | **High** for this test. Same family, not the same model |
+| Sparse attention in the first read costs no accuracy | 760 new BABILong questions, 444 right against 424. 95% interval of the difference 0.0 to 5.4 points | **High** on BABILong up to 1M. Other benchmarks not run |
+| Search + Re-read keeps its score as the text grows | BABILong 56.8 at 128K, 57.6 at 1M. RULER 86.5 at 128K, 86.5 at 2M, 83.7 at 4M. BABILong at 4M, with our prompts, only 13 of 40 | **High** up to 1M. At 4M high on RULER, low on BABILong |
 | On LongBench v2, Search + Re-read is level with the published score of Llama 3.1 8B | 29.4% against 30.0% of 503 | Medium. Not run side by side |
 | Attention dilution breaks full attention | 8 of 8 falls to 0 of 8 | Low, one model and eight prompts |
 | Speculative decoding is 2.2 to 2.5 times faster with identical output | 14 prompts at each of 128K, 512K and 1M, compared token for token | **High** |
@@ -158,7 +205,10 @@ Search + Re-read gets **29.4%** of the 503 questions right, in 1.3 s each. This 
 
 | Step | For | Status |
 |---|---|---|
-| Rerun Search + Re-read and its baselines on the official BABILong prompts, and regrade LongMemEval blind | Main method | **NEXT.** [LongBench v2](#longbench-v2) is done. Method settled: [no extra search loop](#does-searching-again-help) |
+| Final benchmark runs of Search + Re-read, and blind marks for LongMemEval | Main method | **DONE.** [Results](#final-benchmarks) |
+| Run full attention with our exact model on the official BABILong prompts at 128K | Main method | **PROPOSED,** about $7. The published baseline is a sister model |
+| Run embedding search + check and search only on the same prompts, 128K and 1M | Main method | **PROPOSED,** about $7. Shows which part of the method earns the gain |
+| Repeat the main runs on a second model | Main method | **PROPOSED.** So far everything rests on one 8B model |
 | Repeat the dilution test on a second model (Qwen 2.5 7B 1M) | Main finding | **ON HOLD.** Code ready, up to $20 |
 | Check prior work before we claim anything is new | Both | **TO DO** |
 | Finish Exp 20: Bigger Bird v3 against full attention on 697 more real questions | Sparse attention | **OPEN.** About 10–12 H100-hours |
@@ -242,7 +292,7 @@ On LongMemEval the selection keeps whole chat messages, cut at 256 tokens, inste
 - **Against embedding search + check:** clear at 128K (p = 0.01) and 1M (p < 0.001), not at 4M (p = 0.51).
 - **Another way to start the second search:** letting the model's attention choose the words scored 18 of 40 at 4M, but less at 128K and 1M. We kept the simpler version.
 - **Against GemFilter at 1M:** 45.0 against 25.0 for its best setting (p = 0.04). GemFilter here is our implementation of the authors' code.
-- **Limits:** our BABILong prompts are not the official ones, so do not compare them with published scores. Some LongMemEval answers were graded by someone who knew which method wrote them.
+- **Limits:** this table uses our own BABILong prompts and grades by hand. For the official prompts and blind marks, see [final benchmarks](#final-benchmarks).
 
 #### Does a wider first read help?
 
@@ -258,7 +308,36 @@ Widening the search found more of the story, but both 64K readers lost more of i
 
 Compared with the main method, 64K v3 gained three correct answers and lost six (paired p = 0.51). This pilot is too small to establish an accuracy difference. It gives us no speed advantage for v3 at 64K either. Times include search and both reads on one B200. At 128K we measured retrieval only (74.5%). The gain over 64K fell just short of the [cutoff set before the run](BUDGET_RD.md#stage-r-follow-up-2026-12-31--wider-retrieval-with-bigger-bird-v3).
 
-[Search study](../experiments/search/README.md) · [Paired pilot records](../experiments/search/results/wide_bl1m_dev.json)
+**Narrowing in two steps did not help either.** On 80 BABILong 1M questions, search filled 128K tokens, a second reader kept 16K, and full attention kept the final 2K.
+
+| Method | Correct | Questions with all needed sentences in the final 2K | Mean seconds per question |
+|---|---:|---:|---:|
+| **Search + Re-read (main)** | **48/80** | **59** | **2.78** |
+| Search + v3 + Re-read | 36/80 | 48 | 6.18 |
+| Search + Re-read + v3 + Re-read (v3 also sees the 2K already found) | 43/80 | 57 | 6.37 |
+| The same with full attention in place of v3 | 41/80 | 55 | 7.66 |
+
+V3 did as well as full attention in that place (8 better, 6 worse, p = 0.79) and was faster, so v3 is not what fails. Reading eight times more text found all the needed sentences on only 3 more questions, 68 against 65. What the search misses at 16K, it mostly misses at 128K too. The idea is closed by the [rule set before the run](BUDGET_RD.md#stage-x-v3-between-the-two-reads-narrowing-in-two-steps-declared-2027-01-01-before-any-of-it-ran).
+
+[Search study](../experiments/search/README.md) · [Paired pilot records](../experiments/search/results/wide_bl1m_dev.json) · [Two-step records](../experiments/search/results/v3_middle.jsonl)
+
+#### Can the first read use sparse attention?
+
+**Yes. It passed on 760 new questions.** Search finds 16K tokens and the model reads them to choose 2K. We changed only the attention of that read: each 512-token passage sees itself and the four best search hits, and the question sees everything. That compares 29% of the token pairs. V3 cannot do this, because its window is as long as the read.
+
+| Official BABILong, new questions | Sparse first read | Full attention (main) | Better / worse |
+|---|---:|---:|---|
+| 128K (380) | **227** | 207 | 35 / 15, p = 0.007 |
+| 1M (380) | 217 | 217 | 30 / 30, p = 1 |
+| **Both (760)** | **444** | 424 | 65 / 45, p = 0.08 by story |
+
+- **What is established:** sparse attention in this read does not cost accuracy. The [rule set before the run](BUDGET_RD.md#y2-new-questions-declared-2027-01-02-before-any-of-them-ran-with-sparse-attention) allowed 15 fewer right answers, and it got 20 more.
+- **What is not:** that it is more accurate overall, or that it keeps more of the needed evidence (p = 0.16 by story).
+- **No faster in total.** Side by side on 240 questions both took 1.9 s, because most of the time goes to building the search index.
+- **How we chose it:** on 240 other questions, sharing four hits got 148 right, the same as the main method, and sharing one got 143.
+- **Still to run:** RULER, LongMemEval and LongBench v2. The [final benchmarks](#final-benchmarks) above all used full attention in the first read.
+
+[Protocol and full result](BUDGET_RD.md#stage-y-passage-sparse-attention-in-the-first-read-declared-2027-01-02-before-any-of-it-ran) · Records: [240](../experiments/search/results/sparse_read.jsonl), [760](../experiments/search/results/sparse_fresh.jsonl)
 
 #### Does searching again help?
 
@@ -324,17 +403,21 @@ Exp 32 trained gates that decide which tokens to skip during generation. It did 
 | I want to | Go to |
 |---|---|
 | See every study in one table | [Experiment index](../experiments/README.md) |
-| Read the full log for stages A to V, with failures | [BUDGET_RD.md](BUDGET_RD.md) |
+| Read the full log for stages A to W, with failures | [BUDGET_RD.md](BUDGET_RD.md) |
 | See the older running notes | [AGENTS.md](../AGENTS.md) |
 | Find a file that moved | [MOVED_FILES.md](MOVED_FILES.md) |
 | Browse all scores | [Benchmark explorer](figures/bigger-bird-benchmarks.html) (download it and open it in a browser) |
 
 ## Check the numbers yourself
 
-These need no GPU. Run them from the repository root. They check the wider first read, the loop and LongBench v2, and recompute sections 4 and 5 from the stored answers.
+These need no GPU. Run them from the repository root. They check the final benchmarks, the wider first read, the loop and LongBench v2, and recompute sections 4 and 5 from the stored answers.
 
 ```bash
+python -m experiments.search.final_report
 python -m experiments.search.wide_report
+python -m experiments.search.v3_middle --report experiments/search/results/v3_middle.jsonl
+python -m experiments.search.sparse_read --report experiments/search/results/sparse_read.jsonl
+python -m experiments.search.sparse_read --fresh --report experiments/search/results/sparse_fresh.jsonl
 python -m experiments.search.reason_report experiments/search/results/reason_pilot.json.gz
 python -m experiments.search.reason_report experiments/search/results/longbench_v2.json.gz
 python -m experiments.dual_memory.stage_u_report
@@ -346,10 +429,10 @@ python -m pytest -q tests/test_atlas.py tests/test_atlas_t.py tests/test_dual_me
 ```
 
 - To redraw the charts, run `pip install matplotlib`, then `python -m experiments.team_report_figures`.
-- The charts of Search + Re-read against other methods are computed from [`paired_scores_20261229.json.gz`](../experiments/search/results/paired_scores_20261229.json.gz), and the loop chart from [`reason_pilot.json.gz`](../experiments/search/results/reason_pilot.json.gz).
+- The charts of Search + Re-read against other methods are computed from [`paired_scores_20261229.json.gz`](../experiments/search/results/paired_scores_20261229.json.gz), the loop chart from [`reason_pilot.json.gz`](../experiments/search/results/reason_pilot.json.gz), and the two final benchmark charts from [`final_runs.json.gz`](../experiments/search/results/final_runs.json.gz) and [`babilong_published.json`](../experiments/search/results/babilong_published.json).
 - The numbers in the other charts are typed into [`team_report_figures.py`](../experiments/team_report_figures.py), each with its source. Most of their raw GPU records are not in Git.
 - For BABILong in section 1, [`g4_babilong_128k_scores.json`](../experiments/prefill/results/g4_babilong_128k_scores.json) has the per-prompt scores of 82 of the 160 prompts. For the other 78 only the totals are in Git.
 
 ## Cost
 
-The October 1 to December 31 Modal snapshot was $351.29 before credits. Since then, the wider first-read pilot cost $0.74, the loop pilot $4.10 and the LongBench v2 run $6.67. These figures exclude cluster time.
+The October 1 to December 31 Modal snapshot was $351.29 before credits. Since then, the wider first-read pilot cost $0.74, the loop pilot $4.10, the LongBench v2 run $6.67, the other final benchmarks $12.26, the two-step v3 test $3.42, and the sparse first read $6.76. These figures exclude cluster time.
