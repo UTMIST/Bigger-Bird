@@ -29,6 +29,8 @@ from experiments.search.score_archive import load
 OUT = Path(__file__).resolve().parents[1] / "docs/figures/report"
 BOOK = Path(__file__).parent / "prefill/results/g4_babilong_128k_scores.json"
 LOOP = Path(__file__).parent / "search/results/reason_pilot.json.gz"
+FINAL = Path(__file__).parent / "search/results"            # Stage W: final_runs.json.gz and babilong_published.json
+STAGE_U = Path(__file__).parent / "dual_memory/results/stage_u_20261230"        # RULER at 4M tokens
 BLUE, ORANGE, GRAY = "#257de0", "#f47230", "#8c8c8c"
 INK, SOFT, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 INSTALLED = {f.name for f in fontManager.ttflist}
@@ -63,6 +65,15 @@ DILUTION = [
         ("Filler × 8, only for the question's tokens", 7, "Reading the question is not the problem"),
         ("Filler × 8, only for the document's tokens", 0, "The damage is done reading the document")]),
 ]
+# Models that the BABILong authors scored on the same questions, and our name for each.
+SISTER = "nvidia/Llama-3.1-8B-UltraLong-1M-Instruct"        # the 1M version of our 4M model
+SMALL = [("Qwen 2.5 7B", "Qwen/Qwen2.5-7B-Instruct"), ("Llama 3.1 8B UltraLong 1M", SISTER),
+         ("Llama 3.1 8B", "meta-llama/Meta-Llama-3.1-8B-Instruct"), ("GLM-4 9B 1M", "THUDM/glm-4-9b-chat-1m"),
+         ("Llama 3 8B ProLong 512K", "princeton-nlp/Llama-3-8B-ProLong-512k-Instruct")]
+LARGE = [("Gemini 1.5 Pro", "google/gemini-1.5-pro-002"), ("Qwen 2.5 72B", "Qwen/Qwen2.5-72B-Instruct"),
+         ("Llama 3.1 70B", "meta-llama/Meta-Llama-3.1-70B-Instruct"), ("GPT-4o mini", "openai/gpt-4o-mini-2024-07-18"),
+         ("Gemini 2.0 Flash", "google/gemini-2.0-flash"), ("GPT-4", "openai/gpt-4-0125-preview")]
+TRAINED = [("ARMT, 137M", "ARMT 137M, trained on the tasks"), ("RMT, 137M", "RMT 137M, trained on the tasks")]
 # experiments/DECODE_SPEED_SUMMARY.md, "All arms". ms per generated token, one H100, the same 14 prompts per length.
 DECODE = [
     ("Plain decoding, one token per pass", (6.76, 11.85, 18.67), GRAY),
@@ -322,6 +333,94 @@ def loop():
           for label, a, color in names], "Score out of 100. Seconds are the mean per question", 232, 134, 78)
 
 
+def final():
+    """(the new answers of Stage W, {model: {length: average of BABILong's five tasks}} of the published ones, where - is a
+    refused question, which the authors leave out)."""
+    with gzip.open(FINAL / "final_runs.json.gz", "rt") as f:
+        rows = json.load(f)["rows"]
+    others = json.loads((FINAL / "babilong_published.json").read_text())
+    return rows, others["table"] | {m: {n: mean(100 * v.count("1") / len(v.replace("-", "")) for v in x.values()) for n, x in by.items()}
+                                    for m, by in others["models"].items()}
+
+
+def averages(rows, kind):
+    """{length: (mean over tasks of the task's score out of 100, mean tokens, mean seconds)} of a benchmark."""
+    by = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        if r["kind"] == kind:
+            by[r["where"].split("/")[0]][r["task"]].append(r)
+    return {n: (100 * mean(mean(r["score"] for r in x) for x in tasks.values()), mean(r["n"] for x in tasks.values() for r in x),
+                mean(r["seconds"] for x in tasks.values() for r in x)) for n, tasks in by.items()}
+
+
+def babilong():
+    rows, others = final()
+    ours = averages(rows, "official")
+    blocks = [("Search, 8B models", [(MAIN, {n: x[0] for n, x in ours.items()}), ("Llama 3 ChatQA 8B + RAG", others["Llama 3 ChatQA 1.5 8B + RAG"])]),
+              *((title, [(n, others[m]) for n, m in models]) for title, models in (
+                  ("Full attention, 7B to 9B models", SMALL), ("Larger models", LARGE), ("Trained on these five tasks", TRAINED)))]
+    fig, ax = canvas(630)
+    left, step, full = 262, 320, 230
+    for j, (name, length) in enumerate((("128K tokens", "128k"), ("1M tokens", "1M"))):
+        x, y = left + j * step, 40
+        text(ax, x, 8, name, 13.5, bold=True)
+        for title, lines in blocks:
+            if not j:
+                text(ax, 0, y, title, 12.5, SOFT)
+            start, y = y + 10, y + 26
+            for label, score in lines:
+                main = label == MAIN
+                if not j:
+                    text(ax, left - 14, y, label, 13, ha="right", bold=main)
+                if length in score:
+                    bar(ax, x, y, full * score[length] / 100, BLUE if main else GRAY)
+                    text(ax, x + full * score[length] / 100 + 6, y, str(score[length]) if isinstance(score[length], int) else fixed(score[length]), 13, bold=main)
+                else:
+                    text(ax, x + 6, y, "not published", 12.5, SOFT)
+                y += 28
+            baseline(ax, x, start, y - 14)
+            y += 12
+    text(ax, left, 622, "Percent right on the official test, average of tasks 1 to 5. Gray bars are published scores", 12.5, SOFT)
+    save(fig, "babilong_official")
+
+
+def lengths():
+    rows, others = final()
+    for part in "ab":
+        with gzip.open(STAGE_U / f"validation_{part}.json.gz", "rt") as f:
+            rows += [dict(r["arms"]["r"], kind="ruler", where="4194304", task=r["task"], n=r["n"]) for r in json.load(f)["rows"]]
+    book, ruler = averages(rows, "official"), averages(rows, "ruler")
+    sister, size = others[SISTER], {"128k": 131072, "512k": 524288, "1M": 1048576}
+    line = lambda table, k: sorted((size.get(n) or int(n), x[k]) for n, x in table.items())
+    panels = [("BABILong", "Percent right", 100, [(FULL, GRAY, sorted((size[n], s) for n, s in sister.items())), (MAIN, BLUE, line(book, 0))]),
+              ("RULER", "Score out of 100", 100, [(MAIN, BLUE, line(ruler, 0))]),
+              ("RULER", "Seconds per question", 12, [(MAIN, BLUE, line(ruler, 2))])]
+    fig, ax = canvas(318)
+    legend(ax, 0, 6, [(BLUE, f"{MAIN}, 8B"), (GRAY, "Full attention, Llama 3.1 8B UltraLong 1M (published)")])
+    w, gap, top, low = 232, 88, 100, 262
+    for i, (title, unit, most, series) in enumerate(panels):
+        x0 = i * (w + gap)
+        text(ax, x0, 40, title, 13.5, bold=True)
+        text(ax, x0, 59, unit, 12.5, SOFT)
+        at = lambda n, v: (x0 + 14 + (log10(n) - log10(131072)) / log10(32) * (w - 28), low - v / most * (low - top))
+        for v in (0, most / 2, most):
+            y = at(131072, v)[1]
+            ax.plot([x0, x0 + w], [y, y], color=AXIS if v == 0 else GRID, lw=0.75)
+            text(ax, x0 + w + 8, y, f"{v:g}", 12, SOFT)
+        for n, label in zip((131072, 262144, 524288, 1048576, 2097152, 4194304), ("128K", "256K", "512K", "1M", "2M", "4M")):
+            text(ax, at(n, 0)[0], low + 16, label, 12, SOFT, ha="center")
+        for _, color, points in series:
+            xy = [at(*p) for p in points]
+            ax.plot(*zip(*xy), color=color, lw=1.5, solid_joinstyle="round", zorder=3)
+            for (x, y), (_, v) in zip(xy, points):
+                ax.add_patch(Circle((x, y), 6, fc="white", lw=0, zorder=4))
+                ax.add_patch(Circle((x, y), 4, fc=color, lw=0, zorder=5))
+                note = text(ax, x, y - 15 if color == BLUE else y + 15, fixed(v), 12, bold=color == BLUE, ha="center")
+                note.set(zorder=6, bbox=dict(fc="white", lw=0, pad=0.6))
+    text(ax, 0, 302, "Tokens in the prompt, each step twice as many. RULER: 104 questions per length. BABILong: 500 per length.", 12.5, SOFT)
+    save(fig, "length")
+
+
 def tradeoff():
     ruler = merged("f_ruler4m", "i_ruler4m")
     arms = ["prf16k_u2k", "ke16k_u2k", "ec2k", "c2k_s", "z16k_2k", "fixed"]
@@ -392,6 +491,6 @@ def decoding():
 
 
 if __name__ == "__main__":
-    for chart in (scaling, pipeline, pattern, sparse, accuracy, loop, tradeoff, dilution, decoding):
+    for chart in (scaling, pipeline, pattern, babilong, lengths, sparse, accuracy, loop, tradeoff, dilution, decoding):
         print(chart.__name__, chart() or "")
     print("wrote", OUT)
