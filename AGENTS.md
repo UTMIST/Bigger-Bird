@@ -178,6 +178,9 @@ Budget-accuracy phase transition at 128K: k=512→10-27%, k=1024→0%, k=2048→
  exp 0 fell to 20% at 4K on transformers 5.18). All R1 entry points now use
  `bigger_bird.patches.llama.tokenizer.load_llama_tokenizer` (PreTrainedTokenizerFast + BOS post-processor).
  With it, exp 0 / 1 / 13 (torch and Triton) are 5/5 at 4K on Trillium.
+- **Documents that quote control tokens**: a plain tokenizer call turns `<|eot_id|>` inside a document into the real
+ end-of-turn token. In LongBench v2 this hits positions 86, 94, 352 and 375 of Exp 20's shuffled order.
+ `experiments/search/lbv2_build.py` (`spell_out`) keeps them as text. Exp 20's `Prompter` does not yet.
 - RULER answers may contain digit-group commas ("2,940,341"); `parse_prediction` and the early
  stop treat comma-separated digit groups as one number.
 - Trillium: repo at `$SCRATCH/bigger-bird-r1`, model at `$SCRATCH/models/DeepSeek-R1-Distill-Llama-8B`.
