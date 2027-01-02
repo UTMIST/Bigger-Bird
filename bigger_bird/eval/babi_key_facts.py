@@ -13,11 +13,23 @@ DROP = re.compile(r"^(\w+) (?:discarded|dropped|left|put down) the (\w+)(?: ther
 GIVE = re.compile(r"^(\w+) (?:gave|handed|passed) the (\w+) to (\w+)\.$")
 SIDE = re.compile(r"^The (\w+) is (north|south|east|west) of the (\w+)\.$")
 OPPOSITE = {"north": "south", "south": "north", "east": "west", "west": "east"}
+_WHO, _WHERE, _WHAT = ("(?:Mary|John|Sandra|Daniel|Bill|Fred|Jeff)", "(?:bathroom|bedroom|garden|hallway|kitchen|office)",
+                       "(?:apple|football|milk)")
+STORY = re.compile(rf"{_WHO} (?:went back|went|travelled|journeyed|moved) to the {_WHERE}\.|"
+                   rf"{_WHO} (?:got|grabbed|took|picked up|discarded|dropped|left|put down) the {_WHAT}(?: there)?\.|"
+                   rf"{_WHO} (?:gave|handed|passed) the {_WHAT} to {_WHO}\.|"
+                   rf"The {_WHERE} is (?:north|south|east|west) of the {_WHERE}\.")
 ASK = {
     "qa1": re.compile(r"^Where is (\w+)\?$"),
     "qa2": re.compile(r"^Where is the (\w+)\?$"),
     "qa3": re.compile(r"^Where was the (\w+) before the (\w+)\?$"),
 }
+
+
+def story(text):
+    """[(start, end)]: where the story's sentences are in a BABILong text, by their fixed wording. The official files do not
+    say, and at some lengths qa3 and qa5 tell another story than the short version of the same question."""
+    return [m.span() for m in STORY.finditer(text)]
 
 
 def _path(facts, item):
