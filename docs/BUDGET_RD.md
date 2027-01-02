@@ -1967,3 +1967,202 @@ The next increase was 4.77 points and one story, so 128K stopped after retrieval
 * Modal tag `wide_bl1m_dev1`, one B200, 309 s in the runner, $0.74 before credits.
   [Runner and reproduction](../experiments/search/README.md#wider-first-read-on-babilong-1m) ·
   [Scores and timings](../experiments/search/results/wide_bl1m_dev.json).
+
+## Stage V: the model asks for what is missing (2027-01-01)
+
+**Question.** Stage R searches with the question's words. If the model reads the kept 2K, says what is still missing and
+searches again, does it answer more questions, and at what cost? This settles which method the final benchmark runs use,
+so that they only run once.
+
+**Method** (`experiments/search/reason_loop.py`). `main` is Stage R unchanged. One round of the loop adds three steps:
+
+1. **Note.** The model reads the kept 2K and writes three lines: the facts it has, what is missing, and a sentence it
+   would expect the missing passage to say.
+2. **Search.** Stage R's search runs again with that sentence as the query, on the same index.
+3. **Re-read.** The kept 2K and the new hits fill a 16K read, and the attention keeps 2K again. Sentences that the note
+   restates always stay.
+
+Every final read has at most 2,048 tokens plus the prompt's own frame, with full attention. The note prompt is the same for
+every benchmark. Nothing sees an answer, a fact position or the name of a benchmark.
+
+| Name | What the final answer sees |
+|---|---|
+| `main` (A) | Stage R's 2K |
+| `loop1` (B), `loop2` (C) | The 2K after one or two rounds, in the same prompt as `main` |
+| `main_notes` | `main`'s evidence and the model's note, no new search |
+| `loop1_notes`, `loop2_notes` | The loop's evidence and the notes, which use up part of the 2K |
+| `story`, `story_notes` | BABILong only, a ceiling: every story sentence and no filler |
+
+### V.1 Development round (B200; `/vol/results/reason_loop/v1_dev`, `v2_dev`; 44 seen questions, one round)
+
+BABILong 128K indices 0-3 and 1M indices 4-7 (30 questions), RULER 128K index 0 (10 tasks), LongBench v2 positions 30 and
+32-34 of Exp 20's shuffled order (4). Two choices were open: the wording of the note prompt, and whether the 2K pick also
+sees the notes.
+
+| Variant of `loop1` | Questions | Score | `main` on the same | Won / lost |
+|---|---:|---:|---:|---:|
+| **Expected sentence, pick sees the question only** | 44 | **59.1** | 59.1 | 2 / 2 |
+| Expected sentence, pick also sees the notes | 44 | 54.5 | 59.1 | 4 / 6 |
+| Short search query, question only | 15 | 53.3 | 60.0 | 0 / 1 |
+| Short search query, also notes | 15 | 46.7 | 60.0 | 0 / 2 |
+| "Copied word for word", "or nothing", question only | 29 | 55.2 | 58.6 | 2 / 3 |
+| "Copied word for word", "or nothing", also notes | 29 | 48.3 | 58.6 | 0 / 3 |
+
+* **Fixed:** the first row. It changes the fewest answers and keeps the most deciding sentences.
+* **The search already finds the evidence.** `main`'s 16K read holds every sentence that decides the answer on 29 of 30 BABILong
+  questions, and its 2K on 24. Of its 12 wrong answers, none is a search miss, 5 lost a sentence in the 2K pick, and 7 had
+  everything and read it wrong. A loop that looks for missing evidence has little to find here.
+* Given "or nothing", the model wrote that nothing was missing on 12 of 20 BABILong questions. A deciding sentence was absent
+  in 2 of those 12 and in 2 of the other 8, so its own judgement is not a usable stop rule.
+* With only the story to read, writing a note first raised the score from 20 to 24 of 30 (`main`: 18). With `main`'s 2K, which
+  also holds filler, the same note lowered it from 18 to 15.
+
+### V.2 Pilot (declared before any of it ran)
+
+**Questions.** 136, the same for every arm, on B200s. None was used to choose the note prompt.
+
+| Set | Questions | Already used by |
+|---|---:|---|
+| BABILong 1M, qa1-qa5, indices 48-55 | 40 | R.1, R.2 and the 64K follow-up (development of `main`) |
+| BABILong 128K, qa1-qa5, indices 48-55 | 40 | R.2 (development of `main`) |
+| Official RULER 1M, 13 tasks x 2 (chunk 100, seed 142) | 26 | nothing |
+| LongBench v2, first 30 of the 503 in Exp 20's shuffled order, full length, official prompt without reasoning | 30 | Exp 20 (full attention and v3) |
+
+**Overlap with the final runs.** LongBench v2 has no development split, so these 30 are part of its 503. The official BABILong
+files use the same bAbI stories by number, so stories 48-55 (and 56-71 if Stage 2 runs) return there with other filler.
+Stories 72-99 are in none of our sets from here on. The final report will also give scores without the overlap.
+
+**Measure.** The mean score over the 136 questions. BABILong and LongBench v2 count right or wrong; RULER counts its official
+partial credit. Also reported: each benchmark alone, exact paired tests against `main`, seconds per question, and whether
+each read holds the deciding sentences (`bigger_bird/eval/babi_key_facts.py`, diagnosis only) or RULER's answers.
+
+**Decision.** Gain = the better of `loop1` and `loop2`, minus `main`.
+
+* Under 3 points: keep Stage R and stop. 3 to 5: a small confirmation run. Over 5: Stage 2, 120 more questions.
+* If `loop2` is within 1.5 points of `loop1`, use one round.
+* More than 1.5 times `main`'s time: weigh the gain against the cost.
+* If the loop's reads hold fewer deciding sentences or RULER answers than `main`'s, reject it or find out why.
+* The `_notes` arms let the model write before it answers, which the team has not approved. They are judged by the same
+  thresholds but cannot be adopted without that decision.
+
+A difference of about 3 points is one standard error here, so the pilot can rule out a large gain but cannot prove a small
+one. Spending cap for Stage 1, development included: $5. Stage 2: $3.
+
+### V.3 Pilot result (two B200s; `/vol/results/reason_loop/v3_pilot`; 136 questions, none missing)
+
+**Keep Stage R and do not run Stage 2.** The better loop gained 2.9 points, just under the 3-point cutoff.
+
+| Arm | BABILong 128K (40) | BABILong 1M (40) | RULER 1M (26) | LongBench v2 (30) | All (136) | Better / worse than `main` | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`main`** | 52.5 | 52.5 | 83.7 | 33.3 | **54.2** | | **1.89** |
+| `loop1` | 57.5 | 52.5 | 83.7 | 40.0 | 57.2 | 10 / 6 (p = 0.45) | 2.89 |
+| `loop2` | 52.5 | 50.0 | 82.8 | 46.7 | 56.3 | 13 / 11 (p = 0.84) | 3.88 |
+| `main_notes` | 60.0 | 45.0 | 80.4 | 46.7 | 56.6 | 12 / 11 (p = 1.00) | 2.52 |
+| `loop1_notes` | 57.5 | 45.0 | 80.4 | 30.0 | 52.1 | 10 / 15 (p = 0.42) | 2.87 |
+| `loop2_notes` | 55.0 | 42.5 | 80.4 | 43.3 | 53.6 | 11 / 14 (p = 0.69) | 3.87 |
+| `story` (ceiling) | 65.0 | 65.0 | | | | | |
+| `story_notes` (ceiling) | 57.5 | 57.5 | | | | | |
+
+**Rule by rule:**
+
+* **Gain:** 2.9 points, 95% interval -2.9 to 8.8. This is a near miss: one more right answer would have passed the cutoff.
+* **Second round:** lower than the first, 56.3 against 57.2.
+* **Time:** 1.53 times `main`, over the 1.5 limit.
+* **Evidence:** `loop1`'s 16K read holds every deciding sentence on 76 of 80 BABILong questions, `main`'s on 79. After the cut to
+  2K both hold them on 66. The final reads hold 93.5% of RULER's answers against 93.8%.
+* **`_notes` arms:** none gains 3 points either.
+
+**Why the loop adds so little:**
+
+* **Search is not what fails.** `main` got 38 of the 80 BABILong questions wrong. Search missed a deciding sentence on 1, the cut to
+  2K dropped one on 12, and on 25 the final read held them all and the model still answered wrong.
+* **No gain on multi-hop questions, which the loop was meant for.** qa2 and qa3 need two or three facts. There `main` and `loop1` both
+  get 12 of 32 and `loop2` gets 7. With the whole story and no filler the model gets 10, so evidence is not the limit.
+* **The answers that changed did not come from new evidence.** `loop1` changed 12 BABILong answers, 7 for the better. On 11 of the
+  12 both final reads held the same deciding sentences, so only the text around them differed.
+* **The model repeats itself.** On 39 of 136 questions the second note was word for word the first.
+* **Ceiling.** With the story alone and no filler the model gets 52 of 80 against `main`'s 42 (p = 0.08). Perfect search and selection
+  would add about 12.5 points on BABILong. The rest is how well the 8B model reads.
+
+**Why Stage 2 would not settle a near miss.** One round changed 12% of the answers. At that rate, detecting a true 3-point gain
+takes about 1,000 questions (80% power, p < 0.05). Stage 2's 120 would detect it about 1 time in 10.
+
+**Read with care.** LongBench v2 is close to guessing here: `main` has 10 of 30 right and guessing gives 7.5, so the gains there
+say little. Exp 20 found the same for full attention on another 8B model (29 of 100).
+
+**LongBench v2, question by question** (read after the run, not blind; key passages checked by exact text match). One or two rounds
+changed eight answers, six for the better.
+
+* Two gains are real finds (positions 15 and 18): the second round read a relevant passage that `main` had missed.
+* Four gains look like luck: nothing relevant was new (4, 25, 26), or `main` had already read the key passage (22).
+* Both losses are real (9 and 14): the loop dropped the passage that `main` had used.
+
+So real finds and real losses are level. `main_notes` also reached 14 of 30 without searching again. Noise alone would give one of the
+four benchmarks a gain of 13 points about 1 time in 5.
+
+**Checks.** `main` repeats the stored Stage R answer word for word on all 80 BABILong questions (the report command repeats this for the
+40 at 1M, whose stored answers are in Git). On both GPUs the fast decoder matches a plain forward pass on 32 of 32 tokens. Scores: [`reason_pilot.json.gz`](../experiments/search/results/reason_pilot.json.gz).
+Commands: [search study](../experiments/search/README.md#searching-again-for-what-is-missing).
+
+**Cost:** $4.10 before credits: $2.49 for the pilot, the rest for the two development runs and the CPU preparation. Stage 2's $3 was
+not spent.
+
+### V.4 LongBench v2 with both loops (declared 2027-01-01, before any of it ran)
+
+The team asked to run LongBench v2 first among the final benchmarks, with both loops alongside, because their gain there (10, 12 and
+14 of 30) could be real. The final runs need `main` on all 503 questions anyway, and the loops reuse its first steps.
+
+**Questions.** The 473 that the pilot left out, full length, official prompt without reasoning. The pilot's 30 complete the 503. Five
+of the pilot's questions (4, 9, 14, 15, 18) run again first and must give the same answers. Nothing about the method changes; the
+`_notes` arms are skipped, and no other arm depends on them.
+
+**Decision.** It uses the 469 questions that the method has never seen: the 473 without positions 30, 32, 33 and 34, which the
+development round used.
+
+* If `loop1` or `loop2` scores at least 5 points more than `main`, run it on the other final benchmarks too. If both do, take
+  `loop1` unless `loop2` is more than 1.5 points better.
+* If neither does, drop the loop for good.
+
+In the pilot the loops changed 13% and 20% of the answers. At those rates the 95% interval is about 3 to 4 points either way, and
+noise alone would reach 5 points less than 1 time in 100 per loop.
+
+**Also reported.** Exact paired tests, seconds per question, and the benchmark's own breakdown by length, difficulty and domain.
+
+**Prompt fix before the run.** Four documents (positions 86, 94, 352 and 375, mostly code about chat models) spell out control tokens
+such as `<|eot_id|>`, and tokenizing turned those into the real token that ends the user's turn. They are now kept as plain text. None
+of the pilot's or development questions had any.
+
+**Cost.** About $5.50 expected, $3 of it for the loops. Cap for this step: $8.
+
+### V.5 LongBench v2 result (four B200s; `/vol/results/reason_loop/v4_longbench`; none missing, none failed)
+
+**Drop the loop.** Neither one comes near the 5 points that V.4 asked for.
+
+| Percent right | `main` | `loop1` | `loop2` |
+|---|---:|---:|---:|
+| **Unseen (469)** | **29.4** | 28.6 | 30.9 |
+| Gain, 95% interval | | -0.9 (-3.8 to 2.1) | +1.5 (-1.3 to 4.5) |
+| Better / worse than `main` | | 23 / 27 (p = 0.67) | 28 / 21 (p = 0.39) |
+| **All (503)** | **29.4** | 29.0 | 31.6 |
+| Short, under 32K words (180) | 32.2 | 31.1 | 32.2 |
+| Medium, 32K to 128K words (215) | 28.8 | 27.4 | 31.2 |
+| Long, over 128K words (108) | 25.9 | 28.7 | 31.5 |
+| Easy (192) | 36.5 | 35.4 | 37.5 |
+| Hard (311) | 25.1 | 25.1 | 28.0 |
+| Seconds per question | 1.29 | 2.45 | 3.63 |
+
+* **The pilot's rise was luck:** 10, 12 and 14 of 30 then, 138, 134 and 145 of 469 now.
+* **Final score of the main method: 29.4% (148 of 503, 95% interval 25.5 to 33.6).** Guessing gives 25 (p = 0.01). The benchmark's
+  [authors](https://longbench2.github.io/) report 30.0 for Llama 3.1 8B, which our model was built from, with full attention on prompts cut
+  in the middle to 128K tokens. So we are level with the published 8B score, not ahead. This is not a paired comparison. The other
+  three 7B to 9B models on the leaderboard get 30.0 to 30.8 without reasoning, so this benchmark barely separates methods at this size.
+* **Largest gains of `loop2` in a subgroup:** long texts, +5.6 (8 / 2, p = 0.11), and in-context learning, +8.6 (12 / 5, p = 0.14). Among
+  eleven subgroups some gaps of this size are expected by chance, and switching the loop on only there would be routing. Not followed up.
+
+**Checks.** All 15 repeated pilot answers are the same word for word. On each GPU the fast decoder matches a plain forward pass on 32 of
+32 tokens. Two of `main`'s 503 answers name no letter in the official form and count as wrong. Scores:
+[`longbench_v2.json.gz`](../experiments/search/results/longbench_v2.json.gz).
+
+**Cost:** $6.67 before credits, $6.34 of it GPU time.
+
+**For the other final benchmarks:** run `main` only.
