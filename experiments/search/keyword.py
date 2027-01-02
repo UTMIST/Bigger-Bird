@@ -70,10 +70,13 @@ class Index:
         return {w: v / self.idf(w) for w, v in c.most_common(m)}
 
 
-def in_turn(n, head, tail, lists, budget):
+def in_turn(n, head, tail, lists, budget, held=()):
     """Sorted token positions: head, tail and spans taken in turn from several ranked `lists` of (start, end), until the
-    next span's new tokens do not fit in `budget`."""
+    next span's new tokens do not fit in `budget`. Positions in `held` are kept first and count toward the budget."""
     keep, used, its, live = np.zeros(n, dtype=bool), 0, [iter(x) for x in lists], [True] * len(lists)
+    if len(held):
+        keep[held] = True
+        used = int(keep[head:tail].sum())
     keep[:head], keep[tail:] = True, True
     while any(live):
         for j, it in enumerate(its):
