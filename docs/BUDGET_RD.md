@@ -2509,4 +2509,4 @@ some benchmarks and dropped on others, because that would be a router. This reve
 
 **What stands from Y.3.** On official BABILong `sparse4` is not worse, 444 against 424 of 760. That result does not carry over to chat history.
 
-**Cost:** $4.66 before credits, with the judge and its download. Stage Y in total: $11.42.
+**Cost:** $4.71 before credits, with the judge and its download. Stage Y in total: $11.54.

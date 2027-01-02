@@ -437,4 +437,4 @@ python -m pytest -q tests/test_atlas.py tests/test_atlas_t.py tests/test_dual_me
 
 ## Cost
 
-The October 1 to December 31 Modal snapshot was $351.29 before credits. Since then, the wider first-read pilot cost $0.74, the loop pilot $4.10, the LongBench v2 run $6.67, the other final benchmarks $12.26, the two-step v3 test $3.42, and the sparse first read $11.42. These figures exclude cluster time.
+The October 1 to December 31 Modal snapshot was $351.29 before credits. Since then, the wider first-read pilot cost $0.74, the loop pilot $4.10, the LongBench v2 run $6.67, the other final benchmarks $12.26, the two-step v3 test $3.42, and the sparse first read $11.54. These figures exclude cluster time.
