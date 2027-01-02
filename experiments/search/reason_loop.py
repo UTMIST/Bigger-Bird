@@ -63,9 +63,13 @@ class Archive:
 
     def __init__(self, reader, item):
         self.reader, self.item = reader, item
-        self.spans = kw.sentences(item.breaks, item.head, item.tail)
+        self.spans = self.units()
         self.index = kw.Index(reader.tok.batch_decode([item.ids[a:b].tolist() for a, b in self.spans]))
         self.vec = reader.emb.vectors(item.texts)
+
+    def units(self):
+        """The sentences that keyword search ranks, as token spans."""
+        return kw.sentences(self.item.breaks, self.item.head, self.item.tail)
 
     def search(self, query):
         """Stage R's ranked lists for `query` (keywords, embedding, keywords again with five words of the best hits)."""
@@ -135,6 +139,7 @@ def timed(f, *args):
 
 class Loop:
     """One question: `start` runs Stage R, then every `round` adds one. `arms` holds the answers and `log` the steps."""
+    archive_of = Archive                                    # final_run.py has one for chats
 
     def __init__(self, reader, item, cap, probe, note=NOTE, guided=False, notes_arms=True):
         """`guided`: the 2K pick also sees the notes. It changed more answers and gained nothing on `dev`, so it is off.
@@ -182,12 +187,16 @@ class Loop:
         log, _ = self.reader.read(self.prompt(sel, notes, ask), NOTE_TOKENS)
         return {**parse("Facts:" + log["response"]), "raw": log["response"], "new_tokens": log["new_tokens"]}
 
+    def pick(self, fixed):
+        """The 2,048 tokens of the first read that go into the final one."""
+        return keep(self.item, self.pool, self.pair, READ, fixed)
+
     def evidence(self, query, held, notes, fixed):
         """Search for `query` and read: 16,384 tokens, then the 2,048 the attention keeps."""
         (lists, asked, more), search_s = self.step(self.archive.search, query)
         self.pool, fill_s = self.step(self.archive.fill, lists, held)
         self.pair, probe_s = self.step(self.probe, self.pool, notes)
-        self.sel, keep_s = self.step(keep, self.item, self.pool, self.pair, READ, fixed)
+        self.sel, keep_s = self.step(self.pick, fixed)
         self.log.append(dict(query=query, asked=asked, more=more, pool=self.pool, sel=self.sel, fixed=np.asarray(fixed),
                              search_s=search_s, fill_s=fill_s, probe_s=probe_s, keep_s=keep_s))
 
@@ -201,7 +210,7 @@ class Loop:
 
     def start(self):
         """`main`: Stage R."""
-        self.archive, index_s = self.step(Archive, self.reader, self.item)
+        self.archive, index_s = self.step(self.archive_of, self.reader, self.item)
         self.evidence(self.item.question, (), [], ())
         self.log[-1]["index_s"] = index_s
         self.answer("main", self.sel)
