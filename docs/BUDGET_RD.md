@@ -2166,3 +2166,285 @@ of the pilot's or development questions had any.
 **Cost:** $6.67 before credits, $6.34 of it GPU time.
 
 **For the other final benchmarks:** run `main` only.
+
+## Stage W: the final benchmark runs of the main method (declared 2027-01-01, before any of it ran)
+
+**Question.** How does Search + Re-read score on the benchmarks' own prompts and scorers, and how does its time grow with the text?
+LongBench v2 is done (V.5). The team agreed to run the other three with the main method only, once.
+
+**Method.** `main`, unchanged: the code of V.5 (`reason_loop.Loop.start`). On LongMemEval the text units are chat messages with their
+date lines, as in Stage R (`longmem_hybrid.py`). No setting depends on the benchmark, except each benchmark's own answer length.
+
+| Benchmark | Questions | Prompt and score |
+|---|---:|---|
+| BABILong 128K and 1M, qa1 to qa5 | 2 x 500 | **Official prompts for the first time** (worked examples, answer format, 20 new tokens) and official scorer |
+| RULER 128K, 256K, 512K, 1M and 2M, 13 tasks | 5 x 104 | Official generator and scorer, the seed and chunk of Stage U, which has the 104 at 4M |
+| LongMemEval S (cleaned) | 500 | Official prompt without reasoning. Official judge (GPT-4o, 2024-08-06) and its prompts |
+
+**Reported.** The benchmark's own average for each length, each task, seconds per question with the index included, and peak GPU memory.
+
+* **BABILong against full attention, question by question.** The authors published every answer of Nemotron UltraLong 8B 1M on these same
+  questions ([babilong_evals](https://huggingface.co/datasets/RMT-team/babilong_evals), revision 0121bf5): 43.0 at 128K and 22.8 at 1M
+  with their scorer. Exact McNemar test at each length. It is a sister of our model (the 1M version, ours is the 4M one) and had a system prompt,
+  so this compares model and method together.
+* **LongMemEval against full attention** on the 100 questions of Stage H, whose stored answers go to the same judge in the same shuffled batch.
+* **RULER** has no paired baseline here. It shows how score and time change from 128K to 4M.
+
+**Seen before.** BABILong stories 48 to 55 chose the method and 56 to 71 tested it, with other filler and prompts. LongMemEval: 90 questions
+ran once in Stage R and changed nothing. Scores without these are reported too. The RULER prompts from 128K to 2M are new.
+
+**Checks.** Eight questions of earlier runs go first and must give the same answers word for word. The 90 stored LongMemEval answers are
+compared as well. If they differ, the cause is found before any score is used. Every prompt is loaded and checked on a CPU machine first, and the
+replayed story must give the official answer.
+
+**Cost.** About $12 expected. Cap for this step: $16, without the judge (about $1).
+
+### W.1 Result (four B200s; `/vol/results/final/final`; 2,028 answers, none missing, none failed)
+
+**Search + Re-read beats full attention of the same model family on BABILong and LongMemEval. Its score does not fall from 128K to 1M tokens on BABILong, nor to 2M on RULER.**
+
+| Percent right | Search + Re-read | Full attention | Better / worse |
+|---|---:|---:|---:|
+| **BABILong 128K, 500 questions** | **56.8** | 43.0, UltraLong 1M, published | 123 / 54, p = 2e-7 |
+| **BABILong 1M, 500 questions** | **57.6** | 22.8, UltraLong 1M, published | 198 / 24, p = 3e-35 |
+| **LongMemEval, the 100 questions of Stage H** | **64.0** | 48.0, our model, Stage H | 21 / 5, p = 0.003 |
+| LongMemEval, all 500 | 56.8 | not run | |
+
+BABILong at 128K and LongMemEval are both 284 of 500. That is a coincidence.
+
+**BABILong by task**
+
+| Percent right of 100 | qa1 | qa2 | qa3 | qa4 | qa5 | Average |
+|---|---:|---:|---:|---:|---:|---:|
+| 128K, Search + Re-read | 69 | 49 | 32 | 61 | 73 | **56.8** |
+| 128K, UltraLong 1M | 43 | 22 | 31 | 52 | 67 | 43.0 |
+| 1M, Search + Re-read | 75 | 39 | 34 | 64 | 76 | **57.6** |
+| 1M, UltraLong 1M | 13 | 3 | 13 | 31 | 54 | 22.8 |
+
+* **On stories the method never saw** (without 48 to 71, 380 questions a length): 54.5 against 43.9 at 128K (85 / 45, p = 0.0006) and 57.1
+  against 22.1 at 1M (152 / 19, p = 6e-27).
+* **Against other models that the authors scored on the same questions.** At 128K it is level with Gemini 1.5 Pro (59.1, p = 0.40) and Qwen 2.5
+  72B (57.8, p = 0.75), and ahead of the other 7B to 9B models (20.4 to 45.0, p < 0.001 for each). At 1M it is ahead of Gemini 1.5 Pro (42.5,
+  p < 0.001) and Gemini 2.0 Flash (18.0, p < 0.001). Gemini 1.5 Pro's service refused 20 and 74 of the 500 questions. The authors leave
+  refusals out of their averages, and so do we.
+* **Against the authors' own search baseline:** 45 at 128K and 39 at 1M, in whole percents from
+  [their table](https://github.com/booydar/babilong/blob/main/images/babilong_evals_all.png). It is Llama 3 ChatQA 1.5 8B with the Dragon multi-turn
+  retriever, on 50 questions a task (unpaired p = 0.002 and p < 0.001).
+* **Small models trained on each of the five tasks can score far higher.** In the same table ARMT (137M) has 97 at 128K and 93 at 1M, Mamba (130M)
+  has 93 at 128K, and RMT (137M) has 59 and 43. They had 10,000 training examples per task. Our model was not trained on them.
+* **Most lost questions are misread, not missed.** Of 500 at 128K, search missed a deciding sentence on 15 and the cut to 2K dropped one on
+  53. On 148 the final read had every one and the answer was still wrong. At 1M: 63, 40 and 109.
+
+**RULER**, 104 questions a length. 4M is Stage U.
+
+| | 128K | 256K | 512K | 1M | 2M | 4M |
+|---|---:|---:|---:|---:|---:|---:|
+| **Average of 13 tasks** | **86.5** | **86.6** | **86.1** | **85.4** | **86.5** | **83.7** |
+| 95% interval | 83-90 | 83-90 | 82-90 | 82-89 | 83-90 | 80-88 |
+| Without the two word-counting tasks | 94.3 | 93.8 | 93.8 | 93.2 | 94.3 | 92.9 |
+| Seconds per question | 1.01 | 1.28 | 1.88 | 3.05 | 5.44 | 9.38 |
+
+* `cwe`, which asks for the ten most common words, scores 0 to 2.5 at every length. Its answer needs the whole text, not a selection.
+* The lengths share RULER's seed, so many needles repeat. They are not independent samples.
+* **Published for full attention at 128K** ([RULER](https://github.com/NVIDIA/RULER), many more questions per task): Llama 3.1 8B 77.0, ProLong 8B
+  81.6, GLM-4 9B 83.1, Qwen 2.5 7B 1M 84.4, Qwen 2.5 14B 1M 92.2, Llama 3.1 70B 66.6, Gemini 1.5 Pro 94.4.
+* **Our own model with full attention:** its [paper](https://arxiv.org/abs/2504.06214) gives averages over all lengths up to 128K, 512K and 1M: 84.2, 80.0
+  and 78.0. That works out to about 67 at 256K and 512K and about 62 at 1M. This is our calculation. It assumes that every length from 4K
+  up counts equally, which reproduces RULER's own average for the paper's three baselines.
+
+**LongMemEval S**
+
+| | Questions | Percent right |
+|---|---:|---:|
+| Something the assistant said in one chat | 56 | 98.2 |
+| Something the user said in one chat | 70 | 82.9 |
+| A fact that changed later | 78 | 75.6 |
+| Dates and order | 133 | 40.6 |
+| Facts from several chats | 133 | 39.1 |
+| Taste of the user | 30 | 20.0 |
+| **All** | **500** | **56.8** |
+| Average of the six types | | 59.4 |
+| Only the 30 with no answer in the chats | 30 | 6.7 |
+| Only the 400 that no earlier run used | 400 | 55.0 |
+
+* **It rarely says that it does not know.** When the chats do not hold the answer, it says so on 2 of 30 questions. On the others it often
+  gives a fact about something else, such as a cat's name for a hamster.
+* **The cut to 2K loses evidence here.** The first read holds 97% of it and the final read 83%. Where under half is left (81 questions) 21% are
+  right, where at least 90% is left (348) 70%.
+* **Published with the full history:** [Llama 3.1 8B 45.4, GPT-4o 60.6](https://arxiv.org/abs/2410.10813). That is the first release of the data and another
+  judge, so it is only a rough guide.
+
+**The judge is not the one we declared.** GPT-4o needs an OpenAI key, which we do not have. OpenAI also stops serving that version on
+2027-01-14. We used Llama 3.1 70B Instruct, the other judge in the authors' script, with their prompts. It also marked the 1,088 earlier
+answers that we had graded by hand in Stages H and R and agreed on **96.9%**. Only the judge said right on 9, only we did on 25, so it is a
+little stricter. None of those were questions about taste, so that row is unchecked.
+
+**Earlier methods, marked blind in the same batch.** This replaces the grading in Stage R that was not blind.
+
+| Method | Questions | Percent right | Final run on them | Final run better / worse |
+|---|---:|---:|---:|---:|
+| Full attention | 100 | 48.0 | 64.0 | 21 / 5, p = 0.003 |
+| Bigger Bird v3 | 100 | 47.0 | 64.0 | 20 / 3, p < 0.001 |
+| Bigger Bird v3 + Re-read | 100 | 55.0 | 64.0 | 11 / 2, p = 0.02 |
+| Only the right messages (a ceiling) | 100 | 69.0 | 64.0 | 6 / 11, p = 0.33 |
+| Embedding search + check | 90 | 73.3 | 65.6 | 3 / 10, p = 0.09 |
+| Embedding search | 90 | 71.1 | 65.6 | 4 / 9, p = 0.27 |
+| Search only, no re-read | 90 | 70.0 | 65.6 | 4 / 8, p = 0.39 |
+| No second search | 90 | 63.3 | 65.6 | 5 / 3, p = 0.73 |
+
+On the 90 questions of Stage R alone, the lead over Bigger Bird v3 + Re-read is 59 to 52 (9 / 2, p = 0.07).
+
+**Time and memory.** The index takes 2.2 s per million tokens. Everything else takes 0.5 to 1.2 s at any length. Peak GPU memory is 17.5 to 17.7 GB
+from 115K to 2M tokens.
+
+**Checks.** The eight repeated questions gave the same answers word for word, and so did 89 of the 90 from Stage R. In the last one, three
+words tied for fifth place in the second search. The old code broke ties at random and the current code takes them in alphabetical
+order. All 2,028 prompts were loaded and checked on CPU machines first. The replayed story gave the official answer on 998 of
+1,000 BABILong questions, and the two others are one story with a known error in the dataset. While the run was going, a second
+process read the coming prompt files into memory, so the GPU did not wait for storage. Measured times did not change.
+
+**Limits.** UltraLong 1M is a sister of our model, and its published run used a system prompt. One model only. RULER has eight questions a task.
+The authors' search baseline uses another 8B model, so it does not isolate the search method. None of our other methods ran on the official prompts.
+
+**Cost:** $12.26 before credits: $10.4 for the GPU runs, $0.4 for the judge, the rest for building and checking prompts on CPU machines.
+
+## Stage X: v3 between the two reads, narrowing in two steps (declared 2027-01-01, before any of it ran)
+
+**Question.** Does Search + v3 + Re-read beat Search + Re-read if v3 knows what the first pass found, and if the text is narrowed in two steps
+(128K, 16K, 2K)? The two earlier tries (Stage O, and the Stage R follow-up) cut a wide read straight to 2K and lost evidence there.
+
+**Arms** (`v3_middle.py`), all answering from 2,048 tokens that full attention picks out of 16,384: `main` (Stage R), `v3` (search fills 128K, v3 keeps
+16K), `hint_v3` (v3 also sees the 2K that `main` kept, next to the question, and those stay in the 16K) and `hint_full` (full attention in place
+of v3).
+
+**Questions.** Official BABILong at 1M, stories 56 to 71 of qa1 to qa5 (80). Earlier stages used these stories, so no clean test question is spent.
+`main` gets 48 right there. Search misses evidence on 15 and the 2K cut on 6, so 21 is the most a better selection can fix.
+
+**Rule.** A v3 arm goes on to a larger test only if it gets at least 4 more right than `main` and has all the evidence in the final read more often.
+v3 itself counts as useful only if `hint_v3` is at least level with `hint_full` or clearly faster. Otherwise the idea is closed.
+
+**Cost.** About $3 expected, hard stop near $4.
+
+### Result (2027-01-01): closed by its own rule
+
+All 80 questions ran in every arm. The recomputed `main` gave the stored Stage W answer word for word on all 80.
+
+| Arm | Right of 80 | Better / worse than `main` | All evidence in 128K / 16K / 2K | Right when the 2K has it all | Mean s |
+|---|---:|---|---|---:|---:|
+| **`main`** | **48** | | none / 65 / **59** | 43 of 59 | **2.78** |
+| `v3` | 36 | 5 / 17, p = 0.02 | 68 / 54 / 48 | 32 of 48 | 6.18 |
+| `hint_v3` | 43 | 6 / 11, p = 0.33 | 68 / 65 / 57 | 41 of 57 | 6.37 |
+| `hint_full` | 41 | 6 / 13, p = 0.17 | 68 / 66 / 55 | 37 of 55 | 7.66 |
+
+- **No v3 arm passes.** Both got fewer right than `main` and had all the evidence in the final read less often, at over twice the time.
+- **A wider search finds little more.** Eight times the text holds all the evidence on 68 questions instead of 65. The other 12 need sentences
+  that neither search ranks in the top 128K.
+- **Without the hint, the cut from 128K loses evidence.** 68 questions go in with all of it, 54 come out at 16K and 48 at 2K.
+- **The hint protects what `main` found but adds almost nothing.** Against `main`, `hint_v3` gained all the evidence on 2 questions and lost it on 4.
+- **v3 is not the weak part.** `hint_v3` against `hint_full`: 8 better, 6 worse (p = 0.79), and the 128K read takes 3.2 s instead of 4.5 s.
+
+**Correction to the declaration.** 21 questions lack evidence in `main`'s final read, but `main` gets 5 of them right anyway. So a better selection
+could fix at most 16, not 21. The rule does not change.
+
+**Limits.** 80 questions show only large differences, so "`hint_v3` is worse" is not established. "Not better by 4" is what the rule asked.
+One benchmark, one model, and questions that earlier stages had used.
+
+**Cost:** $3.42 before credits.
+
+## Stage Y: passage-sparse attention in the first read (declared 2027-01-02, before any of it ran)
+
+**Question.** Can the first read of Search + Re-read (16,384 tokens, 2,048 kept) use sparse attention without losing accuracy on questions that
+join facts from several passages? Stage U tried this on RULER at 4M, mostly single lookups: 83.4 against 83.7 with 11.5% of the token pairs.
+V3 cannot be tested here. Its window is as long as this read, so it is full attention.
+
+**Arms** (`sparse_read.py`). Only the attention of the first read differs. The pick and the final read are the same code.
+
+- `main`: Stage R, full attention.
+- `full`: full attention in Stage U's kernel with the best search hit moved to the front. A control for that move.
+- `sparse1`: Stage U's mask. Each 512-token passage attends to itself, the header and the passage of the best search hit. The question
+  attends to everything.
+- `sparse4`: as `sparse1`, with the passages of the four best hits shared.
+
+**Questions.** Official BABILong, stories 48 to 71 of qa1 to qa5, at 128K and 1M (240). Earlier stages used these stories. The same story
+appears at both lengths, so these are 120 independent stories, not 240.
+
+**Rule.** A sparse arm passes if, over the 240, it gets at most 5 fewer right than `main` and keeps all the evidence on at most 5 fewer questions.
+If both pass, `sparse1` is taken because it compares fewer pairs. If neither passes, the idea is closed. Anything called a gain needs p < 0.05.
+A pass means "about level", with a margin of about 2 points, and does not show equality.
+
+**Not expected.** A faster total: the first read is 0.33 s of 0.91 s at 128K and of 2.76 s at 1M.
+
+**Cost.** About $3 expected, hard stop near $4.
+
+### Y.1 Result (2027-01-02): both sparse arms pass
+
+All 240 questions ran in every arm. The recomputed `main` gave the stored Stage W answer word for word on all 240. The sparse kernel matched
+masked PyTorch attention on a real prompt (cosine above 0.9999).
+
+| First read | Right of 240 (128K / 1M) | Better / worse than `main` | All evidence kept in the 2K | Kept: better / worse | Token pairs | First read, median |
+|---|---|---|---:|---|---:|---:|
+| `main`, full attention | 148 (77 / 71) | | 190 | | 100% | 341 ms |
+| `full`, best hit in front | 152 (79 / 73) | 19 / 15, p = 0.61 | 190 | 4 / 4, p = 1 | 100% | 442 ms |
+| `sparse1` | 143 (79 / 64) | 17 / 22, p = 0.52 | 191 | 11 / 10, p = 1 | 12.2% | 298 ms |
+| **`sparse4`** | **148** (81 / 67) | 23 / 23, p = 1 | **201** | 13 / 2, p = 0.007 | **28.6%** | 324 ms |
+
+- **The rule names `sparse1`, but it passes with nothing to spare:** exactly 5 fewer right, and 7 fewer at 1M.
+- **`sparse4` is the better candidate, chosen after seeing the result.** It is level on answers and keeps all the evidence on 11 more questions.
+  It needs new questions before it replaces `main`.
+- **The evidence gain is not established yet.** The same story appears at both lengths. Counted by story it is 9 better, 2 worse (p = 0.07). Nine
+  of the 13 gained questions are qa3, which needs three facts.
+- **More evidence did not give more right answers.** With all the evidence in the 2K, the model still answers 59 of 201 wrong (`main`: 55 of 190).
+  The final read limits the score.
+- **The total time does not change:** 1.86 s against 1.88 s. Against full attention in the same kernel the first read is 27% (`sparse4`) to 33%
+  (`sparse1`) faster, but the read is a small part of the total.
+
+**Limits.** Seen stories, one benchmark, one model. A pass allows for a loss of about 2 points. Swings of 46 changed answers in 240 mean this test
+cannot tell apart methods that differ by a few points.
+
+**Cost:** $2.68 before credits.
+
+### Y.2 New questions (declared 2027-01-02, before any of them ran with sparse attention)
+
+**What runs.** `sparse4` alone, unchanged, on the other 76 stories of qa1 to qa5 at 128K and 1M: 760 questions that no sparse arm has seen. `main` is not
+rerun. Its Stage W answers are stored, and the 320 recomputed in Stages X and Y matched word for word.
+
+**Rule.** `sparse4` replaces full attention in the first read if it gets at most 15 fewer right than `main` (2 points, the margin of Y.1) and keeps
+all the evidence on at most 15 fewer questions. With as many changed answers as in Y.1, a method that is truly level passes about 9 times in 10, one
+that is 2 points worse half the time, one that is 4 points worse 1 time in 10.
+
+**Evidence.** The gain in kept evidence counts as established only if the sign test by story gives p < 0.05 on these new questions alone.
+
+**Also reported:** each length and task, a 95% interval that draws whole stories, and all 1,000 questions together.
+
+**Cost.** About $4 expected, hard stop near $5.
+
+### Y.3 Result on the new questions (2027-01-02): `sparse4` passes
+
+All 760 ran. The search found the same text as in Stage W on every one. Scoring the stored answers again gave the same marks.
+
+| 760 new questions | `sparse4` right | `main` right | Better / worse | By story | Difference, 95% interval |
+|---|---:|---:|---|---|---|
+| 128K (380) | **227** | 207 | 35 / 15 | p = 0.007 | +5.3 points, 1.6 to 8.9 |
+| 1M (380) | 217 | 217 | 30 / 30 | p = 1 | 0.0 points, -3.9 to 3.9 |
+| **Both** | **444** | 424 | 65 / 45 | 57 / 39, p = 0.08 | **+2.6 points, 0.0 to 5.4** |
+
+| All evidence kept in the 2K | `sparse4` | `main` | Better / worse | By story |
+|---|---:|---:|---|---|
+| 128K (380) | 330 | 316 | 20 / 6 | p = 0.009 |
+| 1M (380) | 288 | 286 | 17 / 15 | p = 0.86 |
+| **Both** | 618 | 602 | 37 / 21 | 31 / 20, p = 0.16 |
+
+- **The rule is met.** 15 fewer right was allowed and it got 20 more. `sparse4` replaces full attention in the first read.
+- **Not worse is established, more accurate overall is not** (p = 0.08). The lead is all at 128K. That split was to be reported, but it was
+  not the declared test, so treat it as a strong hint.
+- **The evidence gain misses its own rule:** p = 0.16 by story on the new questions, where 0.05 was asked.
+- **At 1M nothing changes.** Search already misses evidence there on 78 of 500 questions, and the first read cannot bring it back.
+
+**All 1,000 official questions.** `sparse4` 61.6% at 128K and 56.8% at 1M, `main` 56.8% and 57.6%. The 240 questions that chose `sparse4` are in these
+numbers, so comparisons should quote the 760.
+
+**Time.** 0.79 s at 128K and 2.63 s at 1M. Stage W's 0.91 and 2.78 come from another run. Side by side in Y.1 the totals were the same.
+
+**Limits.** One benchmark and one model. RULER, LongMemEval and LongBench v2 have not run with `sparse4`. On RULER at 4M, `sparse1` was level (Stage U).
+
+**Cost:** $4.08 before credits. Stage Y in total: $6.76.
