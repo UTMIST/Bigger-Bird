@@ -65,7 +65,7 @@ Charts, other models and how the answers were marked are in the [team report](..
 | V | `reason_loop.py`, `reason_run.py`, `reason_report.py` | The model writes what is missing, then searches and re-reads again | +2.9 points on a 136-question pilot, then -0.9 and +1.5 on 469 new ones. Not used |
 | **W** | `final_build.py`, `final_run.py`, `longmem_judge.py`, `final_report.py` | The final benchmarks, once, with the method of Stage R | Ahead of full attention on BABILong and LongMemEval. The score does not fall with length |
 | X | `v3_middle.py` | Bigger Bird v3 between the two reads, 128K to 16K to 2K | 36 and 43 of 80 against 48, at twice the time. Closed |
-| **Y** | `sparse_read.py` | Sparse attention in the first read: a passage sees itself and the four best search hits | On 760 new questions 444 right against 424, with 29% of the token pairs. Replaces full attention there |
+| Y | `sparse_read.py`, `sparse_other.py` | Sparse attention in the first read: a passage sees itself and the four best search hits, 29% of the token pairs | BABILong 444 right against 424 of 760, LongBench v2 148 against 148, LongMemEval 268 against 284 of 500. Failed its rule there, so not used |
 
 The full protocol and every result are in the [research log](../../docs/BUDGET_RD.md).
 
@@ -123,6 +123,7 @@ the 16K read. Each 512-token passage attends to itself, the header and the passa
 ```bash
 python -m experiments.search.sparse_read --report experiments/search/results/sparse_read.jsonl             # 240 questions, all versions
 python -m experiments.search.sparse_read --fresh --report experiments/search/results/sparse_fresh.jsonl    # 760 new ones, the chosen version
+python -m experiments.search.sparse_other                                                                  # LongMemEval and LongBench v2
 ```
 
 ## Searching again for what is missing

@@ -18,8 +18,9 @@ attention of the sister model UltraLong 8B 1M: 43.0 and 22.8), LongMemEval 64 ag
 LongBench v2 29.4%. Recompute with `python -m experiments.search.final_report`.
 
 Sparse attention in the main method (Stage Y, Jan 2 2027, `experiments/search/sparse_read.py`, arm `sparse4`): in the 16K first read each 512-token
-passage attends to itself and the four best search hits. Not worse on 760 new BABILong questions (444 right against 424) with 29% of the token pairs.
-RULER, LongMemEval and LongBench v2 have not run with it.
+passage attends to itself and the four best search hits, 29% of the token pairs. Not worse on 760 new BABILong questions (444 right against 424), level
+on LongBench v2 (148 against 148 of 503), but it failed its rule on LongMemEval (268 against 284 of 500, and it keeps less evidence, p = 0.005). So the
+main method keeps full attention in both reads.
 
 The notes below started with sparse attention on R1-Distill-Llama-8B, on RULER (retrieval) and LRA (classification).
 

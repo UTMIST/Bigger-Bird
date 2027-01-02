@@ -30,7 +30,7 @@ In every chart, blue is what we pursue or use by default, orange uses Bigger Bir
 
 On the [same 24 RULER prompts at 4M](#accuracy-against-time), Search + Re-read averaged **10.0 seconds per answer** including indexing, versus **128.8 seconds** for v3 + Re-read on a B200. The scores were 90.3 and 85.6 out of 100. That sample is too small to establish an accuracy advantage. On LongMemEval, Search + Re-read answered 64 of 100 questions correctly versus 55 for v3 + Re-read (paired p = 0.02), marked by a [judge that could not see the method](#how-the-answers-were-marked).
 
-**Why not combine them?** V3’s 16K window already covers the entire 2K answer prompt. We therefore tested v3 on a wider first read in a [40-question BABILong pilot](#does-a-wider-first-read-help). With 64K tokens after search, v3 took 3.96 seconds per question and got 18 right. Our 16K method took 2.59 seconds and got 21 right. Full attention at 64K got 19 right. Both wider reads found more story text initially but kept less of it in the final 2K. Narrowing in two steps (128K, 16K, 2K) and showing v3 what Search + Re-read had already found [did not help either](#does-a-wider-first-read-help): 43 of 80 right against 48. A different kind of sparse attention, one passage at a time, [works in the first read](#can-the-first-read-use-sparse-attention): 444 of 760 new questions right against 424.
+**Why not combine them?** V3’s 16K window already covers the entire 2K answer prompt. We therefore tested v3 on a wider first read in a [40-question BABILong pilot](#does-a-wider-first-read-help). With 64K tokens after search, v3 took 3.96 seconds per question and got 18 right. Our 16K method took 2.59 seconds and got 21 right. Full attention at 64K got 19 right. Both wider reads found more story text initially but kept less of it in the final 2K. Narrowing in two steps (128K, 16K, 2K) and showing v3 what Search + Re-read had already found [did not help either](#does-a-wider-first-read-help): 43 of 80 right against 48. A different kind of sparse attention, one passage at a time, [holds up on two benchmarks but not on chat history](#can-the-first-read-use-sparse-attention), so the main method keeps full attention in both reads.
 
 **Where v3 still matters.** V3 directly addresses our original goal of linear-cost self-attention over the entire prompt. It can select evidence without an external search index. On [BABILong at 128K](#does-linear-cost-keep-the-accuracy), v3 alone fell behind full attention, but adding a re-read brought it ahead. We still need to [decide its role in the paper](#what-comes-next).
 
@@ -173,7 +173,7 @@ Search + Re-read gets **29.4%** of the 503 questions right, in 1.3 s each.
 | BASELINE | Full attention | Compares every token with every earlier token | `dense` |
 | BASELINE | Embedding search + check | Embeddings rank the chunks. The model says Yes or No to each of the top 96, then answers from the best 2,048 tokens | Stages H, I, `ec2k` |
 | BASELINE | GemFilter | Published. Full attention through 14 of 32 layers picks the tokens, then the model answers from those | `gem2k_f` |
-| **PASSED,** other benchmarks to run | Search + Sparse Re-read | The main method with sparse attention in the first read. Each passage sees itself and the four best search hits. [Result](#can-the-first-read-use-sparse-attention) | Stage Y, `sparse4` |
+| CHEAPER, loses on chats | Search + Sparse Re-read | The main method with sparse attention in the first read. Each passage sees itself and the four best search hits. [Result](#can-the-first-read-use-sparse-attention) | Stage Y, `sparse4` |
 | ABLATION | Search + Re-read, no second search | Shows what the second search adds | `ke16k_u2k` |
 | ABLATION | Search only, no re-read | BM25 and embeddings pick the 2,048 tokens directly | `ke2k` |
 | ABLATION | Search + Re-read, attention picks search 2 | The model's attention chooses the words for the second search | `att16k_u2k` |
@@ -194,7 +194,7 @@ Search + Re-read gets **29.4%** of the 503 questions right, in 1.3 s each.
 | With a re-read, it is more accurate than one pass of full attention | BABILong 77 against 58 of 160 (p = 0.009). LongMemEval 53 against 44 of 90 (p = 0.04), or 52 against 42 by the blind judge (p = 0.01). Four needles at 4M 16 against 3 of 16 (p < 0.001) | Medium. The gain comes from the re-read |
 | Search + Re-read is more accurate than full attention at 115K to 128K | Same model: LongMemEval 64 against 48 of 100 (p = 0.003), BABILong with our prompts 40 against 28 of 80 (p = 0.02). Same family: official BABILong 56.8% against 43.0% of 500 (p < 0.001) | **High** |
 | At 1M the lead is larger | Official BABILong 57.6% against 22.8% of 500 (p < 0.001) | **High** for this test. Same family, not the same model |
-| Sparse attention in the first read costs no accuracy | 760 new BABILong questions, 444 right against 424. 95% interval of the difference 0.0 to 5.4 points | **High** on BABILong up to 1M. Other benchmarks not run |
+| Sparse attention in the first read costs no accuracy on BABILong, but does on chat history | BABILong 444 against 424 of 760 (0.0 to 5.4 points better). LongMemEval 268 against 284 of 500 (p = 0.08), and it keeps less of the evidence (p = 0.005) | **High** on BABILong. Medium on LongMemEval: the lost evidence is clear, the lost answers are likely |
 | Search + Re-read keeps its score as the text grows | BABILong 56.8 at 128K, 57.6 at 1M. RULER 86.5 at 128K, 86.5 at 2M, 83.7 at 4M. BABILong at 4M, with our prompts, only 13 of 40 | **High** up to 1M. At 4M high on RULER, low on BABILong |
 | On LongBench v2, Search + Re-read is level with the published score of Llama 3.1 8B | 29.4% against 30.0% of 503 | Medium. Not run side by side |
 | Attention dilution breaks full attention | 8 of 8 falls to 0 of 8 | Low, one model and eight prompts |
@@ -323,21 +323,22 @@ V3 did as well as full attention in that place (8 better, 6 worse, p = 0.79) and
 
 #### Can the first read use sparse attention?
 
-**Yes. It passed on 760 new questions.** Search finds 16K tokens and the model reads them to choose 2K. We changed only the attention of that read: each 512-token passage sees itself and the four best search hits, and the question sees everything. That compares 29% of the token pairs. V3 cannot do this, because its window is as long as the read.
+**Not without a loss on chat history, so the main method keeps full attention in both reads.** Search finds 16K tokens and the model reads them to choose 2K. We changed only the attention of that read: each 512-token passage sees itself and the four best search hits, and the question sees everything. That compares 29% of the token pairs. V3 cannot do this, because its window is as long as the read.
 
-| Official BABILong, new questions | Sparse first read | Full attention (main) | Better / worse |
+| Right answers | Sparse first read | Full attention (main) | Better / worse |
 |---|---:|---:|---|
-| 128K (380) | **227** | 207 | 35 / 15, p = 0.007 |
-| 1M (380) | 217 | 217 | 30 / 30, p = 1 |
-| **Both (760)** | **444** | 424 | 65 / 45, p = 0.08 by story |
+| Official BABILong 128K, 380 new questions | **227** | 207 | 35 / 15, p = 0.007 |
+| Official BABILong 1M, 380 new questions | 217 | 217 | 30 / 30, p = 1 |
+| LongBench v2, 503 questions | 148 | 148 | 29 / 29, p = 1 |
+| **LongMemEval, 500 questions** | 268 | **284** | 29 / 45, p = 0.08 |
 
-- **What is established:** sparse attention in this read does not cost accuracy. The [rule set before the run](BUDGET_RD.md#y2-new-questions-declared-2027-01-02-before-any-of-them-ran-with-sparse-attention) allowed 15 fewer right answers, and it got 20 more.
-- **What is not:** that it is more accurate overall, or that it keeps more of the needed evidence (p = 0.16 by story).
+- **It failed on LongMemEval.** The [rule set before the run](BUDGET_RD.md#y4-longmemeval-and-longbench-v2-declared-2027-01-02-before-any-of-it-ran) allowed 10 fewer right answers and it got 16 fewer. We do not use sparse attention on some benchmarks and full attention on others, because that would be a router.
+- **The reason is lost evidence.** The final 2K holds 79% of the needed chat text, against 83% with full attention (p = 0.005). Where both hold the same share, the answers are level. We do not know yet why chats suffer and books do not.
+- **On BABILong it costs nothing.** Its [own rule](BUDGET_RD.md#y2-new-questions-declared-2027-01-02-before-any-of-them-ran-with-sparse-attention) allowed 15 fewer right answers of 760, and it got 20 more. More accurate overall is not established (p = 0.08 by story).
 - **No faster in total.** Side by side on 240 questions both took 1.9 s, because most of the time goes to building the search index.
-- **How we chose it:** on 240 other questions, sharing four hits got 148 right, the same as the main method, and sharing one got 143.
-- **Still to run:** RULER, LongMemEval and LongBench v2. The [final benchmarks](#final-benchmarks) above all used full attention in the first read.
+- **How we chose it:** on 240 other BABILong questions, sharing four hits got 148 right, the same as the main method, and sharing one got 143.
 
-[Protocol and full result](BUDGET_RD.md#stage-y-passage-sparse-attention-in-the-first-read-declared-2027-01-02-before-any-of-it-ran) · Records: [240](../experiments/search/results/sparse_read.jsonl), [760](../experiments/search/results/sparse_fresh.jsonl)
+[Protocol and full result](BUDGET_RD.md#stage-y-passage-sparse-attention-in-the-first-read-declared-2027-01-02-before-any-of-it-ran) · Records: [240](../experiments/search/results/sparse_read.jsonl), [760](../experiments/search/results/sparse_fresh.jsonl), [1,003](../experiments/search/results/sparse_other.jsonl)
 
 #### Does searching again help?
 
@@ -418,6 +419,7 @@ python -m experiments.search.wide_report
 python -m experiments.search.v3_middle --report experiments/search/results/v3_middle.jsonl
 python -m experiments.search.sparse_read --report experiments/search/results/sparse_read.jsonl
 python -m experiments.search.sparse_read --fresh --report experiments/search/results/sparse_fresh.jsonl
+python -m experiments.search.sparse_other
 python -m experiments.search.reason_report experiments/search/results/reason_pilot.json.gz
 python -m experiments.search.reason_report experiments/search/results/longbench_v2.json.gz
 python -m experiments.dual_memory.stage_u_report
@@ -435,4 +437,4 @@ python -m pytest -q tests/test_atlas.py tests/test_atlas_t.py tests/test_dual_me
 
 ## Cost
 
-The October 1 to December 31 Modal snapshot was $351.29 before credits. Since then, the wider first-read pilot cost $0.74, the loop pilot $4.10, the LongBench v2 run $6.67, the other final benchmarks $12.26, the two-step v3 test $3.42, and the sparse first read $6.76. These figures exclude cluster time.
+The October 1 to December 31 Modal snapshot was $351.29 before credits. Since then, the wider first-read pilot cost $0.74, the loop pilot $4.10, the LongBench v2 run $6.67, the other final benchmarks $12.26, the two-step v3 test $3.42, and the sparse first read $11.42. These figures exclude cluster time.
