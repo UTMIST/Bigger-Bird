@@ -2434,7 +2434,7 @@ All 760 ran. The search found the same text as in Stage W on every one. Scoring 
 | 1M (380) | 288 | 286 | 17 / 15 | p = 0.86 |
 | **Both** | 618 | 602 | 37 / 21 | 31 / 20, p = 0.16 |
 
-- **The rule is met.** 15 fewer right was allowed and it got 20 more. `sparse4` replaces full attention in the first read.
+- **The rule is met.** 15 fewer right was allowed and it got 20 more. `sparse4` replaces full attention in the first read. (Reversed in Y.5.)
 - **Not worse is established, more accurate overall is not** (p = 0.08). The lead is all at 128K. That split was to be reported, but it was
   not the declared test, so treat it as a strong hint.
 - **The evidence gain misses its own rule:** p = 0.16 by story on the new questions, where 0.05 was asked.
@@ -2448,3 +2448,65 @@ numbers, so comparisons should quote the 760.
 **Limits.** One benchmark and one model. RULER, LongMemEval and LongBench v2 have not run with `sparse4`. On RULER at 4M, `sparse1` was level (Stage U).
 
 **Cost:** $4.08 before credits. Stage Y in total: $6.76.
+
+### Y.4 LongMemEval and LongBench v2 (declared 2027-01-02, before any of it ran)
+
+**What runs.** `sparse4` alone, unchanged, on all 500 questions of LongMemEval S and all 503 of LongBench v2. No sparse arm has seen either
+benchmark. `main` is not rerun: its answers are stored (Stage W and V.5). On LongMemEval the steps are those of Stage W, with chat messages as the
+text units. Only the attention of the first read changes.
+
+**Marks.** LongBench v2 by its letter. LongMemEval by the judge of Stage W, Llama 3.1 70B with the official prompts. An answer that is word for
+word the one of `main` keeps its mark. `main`'s 500 answers go to the judge again in the same shuffled batch, to see how often it repeats itself.
+The stored marks count for `main`.
+
+**Rule.** On each benchmark `sparse4` passes if it gets at most 10 fewer right than `main` (2 points, the margin of Y.1 and Y.2).
+
+* If it passes both, it is the main method, and RULER is the only final benchmark left that used full attention in the first read.
+* If it fails one, the main method keeps full attention everywhere, and `sparse4` is reported as a cheaper version with its losses. The attention is
+  not chosen per benchmark, because that would be a router.
+
+Anything called a gain needs p < 0.05 in the exact paired test on that benchmark.
+
+**Also reported.** The share of LongMemEval's evidence in the first and final read, each question type, and LongBench v2 by length and difficulty.
+
+**Cost.** About $4 expected with the judge, hard stop near $6.
+
+### Y.5 Result on LongMemEval and LongBench v2 (2027-01-02): level on one, fails the other
+
+All 1,003 ran, none failed. The search found the same words on every question, and the first read held the same evidence on all 479 LongMemEval
+questions that have any. So the attention of the first read is the only difference.
+
+| | `sparse4` right | `main` right | Better / worse | Difference, 95% interval | Rule: at most 10 fewer |
+|---|---:|---:|---|---|---|
+| LongBench v2 (503) | 148 | 148 | 29 / 29, p = 1 | 0.0 points, -3.0 to 3.0 | passes |
+| **LongMemEval S (500)** | 268 | **284** | 29 / 45, p = 0.08 | **-3.2 points, -6.6 to 0.2** | **fails, 16 fewer** |
+
+**By the rule, the main method keeps full attention in the first read.** `sparse4` is reported as a cheaper version with this loss. It is not used on
+some benchmarks and dropped on others, because that would be a router. This reverses the decision of Y.3.
+
+**LongMemEval by type**
+
+| | Questions | `sparse4` | `main` | Better / worse |
+|---|---:|---:|---:|---|
+| Something the assistant said in one chat | 56 | 85.7 | 98.2 | 0 / 7, p = 0.02 |
+| Something the user said in one chat | 70 | 80.0 | 82.9 | 1 / 3 |
+| A fact that changed later | 78 | 71.8 | 75.6 | 3 / 6 |
+| Dates and order | 133 | 43.6 | 40.6 | 14 / 10 |
+| Facts from several chats | 133 | 33.8 | 39.1 | 11 / 18 |
+| Taste of the user | 30 | 16.7 | 20.0 | 0 / 1 |
+| **All** | **500** | 53.6 | **56.8** | 29 / 45, p = 0.08 |
+
+- **The pick loses evidence.** The final read holds 78.8% of it, `main`'s 82.8%. It holds more on 40 questions and less on 70 (p = 0.005).
+- **The lost answers come from there.** Where both reads hold the same share of the evidence (369 questions), 18 are better and 21 worse. Where
+  `sparse4` holds less (70), 3 are better and 21 worse. Where it holds more (40), 7 and 1.
+- **Fewer right answers is likely, not proven** (p = 0.08). The loss of evidence is. The first row's p = 0.02 is one of seven tests.
+- **Why chats and not books is not known.** One guess: the passages are cut every 512 tokens wherever that falls, so a message can lose its date line or
+  its question. Not tested. Every LongMemEval question is now used, so a repaired version has no new ones to be tested on here.
+- **LongBench v2 cannot tell the methods apart.** 392 of 503 answers are the same word for word, and scores there are near guessing (25).
+
+**Checks.** The judge gave `main`'s 500 answers the same marks a second time, all 500. The sparse kernel matched masked PyTorch attention on both GPUs.
+27% to 29% of the token pairs were compared. Times match `main`'s from the earlier runs: 1.33 s against 1.32 on LongBench v2, 1.25 against 1.24 on LongMemEval.
+
+**What stands from Y.3.** On official BABILong `sparse4` is not worse, 444 against 424 of 760. That result does not carry over to chat history.
+
+**Cost:** $4.66 before credits, with the judge and its download. Stage Y in total: $11.42.
