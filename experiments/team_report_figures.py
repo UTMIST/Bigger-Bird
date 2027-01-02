@@ -9,6 +9,7 @@ One color meaning in every chart: blue is what we pursue or use by default, oran
 attention, gray is everything else.
 """
 
+import gzip
 import json
 from collections import defaultdict
 from math import floor, log10
@@ -27,6 +28,7 @@ from experiments.search.score_archive import load
 
 OUT = Path(__file__).resolve().parents[1] / "docs/figures/report"
 BOOK = Path(__file__).parent / "prefill/results/g4_babilong_128k_scores.json"
+LOOP = Path(__file__).parent / "search/results/reason_pilot.json.gz"
 BLUE, ORANGE, GRAY = "#257de0", "#f47230", "#8c8c8c"
 INK, SOFT, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 INSTALLED = {f.name for f in fontManager.ttflist}
@@ -306,6 +308,20 @@ def accuracy():
          "Score out of 100", 242, 134, 78)
 
 
+def loop():
+    with gzip.open(LOOP, "rt") as f:
+        rows = json.load(f)["rows"]
+    tests = [("BABILong", "128K tokens", "babilong", 131072), ("BABILong", "1M tokens", "babilong", 1048576),
+             ("RULER", "1M tokens", "ruler", None), ("LongBench v2", "up to 3.3M tokens", "lbv2", None), ("All", "", None, None)]
+    groups = [[r for r in rows if kind in (None, r["kind"]) and where in (None, r["where"])] for *_, kind, where in tests]
+    seconds = {a: mean(r["arms"][a]["seconds"] for r in rows) for a in ("main", "loop1", "loop2")}
+    names = [(MAIN, "main", BLUE), ("One round of the loop", "loop1", GRAY), ("Two rounds of the loop", "loop2", GRAY)]
+    grid("loop_pilot", [(BLUE, "Main method"), (GRAY, "With the loop")],
+         [(name, length, f"{len(g)} questions") for (name, length, *_), g in zip(tests, groups)],
+         [(f"{label}, {fixed(seconds[a])} s", color, [100 * mean(r["arms"][a]["score"] for r in g) for g in groups])
+          for label, a, color in names], "Score out of 100. Seconds are the mean per question", 232, 134, 78)
+
+
 def tradeoff():
     ruler = merged("f_ruler4m", "i_ruler4m")
     arms = ["prf16k_u2k", "ke16k_u2k", "ec2k", "c2k_s", "z16k_2k", "fixed"]
@@ -376,6 +392,6 @@ def decoding():
 
 
 if __name__ == "__main__":
-    for chart in (scaling, pipeline, pattern, sparse, accuracy, tradeoff, dilution, decoding):
+    for chart in (scaling, pipeline, pattern, sparse, accuracy, loop, tradeoff, dilution, decoding):
         print(chart.__name__, chart() or "")
     print("wrote", OUT)

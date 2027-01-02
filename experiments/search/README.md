@@ -1,4 +1,4 @@
-# Search + Re-read, our main method (stages H to R)
+# Search + Re-read, our main method (stages H to R, and V)
 
 **Question:** can the model find the right passages in a huge document, read only those, and answer better than when it reads everything?
 
@@ -23,6 +23,7 @@ The model is a frozen Nemotron 8B. The whole document is indexed, but the model 
 | LongMemEval, 90 questions | 61 | **68** | 44 |
 | RULER 4M, 37 prompts, score out of 100 | 86.3 | 85.5 | not run |
 | RULER 4M, 104 newer prompts, score out of 100 | 83.7 | not run | not run |
+| LongBench v2, all 503 questions, percent right | 29.4 | not run | 30.0 published for Llama 3.1 8B |
 
 - The lead over full attention is clear on BABILong 128K (p = 0.02) and LongMemEval (p < 0.001).
 - The second search is what helps at 1M: 38 right against 27 without it (p = 0.007).
@@ -48,6 +49,7 @@ The model is a frozen Nemotron 8B. The whole document is indexed, but the model 
 | Q | `hopcut.py` | Smaller pieces and a second hop | Stopped early by its own rule |
 | **R** | **`hybrid.py`**, `keyword.py`, `longmem_hybrid.py` | Search twice, then re-read | **Best so far** |
 | R | `gemfilter.py` | Published baseline | Lower scores, 40 times slower at 1M |
+| V | `reason_loop.py`, `reason_run.py`, `reason_report.py` | The model writes what is missing, then searches and re-reads again | +2.9 points on a 136-question pilot, then -0.9 and +1.5 on 469 new ones. Not used |
 
 The full protocol and every result are in the [research log](../../docs/BUDGET_RD.md).
 
@@ -86,3 +88,37 @@ modal run bigger_bird/runtime/app.py --module experiments.search.wide_read --arg
 modal volume get bb-vol /results/wide_read/$TAG/pilot.json .local/$TAG.json
 python -m experiments.search.wide_report .local/$TAG.json
 ```
+
+## Searching again for what is missing
+
+The [Stage V pilot](../../docs/BUDGET_RD.md#stage-v-the-model-asks-for-what-is-missing-2027-01-01) adds a loop to the main method:
+the model reads its 2K, writes down what is missing, searches for that and re-reads. One round scored 57.2 against 54.2 on 136
+questions, just under the 3-point cutoff set before the run. LongBench v2 had the largest rise, so the loops then ran on all of it.
+On the 469 new questions one round scored 28.6 and two rounds 30.9, against 29.4 for the main method. The loop is not used.
+
+Recompute every table from the saved scores without a GPU:
+
+```bash
+python -m experiments.search.reason_report experiments/search/results/reason_pilot.json.gz
+python -m experiments.search.reason_report experiments/search/results/longbench_v2.json.gz
+```
+
+To rerun the pilot on the team's Modal volume, choose an unused tag. The prompts are already there. Each half takes about 9 minutes
+and saves after every question, so the same command picks up where a stopped run ended. For LongBench v2, use `--set longbench
+--no-notes` in four parts of about 10 minutes.
+
+```bash
+export MODAL_ENVIRONMENT=bigger-bird BB_MODEL=nemotron4m BB_GPU=B200
+TAG=loop_repeat
+for k in 0 1; do
+  BB_SPAWN=1 modal run --detach bigger_bird/runtime/app.py --module experiments.search.reason_run \
+    --args "--set pilot --part $k/2 --tag $TAG --hard-seconds 1000"
+done
+# when `modal app logs <app id>` ends with "complete 68" for both
+mkdir -p .local/$TAG
+for k in 0 1; do modal volume get bb-vol /results/reason_loop/$TAG/part_${k}of2.json .local/$TAG/part_${k}of2.json; done
+python -m experiments.search.reason_report --merge .local/$TAG --set pilot --out .local/$TAG.json.gz
+```
+
+`lbv2_build.py` prepares the LongBench v2 prompts on a CPU machine, and `--check` loads every prompt of a set without a GPU.
+Tests: `python -m pytest -q tests/test_reason_loop.py tests/test_reason_report.py tests/test_babi_key_facts.py`.

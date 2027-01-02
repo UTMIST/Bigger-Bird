@@ -1,6 +1,6 @@
 # Team report: where Bigger Bird stands
 
-December 31, 2026. Everything above [Details](#details) is enough to catch up.
+January 1, 2027. Everything above [Details](#details) is enough to catch up.
 
 ## The goal
 
@@ -66,6 +66,7 @@ What the tests ask:
 - **LongMemEval:** answer questions about a long chat history.
 - **RULER:** 13 synthetic tasks, mostly lookups.
 - **Real questions:** questions about code and long documents (Exp 20 pilot).
+- **LongBench v2:** 503 multiple-choice questions about long real documents, code and tables.
 
 *p* is the chance of a gap at least this large if the two methods were equally good (exact sign test on the prompts where they differ). We call a gap clear when *p* is below 0.05.
 
@@ -97,6 +98,20 @@ So the second search and the re-read help on BABILong. On LongMemEval and RULER 
 - **RULER at 4M, 24 prompts:** every method that answers from a short selection scores 86 to 92 out of 100, too close to separate. Those that pick it by search need 6 to 10 s. Those that read everything with Bigger Bird v3 first need about 129 s.
 - **Bigger Bird v3 alone** scores 32.9 on the same 24 prompts. One pass over 4M tokens is not enough for most of these tasks.
 
+### LongBench v2
+
+Search + Re-read gets **29.4%** of the 503 questions right, in 1.3 s each. This is the first of the [final benchmark runs](#what-comes-next).
+
+| Percent right | Search + Re-read | Llama 3.1 8B, full attention (published) | Guessing |
+|---|---:|---:|---:|
+| **All, 503 questions** | **29.4** | 30.0 | 25 |
+| Short, under 32K words | 32.2 | 35.0 | 25 |
+| Medium, 32K to 128K words | 28.8 | 27.9 | 25 |
+| Long, over 128K words | 25.9 | 25.9 | 25 |
+
+- **Level with the published 8B score, not ahead.** Our model was built from Llama 3.1 8B. The [published run](https://longbench2.github.io/) cut prompts to 128K tokens. We did not run the two side by side.
+- **This test barely separates methods at our model's size.** All four 7B to 9B models on its leaderboard score 30 to 31 without reasoning, close to guessing.
+
 ### Other methods, by status
 
 - **OPEN:** waiting for a team decision.
@@ -117,6 +132,7 @@ So the second search and the re-read help on BABILong. On LongMemEval and RULER 
 | ABLATION | Search + Re-read, no second search | Shows what the second search adds | `ke16k_u2k` |
 | ABLATION | Search only, no re-read | BM25 and embeddings pick the 2,048 tokens directly | `ke2k` |
 | ABLATION | Search + Re-read, attention picks search 2 | The model's attention chooses the words for the second search | `att16k_u2k` |
+| ABLATION | Search + Re-read, with the loop | The model writes down what is missing, then searches and re-reads again. [Not adopted](#does-searching-again-help) | Stage V, `loop1`, `loop2` |
 | REPLACED | Bigger Bird v3 + check | Bigger Bird v3 ranks the chunks instead of embeddings | Stages H, I, `c2k` |
 | REPLACED | Embedding cut + Bigger Bird v3 + Re-read | Embeddings keep 128K tokens, Bigger Bird v3 reads those, and its attention picks 2,048 | Stage O, `e_u2k` |
 | EXPLORATORY | Linked articles (Atlas) | Attention picks the second article a question needs | Stages S, T |
@@ -133,6 +149,7 @@ So the second search and the re-read help on BABILong. On LongMemEval and RULER 
 | With a re-read, it is more accurate than one pass of full attention | BABILong 77 against 58 of 160 (p = 0.009). LongMemEval 53 against 44 of 90 (p = 0.04). Four needles at 4M 16 against 3 of 16 (p < 0.001) | Medium. The gain comes from the re-read |
 | Search + Re-read is more accurate than full attention at 115K to 128K | BABILong 40 against 28 of 80 (p = 0.02). LongMemEval 61 against 44 of 90 (p < 0.001) | Medium |
 | Search + Re-read still works at 4M | 83.7 out of 100 on 104 new RULER prompts. BABILong only 13 of 40 | **High** on RULER, low on BABILong |
+| On LongBench v2, Search + Re-read is level with the published score of Llama 3.1 8B | 29.4% against 30.0% of 503 | Medium. Not run side by side |
 | Attention dilution breaks full attention | 8 of 8 falls to 0 of 8 | Low, one model and eight prompts |
 | Speculative decoding is 2.2 to 2.5 times faster with identical output | 14 prompts at each of 128K, 512K and 1M, compared token for token | **High** |
 | Attention finds the right second article more often than word matching | 118 against 99 of 256 (p = 0.004) | Medium. Better answers not shown |
@@ -141,7 +158,7 @@ So the second search and the re-read help on BABILong. On LongMemEval and RULER 
 
 | Step | For | Status |
 |---|---|---|
-| Rerun Search + Re-read and its baselines on the official BABILong prompts, and regrade LongMemEval blind | Main method | **NEXT** |
+| Rerun Search + Re-read and its baselines on the official BABILong prompts, and regrade LongMemEval blind | Main method | **NEXT.** [LongBench v2](#longbench-v2) is done. Method settled: [no extra search loop](#does-searching-again-help) |
 | Repeat the dilution test on a second model (Qwen 2.5 7B 1M) | Main finding | **ON HOLD.** Code ready, up to $20 |
 | Check prior work before we claim anything is new | Both | **TO DO** |
 | Finish Exp 20: Bigger Bird v3 against full attention on 697 more real questions | Sparse attention | **OPEN.** About 10–12 H100-hours |
@@ -161,7 +178,7 @@ Please check this list before you retry an idea.
 - **Reusing one layer's chosen positions in other layers.** Fine at 128K, fails at 1M, and does not work with cache eviction.
 - **Putting the question at the start of the prompt.** It helps at 4M and hurts at 128K.
 - **Using the model's own keys as the search index.** Only good for exact lookups.
-- **More search rounds.** They improved 0 of 88 scores on the 4M test.
+- **More search rounds.** They improved 0 of 88 scores on the 4M test. Letting the model write down what is missing before each new search gained 2.9 points in a pilot. On 469 new questions it lost 0.9 with one round and gained 1.5 with two. [Details](#does-searching-again-help)
 - **Trained gates that skip tokens during generation** (Exp 32). They lost too many answers at 1M.
 - **Other drafters:** a 4-bit copy of the model, a 2-bit cache and a fine-tuned DFlash. None beat the default.
 - **Experiments 1–12.** Most missed the needle. Some have routing layers that were never trained, so they only show zero-shot results. See the [archive](../archive/README.md).
@@ -243,6 +260,23 @@ Compared with the main method, 64K v3 gained three correct answers and lost six 
 
 [Search study](../experiments/search/README.md) · [Paired pilot records](../experiments/search/results/wide_bl1m_dev.json)
 
+#### Does searching again help?
+
+**No, so the method stays as it is.** In the *loop*, the model reads its 2K, writes down what is still missing, searches for that and re-reads, all before it answers. Each round adds about a second. We tested it twice, each time with a cutoff set before the run.
+
+![Pilot scores of Search + Re-read with no loop, one round and two rounds on BABILong, RULER and LongBench v2. Over all 136 questions: 54.2, 57.2 and 56.3.](figures/report/loop_pilot.png)
+
+1. **Pilot, 136 questions, cutoff 3 points.** One round gained 2.9. It got 10 questions right that the main method missed and lost 6, which could be chance (p = 0.45). Two rounds gained 2.0.
+2. **LongBench v2, 469 new questions, cutoff 5 points.** The pilot's largest rise was on this test, from 10 to 14 of 30. It did not hold up: one round lost 0.9 points and two rounds gained 1.5 (p = 0.39).
+
+Why it does not help:
+
+- **No gain on questions that need two or three facts,** which the loop was meant for. With and without one round, the model gets 12 of those 32 BABILong questions right.
+- **Search is rarely what fails.** The main method got 38 of the pilot's 80 BABILong questions wrong. Search missed a needed sentence on 1 of them, and the cut to 2K dropped one on 12. On the other 25 the model had every needed sentence and still answered wrong.
+- **The 8B model itself sets the ceiling.** With the whole story and no filler it gets 52 of 80 right, against 42 for the main method. On the questions that need two or three facts it gets only 10 of 32.
+
+[Stage V log](BUDGET_RD.md#stage-v-the-model-asks-for-what-is-missing-2027-01-01) · [Pilot scores](../experiments/search/results/reason_pilot.json.gz) · [LongBench v2 scores](../experiments/search/results/longbench_v2.json.gz)
+
 ### 4. Search + Re-read on 104 new 4M-token prompts
 
 RULER has 13 tasks, and we ran eight new prompts for each. Search + Re-read scored **83.7 out of 100**. Without the two tasks that count words, it scored 92.9.
@@ -290,17 +324,19 @@ Exp 32 trained gates that decide which tokens to skip during generation. It did 
 | I want to | Go to |
 |---|---|
 | See every study in one table | [Experiment index](../experiments/README.md) |
-| Read the full log for stages A to U, with failures | [BUDGET_RD.md](BUDGET_RD.md) |
+| Read the full log for stages A to V, with failures | [BUDGET_RD.md](BUDGET_RD.md) |
 | See the older running notes | [AGENTS.md](../AGENTS.md) |
 | Find a file that moved | [MOVED_FILES.md](MOVED_FILES.md) |
 | Browse all scores | [Benchmark explorer](figures/bigger-bird-benchmarks.html) (download it and open it in a browser) |
 
 ## Check the numbers yourself
 
-These need no GPU. Run them from the repository root. They check the wider first read in section 3 and recompute sections 4 and 5 from the stored answers.
+These need no GPU. Run them from the repository root. They check the wider first read, the loop and LongBench v2, and recompute sections 4 and 5 from the stored answers.
 
 ```bash
 python -m experiments.search.wide_report
+python -m experiments.search.reason_report experiments/search/results/reason_pilot.json.gz
+python -m experiments.search.reason_report experiments/search/results/longbench_v2.json.gz
 python -m experiments.dual_memory.stage_u_report
 D=experiments/atlas/results/atlas_20261230
 python -m experiments.atlas.atlas_report "$D" --round
@@ -310,10 +346,10 @@ python -m pytest -q tests/test_atlas.py tests/test_atlas_t.py tests/test_dual_me
 ```
 
 - To redraw the charts, run `pip install matplotlib`, then `python -m experiments.team_report_figures`.
-- The charts of Search + Re-read against other methods are computed from [`paired_scores_20261229.json.gz`](../experiments/search/results/paired_scores_20261229.json.gz).
+- The charts of Search + Re-read against other methods are computed from [`paired_scores_20261229.json.gz`](../experiments/search/results/paired_scores_20261229.json.gz), and the loop chart from [`reason_pilot.json.gz`](../experiments/search/results/reason_pilot.json.gz).
 - The numbers in the other charts are typed into [`team_report_figures.py`](../experiments/team_report_figures.py), each with its source. Most of their raw GPU records are not in Git.
 - For BABILong in section 1, [`g4_babilong_128k_scores.json`](../experiments/prefill/results/g4_babilong_128k_scores.json) has the per-prompt scores of 82 of the 160 prompts. For the other 78 only the totals are in Git.
 
 ## Cost
 
-The October 1 to December 31 Modal snapshot was $351.29 before credits. The subsequent wider first-read pilot cost $0.74. Both figures exclude cluster time.
+The October 1 to December 31 Modal snapshot was $351.29 before credits. Since then, the wider first-read pilot cost $0.74, the loop pilot $4.10 and the LongBench v2 run $6.67. These figures exclude cluster time.
