@@ -74,7 +74,7 @@ def test_fresh_run_repeats_the_pilot(monkeypatch):
     reader = Reader()
     it = item(reader.tok, book())
     reader.probe = lambda ids, bounds, mode: np.stack(probe(reader, ids, mode))
-    monkeypatch.setattr(fr, "load", lambda tok, table, job: (None, it, 20, lambda text: text == "kitchen", dict(question=it.question)))
+    monkeypatch.setattr(fr, "load", lambda tok, table, job: (rl.Loop, it, 20, lambda text: text == "kitchen", dict(question=it.question)))
     monkeypatch.setattr(fr, "holds", lambda it, job, rec, sel: [int(k) for k in sel])
     from experiments.search import wide_read
     monkeypatch.setattr(wide_read, "probe", probe)
@@ -83,6 +83,40 @@ def test_fresh_run_repeats_the_pilot(monkeypatch):
     for k in ("response", "score", "n_read", "final", "pairs"):
         assert a["arms"]["sparse4"][k] == b["arms"]["sparse4"][k]
     assert a["first"] == b["first"] and list(b["arms"]) == ["sparse4"]
+
+
+def test_chats_keep_their_own_steps(monkeypatch):
+    """On LongMemEval the text, its order and the pick are Stage W's; with the same signal the answer is the same."""
+    from bigger_bird.eval import longmemeval as lme
+    from experiments.search import final_run as fr, wide_read
+    from experiments.search.longmem_hybrid import chat_item
+    from tests import test_final_run as tf
+    tf.chat_format(monkeypatch)
+    monkeypatch.setattr(sr, "BLOCK", 128)
+    tok, e = tf.ChatTok(), tf.entry(fillers=25)
+    lme.make_item(tok, e, "direct")                                             # fills the vocabulary
+    it, reader, seen = chat_item(tok, tf.table(tok), e, "direct"), tf.Reader(tok), []
+
+    def packed(ids, bounds, mode):
+        seen.append((mode, sorted(ids)))
+        return np.stack(probe(reader, ids, mode))
+
+    reader.probe = packed
+    monkeypatch.setattr(fr, "load", lambda tok, table, job: (fr.ChatLoop, it, it.max_new, None, {}))
+    monkeypatch.setattr(wide_read, "probe", probe)
+    monkeypatch.setattr(torch.cuda, "reset_peak_memory_stats", lambda: None)
+    job = ("longmem", "s", "longmem", 0)
+    new, old = sr.evaluate_fresh(reader, None, job), fr.evaluate(reader, None, job)
+    arm = new["arms"]["sparse4"]
+    assert [m for m, _ in seen] == ["sparse"] and 0 < arm["pairs"] < 1 and arm["score"] is None
+    pool = np.concatenate([np.arange(a, b) for a, b in old["pool"]])
+    assert seen[0][1] == sorted(it.ids[pool])
+    assert reader.prompts[0] == reader.prompts[1] and arm["n_read"] == old["n_read"]
+    assert (new["first"], arm["final"], new["more"]) == (old["first"], old["final"], old["more"]) and arm["final"] == 1.0
+
+
+def test_other_questions():
+    assert len(sr.OTHER) == 1003 == len(set(sr.OTHER)) and {j[0] for j in sr.OTHER} == {"longmem", "lbv2"}
 
 
 def test_fresh_questions_are_the_other_stories():
@@ -95,3 +129,11 @@ def test_saved_fresh_result():
     out = sr.report_fresh(Path(sr.__file__).parent / "results/sparse_fresh.jsonl")
     assert out["new", "both", "right"] == (444, 424) and out["new", "both", "kept"] == (618, 602)
     assert out["all", "128k", "right"] == (308, 284) and out["all", "1M", "right"] == (284, 288)
+
+
+def test_saved_result_on_other_benchmarks():
+    from experiments.search import final_report as fp, sparse_other as so
+    pairs, index = so.load()
+    assert so.longbench(pairs["lbv2"], index) == (148, 148)
+    assert so.longmem(pairs["longmem"], fp.read(so.MARKS), fp.read(fp.MARKS)) == (268, 284)
+    assert set(so.batch(pairs["longmem"])) == set(fp.read(so.MARKS))

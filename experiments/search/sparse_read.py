@@ -15,6 +15,7 @@ Questions: official BABILong at 128K and 1M, stories 48 to 71, which earlier sta
 
 With --fresh, only `sparse4` runs, on the other 76 stories of each task (760 questions). `main` answered them in Stage W:
   python -m experiments.search.sparse_read --fresh --report experiments/search/results/sparse_fresh.jsonl
+With --other, `sparse4` runs on LongMemEval S (500) and LongBench v2 (503). `sparse_other.py` compares it with `main`.
 """
 import argparse
 from itertools import zip_longest
@@ -38,7 +39,9 @@ ARMS = dict(full=("full", 1), sparse1=("sparse", 1), sparse4=("sparse", 4))
 OUT = Path("/vol/results/sparse_read")
 JOBS = [("official", where, t, i) for i in range(48, 72) for t in bo.TASKS for where in ("128k", "1M")]
 FRESH = [("official", where, t, i) for i in (*range(48), *range(72, 100)) for t in bo.TASKS for where in ("128k", "1M")]
-random.Random(0).shuffle(FRESH)                             # so that a part cut short is still a fair sample
+OTHER = [("longmem", "s", "longmem", i) for i in range(500)] + [("lbv2", "", "lbv2", i) for i in range(503)]
+for jobs in (FRESH, OTHER):
+    random.Random(0).shuffle(jobs)                          # so that a part cut short is still a fair sample
 
 
 def pack(sel, head, suffix, hits, share):
@@ -89,22 +92,22 @@ def evaluate(reader, table, job, turn=0):
 
 
 def evaluate_fresh(reader, table, job, turn=0):
-    """`sparse4` alone: the same steps as in `evaluate`, without `main`'s read and answer."""
+    """`sparse4` alone: the same steps as in `evaluate`, without `main`'s read and answer. Chats go through Stage W's steps."""
     from experiments.search import final_run as fr
 
-    _, it, cap, score, rec = fr.load(reader.tok, table, job)
-    x = loop.Loop(reader, it, cap, None, notes_arms=False)
-    x.archive, index_s = x.step(loop.Archive, reader, it)
+    steps, it, cap, score, rec = fr.load(reader.tok, table, job)
+    x = steps(reader, it, cap, None, notes_arms=False)
+    x.archive, index_s = x.step(steps.archive_of, reader, it)
     (x.lists, asked, more), _ = x.step(x.archive.search, it.question)
-    pool, _ = x.step(x.archive.fill, x.lists)
-    x.log.append(dict(pool=pool))
-    (pair, pairs), probe_s = x.step(first_read, x, *ARMS["sparse4"])
-    sel, _ = x.step(loop.keep, it, pool, pair, loop.READ)
+    x.pool, _ = x.step(x.archive.fill, x.lists)
+    x.log.append(dict(pool=x.pool))
+    (x.pair, pairs), probe_s = x.step(first_read, x, *ARMS["sparse4"])
+    sel, _ = x.step(x.pick, ())
     x.answer("sparse4", sel)
     arm = x.arms["sparse4"]
     return fr.rr.plain(dict(name=fr.rr.name_of(job), where=job[1], task=job[2], idx=job[3], n=len(it.ids), asked=asked, more=more,
-                            first=fr.holds(it, job, rec, pool), arms=dict(sparse4=dict(
-                                response=arm["response"], score=float(score(arm["response"])), seconds=arm["seconds"],
+                            first=fr.holds(it, job, rec, x.pool), arms=dict(sparse4=dict(
+                                response=arm["response"], score=score and float(score(arm["response"])), seconds=arm["seconds"],
                                 n_read=arm["n_read"], final=fr.holds(it, job, rec, sel), probe_s=probe_s, index_s=index_s, pairs=pairs))))
 
 
@@ -209,10 +212,11 @@ def main():
     p.add_argument("--hard-seconds", type=int, default=850)
     p.add_argument("--report", type=Path)
     p.add_argument("--fresh", action="store_true")
+    p.add_argument("--other", action="store_true")
     a = p.parse_args()
     if a.report:
         return (report_fresh if a.fresh else report)(a.report)
-    jobs, run = (FRESH, evaluate_fresh) if a.fresh else (JOBS, evaluate)
+    jobs, run = (OTHER, evaluate_fresh) if a.other else (FRESH, evaluate_fresh) if a.fresh else (JOBS, evaluate)
     started = perf_counter()
     timer = threading.Timer(a.hard_seconds, os._exit, args=(3,))
     timer.daemon = True
@@ -229,22 +233,35 @@ def main():
     todo = [(k, j) for k, j in enumerate(jobs) if k % parts == part and fr.rr.name_of(j) not in done]
 
     def ahead():                                            # the first read of a file on the volume is slow
-        for _, (_, where, t, i) in todo:
-            for end in (".npz", ".json"):
-                (fr.CACHE / f"babilong_{where}" / f"{t}_{i}{end}").read_bytes()
+        from experiments.search.lbv2_build import CACHE
+        for _, (kind, where, t, i) in todo:
+            stem = dict(official=fr.CACHE / f"babilong_{where}" / f"{t}_{i}", longmem=fr.CACHE / "longmem" / str(i), lbv2=CACHE / str(i))[kind]
+            for end in (".pkl",) if kind == "longmem" else (".npz", ".json"):
+                stem.with_suffix(end).read_bytes()
 
     threading.Thread(target=ahead, daemon=True).start()
     reader, table = setup()
     print("check", fr.rr.preflight(reader, table), check(reader, table), flush=True)
     for turn in range(3):                                   # compile and warm up; not kept
         run(reader, table, ("official", "128k", "qa1", 48), turn)
+    if a.other:
+        run(reader, table, ("longmem", "s", "longmem", 0))
     print("ready", round(perf_counter() - started, 1), flush=True)
+    failed = 0                                              # in a row: one bad document must not stop the rest
     for k, job in todo:
-        row = run(reader, table, job, k)
+        try:
+            row = run(reader, table, job, k)
+        except Exception as e:
+            failed += 1
+            print("FAILED", fr.rr.name_of(job), repr(e)[:300], flush=True)
+            if failed == 3:
+                raise
+            continue
+        failed = 0
         with path.open("a") as f:
             f.write(json.dumps(row) + "\n")
-        print(f"{perf_counter() - started:.0f}s {row['name']} " + " ".join(
-            f"{k}={v['score']:.0f}/{all(v['final']):d}/{1000 * v['probe_s']:.0f}ms" for k, v in row["arms"].items()), flush=True)
+        print(f"{perf_counter() - started:.0f}s {row['name']} n={row['n']} " + " ".join(
+            f"{k}={v['score']}/{v['final']}/{1000 * v['probe_s']:.0f}ms" for k, v in row["arms"].items()), flush=True)
     print("complete", round(perf_counter() - started, 1), flush=True)
 
 

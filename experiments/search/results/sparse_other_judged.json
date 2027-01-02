@@ -1,0 +1,3130 @@
+{
+"001be529:cfd7411b532bd4a9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"00ca467f:0fb2c6be757aff16": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0100672e:52215ec30811f7e6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"01493427:dfa1b389d322d668": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"031748ae:a68744f2c6f82a77": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"031748ae_abs:928bbad994b11f35": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"031748ae_abs:94661748efd02392": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"06878be2:6685e297c2feb189": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"06878be2:c3c88ba6b6562cae": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"06db6396:4a87360c70f9e3be": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"06f04340:043b76633f059662": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"06f04340:317a68c4c54eefdc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"07741c44:a3872f0b95234ca0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"07741c44:c56bcbb80019dfe4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"07741c45:cf41cd1bc40acfdf": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"078150f1:ac45b02010748c5e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"07b6f563:f82088aab0194ce9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"07b6f563:fcc9971ae9e2dc5b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0862e8bf:78041ec7f4241e18": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0862e8bf:9a0d60b2a5cc81bb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0862e8bf_abs:56274e6d5b536a6f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0862e8bf_abs:e5502cefaaba0515": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"08e075c7:8a645ec3f777ec60": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"08f4fc43:6af9f1b65b4825f6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"08f4fc43:c8a62537ca7d0f57": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0977f2af:af47b653c705f2e1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0977f2af:c54371797693614d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"099778bb:9db84d0bf5dbc883": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"099778bb:f7d7ce03ab1ce6eb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"09ba9854:a18101dbed6dc506": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"09ba9854:a926321b78ab47f7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"09ba9854_abs:5ff907c09d702b48": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"09ba9854_abs:7d4f18ba8d983fb7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"09d032c9:900c2e01f191ce35": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"09d032c9:df66517f8994ae77": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0a34ad58:3022d41198f48680": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0a34ad58:f706fe1ca2bc478e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0a995998:5e78a4febfb4301b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0a995998:f4b263b7edd78c62": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0bb5a684:82e5b3c69381b1c9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0bb5a684:ea4b104c06cb9139": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0bc8ad92:291d4ab042c8cbf1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0bc8ad92:82f0fff94c3b6222": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0bc8ad93:2776ea06d9c0ebcd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0bc8ad93:8d4c6f408229ed2a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0db4c65d:560fdb56e29b7eb0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0db4c65d:798b12cf97654614": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0ddfec37:129b012c4f191d9c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0ddfec37:a3d3d4dcfc23ce49": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0ddfec37_abs:d705cd26965a68f9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0ddfec37_abs:f91717d91648888a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"0e4e4c46:92076611a04c14f7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0e5e2d1a:252f5481344e96d0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0e5e2d1a:80494cd65f98b149": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0ea62687:9b476a4e3ffef6de": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"0ea62687:dfa5b879a5bd74a0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"0edc2aef:7b2a67be701d7bf9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0edc2aef:9245759297f36078": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0f05491a:6b84b0d01ffa4bf5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"0f05491a:af2a3e7c9f966cc4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"10d9b85a:2812f5bea0980aa6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"10d9b85a:aa098c9222369f91": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"10e09553:3584ab06cd096b66": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"10e09553:cf04cfdc0fb74aa6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"118b2229:2ed274bd0256f9aa": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1192316e:608c37ee5caed4df": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1192316e:bdac352250a9d9ec": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"129d1232:17c550d90823d04f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"1568498a:404a930ea9ef222e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1568498a:8f398c37a06cb3d6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"15745da0:df2537a9fdd47926": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"15745da0_abs:7505cd09bd9502d7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"15745da0_abs:bb362e1905ba2a52": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"157a136e:83ef23a9136f38f4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"16c90bf4:431d6a53d9c68813": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"16c90bf4:f7f97a700d3c28b5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"184da446:a111e7ee68272fe1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"18bc8abd:b6902a01228ec610": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"18bc8abd:b926eb328128df0e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"18dcd5a5:d4fd0bf851b5c358": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1903aded:37fe36ec8002aa44": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"195a1a1b:418ff5922fcf92e6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"195a1a1b:d1d32b61d72f8062": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"19b5f2b3:079eed45febbeeff": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"19b5f2b3_abs:0495c30339438df1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"19b5f2b3_abs:2795c1ba0c4fb903": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"1a1907b4:2aed920592b9fb84": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"1a1907b4:b3caa30d4bd62be6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"1a8a66a6:587748a85b9a97be": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"1a8a66a6:a946e41a5a48c31c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"1b9b7252:b3a6f9b2456f49f7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1c0ddc50:c1f819dcaa4d5192": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"1c0ddc50:dc890122911f9924": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"1c549ce4:aea8ac0e5222b635": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1c549ce4:e65e26e289bbb09b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"1cea1afa:ade583519dc1d2a2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1d4da289:0b4f8e5cb02e5e43": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1d4da289:50b6d0c10c701d27": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1d4e3b97:4aa66cd387efa7b4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1d4e3b97:ba0265420ee407c5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1da05512:0f18ef85289370c5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"1da05512:2fd1a6feb82a6e27": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"1de5cff2:4c1f3b82158fc41a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1e043500:697ac212bfa8be13": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1f2b8d4f:2a14d6015398287f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1f2b8d4f:5f6b3859598106d3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"1faac195:3bd326e93c72da1d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"1faac195:ca49daa7ed20d02a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"2133c1b5:1ee46ca69071ed7a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"2133c1b5_abs:373d812c3cb10ed3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2133c1b5_abs:d7fe3ff3e3c0674b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"21436231:a5951549e8abd24f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"21d02d0d:d51205df45166d61": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"22d2cb42:fd2a30eb19c70e21": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"22d2cb42:feb17b4f1141b33a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"2311e44b:b95b9eeba67e316b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"2311e44b_abs:c7a42f5a7a991a5f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"2311e44b_abs:fb259ef544cfd3fe": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2318644b:36d7564be87acf51": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2318644b:fb585139c9c624ae": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"25e5aa4f:cdb4e16edf6f2bd2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"2698e78f:7bfb9ed87c248805": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"2698e78f_abs:3a57fa244fcfde35": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2698e78f_abs:ffed3e272cf7574b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"26bdc477:e67161de263d3931": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"27016adc:44c68edeb4479a25": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"27016adc:e8e6280d64a44b60": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"2788b940:596ea77dce223143": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2788b940:a0702bdb04c2c52b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"28bcfaac:95312408de5d8440": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"28bcfaac:be50c728724e74e3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"28dc39ac:19dc54704c2625d7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"28dc39ac:5252e99406ec4441": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"29f2956b:830a7f2f7bc1d788": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"29f2956b_abs:37d404a7a0710232": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"29f2956b_abs:f615aeed89049611": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2a1811e2:063d177e08e27d7a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"2a1811e2:230561fb3f8b7034": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"2b8f3739:1e9fce4dcfb9cfc6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2b8f3739:719a650c9a81f6aa": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2bf43736:7b667f8022aed1f0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"2c63a862:cba7970c8836f13e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2c63a862:cfa34d2a1d494b68": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2ce6a0f2:0d9a31f4bae544aa": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2ce6a0f2:6e6edc369e547199": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2e6d26dc:487d28c4063db1a0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"2e6d26dc:7605061c37768005": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"2ebe6c90:4ec60f86402ffa53": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2ebe6c90:baab5818003b9122": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"2ebe6c92:ad6f576d733e6bbb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"311778f1:1846fe4ec9be566b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"32260d93:6917f68a649fda1a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"32260d93:9294356a39b21435": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"3249768e:3237eea4bebe96c0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"352ab8bd:b52caef5c78aa2db": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"35a27287:02c98bb280c7d090": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"35a27287:611b97ffc048526e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"36580ce8:4081111b046f18b7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"36b9f61e:455d664f31383d29": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"36b9f61e:cc1abe9c802650df": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"370a8ff4:2547704047ef7ea8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"370a8ff4:f6adc21c63445007": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"37d43f65:8891a8f96ea574bb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"37f165cf:1869e20be0eb3670": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"37f165cf:d4fcc4ab6a0ac3d5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"38146c39:22814babb7ca4ce5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"38146c39:67ae1841c314908d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"3a704032:3e0d8bcc8258b0d4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"3b6f954b:b42fa5a58547b8a1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"3b6f954b:bf4a0a77453ea1c5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"3ba21379:195b4e16f77608aa": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"3ba21379:8d02a01088eac246": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"3c1045c8:7d2722ef2453525f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"3c1045c8:9e6f4ad9300c313d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"3d86fd0a:903b8010683dd16d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"3e321797:c79542b6a3dcb21e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"3f1e9474:1eb71b0ae5373c7d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"3fdac837:c58eba72066f3b08": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"3fdac837:e6f89b2e4cc0ea29": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"3fe836c9:c1536ffea00b8ec3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4100d0a0:79feec792e31baff": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4100d0a0:c8984dec4d120db6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"41275add:1a2e52714030cc6b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"41275add:8e0327ef95e4c1a0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"41698283:25e1cccbca63c82b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"42ec0761:2f92a036aed9170c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"42ec0761:d86d062e5b0ad3ef": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4388e9dd:8a722538c4b43ec7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"45dc21b6:b62b6aae25a78731": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"46a3abf7:5412e5c7574fedd8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"46a3abf7:6f37bfe964fbe431": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"488d3006:64c704960238e0f5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4adc0475:414af435d9b17d77": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4adc0475:a302cbbd94346504": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4b24c848:e67468ce70d8066b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"4baee567:a4d36adb306cb6ad": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4baee567:debd5cd403edc7eb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4bc144e2:e013160c48fff262": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4c36ccef:f56fd9902a92cd7b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4d6b87c8:0246e3d69275f2b9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"4dfccbf7:25882c2b27b2a5a3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"4dfccbf7:88f83700472d0b39": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"4dfccbf8:4be681e6faa7fce5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4dfccbf8:88c5b02eea335e35": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"4f54b7c9:17eb49cf16e56503": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"4f54b7c9:f239ea40933d51ef": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"4fd1909e:0136aa3409c7d613": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"5025383b:391c8b3315478493": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"505af2f5:3269a511bb5819cb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"505af2f5:80bc0b0cfd1d6537": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"50635ada:ce03f6de45db2ea3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"51a45a95:89a408705d8cffff": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"51b23612:7c69d618cc50e540": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"51b23612:dffc6e5538a80005": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"51c32626:abb3ed90d512f784": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"54026fce:da1764e019e96fb4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"54026fce:e72d5913d2aa2b04": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"545bd2b5:f18c9201d4ab09c5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"55241a1f:188aa54146aefc15": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"561fabcd:13273694730a0d23": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"561fabcd:c740c7727692c946": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"577d4d32:028bb2104cb8175d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"577d4d32:5aaf466cecbeb958": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"57f827a0:1f0a2eac73c4533a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"57f827a0:585584b7d9da8da8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"5809eb10:e85c1dd26f493b8d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes."
+},
+"5831f84d:52f601a6444a0680": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"58470ed2:43111bc88ec97fdd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"58470ed2:d7915ed58fd3e9fb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"58bf7951:1a7fb6afc7aee95d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"58bf7951:59411094835d1143": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"58ef2f1c:6d38e707848e4bfb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"59524333:2c7e72fdaf3bbc37": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"59524333:622049ed6f74348e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"5a4f22c0:19a72154a4e6133a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"5a7937c8:1648593a96dc7eaf": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"5a7937c8:ac5515cf472997b3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"5c40ec5b:fc63e7f734472a17": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"5d3d2817:2f10055d5e0ce0af": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"5d3d2817:faed6f7d0cb4651c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"5e1b23de:7e6dd824a62a38fc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"5e1b23de:fc30cab2b4dfd684": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"60036106:2fa34b2532d1a60f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"60036106:faf84d636f9bfaf0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"60159905:4d6f40795e07c57d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"603deb26:40df8568229e4e2f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"60472f9c:74536f9aa16558f0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"60472f9c:f78ab77cedcf0b6c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"6071bd76:1e747b57d6f9c45d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6071bd76:a793c79e0abd8f90": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"60bf93ed:12582205cc1bede4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"60bf93ed:63ee202e0f329c50": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"60bf93ed_abs:e366e9d272acd888": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"60d45044:d2c11d28ef583cbd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"618f13b2:a62ac29059a57372": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"61f8c8f8:69ae2d0254a00214": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6222b6eb:5e60353469ca125a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6456829e:4303b60f357494cf": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6456829e_abs:b0c01bbf0169c50c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6456829e_abs:b9b29922039d64e5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"65240037:0593c1585e76592a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"65240037:f1040e37c832295a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6613b389:2f1d8815b1a3aaf1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"66f24dbb:0076f61a1cbd83f2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"66f24dbb:dc1e80bea782e4f3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"67e0d0f2:378a5d5e6c880c49": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"67e0d0f2:fe68f097b4dd4b40": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"681a1674:79f468c5954f1972": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"681a1674:ff82452047f59577": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"69fee5aa:aa985f101558760c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"69fee5aa:f9e1fe53d79d88ad": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6a1eabeb:24ec22934db3a57b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6a27ffc2:abdd94d40a34cc0a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"6ade9755:2ce1cdd3d1ca6414": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6ae235be:c658f7869e6f1ecb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6ae235be:d59a7564bbcb1c86": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6aeb4375:90fb42fe18131d49": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"6aeb4375_abs:11154e1543448244": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6aeb4375_abs:688380c158f33243": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6b168ec8:062e7e4c5a56232d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6b7dfb22:8ddd7de53afa4c65": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6b7dfb22:e9bc2c5aa4e284b6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6c49646a:8b3d7ab7185fc030": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6cb6f249:340e450a03ca66d8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"6d550036:17c4031b83b75044": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6d550036:2688ce02e138492b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6e984301:8e2b7b5e7c547fd0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6e984302:40da5b4ebad455dd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6e984302:926e3637e8772f3b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"6f9b354f:1d28199ddd02480f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"7024f17c:10bfc0550e1d73d6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"7024f17c:a896c45a6fa74abc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"70b3e69b:b1c6e5eb40613693": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"70b3e69b:b73396f0e83b5c61": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"71017276:2334ef12f2dfdae5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"71017277:133f155bcc7ff721": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"71017277:f01fa0ecc1b462b9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"71315a70:5144a5f2f1ce57ea": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"71315a70:8d09d1acf55c0f35": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"7161e7e2:4b90f76310268ef4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"71a3fd6b:1c9b35b721f60bcf": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"720133ac:495eae5c9f84909c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"726462e0:69c35adb60b2c070": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"72e3ee87:c5191325209424cf": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"73d42213:3e04d9c9c9196d95": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"73d42213:f20c259f5c2d1500": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"7401057b:b96c8349ad5d631a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"7405e8b1:1a3c45c0773fda10": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"7405e8b1:30c7e6b7ba0d4a6a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"7527f7e2:97a145ad84eb5d2d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"75499fd8:b9dc6b1418ddc293": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"75499fd8:fc4eb6b85767012a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"75832dbd:01c0e363b392761e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"75832dbd:d3d665977cb9cffc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"75f70248:e64f4c1a5c4488dd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"75f70248:ee00c5cc42d39583": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"76d63226:fdeebc8fd7fe374a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"778164c6:44bd9092fe44640e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"778164c6:b395f475836fdd45": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"77eafa52:1087f3af3214f139": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"77eafa52:70200edbc3f4b7c0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"7a87bd0c:3871c6cbd84f80d7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"7a87bd0c:d89c1c71de967b55": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"7a8d0b71:83a93ee027752e4b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"7a8d0b71:8cfd3ff10bbb62c0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"7e00a6cb:269aa7dacbe32f78": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"7e00a6cb:40ebeb9e78773fbd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"7e974930:a1c0eafb84a7a00f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8077ef71:1ad3cb453630841a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"8077ef71:d272e8cb106be7ca": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"80ec1f4f:0dc28226bd4ee562": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"80ec1f4f:491fa953df6dffa7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"80ec1f4f_abs:7f0522864f635348": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"80ec1f4f_abs:bdfcdfdff24acf6c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"81507db6:064ad5dce09548cb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"81507db6:9efa6e48bd7392d0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"830ce83f:94dd0fa38adc8279": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"8464fc84:00e34e60ae6e00eb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8464fc84:9ebc04e7bac5a9f2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"852ce960:4aa04850a162c986": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"852ce960:a4fcbe0064de98b7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"853b0a1d:4f4aa5d851f3b67f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8550ddae:ed20dbaf96718df6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"8550ddae:fdab09a01b9e1491": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"85fa3a3f:b961e809c9e617d6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"85fa3a3f:e419c72b14cd7974": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"86b68151:66a32a98ddbbaa85": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"86f00804:3be14d4db95831f3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8752c811:10225a0ab0e96f9b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"8752c811:53d2da97c4a567d2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"87f22b4a:8d90b1cad2f0c444": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"87f22b4a:8dc19ef3b278fc57": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"88432d0a:42dfb7a2f65a8a6f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"88432d0a:f591f56b06daa6e6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"88432d0a_abs:b6817dbf1c9233b4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"88432d0a_abs:bae3e47fcfe0fd9a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"89527b6b:bd11c1ee7a722046": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"89527b6b:d05c3b481dae1550": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"8979f9ec:01d2c422f6d047ad": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8979f9ec:8f4be4b9633d2013": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"89941a93:e2873283eed73e11": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"89941a94:8c1e0b0cf4534a32": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8a137a7f:8a5646d4c4258424": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8a2466db:8c18bec859d378af": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"8a2466db:dc31153e2146294f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"8aef76bc:74ef88de9e247547": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8b9d4367:896c4b7161550ef7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8c18457d:70351a47559625a7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8cf4d046:165b6c0c4ea4631b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8cf51dda:bd84047e33fc5392": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8cf51dda:c74b0d869a5c5d29": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8e91e7d9:1bfbc01a70a93789": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"8e91e7d9:e8874d414d29e961": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"8e9d538c:ed91648d5559dfb3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8ebdbe50:39d8b959cf056fa9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"8fb83627:06790732e29577ed": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"91b15a6e:8660ab63c2a6097c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"91b15a6e:9ae544023639e922": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"92a0aa75:b37f3628d9448286": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"945e3d21:1a5f05f7810352da": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"945e3d21:b3b8d45cfcd501f0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"94f70d80:2cd5ca5091c934f0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"95228167:77ecbb61e7167dbe": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"95228167:c81670d434f4429f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"95bcc1c8:6dbfefb1dff6aa2d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"982b5123:c187f48faf8745c2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"982b5123:fad7858402a873f4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"982b5123_abs:09950b13a3a8f95e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"982b5123_abs:5814636ef9a74db3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"993da5e2:4d0cb2b4ab5aa9e0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"9a707b81:057a8ae49ea4ec99": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"9a707b81:c4c3162c00403ace": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"9a707b82:5bfd1fd1d0f14e34": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"9a707b82:f6fa8ff3b70ecbb2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"9aaed6a3:82c0692f25315930": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"9aaed6a3:f5d7669ac43dfe95": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"9bbe84a2:4f6c6c10974b8a7a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"9bbe84a2:f00ac022d3875886": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"9d25d4e0:171c323472eb38ee": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"9d25d4e0:6c5097fb0655e5db": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"9ea5eabc:a1283bc411b931cc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"9ea5eabc:dab626319dd28628": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"9ee3ecd6:bd325281c12ec076": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a06e4cfe:672f76eb66dac268": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a06e4cfe:6ef180720da77ad2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a08a253f:ebc7f61f486bb647": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a11281a2:550a8e6fc542ae1c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a11281a2:7241f50d73bb3b80": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a1cc6108:f7bba8595ce0e651": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a1eacc2a:86a43d0ef425def6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"a2f3aa27:fc44fa63f36ea939": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a3045048:0e21b2bae6877b35": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a3045048:6021c75bb76ab9f7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a3332713:06f119e156f789f6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a3332713:71d9fe770df4b667": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a346bb18:ce6dbcd7ce874a08": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a346bb18:e0faa45acde44201": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a3838d2b:744db3ff30448247": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a40e080f:3942b9e54908b909": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a40e080f:5b2fa06ba9515200": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a4996e51:60fcea6d15499e6b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a4996e51:c8278c68f0e413a5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a82c026e:2082b38bd28c3d1e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"a89d7624:d37917677e12f12f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a89d7624:e7f94848a38c8253": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a96c20ee:79d940a2523b88a6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"a96c20ee_abs:a51f0d29759a100b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a9f6b44c:32fa29fbade255e8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"a9f6b44c:6e3ad682a48ff586": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"aae3761f:ba6ce49f7dda460e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"aae3761f:f2b51c34977750e7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ac031881:3e5f172cbeff89df": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"ad7109d1:bf58ff4310266567": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"af082822:ce0da2e85416c905": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"af8d2e46:5052b2338ed7e1c4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"afdc33df:8f38c80451758dac": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"afdc33df:b65005a2ce904ff1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"affe2881:6ff36b0e4dbcab83": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"b01defab:50c61cfdb4693e51": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"b0479f84:4afa0eae2de03c06": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"b0479f84:72b6e163224751b8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"b29f3365:80a3f2316a3761ff": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"b320f3f8:950a93bad8f62390": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"b3c15d39:f8447e3ccd8a1974": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"b46e15ed:755e85de4f1f27f7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"b46e15ed:d7e2d3adde2863f0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"b46e15ee:fb3cce3c0d2a2760": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"b5ef892d:895dd3299fe04645": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"b5ef892d:cc79a0a370855e07": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"b6019101:c4483373a36b801f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"b6025781:66e1156c5d463baf": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"b6025781:f510a9a0e1b4bcd9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"b759caee:2fdaed5f59e41f82": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"b759caee:c2a2248832f7242c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"b86304ba:345f285a6d7c3823": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"b86304ba:cb68dbf25918c53c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"b9cfe692:9f9d2bbbbecb13fa": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"b9cfe692:b43f5fd1bab0bc90": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"ba358f49:259b02cca3a7aa4f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ba358f49:da6cd5d0aa9c1a3d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"ba358f49_abs:5deea4834e35882b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ba358f49_abs:ee592f7da84ee217": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ba61f0b9:220f3d2a0f289a07": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ba61f0b9:55f2acd87c39cd88": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"bb7c3b45:99ec7f61a93eb0be": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"bbf86515:7e6612cb41845aef": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"bc149d6b:022e8b358c2beb37": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"bc149d6b:f7c9845aa941511e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"bc8a6e93:d55b25838e2e0606": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"bc8a6e93_abs:d0802be61364ac5e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"bc8a6e93_abs:d55b25838e2e0606": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"bcbe585f:5104c0eb383d4991": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"bf659f65:162d13b5bcd13a00": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"bf659f65:881935f9b3cec44a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c14c00dd:28dd07ffabc004e6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c18a7dc8:419236303f72e61e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c18a7dc8:49d83535ff5b977a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c19f7a0b:da40d0d9d71088b4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"c2ac3c61:06445fe544e69f45": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c2ac3c61:7eabbe3252a5fc3c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c4a1ceb8:4e8b05570cc4fe66": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c4a1ceb8:9c404567d6a157fd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c4ea545c:51f83237ca93661a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c4ea545c:dbdb1e79c45c595a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c4f10528:68fd0d7ce35c5d64": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c4f10528:f2f4cc109bb2c930": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c5e8278d:2b90ab612fdc17fd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c5e8278d:ad81ba2aee065ece": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c6853660:1a0c5288b017bf6b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c7cf7dfd:2bc202e1ed43970d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c7cf7dfd:66c8a2fdd0e3b315": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c7dc5443:f6a5b8215d2b6fcc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c8090214:2644e7c2751ffab9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c8090214:f4b36b5ca9988813": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c8090214_abs:2c410303972e4f97": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c8090214_abs:3ae920f7637443dd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"c8c3f81d:125b472c9b6a644c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c8f1aeed:9fb6531187b108bb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c960da58:5df1044a4e72651a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"c9f37c46:af9a69a29f615067": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"caf03d32:6ddcab1d25e08e1c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"caf03d32:7e194f395c9325a3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"caf9ead2:f2dd1ce26f96f5fc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"caf9ead2:f8cfb43cadbf5989": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"cc06de0d:805ee533eae3bc12": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"cc06de0d:8f265632a68e6e46": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"cc539528:caed7ae3633daf89": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"cc539528:fd897714d0be9eab": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"cc5ded98:85b9886712f19ca6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"cc6d1ec1:24b0b72cfd00108f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ccb36322:5f588fae96b4ce7e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ccb36322:d3fa1cab59e0ca3f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ce6d2d27:93c2f3ad5a8dbc30": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"ce6d2d27:a6b4ae0b8cfc4e11": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"ceb54acb:0d647728f5068c2a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"ceb54acb:4d66bc75797b3015": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"cf22b7bf:37fa124c452f2817": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"cf22b7bf:a1838b97b1d103d3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"d01c6aa8:a974c0addf3cca2a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"d23cf73b:4f7d51c3e4757aaf": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"d23cf73b:59a7263552ce03f8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"d24813b1:9138bbcc955443ce": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"d24813b1:a155ecd64d2845b7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"d3ab962e:9e47ed9b626b2ca1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"d3ab962e:9fc6e34aed63857c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"d52b4f67:e27c7a48de106837": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"d596882b:4ccdb9f3c6275d53": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"d596882b:7feef5358aad03bc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"d6062bb9:9b9331887efcd8f0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"d6233ab6:7ec3ff205d26c506": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"d6233ab6:c9442634b3691c26": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"d682f1a2:26c3dfd6b50a5809": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"d7c942c3:324ab4a60f76e5f3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"d851d5ba:a55117ba300237a3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"d905b33f:46783fda40530a8d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"d905b33f:c0e12c2ddb7de258": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"dad224aa:35841bb100bb1996": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"db467c8c:b9c14868caf25f12": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"dc439ea3:6f16fc6d56d169e1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"dccbc061:dbccc0c8762c61de": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"dcfa8644:249523c14f2d6566": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"dcfa8644:8a48b558d1bfca7a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"dd2973ad:c78668c425f107c0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"dfde3500:82038377e4b747b0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"dfde3500:d70bba847c40cf11": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e01b8e2f:a1283bc411b931cc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e01b8e2f:ee4f17281d3b6d82": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e25c3b8d:4f7420559a26b3a1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e25c3b8d:f0c6b9359dc957a3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"e3038f8c:2f5af9681391076f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"e3fc4d6e:8de9040ebc7f76dc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e47becba:f1ecd9dcecc275b9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e48988bc:0dffc2373b19e975": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e48988bc:9889fc5944a9b6b5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e493bb7c:af03d05589e4270f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"e4e14d04:5b603765a93fad75": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"e56a43b9:3b0e1b71eb6a4fd6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e5ba910e_abs:ad4632e011b4057a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"e5ba910e_abs:e281ffb3ef3fd06e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"e6041065:6ee4863b02118842": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e6041065:9693e4eecfa5196e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e61a7584:ce533aee1af2f579": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e61a7584:e5defd1f2a8b2320": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e66b632c:f3acca685b3e7c62": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"e831120c:f13a008f30f64a2b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"e8a79c70:2759934ec5119bb1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e8a79c70:6a244582eee3cbe8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e9327a54:141e6fe12d439a28": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e9327a54:1b268bd4ddab5ca0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"e982271f:98a3a10d2e4435ba": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"e982271f:dc0351bcd2eb4e3f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"eac54adc:4949f0b26f12dcaf": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"eac54add:301b824dc597fcea": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"eac54add:c5af771af332786c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"eaca4986:920866c728c5900d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"eace081b:12e32a07d46e4c5e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"eace081b:c45d53bd61f36ee2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"ec81a493:188423ce190538de": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"ec81a493:fd56a83fc812ff10": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"ed4ddc30:9e34ddbf39907ac3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"edced276:6ac5a46d4eaf52f1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"edced276:e2d2292054cbd2a1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"edced276_abs:4318892a26c27cda": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"edced276_abs:48d7b583b129bf5b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"eeda8a6d:64fe711fbe3c9681": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"eeda8a6d:978c9f2f25a94760": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"eeda8a6d_abs:12615c3d9b534842": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"eeda8a6d_abs:9ae217c38f4a83c1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ef66a6e5:5334c59974fe7329": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ef66a6e5:dedfd6a23d8653b9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"ef9cf60a:a35ce864dec3be3e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"ef9cf60a:b29f62eff4dc8200": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"efc3f7c2:e066abbb5bdf4937": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"f0853d11:743535f59a152b90": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"f0e564bc:f1abc9dbc78db7af": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"f35224e0:b1750785e1f448ae": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"f35224e0:fee612027dc7e82a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"f4f1d8a4:956c36fa2c9f7454": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"f4f1d8a4_abs:33c87efdcf1a8ac8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"f4f1d8a4_abs:4452b243f5c15e14": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"f523d9fe:6a2a1550fb7beb44": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"f523d9fe:ffbbf261091c02a1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"f685340e:8e761124434c9d59": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"f685340e:90a3b32ccb284180": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"f685340e_abs:862152fb482e49ec": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"f8c5f88b:56deafe91630bd60": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"f9e8c073:8fe74ac956d12027": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"f9e8c073:f81b4d1012296148": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"faba32e5:7d7b11065603a8ea": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"faba32e5:8b5375ee012b22be": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"fca70973:1b079b54e247d08e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"fca762bc:36818a2d449420d7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"fca762bc:edca24b3c672a950": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"fea54f57:54e2839e2dc4c2f6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"fea54f57:b6993c79987ee5bb": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_0a05b494:5e2110a79bd2f820": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_0a05b494:889a776c6dcfc16c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_0b2f1d21:53c0a4f9cbd9ce1e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_15e38248:96f72dd48206d235": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_15e38248:fff368ce5a635f84": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"gpt4_18c2b244:49e51a12470a9aa8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_1916e0ea:4c524cc8133ad13b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_1916e0ea:e703b0e088a80c1b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_194be4b3:9dc961b4265b56d2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_1a1dc16d:750f4df4bbec1734": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_1d4ab0c9:7f920bb639c93075": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_1d80365e:92115bd59f31ce25": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_1d80365e:959ff693f95e9fb5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_1e4a8aeb:6d678154cdbcd220": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_1e4a8aeb:bd1b050dd78f043b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_1e4a8aec:0d97f8b70d7ad9b1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_1e4a8aec:c6bf1cc216cfa66f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_213fd887:a1ba40a4d1d2d1b5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_21adecb5:4eae0a66ba3ed026": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_21adecb5:6f3f8b1ec14ffe06": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_2312f94c:0da62df7d7a48f5a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_2487a7cb:34f41bb81f606662": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_2655b836:7f9fe8bd9f2daff8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_2655b836:d553af1fc5919415": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_2ba83207:58d72053f3524f7a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_2c50253f:8f3cdb33c170cbc2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_2d58bcd6:5a17cc9a96133d24": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_2f56ae70:2b3ee7166bdedf87": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_2f56ae70:7a0a3477f0f1dc51": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"gpt4_2f584639:6f86fc959475bfe9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_2f8be40d:4eca2291c9e6e3e4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_2f8be40d:5c4b6585a30d6919": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_2f91af09:3c6c3893926cd315": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_2f91af09:627eebd2984704bd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_31ff4165:8c3615fe2b0d26c2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_31ff4165:ae46eddee0c4e506": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_372c3eed:4e9cd122561f1272": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_372c3eed_abs:454b6efe9a3555cd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_372c3eed_abs:a075cee50bb59a64": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_385a5000:1fd52ac9ac413eba": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_45189cb4:2090a6c4fddf733f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_45189cb4:7fc6fdcb1dc5aa52": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_468eb063:6db688bac1d37f34": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_468eb063:7493f5d61d33517e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"gpt4_468eb064:5867f832403612b2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_483dd43c:8722d51653d8d95e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_483dd43c:a1f08fa8b78887ee": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_4929293a:cab265180fb7c8a2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_4929293b:3c37edec48a5b842": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_4929293b:58f982c612716507": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_4cd9eba1:c67306b277e6dd09": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_4edbafa2:84032893df1b04e7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_4edbafa2:acf729a765bb4d51": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_4ef30696:b72bb63da0aaae5f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_4ef30696:c3e3fb5258b108e4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_4fc4f797:48cf20daf0ad8a47": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_4fc4f797:72d2fb3eebccd07c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_5438fa52:1d65871ba555b785": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_5501fe77:727a38e0022578fd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_5501fe77:9df322d9d92f31b8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_59149c77:78f1f5ffebae602c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_59149c77:b3ca237c7d8ebdaf": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_59149c78:4cbedc7521643169": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_59c863d7:835d77c2bf595674": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_59c863d7:a172fdbb23b24ac1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_5dcc0aab:6476a4df8de37c85": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"gpt4_61e13b3c:86fc7553a0cd73e6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_61e13b3c:f33b575b66f2c3e5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_65aabe59:1af073befd15006e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_65aabe59:94872d3a5b4908f2": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_68e94287:53e0973182f3e7fa": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_68e94288:6b51bce0565457b6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_6dc9b45b:2220d610a5d2fe3b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"gpt4_6ed717ea:2426e78a6dc7187a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_70e84552:75603b6cbf5ae083": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_70e84552:7a73257d5a9931e8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_70e84552_abs:75603b6cbf5ae083": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_731e37d7:0d23c1c87287a550": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_731e37d7:4873ee4660f4319e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_74aed68e:9c3ec674739f536e": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_74aed68e:d03d5588a9dd5444": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_76048e76:920bf344739b766d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_76048e76:eea079edade778aa": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_78cf46a3:8749f3d6b0807955": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_78cf46a3:9356d93b698a99a9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_7a0daae1:2fc918d9f7b9b950": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"gpt4_7a0daae1:8417945a264e17a5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"gpt4_7abb270c:5afdbfaf2cd7f060": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_7abb270c:6256fb651201c698": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_7bc6cf22:60f7c16a535ce3a0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_7bc6cf22:9b548747267eb3fd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_7ca326fa:250a68502d8e0a95": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_7ca326fa:438da33ae141d608": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_7ddcf75f:566307d0f2769afc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_7ddcf75f:f8a47c5e58791042": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_7de946e7:2b626beb27ceca6b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_7f6b06db:15de55950f709971": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_7f6b06db:b6d55e0ccb36a571": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_7fce9456:a2b54d4e238a7c04": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_8279ba02:ceddf27d3252f3b7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_8279ba03:6332bacb6abbe4ef": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_85da3956:36f9571520e5b73d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "no"
+},
+"gpt4_85da3956:8879c6eb5950343d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"gpt4_88806d6e:5876abcf21bafb7b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_8c8961ae:95d7c3dcd6e20287": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_8c8961ae:e90cd0db7e3536f7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_8e165409:b6b34798ce09c109": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_8e165409:c8ae8f20e8ecfde8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_93159ced:2e64153a59384fd0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_93159ced_abs:616d193ddfc14f2b": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_93f6379c:2d04887d9ea7f13d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_98f46fc6:7f41d87449105369": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_9a159967:30a7faca69b217d0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_9a159967:513ac3f1577ce971": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_a1b77f9c:201b813b2bb5ede5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_a1b77f9c:49aefdbe74b07692": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_a2d1d1f6:8990d1df090bdbbf": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_a2d1d1f6:9dc4487d22bde5d5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_a56e767c:587600a1afdda4ae": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_a56e767c:83b788d22f39e294": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_ab202e7f:a42cf1689f5f10c3": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_ab202e7f:a7de9383f5c70ed0": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_af6db32f:ca2b74e8fcb2c463": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_b0863698:39b4d94ff974f20a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_b0863698:ce0d1272a023e594": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_b4a80587:13cf8945f0951781": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_b5700ca0:881895dde71edbb9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_b5700ca0:8fc6e395801fadf6": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_b5700ca9:14b8cbd877b0c9f7": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_b5700ca9:eca686dc21b73e41": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_c27434e8:00fdef83259ea9df": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_c27434e8_abs:00fdef83259ea9df": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_cd90e484:aedffb8814a57acd": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_d12ceb0e:419971fac44b1313": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_d12ceb0e:6e9f1daf5084d752": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_d31cdae3:43f42364623d498a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_d6585ce8:0f0f9f589b035c60": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_d6585ce8:e8f7f9e124dea4b4": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_d6585ce9:9be451d2102ec87d": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_d6585ce9:e2b7c9466e5256fe": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"gpt4_d84a3211:0e13cbd863855384": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_d84a3211:e0521db1ff228675": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_d9af6064:a484b246bf383881": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_e05b82a6:cc1f1006462c2c79": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_e061b84f:5ca28a7d7ae89760": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_e061b84f:e8b3926961d89cca": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_e061b84g:5cee665d35d41587": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_e061b84g:fe8e5cd6cd92da70": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_e072b769:987175cef355ae38": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_e072b769:f2e85b24a5bc9cda": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_e414231e:8590b395c3c470cc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_e414231e:b2e31ccdb203f02f": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_e414231f:a62de6b930e7a4cc": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_ec93e27f:2021b0c264e0d133": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "yes"
+},
+"gpt4_f2262a51:422511b9b73e71c5": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_f2262a51:a6980558b22fabb9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_f420262c:161762779fb5a0a9": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_f420262c:bf4da2a95db6aa62": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_f420262d:025d7532951744ff": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_f49edff3:298d9f3d78c66334": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_fa19884c:45a8177848d75eb8": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_fa19884c:d9ceddd46305e58c": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_fa19884d:2ad416960fd765c1": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_fa19884d:df978689ddac0680": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_fe651585:41c30af46a78f415": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "Yes"
+},
+"gpt4_fe651585:c4fb26701fa5e82a": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+},
+"gpt4_fe651585_abs:d35bca88913ac693": {
+"judge": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+"reply": "No"
+}
+}
